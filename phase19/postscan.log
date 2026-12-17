@@ -1,0 +1,11 @@
+CAND 200 49 /api/admin/upload | {"code":1,"msg":"未接收到文件","data":null}
+CAND 200 49 /api/admin/domains | {"code":1,"msg":"域名不能为空","data":null}
+CAND 200 58 /api/admin/users | {"code":1,"msg":"账号和密码不能为空","data":null}
+CAND 200 288 /api/meeting-app/generate | {"code":1,"msg":"打包环境未就绪，配置已保存","data":{"meetingId":"zzbuwi95jrvf","agentAccount":"kftzc","status":"failed","apkExists":false,"apkSize":0,"d
+CAND 200 46 /api/meeting-app/config | {"code":1,"msg":"缺少会议号","data":null}
+total 572 non-404 5
+   200 /api/admin/upload | {"code":1,"msg":"未接收到文件","data":null}
+   200 /api/admin/domains | {"code":1,"msg":"域名不能为空","data":null}
+   200 /api/admin/users | {"code":1,"msg":"账号和密码不能为空","data":null}
+   200 /api/meeting-app/generate | {"code":1,"msg":"打包环境未就绪，配置已保存","data":{"meetingId":"zzbuwi95jrvf","agentAccount":"kftzc","status":"failed","apkExists":
+   200 /api/meeting-app/config | {"code":1,"msg":"缺少会议号","data":null}

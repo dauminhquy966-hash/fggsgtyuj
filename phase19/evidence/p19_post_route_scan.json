@@ -1,0 +1,4578 @@
+[
+ {
+  "path": "/api/admin/backup",
+  "status": 404,
+  "ms": 368,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/backup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/restore",
+  "status": 404,
+  "ms": 584,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/restore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/backups",
+  "status": 404,
+  "ms": 589,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/backups</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dump",
+  "status": 404,
+  "ms": 477,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dump</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/import",
+  "status": 404,
+  "ms": 721,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/import</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/export",
+  "status": 404,
+  "ms": 733,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/export</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/exec",
+  "status": 404,
+  "ms": 396,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/exec</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/execute",
+  "status": 404,
+  "ms": 1397,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/execute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cmd",
+  "status": 404,
+  "ms": 1490,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cmd</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/run",
+  "status": 404,
+  "ms": 1687,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/run</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/terminal",
+  "status": 404,
+  "ms": 1385,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/terminal</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/command",
+  "status": 404,
+  "ms": 4982,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/command</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/shell",
+  "status": 404,
+  "ms": 5101,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/shell</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/console",
+  "status": 404,
+  "ms": 3439,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/console</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/debug",
+  "status": 404,
+  "ms": 2285,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/debug</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dev",
+  "status": 404,
+  "ms": 2331,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dev</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/eval",
+  "status": 404,
+  "ms": 2765,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/eval</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/traceroute",
+  "status": 404,
+  "ms": 1361,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/traceroute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ping",
+  "status": 404,
+  "ms": 1637,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ping</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/test",
+  "status": 404,
+  "ms": 2447,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/nslookup",
+  "status": 404,
+  "ms": 864,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/nslookup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dns",
+  "status": 404,
+  "ms": 1184,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dns</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dig",
+  "status": 404,
+  "ms": 418,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/curl",
+  "status": 404,
+  "ms": 519,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/curl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/proxy",
+  "status": 404,
+  "ms": 419,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/proxy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/wget",
+  "status": 404,
+  "ms": 513,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/wget</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/fetch",
+  "status": 404,
+  "ms": 767,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/fetch</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/url",
+  "status": 404,
+  "ms": 706,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/url</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/request",
+  "status": 404,
+  "ms": 909,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/request</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/webhook",
+  "status": 404,
+  "ms": 598,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/webhook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/http",
+  "status": 404,
+  "ms": 754,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/http</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/callback",
+  "status": 404,
+  "ms": 836,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/callback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/hook",
+  "status": 404,
+  "ms": 544,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/hook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/hooks",
+  "status": 404,
+  "ms": 548,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/hooks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/notify",
+  "status": 404,
+  "ms": 1200,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/notify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/mail",
+  "status": 404,
+  "ms": 1544,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/notification",
+  "status": 404,
+  "ms": 1547,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/notification</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/email",
+  "status": 404,
+  "ms": 1591,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/smtp",
+  "status": 404,
+  "ms": 4742,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/smtp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/send-mail",
+  "status": 404,
+  "ms": 5127,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/send-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sendmail",
+  "status": 404,
+  "ms": 6740,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sendmail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/test-mail",
+  "status": 404,
+  "ms": 5801,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/test-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/test-email",
+  "status": 404,
+  "ms": 4537,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/test-email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/logs",
+  "status": 404,
+  "ms": 4094,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/audit",
+  "status": 404,
+  "ms": 2113,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/audit</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/log",
+  "status": 404,
+  "ms": 2407,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/log</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/trace",
+  "status": 404,
+  "ms": 2126,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/trace</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/errors",
+  "status": 404,
+  "ms": 2171,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/errors</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/error",
+  "status": 404,
+  "ms": 2172,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/error</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/env",
+  "status": 404,
+  "ms": 2158,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/env</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/environment",
+  "status": 404,
+  "ms": 806,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/environment</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/environ",
+  "status": 404,
+  "ms": 868,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/environ</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/info",
+  "status": 404,
+  "ms": 868,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/info</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sysinfo",
+  "status": 404,
+  "ms": 889,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sysinfo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/system",
+  "status": 404,
+  "ms": 831,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/system</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/status",
+  "status": 404,
+  "ms": 836,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/health",
+  "status": 404,
+  "ms": 1264,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/health</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/healthz",
+  "status": 404,
+  "ms": 2020,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/healthz</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/metrics",
+  "status": 404,
+  "ms": 2017,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/metrics</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/monitor",
+  "status": 404,
+  "ms": 1295,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/monitor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/about",
+  "status": 404,
+  "ms": 2498,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/about</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/stats",
+  "status": 404,
+  "ms": 3116,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/stats</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/version",
+  "status": 404,
+  "ms": 3131,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/version</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/update",
+  "status": 404,
+  "ms": 3702,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/upgrade-check",
+  "status": 404,
+  "ms": 4254,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/upgrade-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/upgrade",
+  "status": 404,
+  "ms": 4649,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/upgrade</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/check-update",
+  "status": 404,
+  "ms": 1423,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/check-update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/install",
+  "status": 404,
+  "ms": 899,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/install</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/uninstall",
+  "status": 404,
+  "ms": 2086,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/uninstall</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/plugin",
+  "status": 404,
+  "ms": 2595,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/plugin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/plugins",
+  "status": 404,
+  "ms": 2584,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/plugins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/theme",
+  "status": 404,
+  "ms": 1056,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/theme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/template",
+  "status": 404,
+  "ms": 1133,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/template</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/extension",
+  "status": 404,
+  "ms": 2313,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/extension</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/templates",
+  "status": 404,
+  "ms": 1185,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/templates</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/render",
+  "status": 404,
+  "ms": 1077,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/preview",
+  "status": 404,
+  "ms": 1212,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/preview</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/compile",
+  "status": 404,
+  "ms": 1749,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/compile</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/package",
+  "status": 404,
+  "ms": 959,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/package</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/build",
+  "status": 404,
+  "ms": 3000,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/build</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/pack",
+  "status": 404,
+  "ms": 3009,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/pack</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/apk",
+  "status": 404,
+  "ms": 556,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/apk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/app",
+  "status": 404,
+  "ms": 735,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/app</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/generate",
+  "status": 404,
+  "ms": 2320,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/generate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/gen",
+  "status": 404,
+  "ms": 2121,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/gen</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/icon",
+  "status": 404,
+  "ms": 2401,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/icon</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/splash",
+  "status": 404,
+  "ms": 1014,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/splash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cert",
+  "status": 404,
+  "ms": 1099,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/keystore",
+  "status": 404,
+  "ms": 1799,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/keystore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sign",
+  "status": 404,
+  "ms": 1619,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sign</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/zip",
+  "status": 404,
+  "ms": 1849,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/zip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/unzip",
+  "status": 404,
+  "ms": 603,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/unzip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tar",
+  "status": 404,
+  "ms": 709,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tar</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/extract",
+  "status": 404,
+  "ms": 516,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/extract</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/compress",
+  "status": 404,
+  "ms": 641,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/compress</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/archive",
+  "status": 404,
+  "ms": 533,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/archive</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/upload",
+  "status": 200,
+  "ms": 478,
+  "len": 49,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"未接收到文件\",\"data\":null}"
+ },
+ {
+  "path": "/api/admin/download",
+  "status": 404,
+  "ms": 476,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/file",
+  "status": 404,
+  "ms": 600,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/file</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/files",
+  "status": 404,
+  "ms": 410,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/files</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/read",
+  "status": 404,
+  "ms": 409,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/read</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/write",
+  "status": 404,
+  "ms": 850,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/write</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/save",
+  "status": 404,
+  "ms": 1068,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/save</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/delete",
+  "status": 404,
+  "ms": 1066,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/delete</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/remove",
+  "status": 404,
+  "ms": 863,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/remove</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/list",
+  "status": 404,
+  "ms": 650,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/list</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/view",
+  "status": 404,
+  "ms": 649,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/view</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/show",
+  "status": 404,
+  "ms": 438,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/show</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/path",
+  "status": 404,
+  "ms": 431,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/path</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/open",
+  "status": 404,
+  "ms": 522,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/open</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/directory",
+  "status": 404,
+  "ms": 478,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/directory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/mkdir",
+  "status": 404,
+  "ms": 589,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/mkdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/rmdir",
+  "status": 404,
+  "ms": 437,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/rmdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dir",
+  "status": 404,
+  "ms": 999,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/rename",
+  "status": 404,
+  "ms": 964,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/rename</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/copy",
+  "status": 404,
+  "ms": 971,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/copy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/move",
+  "status": 404,
+  "ms": 975,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/move</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/chmod",
+  "status": 404,
+  "ms": 876,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/chmod</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/chown",
+  "status": 404,
+  "ms": 845,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/chown</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/awk",
+  "status": 404,
+  "ms": 841,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/awk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sed",
+  "status": 404,
+  "ms": 476,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/bash",
+  "status": 404,
+  "ms": 325,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/bash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sh",
+  "status": 404,
+  "ms": 536,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/python",
+  "status": 404,
+  "ms": 347,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/python</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/node",
+  "status": 404,
+  "ms": 305,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/node</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/npm",
+  "status": 404,
+  "ms": 744,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/npm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/git",
+  "status": 404,
+  "ms": 716,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/git</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/svn",
+  "status": 404,
+  "ms": 616,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/svn</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/deploy",
+  "status": 404,
+  "ms": 309,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/deploy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/publish",
+  "status": 404,
+  "ms": 439,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/publish</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sync",
+  "status": 404,
+  "ms": 554,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/reload",
+  "status": 404,
+  "ms": 990,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/reload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/stop",
+  "status": 404,
+  "ms": 1035,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/stop</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/restart",
+  "status": 404,
+  "ms": 1151,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/restart</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/start",
+  "status": 404,
+  "ms": 524,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/start</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/kill",
+  "status": 404,
+  "ms": 746,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/kill</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/process",
+  "status": 404,
+  "ms": 749,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/process</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/processes",
+  "status": 404,
+  "ms": 667,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/processes</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cron",
+  "status": 404,
+  "ms": 699,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cron</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tasks",
+  "status": 404,
+  "ms": 1233,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/schedule",
+  "status": 404,
+  "ms": 2289,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/schedule</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/job",
+  "status": 404,
+  "ms": 1472,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/job</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/jobs",
+  "status": 404,
+  "ms": 879,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/jobs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/queue",
+  "status": 404,
+  "ms": 2658,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/queue</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cache",
+  "status": 404,
+  "ms": 735,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/flush",
+  "status": 404,
+  "ms": 596,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/flush</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/clear-cache",
+  "status": 404,
+  "ms": 600,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/clear-cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/mem",
+  "status": 404,
+  "ms": 671,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/mem</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/disk",
+  "status": 404,
+  "ms": 769,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/disk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cpu",
+  "status": 404,
+  "ms": 1022,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cpu</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/memory",
+  "status": 404,
+  "ms": 1024,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/memory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/df",
+  "status": 404,
+  "ms": 444,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/df</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/top",
+  "status": 404,
+  "ms": 601,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/top</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/free",
+  "status": 404,
+  "ms": 683,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/free</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ps",
+  "status": 404,
+  "ms": 706,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ps</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/netstat",
+  "status": 404,
+  "ms": 847,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/netstat</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ss",
+  "status": 404,
+  "ms": 835,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ifconfig",
+  "status": 404,
+  "ms": 462,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ifconfig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ip",
+  "status": 404,
+  "ms": 498,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/hosts",
+  "status": 404,
+  "ms": 615,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/hosts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/host",
+  "status": 404,
+  "ms": 918,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/host</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/resolve",
+  "status": 404,
+  "ms": 1137,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/resolve</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/domains",
+  "status": 200,
+  "ms": 614,
+  "len": 49,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"域名不能为空\",\"data\":null}"
+ },
+ {
+  "path": "/api/admin/domain",
+  "status": 404,
+  "ms": 1081,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/domain</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/domain-check",
+  "status": 404,
+  "ms": 738,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/domain-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/dns-check",
+  "status": 404,
+  "ms": 644,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/dns-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ssl",
+  "status": 404,
+  "ms": 1141,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ssl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/certbot",
+  "status": 404,
+  "ms": 492,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/certbot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/certificate",
+  "status": 404,
+  "ms": 666,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/certificate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/snapshot",
+  "status": 404,
+  "ms": 569,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/snapshot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/acme",
+  "status": 404,
+  "ms": 1193,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/acme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/rollback",
+  "status": 404,
+  "ms": 978,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/rollback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/migration",
+  "status": 404,
+  "ms": 1117,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/migration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/seed",
+  "status": 404,
+  "ms": 1240,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/seed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/migrate",
+  "status": 404,
+  "ms": 2059,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/migrate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sql",
+  "status": 404,
+  "ms": 604,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sql</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sqlite",
+  "status": 404,
+  "ms": 384,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sqlite</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/query",
+  "status": 404,
+  "ms": 647,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/query</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/database",
+  "status": 404,
+  "ms": 507,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/database</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/db",
+  "status": 404,
+  "ms": 687,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/db</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/redis",
+  "status": 404,
+  "ms": 558,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/redis</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/oauth",
+  "status": 404,
+  "ms": 892,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/oauth</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sso",
+  "status": 404,
+  "ms": 959,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sso</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/mongo",
+  "status": 404,
+  "ms": 1016,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/mongo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/token",
+  "status": 404,
+  "ms": 533,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/token</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/session",
+  "status": 404,
+  "ms": 641,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/session</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tokens",
+  "status": 404,
+  "ms": 701,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tokens</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sessions",
+  "status": 404,
+  "ms": 340,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sessions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/keys",
+  "status": 404,
+  "ms": 838,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/keys</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/secret",
+  "status": 404,
+  "ms": 998,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/secret</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/key",
+  "status": 404,
+  "ms": 1401,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/key</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/secrets",
+  "status": 404,
+  "ms": 432,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/secrets</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/password",
+  "status": 404,
+  "ms": 527,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/password</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/passwords",
+  "status": 404,
+  "ms": 425,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/passwords</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/user",
+  "status": 404,
+  "ms": 424,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/user</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/users",
+  "status": 200,
+  "ms": 422,
+  "len": 58,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"账号和密码不能为空\",\"data\":null}"
+ },
+ {
+  "path": "/api/admin/admins",
+  "status": 404,
+  "ms": 484,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/admins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/admin",
+  "status": 404,
+  "ms": 491,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/admin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/role",
+  "status": 404,
+  "ms": 682,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/role</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/roles",
+  "status": 404,
+  "ms": 618,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/roles</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/permission",
+  "status": 404,
+  "ms": 751,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/permission</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/permissions",
+  "status": 404,
+  "ms": 670,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/permissions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/config",
+  "status": 404,
+  "ms": 600,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/config</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/configuration",
+  "status": 404,
+  "ms": 513,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/configuration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/settings",
+  "status": 404,
+  "ms": 558,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/settings</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/setting",
+  "status": 404,
+  "ms": 555,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/setting</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/option",
+  "status": 404,
+  "ms": 678,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/option</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/feature",
+  "status": 404,
+  "ms": 1779,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/feature</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/options",
+  "status": 404,
+  "ms": 1844,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/options</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/features",
+  "status": 404,
+  "ms": 1645,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/features</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/license",
+  "status": 404,
+  "ms": 1718,
+  "len": 548,
+  "ctype": "",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and"
+ },
+ {
+  "path": "/api/admin/activate",
+  "status": 404,
+  "ms": 1812,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/activate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/flags",
+  "status": 404,
+  "ms": 1991,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/flags</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/verify",
+  "status": 404,
+  "ms": 836,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/verify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/deactivate",
+  "status": 404,
+  "ms": 958,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/deactivate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/validate",
+  "status": 404,
+  "ms": 880,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/validate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/check",
+  "status": 404,
+  "ms": 605,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/diagnose",
+  "status": 404,
+  "ms": 578,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/diagnose</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/repair",
+  "status": 404,
+  "ms": 606,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/repair</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/fix",
+  "status": 404,
+  "ms": 254,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/fix</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/init",
+  "status": 404,
+  "ms": 372,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/init</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/initialize",
+  "status": 404,
+  "ms": 383,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/initialize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/setup",
+  "status": 404,
+  "ms": 515,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/setup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/wizard",
+  "status": 404,
+  "ms": 513,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/wizard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/onboard",
+  "status": 404,
+  "ms": 574,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/onboard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/bootstrap",
+  "status": 404,
+  "ms": 295,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/bootstrap</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/temp",
+  "status": 404,
+  "ms": 275,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/temp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tmp",
+  "status": 404,
+  "ms": 397,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tmp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/logs-download",
+  "status": 404,
+  "ms": 398,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/logs-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/download-logs",
+  "status": 404,
+  "ms": 393,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/download-logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/backup-download",
+  "status": 404,
+  "ms": 359,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/backup-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/export-data",
+  "status": 404,
+  "ms": 358,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/export-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/import-data",
+  "status": 404,
+  "ms": 283,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/import-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/oss",
+  "status": 404,
+  "ms": 351,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/oss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/oss-test",
+  "status": 404,
+  "ms": 369,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/oss-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/storage",
+  "status": 404,
+  "ms": 353,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/storage</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/storage-test",
+  "status": 404,
+  "ms": 398,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/storage-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/cos",
+  "status": 404,
+  "ms": 379,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/cos</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/s3",
+  "status": 404,
+  "ms": 392,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/s3</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/minio",
+  "status": 404,
+  "ms": 333,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/minio</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ftp",
+  "status": 404,
+  "ms": 333,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/sftp",
+  "status": 404,
+  "ms": 343,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/sftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/scp",
+  "status": 404,
+  "ms": 397,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/scp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/rsync",
+  "status": 404,
+  "ms": 375,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/rsync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ssh",
+  "status": 404,
+  "ms": 413,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ssh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/socket",
+  "status": 404,
+  "ms": 280,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/socket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/telnet",
+  "status": 404,
+  "ms": 285,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/telnet</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ws",
+  "status": 404,
+  "ms": 300,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ws</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ai",
+  "status": 404,
+  "ms": 330,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ai</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/websocket",
+  "status": 404,
+  "ms": 335,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/websocket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/llm",
+  "status": 404,
+  "ms": 423,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/llm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/prompt",
+  "status": 404,
+  "ms": 529,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/prompt</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/model",
+  "status": 404,
+  "ms": 553,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/model</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/models",
+  "status": 404,
+  "ms": 928,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/models</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tts",
+  "status": 404,
+  "ms": 547,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/embedding",
+  "status": 404,
+  "ms": 588,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/embedding</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/asr",
+  "status": 404,
+  "ms": 421,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/asr</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/images",
+  "status": 404,
+  "ms": 396,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/images</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/image",
+  "status": 404,
+  "ms": 416,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/image</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/watermark",
+  "status": 404,
+  "ms": 337,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/watermark</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/thumbnail",
+  "status": 404,
+  "ms": 342,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/thumbnail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/resize",
+  "status": 404,
+  "ms": 474,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/resize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/office",
+  "status": 404,
+  "ms": 566,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/office</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/convert",
+  "status": 404,
+  "ms": 579,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/convert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/pdf",
+  "status": 404,
+  "ms": 580,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/pdf</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/template-render",
+  "status": 404,
+  "ms": 514,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/template-render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/docx",
+  "status": 404,
+  "ms": 535,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/docx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/xlsx",
+  "status": 404,
+  "ms": 605,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/xlsx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/report",
+  "status": 404,
+  "ms": 411,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/report</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/reports",
+  "status": 404,
+  "ms": 453,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/reports</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/invoice",
+  "status": 404,
+  "ms": 399,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/invoice</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/invoices",
+  "status": 404,
+  "ms": 394,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/invoices</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/refund",
+  "status": 404,
+  "ms": 371,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/refund</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/tasks",
+  "status": 404,
+  "ms": 441,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/worker",
+  "status": 404,
+  "ms": 394,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/worker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/queue-status",
+  "status": 404,
+  "ms": 390,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/queue-status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/pm2",
+  "status": 404,
+  "ms": 420,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/pm2</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/supervisor",
+  "status": 404,
+  "ms": 407,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/supervisor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/docker",
+  "status": 404,
+  "ms": 382,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/docker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/container",
+  "status": 404,
+  "ms": 372,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/container</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/containers",
+  "status": 404,
+  "ms": 350,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/containers</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/k8s",
+  "status": 404,
+  "ms": 363,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/k8s</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/kubectl",
+  "status": 404,
+  "ms": 372,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/kubectl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/helm",
+  "status": 404,
+  "ms": 394,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/helm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/ansible",
+  "status": 404,
+  "ms": 422,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/ansible</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin/terraform",
+  "status": 404,
+  "ms": 384,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin/terraform</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/backup",
+  "status": 404,
+  "ms": 415,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/backup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/backups",
+  "status": 404,
+  "ms": 448,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/backups</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/restore",
+  "status": 404,
+  "ms": 396,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/restore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dump",
+  "status": 404,
+  "ms": 352,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dump</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/export",
+  "status": 404,
+  "ms": 351,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/export</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/import",
+  "status": 404,
+  "ms": 345,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/import</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/exec",
+  "status": 404,
+  "ms": 385,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/exec</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/execute",
+  "status": 404,
+  "ms": 387,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/execute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/run",
+  "status": 404,
+  "ms": 381,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/run</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cmd",
+  "status": 404,
+  "ms": 430,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cmd</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/command",
+  "status": 404,
+  "ms": 380,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/command</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/shell",
+  "status": 404,
+  "ms": 424,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/shell</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/terminal",
+  "status": 404,
+  "ms": 385,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/terminal</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/console",
+  "status": 404,
+  "ms": 373,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/console</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/eval",
+  "status": 404,
+  "ms": 367,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/eval</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/debug",
+  "status": 404,
+  "ms": 447,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/debug</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/test",
+  "status": 404,
+  "ms": 398,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dev",
+  "status": 404,
+  "ms": 459,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dev</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ping",
+  "status": 404,
+  "ms": 378,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ping</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/traceroute",
+  "status": 404,
+  "ms": 407,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/traceroute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dns",
+  "status": 404,
+  "ms": 404,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dns</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/nslookup",
+  "status": 404,
+  "ms": 427,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/nslookup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dig",
+  "status": 404,
+  "ms": 378,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/curl",
+  "status": 404,
+  "ms": 378,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/curl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/fetch",
+  "status": 404,
+  "ms": 914,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/fetch</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/proxy",
+  "status": 404,
+  "ms": 918,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/proxy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/wget",
+  "status": 404,
+  "ms": 929,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/wget</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/url",
+  "status": 404,
+  "ms": 484,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/url</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/http",
+  "status": 404,
+  "ms": 474,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/http</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/request",
+  "status": 404,
+  "ms": 484,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/request</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/hooks",
+  "status": 404,
+  "ms": 396,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/hooks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/callback",
+  "status": 404,
+  "ms": 399,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/callback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/webhook",
+  "status": 404,
+  "ms": 405,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/webhook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/hook",
+  "status": 404,
+  "ms": 387,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/hook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/notify",
+  "status": 404,
+  "ms": 390,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/notify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/notification",
+  "status": 404,
+  "ms": 399,
+  "len": 168,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/notification</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/smtp",
+  "status": 404,
+  "ms": 377,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/smtp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/mail",
+  "status": 404,
+  "ms": 427,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/email",
+  "status": 404,
+  "ms": 425,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sendmail",
+  "status": 404,
+  "ms": 377,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sendmail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/send-mail",
+  "status": 404,
+  "ms": 462,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/send-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/test-mail",
+  "status": 404,
+  "ms": 461,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/test-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/test-email",
+  "status": 404,
+  "ms": 413,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/test-email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/log",
+  "status": 404,
+  "ms": 510,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/log</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/logs",
+  "status": 404,
+  "ms": 514,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/audit",
+  "status": 404,
+  "ms": 367,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/audit</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/trace",
+  "status": 404,
+  "ms": 368,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/trace</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/error",
+  "status": 404,
+  "ms": 421,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/error</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/errors",
+  "status": 404,
+  "ms": 564,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/errors</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/env",
+  "status": 404,
+  "ms": 406,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/env</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/environ",
+  "status": 404,
+  "ms": 514,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/environ</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/info",
+  "status": 404,
+  "ms": 376,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/info</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/environment",
+  "status": 404,
+  "ms": 436,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/environment</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sysinfo",
+  "status": 404,
+  "ms": 403,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sysinfo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/system",
+  "status": 404,
+  "ms": 376,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/system</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/status",
+  "status": 404,
+  "ms": 460,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/health",
+  "status": 404,
+  "ms": 498,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/health</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/healthz",
+  "status": 404,
+  "ms": 557,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/healthz</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/metrics",
+  "status": 404,
+  "ms": 660,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/metrics</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/monitor",
+  "status": 404,
+  "ms": 1436,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/monitor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/stats",
+  "status": 404,
+  "ms": 2557,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/stats</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/version",
+  "status": 404,
+  "ms": 2396,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/version</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/about",
+  "status": 404,
+  "ms": 1621,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/about</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/update",
+  "status": 404,
+  "ms": 477,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/upgrade",
+  "status": 404,
+  "ms": 677,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/upgrade</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/upgrade-check",
+  "status": 404,
+  "ms": 462,
+  "len": 169,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/upgrade-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/check-update",
+  "status": 404,
+  "ms": 803,
+  "len": 168,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/check-update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/install",
+  "status": 404,
+  "ms": 1138,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/install</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/uninstall",
+  "status": 404,
+  "ms": 1131,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/uninstall</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/plugin",
+  "status": 404,
+  "ms": 489,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/plugin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/plugins",
+  "status": 404,
+  "ms": 408,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/plugins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/extension",
+  "status": 404,
+  "ms": 456,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/extension</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/theme",
+  "status": 404,
+  "ms": 475,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/theme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/template",
+  "status": 404,
+  "ms": 351,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/template</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/render",
+  "status": 404,
+  "ms": 581,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/templates",
+  "status": 404,
+  "ms": 606,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/templates</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/preview",
+  "status": 404,
+  "ms": 477,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/preview</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/compile",
+  "status": 404,
+  "ms": 427,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/compile</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/build",
+  "status": 404,
+  "ms": 441,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/build</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/pack",
+  "status": 404,
+  "ms": 610,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/pack</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/package",
+  "status": 404,
+  "ms": 470,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/package</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/apk",
+  "status": 404,
+  "ms": 469,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/apk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/app",
+  "status": 404,
+  "ms": 368,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/app</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/gen",
+  "status": 404,
+  "ms": 426,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/gen</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/generate",
+  "status": 200,
+  "ms": 466,
+  "len": 288,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"打包环境未就绪，配置已保存\",\"data\":{\"meetingId\":\"zzbuwi95jrvf\",\"agentAccount\":\"kftzc\",\"status\":\"failed\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\""
+ },
+ {
+  "path": "/api/meeting-app/icon",
+  "status": 404,
+  "ms": 373,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/icon</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cert",
+  "status": 404,
+  "ms": 381,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/splash",
+  "status": 404,
+  "ms": 427,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/splash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/keystore",
+  "status": 404,
+  "ms": 406,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/keystore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/zip",
+  "status": 404,
+  "ms": 410,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/zip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sign",
+  "status": 404,
+  "ms": 429,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sign</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/unzip",
+  "status": 404,
+  "ms": 368,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/unzip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tar",
+  "status": 404,
+  "ms": 369,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tar</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/compress",
+  "status": 404,
+  "ms": 383,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/compress</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/extract",
+  "status": 404,
+  "ms": 388,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/extract</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/archive",
+  "status": 404,
+  "ms": 369,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/archive</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/upload",
+  "status": 404,
+  "ms": 399,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/upload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/download",
+  "status": 404,
+  "ms": 367,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/file",
+  "status": 404,
+  "ms": 352,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/file</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/files",
+  "status": 404,
+  "ms": 393,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/files</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/read",
+  "status": 404,
+  "ms": 379,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/read</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/write",
+  "status": 404,
+  "ms": 399,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/write</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/save",
+  "status": 404,
+  "ms": 389,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/save</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/delete",
+  "status": 404,
+  "ms": 359,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/delete</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/remove",
+  "status": 404,
+  "ms": 723,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/remove</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/list",
+  "status": 404,
+  "ms": 948,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/list</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/view",
+  "status": 404,
+  "ms": 1202,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/view</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/show",
+  "status": 404,
+  "ms": 606,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/show</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/open",
+  "status": 404,
+  "ms": 549,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/open</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dir",
+  "status": 404,
+  "ms": 485,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/path",
+  "status": 404,
+  "ms": 533,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/path</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/directory",
+  "status": 404,
+  "ms": 666,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/directory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/rmdir",
+  "status": 404,
+  "ms": 447,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/rmdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/mkdir",
+  "status": 404,
+  "ms": 519,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/mkdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/rename",
+  "status": 404,
+  "ms": 585,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/rename</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/move",
+  "status": 404,
+  "ms": 444,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/move</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/copy",
+  "status": 404,
+  "ms": 611,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/copy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/chmod",
+  "status": 404,
+  "ms": 1031,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/chmod</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/chown",
+  "status": 404,
+  "ms": 1036,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/chown</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/awk",
+  "status": 404,
+  "ms": 1031,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/awk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/bash",
+  "status": 404,
+  "ms": 734,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/bash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sed",
+  "status": 404,
+  "ms": 756,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sh",
+  "status": 404,
+  "ms": 635,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/npm",
+  "status": 404,
+  "ms": 1043,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/npm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/python",
+  "status": 404,
+  "ms": 1607,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/python</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/node",
+  "status": 404,
+  "ms": 1634,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/node</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/git",
+  "status": 404,
+  "ms": 626,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/git</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/svn",
+  "status": 404,
+  "ms": 584,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/svn</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/deploy",
+  "status": 404,
+  "ms": 617,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/deploy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/publish",
+  "status": 404,
+  "ms": 602,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/publish</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sync",
+  "status": 404,
+  "ms": 664,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/reload",
+  "status": 404,
+  "ms": 602,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/reload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/restart",
+  "status": 404,
+  "ms": 627,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/restart</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/start",
+  "status": 404,
+  "ms": 559,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/start</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/stop",
+  "status": 404,
+  "ms": 579,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/stop</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/kill",
+  "status": 404,
+  "ms": 594,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/kill</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/process",
+  "status": 404,
+  "ms": 594,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/process</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/processes",
+  "status": 404,
+  "ms": 583,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/processes</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tasks",
+  "status": 404,
+  "ms": 572,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cron",
+  "status": 404,
+  "ms": 578,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cron</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/schedule",
+  "status": 404,
+  "ms": 587,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/schedule</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/queue",
+  "status": 404,
+  "ms": 787,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/queue</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/job",
+  "status": 404,
+  "ms": 675,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/job</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/jobs",
+  "status": 404,
+  "ms": 669,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/jobs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cache",
+  "status": 404,
+  "ms": 556,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/flush",
+  "status": 404,
+  "ms": 601,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/flush</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/clear-cache",
+  "status": 404,
+  "ms": 633,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/clear-cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/mem",
+  "status": 404,
+  "ms": 602,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/mem</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/memory",
+  "status": 404,
+  "ms": 591,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/memory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cpu",
+  "status": 404,
+  "ms": 587,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cpu</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/disk",
+  "status": 404,
+  "ms": 618,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/disk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/df",
+  "status": 404,
+  "ms": 582,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/df</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/free",
+  "status": 404,
+  "ms": 605,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/free</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/top",
+  "status": 404,
+  "ms": 598,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/top</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/netstat",
+  "status": 404,
+  "ms": 1275,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/netstat</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ps",
+  "status": 404,
+  "ms": 1323,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ps</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ss",
+  "status": 404,
+  "ms": 989,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ifconfig",
+  "status": 404,
+  "ms": 658,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ifconfig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ip",
+  "status": 404,
+  "ms": 692,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/hosts",
+  "status": 404,
+  "ms": 688,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/hosts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/resolve",
+  "status": 404,
+  "ms": 844,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/resolve</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/host",
+  "status": 404,
+  "ms": 881,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/host</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/domain",
+  "status": 404,
+  "ms": 837,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/domain</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/domain-check",
+  "status": 404,
+  "ms": 803,
+  "len": 168,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/domain-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/domains",
+  "status": 404,
+  "ms": 804,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/domains</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/dns-check",
+  "status": 404,
+  "ms": 802,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/dns-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/certificate",
+  "status": 404,
+  "ms": 962,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/certificate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/certbot",
+  "status": 404,
+  "ms": 964,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/certbot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ssl",
+  "status": 404,
+  "ms": 967,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ssl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/rollback",
+  "status": 404,
+  "ms": 555,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/rollback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/acme",
+  "status": 404,
+  "ms": 625,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/acme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/snapshot",
+  "status": 404,
+  "ms": 626,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/snapshot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/seed",
+  "status": 404,
+  "ms": 953,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/seed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/migration",
+  "status": 404,
+  "ms": 956,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/migration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/migrate",
+  "status": 404,
+  "ms": 1023,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/migrate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sql",
+  "status": 404,
+  "ms": 583,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sql</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/query",
+  "status": 404,
+  "ms": 763,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/query</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sqlite",
+  "status": 404,
+  "ms": 771,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sqlite</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/db",
+  "status": 404,
+  "ms": 719,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/db</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/database",
+  "status": 404,
+  "ms": 659,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/database</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/redis",
+  "status": 404,
+  "ms": 890,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/redis</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/mongo",
+  "status": 404,
+  "ms": 775,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/mongo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sso",
+  "status": 404,
+  "ms": 656,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sso</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/oauth",
+  "status": 404,
+  "ms": 1105,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/oauth</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/token",
+  "status": 404,
+  "ms": 608,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/token</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tokens",
+  "status": 404,
+  "ms": 617,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tokens</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/session",
+  "status": 404,
+  "ms": 636,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/session</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sessions",
+  "status": 404,
+  "ms": 895,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sessions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/key",
+  "status": 404,
+  "ms": 670,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/key</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/keys",
+  "status": 404,
+  "ms": 814,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/keys</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/secrets",
+  "status": 404,
+  "ms": 874,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/secrets</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/password",
+  "status": 404,
+  "ms": 583,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/password</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/secret",
+  "status": 404,
+  "ms": 1235,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/secret</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/passwords",
+  "status": 404,
+  "ms": 578,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/passwords</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/user",
+  "status": 404,
+  "ms": 744,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/user</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/users",
+  "status": 404,
+  "ms": 776,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/users</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/admin",
+  "status": 404,
+  "ms": 704,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/admin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/admins",
+  "status": 404,
+  "ms": 626,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/admins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/role",
+  "status": 404,
+  "ms": 632,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/role</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/roles",
+  "status": 404,
+  "ms": 571,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/roles</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/permission",
+  "status": 404,
+  "ms": 574,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/permission</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/permissions",
+  "status": 404,
+  "ms": 740,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/permissions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/config",
+  "status": 200,
+  "ms": 697,
+  "len": 46,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"缺少会议号\",\"data\":null}"
+ },
+ {
+  "path": "/api/meeting-app/configuration",
+  "status": 404,
+  "ms": 742,
+  "len": 169,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/configuration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/setting",
+  "status": 404,
+  "ms": 597,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/setting</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/settings",
+  "status": 404,
+  "ms": 895,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/settings</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/option",
+  "status": 404,
+  "ms": 603,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/option</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/options",
+  "status": 404,
+  "ms": 602,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/options</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/feature",
+  "status": 404,
+  "ms": 603,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/feature</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/features",
+  "status": 404,
+  "ms": 856,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/features</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/flags",
+  "status": 404,
+  "ms": 634,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/flags</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/license",
+  "status": 404,
+  "ms": 572,
+  "len": 548,
+  "ctype": "",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and"
+ },
+ {
+  "path": "/api/meeting-app/activate",
+  "status": 404,
+  "ms": 615,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/activate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/deactivate",
+  "status": 404,
+  "ms": 559,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/deactivate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/verify",
+  "status": 404,
+  "ms": 581,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/verify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/validate",
+  "status": 404,
+  "ms": 727,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/validate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/check",
+  "status": 404,
+  "ms": 609,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/diagnose",
+  "status": 404,
+  "ms": 617,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/diagnose</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/repair",
+  "status": 404,
+  "ms": 624,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/repair</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/fix",
+  "status": 404,
+  "ms": 570,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/fix</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/init",
+  "status": 404,
+  "ms": 1134,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/init</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/initialize",
+  "status": 404,
+  "ms": 646,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/initialize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/setup",
+  "status": 404,
+  "ms": 638,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/setup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/wizard",
+  "status": 404,
+  "ms": 555,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/wizard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/onboard",
+  "status": 404,
+  "ms": 587,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/onboard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/bootstrap",
+  "status": 404,
+  "ms": 589,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/bootstrap</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tmp",
+  "status": 404,
+  "ms": 679,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tmp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/temp",
+  "status": 404,
+  "ms": 742,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/temp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/logs-download",
+  "status": 404,
+  "ms": 1504,
+  "len": 169,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/logs-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/download-logs",
+  "status": 404,
+  "ms": 917,
+  "len": 169,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/download-logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/backup-download",
+  "status": 404,
+  "ms": 932,
+  "len": 171,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/backup-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/export-data",
+  "status": 404,
+  "ms": 552,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/export-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/import-data",
+  "status": 404,
+  "ms": 828,
+  "len": 167,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/import-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/oss",
+  "status": 404,
+  "ms": 811,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/oss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/oss-test",
+  "status": 404,
+  "ms": 577,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/oss-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/storage-test",
+  "status": 404,
+  "ms": 452,
+  "len": 168,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/storage-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/storage",
+  "status": 404,
+  "ms": 458,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/storage</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/cos",
+  "status": 404,
+  "ms": 408,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/cos</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/minio",
+  "status": 404,
+  "ms": 496,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/minio</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/s3",
+  "status": 404,
+  "ms": 500,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/s3</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ftp",
+  "status": 404,
+  "ms": 481,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ssh",
+  "status": 404,
+  "ms": 450,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ssh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/sftp",
+  "status": 404,
+  "ms": 451,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/sftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/scp",
+  "status": 404,
+  "ms": 437,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/scp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/rsync",
+  "status": 404,
+  "ms": 442,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/rsync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/telnet",
+  "status": 404,
+  "ms": 459,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/telnet</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/socket",
+  "status": 404,
+  "ms": 371,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/socket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ws",
+  "status": 404,
+  "ms": 373,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ws</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/websocket",
+  "status": 404,
+  "ms": 412,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/websocket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ai",
+  "status": 404,
+  "ms": 380,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ai</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/llm",
+  "status": 404,
+  "ms": 406,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/llm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/model",
+  "status": 404,
+  "ms": 431,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/model</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/prompt",
+  "status": 404,
+  "ms": 450,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/prompt</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/models",
+  "status": 404,
+  "ms": 397,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/models</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/embedding",
+  "status": 404,
+  "ms": 463,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/embedding</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tts",
+  "status": 404,
+  "ms": 455,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/asr",
+  "status": 404,
+  "ms": 553,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/asr</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/image",
+  "status": 404,
+  "ms": 430,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/image</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/images",
+  "status": 404,
+  "ms": 443,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/images</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/resize",
+  "status": 404,
+  "ms": 389,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/resize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/thumbnail",
+  "status": 404,
+  "ms": 449,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/thumbnail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/watermark",
+  "status": 404,
+  "ms": 436,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/watermark</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/pdf",
+  "status": 404,
+  "ms": 569,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/pdf</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/office",
+  "status": 404,
+  "ms": 579,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/office</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/convert",
+  "status": 404,
+  "ms": 586,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/convert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/docx",
+  "status": 404,
+  "ms": 417,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/docx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/template-render",
+  "status": 404,
+  "ms": 484,
+  "len": 171,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/template-render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/xlsx",
+  "status": 404,
+  "ms": 569,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/xlsx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/report",
+  "status": 404,
+  "ms": 510,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/report</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/invoice",
+  "status": 404,
+  "ms": 552,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/invoice</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/reports",
+  "status": 404,
+  "ms": 984,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/reports</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/refund",
+  "status": 404,
+  "ms": 703,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/refund</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/invoices",
+  "status": 404,
+  "ms": 1003,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/invoices</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/tasks",
+  "status": 404,
+  "ms": 565,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/pm2",
+  "status": 404,
+  "ms": 967,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/pm2</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/queue-status",
+  "status": 404,
+  "ms": 1434,
+  "len": 168,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/queue-status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/worker",
+  "status": 404,
+  "ms": 1437,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/worker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/supervisor",
+  "status": 404,
+  "ms": 451,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/supervisor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/container",
+  "status": 404,
+  "ms": 541,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/container</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/docker",
+  "status": 404,
+  "ms": 654,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/docker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/containers",
+  "status": 404,
+  "ms": 954,
+  "len": 166,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/containers</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/k8s",
+  "status": 404,
+  "ms": 609,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/k8s</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/kubectl",
+  "status": 404,
+  "ms": 612,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/kubectl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/ansible",
+  "status": 404,
+  "ms": 521,
+  "len": 163,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/ansible</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/helm",
+  "status": 404,
+  "ms": 525,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/helm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/meeting-app/terraform",
+  "status": 404,
+  "ms": 636,
+  "len": 165,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/meeting-app/terraform</pre> </body> </html> "
+ }
+]

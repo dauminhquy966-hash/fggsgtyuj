@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "post_route_discovery": {
+  "method": "POST 空 JSON {} 到候选词路径；Express 未匹配路由 404 'Cannot POST' (150-190B 文本) 与命中路由 200 JSON 区分；OPTIONS 不可用（全路径统一 204）",
+  "scan1": {
+   "file": "phase19/evidence/p19_post_route_scan.json",
+   "prefixes": [
+    "/api/admin/",
+    "/api/meeting-app/"
+   ],
+   "words": 286,
+   "total": 572,
+   "result": "404×567 / 200×5；命中全部为已知路由",
+   "hits": [
+    "/api/admin/upload",
+    "/api/admin/domains",
+    "/api/admin/users",
+    "/api/meeting-app/generate",
+    "/api/meeting-app/config"
+   ]
+  },
+  "scan2": {
+   "file": "phase19/evidence/p19_post_route_scan2.json",
+   "prefixes": [
+    "/api/",
+    "/api/auth/"
+   ],
+   "words": 286,
+   "total": 572,
+   "result": "404×570 / 200×2",
+   "hits": [
+    "/api/upload (新发现)",
+    "/api/settings (已知)"
+   ]
+  }
+ },
+ "api_upload": {
+  "endpoint": "POST /api/upload (multipart, 字段名 file)",
+  "in_bundle": false,
+  "auth": "匿名 401；任意已登录账号可用（@xk5520 低权 200 上传成功）",
+  "store": "/uploads/common/<ts>-<32hex>.<ext>，响应 {filename, originalname, path, url, size, mimetype}（与 /api/admin/upload 同构，但校验为白名单）",
+  "allowed_ext": [
+   "png",
+   "jpg",
+   "jpeg",
+   "gif",
+   "webp",
+   "json",
+   "pdf",
+   "txt",
+   "md",
+   "csv",
+   "ico",
+   "bmp",
+   "mp4",
+   "zip",
+   "(无扩展名)"
+  ],
+  "rejected_ext": [
+   "svg",
+   "svgz",
+   "html",
+   "htm",
+   "xhtml",
+   "shtml",
+   "js",
+   "mjs",
+   "xml",
+   "ejs",
+   "pug",
+   "php",
+   "sh",
+   "avif",
+   "'txt ' (尾随空格)"
+  ],
+  "uppercase": "大小写归一（.XHTML/.HTML 同样拒绝）",
+  "noext_content_type": "application/octet-stream + X-Content-Type-Options: nosniff（不可当 HTML 执行）",
+  "sample_uploaded": [
+   "common/1797527038994-76779b16aae647f19d0df01c93b9d163.txt",
+   "common/1797527053141-a8e0b3d848854628a738e2e9c97d678d.png",
+   "common/1797527054106-d9481004ffa14b8eab0cafe4318b2de9.jpg",
+   "common/1797527055002-6309fc6ac4c2409fad0242fa4269adb2.jpeg",
+   "common/1797527056224-06e084d442ff446191efa7b89384b800.gif",
+   "common/1797527057327-d92f054c37c2443992d9fbc21a49ece1.webp",
+   "common/1797527066511-4b666efa1cb3490db6ad0e93821c4e07.json",
+   "common/1797527077262-22c4661f56ea473186adb598d3096918.pdf",
+   "common/1797527078115-0053ebdca6ce4e67a97c8b7a29b20f09.txt",
+   "common/1797527083312-e34a98eaedb046b988b3f88653271fb6.md",
+   "common/1797527084545-71fb88c3b63c4178ac5d7ac4bd0b5bc5.csv",
+   "common/1797527085681-13e5d092d7024fe9af3fde8c626265fb.ico",
+   "common/1797527086522-352230a63be94fc6886f5192a3593fb0.bmp",
+   "common/1797527088316-c531b2a7c48f4179bd0a4237b0e4f209.mp4",
+   "common/1797527089218-d6080b585ca942df80ef671ebcc75fee.zip",
+   "common/1797527091119-dba1c47bc8c442eeb881a9f83172bba7",
+   "common/1797527122727-ada862c89b514f7b86548de1f4374ffd.txt (low-priv @xk5520)"
+  ],
+  "verdict": "隐藏上传接口，白名单严格、无路径穿越（文件名由服务端生成），无活动文档类型放行；不构成 RCE/XSS 升级，仅接口暴露面记录"
+ },
+ "meeting_app_generate_side_effect": {
+  "request": "POST /api/meeting-app/generate {}",
+  "resp": "code 1 打包环境未就绪，配置已保存；data.meetingId=zzbuwi95jrvf agentAccount=kftzc status=failed apkExists=false",
+  "note": "缺 meetingId 时服务端自动生成记录（残留），status=failed"
+ },
+ "side_effects": [
+  "phase19 新增 17 个 /uploads/common 测试文件（均为图片/pdf/txt/json/md/csv/zip/mp4/无扩展名）",
+  "新建 meeting-app 配置记录 meetingId=zzbuwi95jrvf（status=failed，kftzc）",
+  "重新登录 @xk5520 1 次（RateLimit 已回显 Remaining 19），新 token 存 phase19/token_xk5520_p19.txt"
+ ]
+}

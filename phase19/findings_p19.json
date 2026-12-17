@@ -1,0 +1,70 @@
+{
+ "phase": 19,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc admin (BBR-25 token); @xk5520 low-priv for /api/upload access check",
+ "findings": [
+  {
+   "id": "BBR-29",
+   "severity": "low",
+   "title": "隐藏通用上传接口 POST /api/upload（未在前端 bundle 出现，任意登录用户可用；白名单严格无活动类型）",
+   "endpoints": [
+    "POST /api/upload"
+   ],
+   "observed": [
+    "POST 空 JSON -> 200 {\"code\":1,\"msg\":\"未接收到文件\"}；匿名 -> 401 未提供认证 token；@xk5520 低权 -> 200 上传成功",
+    "multipart 字段 file；落盘 /uploads/common/<ts>-<32hex>.<ext>；响应字段同 /api/admin/upload",
+    "允许: png jpg jpeg gif webp json pdf txt md csv ico bmp mp4 zip 及无扩展名",
+    "拒绝: svg svgz html htm xhtml shtml js mjs xml ejs pug php sh avif 及尾随空格扩展名；大小写归一",
+    "无扩展名文件响应头 Content-Type: application/octet-stream + X-Content-Type-Options: nosniff",
+    "originalname 不被采用（服务端随机文件名），无路径穿越"
+   ],
+   "evidence": [
+    "phase19/evidence/p19_post_route_scan2.json",
+    "phase19/evidence/p19_consolidated.json"
+   ],
+   "remediation": "删除或限制为管理员专用；按业务最小化白名单；记录上传审计。"
+  },
+  {
+   "id": "BBR-30",
+   "severity": "info",
+   "title": "POST /api/meeting-app/generate 空 body 自动新建 meeting-app 配置记录（无 meetingId 校验）",
+   "endpoints": [
+    "POST /api/meeting-app/generate"
+   ],
+   "observed": [
+    "POST {} -> code 1 '打包环境未就绪，配置已保存'，data.meetingId=zzbuwi95jrvf agentAccount=kftzc status=failed",
+    "任何登录用户可产生残留配置记录（存储/垃圾数据风险）"
+   ],
+   "evidence": [
+    "phase19/evidence/p19_post_route_scan.json"
+   ],
+   "remediation": "要求 meetingId 必须属于调用者已有会议；无则 400。"
+  }
+ ],
+ "negatives": [
+  "POST 路由枚举 2×572=1144 条候选路径，除已知路由外仅命中 /api/upload（无隐藏 admin/system/backup/exec/pack 路由）",
+  "OPTIONS 统一 204，不能作为路由存在性判据",
+  "/api/upload 不接受 JSON body 或 dir/name 覆盖；xhtml/html/svg/js 等被显式拒绝",
+  "phase18 遗留的 216 条 GET 矩阵外无新增隐藏路由；meeting-app 打包仍 '打包环境未就绪'"
+ ],
+ "side_effects": [
+  "17 个 /uploads/common 测试文件（见 REPORT_p19.md §5）",
+  "meeting-app 配置记录 meetingId=zzbuwi95jrvf (status=failed)",
+  "@xk5520 重新登录 1 次（RateLimit Remaining 19）"
+ ],
+ "artifacts": [
+  "phase19/p19_post_route_scan.py",
+  "phase19/p19_post_route_scan2.py",
+  "phase19/postscan.log",
+  "phase19/postscan2.log",
+  "phase19/evidence/p19_post_route_scan.json",
+  "phase19/evidence/p19_post_route_scan2.json",
+  "phase19/evidence/p19_login_xk5520.json",
+  "phase19/evidence/p19_consolidated.json",
+  "phase19/token_xk5520_p19.txt",
+  "phase19/REPORT_p19.md",
+  "phase19/findings_p19.json"
+ ]
+}

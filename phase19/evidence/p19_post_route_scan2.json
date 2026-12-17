@@ -1,0 +1,4578 @@
+[
+ {
+  "path": "/api/restore",
+  "status": 404,
+  "ms": 607,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/restore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/backup",
+  "status": 404,
+  "ms": 620,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/backup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/backups",
+  "status": 404,
+  "ms": 619,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/backups</pre> </body> </html> "
+ },
+ {
+  "path": "/api/export",
+  "status": 404,
+  "ms": 308,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/export</pre> </body> </html> "
+ },
+ {
+  "path": "/api/import",
+  "status": 404,
+  "ms": 379,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/import</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dump",
+  "status": 404,
+  "ms": 642,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dump</pre> </body> </html> "
+ },
+ {
+  "path": "/api/exec",
+  "status": 404,
+  "ms": 771,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/exec</pre> </body> </html> "
+ },
+ {
+  "path": "/api/run",
+  "status": 404,
+  "ms": 644,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/run</pre> </body> </html> "
+ },
+ {
+  "path": "/api/execute",
+  "status": 404,
+  "ms": 914,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/execute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cmd",
+  "status": 404,
+  "ms": 431,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cmd</pre> </body> </html> "
+ },
+ {
+  "path": "/api/shell",
+  "status": 404,
+  "ms": 462,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/shell</pre> </body> </html> "
+ },
+ {
+  "path": "/api/command",
+  "status": 404,
+  "ms": 495,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/command</pre> </body> </html> "
+ },
+ {
+  "path": "/api/terminal",
+  "status": 404,
+  "ms": 775,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/terminal</pre> </body> </html> "
+ },
+ {
+  "path": "/api/console",
+  "status": 404,
+  "ms": 867,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/console</pre> </body> </html> "
+ },
+ {
+  "path": "/api/eval",
+  "status": 404,
+  "ms": 860,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/eval</pre> </body> </html> "
+ },
+ {
+  "path": "/api/debug",
+  "status": 404,
+  "ms": 475,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/debug</pre> </body> </html> "
+ },
+ {
+  "path": "/api/test",
+  "status": 404,
+  "ms": 471,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dev",
+  "status": 404,
+  "ms": 488,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dev</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ping",
+  "status": 404,
+  "ms": 414,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ping</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dns",
+  "status": 404,
+  "ms": 554,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dns</pre> </body> </html> "
+ },
+ {
+  "path": "/api/traceroute",
+  "status": 404,
+  "ms": 792,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/traceroute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/nslookup",
+  "status": 404,
+  "ms": 640,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/nslookup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dig",
+  "status": 404,
+  "ms": 397,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/curl",
+  "status": 404,
+  "ms": 357,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/curl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/wget",
+  "status": 404,
+  "ms": 365,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/wget</pre> </body> </html> "
+ },
+ {
+  "path": "/api/proxy",
+  "status": 404,
+  "ms": 334,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/proxy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/url",
+  "status": 404,
+  "ms": 458,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/url</pre> </body> </html> "
+ },
+ {
+  "path": "/api/fetch",
+  "status": 404,
+  "ms": 468,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/fetch</pre> </body> </html> "
+ },
+ {
+  "path": "/api/request",
+  "status": 404,
+  "ms": 501,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/request</pre> </body> </html> "
+ },
+ {
+  "path": "/api/webhook",
+  "status": 404,
+  "ms": 431,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/webhook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/http",
+  "status": 404,
+  "ms": 460,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/http</pre> </body> </html> "
+ },
+ {
+  "path": "/api/callback",
+  "status": 404,
+  "ms": 510,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/callback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/hooks",
+  "status": 404,
+  "ms": 452,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/hooks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/hook",
+  "status": 404,
+  "ms": 445,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/hook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/notify",
+  "status": 404,
+  "ms": 321,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/notify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/mail",
+  "status": 404,
+  "ms": 330,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/notification",
+  "status": 404,
+  "ms": 355,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/notification</pre> </body> </html> "
+ },
+ {
+  "path": "/api/email",
+  "status": 404,
+  "ms": 310,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sendmail",
+  "status": 404,
+  "ms": 319,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sendmail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/smtp",
+  "status": 404,
+  "ms": 325,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/smtp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/send-mail",
+  "status": 404,
+  "ms": 453,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/send-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/test-mail",
+  "status": 404,
+  "ms": 288,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/test-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/test-email",
+  "status": 404,
+  "ms": 303,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/test-email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/logs",
+  "status": 404,
+  "ms": 609,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/audit",
+  "status": 404,
+  "ms": 536,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/audit</pre> </body> </html> "
+ },
+ {
+  "path": "/api/log",
+  "status": 404,
+  "ms": 553,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/log</pre> </body> </html> "
+ },
+ {
+  "path": "/api/trace",
+  "status": 404,
+  "ms": 348,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/trace</pre> </body> </html> "
+ },
+ {
+  "path": "/api/error",
+  "status": 404,
+  "ms": 386,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/error</pre> </body> </html> "
+ },
+ {
+  "path": "/api/errors",
+  "status": 404,
+  "ms": 386,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/errors</pre> </body> </html> "
+ },
+ {
+  "path": "/api/env",
+  "status": 404,
+  "ms": 499,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/env</pre> </body> </html> "
+ },
+ {
+  "path": "/api/environ",
+  "status": 404,
+  "ms": 678,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/environ</pre> </body> </html> "
+ },
+ {
+  "path": "/api/environment",
+  "status": 404,
+  "ms": 841,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/environment</pre> </body> </html> "
+ },
+ {
+  "path": "/api/info",
+  "status": 404,
+  "ms": 514,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/info</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sysinfo",
+  "status": 404,
+  "ms": 762,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sysinfo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/status",
+  "status": 404,
+  "ms": 726,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/system",
+  "status": 404,
+  "ms": 1232,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/system</pre> </body> </html> "
+ },
+ {
+  "path": "/api/health",
+  "status": 404,
+  "ms": 571,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/health</pre> </body> </html> "
+ },
+ {
+  "path": "/api/healthz",
+  "status": 404,
+  "ms": 504,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/healthz</pre> </body> </html> "
+ },
+ {
+  "path": "/api/monitor",
+  "status": 404,
+  "ms": 393,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/monitor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/metrics",
+  "status": 404,
+  "ms": 470,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/metrics</pre> </body> </html> "
+ },
+ {
+  "path": "/api/stats",
+  "status": 404,
+  "ms": 394,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/stats</pre> </body> </html> "
+ },
+ {
+  "path": "/api/version",
+  "status": 404,
+  "ms": 422,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/version</pre> </body> </html> "
+ },
+ {
+  "path": "/api/about",
+  "status": 404,
+  "ms": 455,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/about</pre> </body> </html> "
+ },
+ {
+  "path": "/api/update",
+  "status": 404,
+  "ms": 657,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/upgrade",
+  "status": 404,
+  "ms": 804,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/upgrade</pre> </body> </html> "
+ },
+ {
+  "path": "/api/upgrade-check",
+  "status": 404,
+  "ms": 796,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/upgrade-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/check-update",
+  "status": 404,
+  "ms": 574,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/check-update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/install",
+  "status": 404,
+  "ms": 322,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/install</pre> </body> </html> "
+ },
+ {
+  "path": "/api/uninstall",
+  "status": 404,
+  "ms": 343,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/uninstall</pre> </body> </html> "
+ },
+ {
+  "path": "/api/plugin",
+  "status": 404,
+  "ms": 453,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/plugin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/plugins",
+  "status": 404,
+  "ms": 435,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/plugins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/extension",
+  "status": 404,
+  "ms": 382,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/extension</pre> </body> </html> "
+ },
+ {
+  "path": "/api/theme",
+  "status": 404,
+  "ms": 449,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/theme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/template",
+  "status": 404,
+  "ms": 543,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/template</pre> </body> </html> "
+ },
+ {
+  "path": "/api/templates",
+  "status": 404,
+  "ms": 511,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/templates</pre> </body> </html> "
+ },
+ {
+  "path": "/api/render",
+  "status": 404,
+  "ms": 406,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/preview",
+  "status": 404,
+  "ms": 486,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/preview</pre> </body> </html> "
+ },
+ {
+  "path": "/api/compile",
+  "status": 404,
+  "ms": 560,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/compile</pre> </body> </html> "
+ },
+ {
+  "path": "/api/build",
+  "status": 404,
+  "ms": 481,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/build</pre> </body> </html> "
+ },
+ {
+  "path": "/api/pack",
+  "status": 404,
+  "ms": 332,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/pack</pre> </body> </html> "
+ },
+ {
+  "path": "/api/package",
+  "status": 404,
+  "ms": 458,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/package</pre> </body> </html> "
+ },
+ {
+  "path": "/api/apk",
+  "status": 404,
+  "ms": 452,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/apk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/app",
+  "status": 404,
+  "ms": 311,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/app</pre> </body> </html> "
+ },
+ {
+  "path": "/api/generate",
+  "status": 404,
+  "ms": 402,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/generate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/gen",
+  "status": 404,
+  "ms": 608,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/gen</pre> </body> </html> "
+ },
+ {
+  "path": "/api/icon",
+  "status": 404,
+  "ms": 611,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/icon</pre> </body> </html> "
+ },
+ {
+  "path": "/api/splash",
+  "status": 404,
+  "ms": 809,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/splash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cert",
+  "status": 404,
+  "ms": 850,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/keystore",
+  "status": 404,
+  "ms": 922,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/keystore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sign",
+  "status": 404,
+  "ms": 964,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sign</pre> </body> </html> "
+ },
+ {
+  "path": "/api/unzip",
+  "status": 404,
+  "ms": 1066,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/unzip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/zip",
+  "status": 404,
+  "ms": 1146,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/zip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tar",
+  "status": 404,
+  "ms": 1172,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tar</pre> </body> </html> "
+ },
+ {
+  "path": "/api/extract",
+  "status": 404,
+  "ms": 1091,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/extract</pre> </body> </html> "
+ },
+ {
+  "path": "/api/compress",
+  "status": 404,
+  "ms": 1095,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/compress</pre> </body> </html> "
+ },
+ {
+  "path": "/api/archive",
+  "status": 404,
+  "ms": 744,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/archive</pre> </body> </html> "
+ },
+ {
+  "path": "/api/download",
+  "status": 404,
+  "ms": 1078,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/upload",
+  "status": 200,
+  "ms": 1080,
+  "len": 49,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"未接收到文件\",\"data\":null}"
+ },
+ {
+  "path": "/api/file",
+  "status": 404,
+  "ms": 1172,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/file</pre> </body> </html> "
+ },
+ {
+  "path": "/api/read",
+  "status": 404,
+  "ms": 582,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/read</pre> </body> </html> "
+ },
+ {
+  "path": "/api/files",
+  "status": 404,
+  "ms": 621,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/files</pre> </body> </html> "
+ },
+ {
+  "path": "/api/write",
+  "status": 404,
+  "ms": 452,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/write</pre> </body> </html> "
+ },
+ {
+  "path": "/api/delete",
+  "status": 404,
+  "ms": 981,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/delete</pre> </body> </html> "
+ },
+ {
+  "path": "/api/save",
+  "status": 404,
+  "ms": 1034,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/save</pre> </body> </html> "
+ },
+ {
+  "path": "/api/remove",
+  "status": 404,
+  "ms": 1103,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/remove</pre> </body> </html> "
+ },
+ {
+  "path": "/api/list",
+  "status": 404,
+  "ms": 1095,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/list</pre> </body> </html> "
+ },
+ {
+  "path": "/api/show",
+  "status": 404,
+  "ms": 746,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/show</pre> </body> </html> "
+ },
+ {
+  "path": "/api/view",
+  "status": 404,
+  "ms": 1085,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/view</pre> </body> </html> "
+ },
+ {
+  "path": "/api/path",
+  "status": 404,
+  "ms": 557,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/path</pre> </body> </html> "
+ },
+ {
+  "path": "/api/open",
+  "status": 404,
+  "ms": 783,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/open</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dir",
+  "status": 404,
+  "ms": 780,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/directory",
+  "status": 404,
+  "ms": 643,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/directory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/mkdir",
+  "status": 404,
+  "ms": 526,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/mkdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/rmdir",
+  "status": 404,
+  "ms": 528,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/rmdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/rename",
+  "status": 404,
+  "ms": 624,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/rename</pre> </body> </html> "
+ },
+ {
+  "path": "/api/move",
+  "status": 404,
+  "ms": 573,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/move</pre> </body> </html> "
+ },
+ {
+  "path": "/api/copy",
+  "status": 404,
+  "ms": 658,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/copy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/chmod",
+  "status": 404,
+  "ms": 351,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/chmod</pre> </body> </html> "
+ },
+ {
+  "path": "/api/chown",
+  "status": 404,
+  "ms": 334,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/chown</pre> </body> </html> "
+ },
+ {
+  "path": "/api/awk",
+  "status": 404,
+  "ms": 285,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/awk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sed",
+  "status": 404,
+  "ms": 367,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sh",
+  "status": 404,
+  "ms": 390,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/bash",
+  "status": 404,
+  "ms": 441,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/bash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/python",
+  "status": 404,
+  "ms": 328,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/python</pre> </body> </html> "
+ },
+ {
+  "path": "/api/node",
+  "status": 404,
+  "ms": 318,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/node</pre> </body> </html> "
+ },
+ {
+  "path": "/api/npm",
+  "status": 404,
+  "ms": 352,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/npm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/git",
+  "status": 404,
+  "ms": 319,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/git</pre> </body> </html> "
+ },
+ {
+  "path": "/api/deploy",
+  "status": 404,
+  "ms": 346,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/deploy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/svn",
+  "status": 404,
+  "ms": 393,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/svn</pre> </body> </html> "
+ },
+ {
+  "path": "/api/publish",
+  "status": 404,
+  "ms": 753,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/publish</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sync",
+  "status": 404,
+  "ms": 591,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/reload",
+  "status": 404,
+  "ms": 589,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/reload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/stop",
+  "status": 404,
+  "ms": 1257,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/stop</pre> </body> </html> "
+ },
+ {
+  "path": "/api/restart",
+  "status": 404,
+  "ms": 1260,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/restart</pre> </body> </html> "
+ },
+ {
+  "path": "/api/start",
+  "status": 404,
+  "ms": 1281,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/start</pre> </body> </html> "
+ },
+ {
+  "path": "/api/process",
+  "status": 404,
+  "ms": 420,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/process</pre> </body> </html> "
+ },
+ {
+  "path": "/api/kill",
+  "status": 404,
+  "ms": 422,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/kill</pre> </body> </html> "
+ },
+ {
+  "path": "/api/processes",
+  "status": 404,
+  "ms": 403,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/processes</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tasks",
+  "status": 404,
+  "ms": 287,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/schedule",
+  "status": 404,
+  "ms": 347,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/schedule</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cron",
+  "status": 404,
+  "ms": 355,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cron</pre> </body> </html> "
+ },
+ {
+  "path": "/api/jobs",
+  "status": 404,
+  "ms": 465,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/jobs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/job",
+  "status": 404,
+  "ms": 476,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/job</pre> </body> </html> "
+ },
+ {
+  "path": "/api/queue",
+  "status": 404,
+  "ms": 547,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/queue</pre> </body> </html> "
+ },
+ {
+  "path": "/api/flush",
+  "status": 404,
+  "ms": 473,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/flush</pre> </body> </html> "
+ },
+ {
+  "path": "/api/clear-cache",
+  "status": 404,
+  "ms": 611,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/clear-cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cache",
+  "status": 404,
+  "ms": 634,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/mem",
+  "status": 404,
+  "ms": 588,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/mem</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cpu",
+  "status": 404,
+  "ms": 980,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cpu</pre> </body> </html> "
+ },
+ {
+  "path": "/api/memory",
+  "status": 404,
+  "ms": 1020,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/memory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/disk",
+  "status": 404,
+  "ms": 616,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/disk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/df",
+  "status": 404,
+  "ms": 364,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/df</pre> </body> </html> "
+ },
+ {
+  "path": "/api/free",
+  "status": 404,
+  "ms": 349,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/free</pre> </body> </html> "
+ },
+ {
+  "path": "/api/top",
+  "status": 404,
+  "ms": 282,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/top</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ps",
+  "status": 404,
+  "ms": 270,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ps</pre> </body> </html> "
+ },
+ {
+  "path": "/api/netstat",
+  "status": 404,
+  "ms": 308,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/netstat</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ss",
+  "status": 404,
+  "ms": 303,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ifconfig",
+  "status": 404,
+  "ms": 533,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ifconfig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ip",
+  "status": 404,
+  "ms": 486,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/hosts",
+  "status": 404,
+  "ms": 457,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/hosts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/resolve",
+  "status": 404,
+  "ms": 316,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/resolve</pre> </body> </html> "
+ },
+ {
+  "path": "/api/host",
+  "status": 404,
+  "ms": 358,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/host</pre> </body> </html> "
+ },
+ {
+  "path": "/api/domain",
+  "status": 404,
+  "ms": 376,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/domain</pre> </body> </html> "
+ },
+ {
+  "path": "/api/domains",
+  "status": 404,
+  "ms": 350,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/domains</pre> </body> </html> "
+ },
+ {
+  "path": "/api/domain-check",
+  "status": 404,
+  "ms": 337,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/domain-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/dns-check",
+  "status": 404,
+  "ms": 302,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/dns-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ssl",
+  "status": 404,
+  "ms": 346,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ssl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/certificate",
+  "status": 404,
+  "ms": 334,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/certificate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/certbot",
+  "status": 404,
+  "ms": 335,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/certbot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/acme",
+  "status": 404,
+  "ms": 345,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/acme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/snapshot",
+  "status": 404,
+  "ms": 517,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/snapshot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/rollback",
+  "status": 404,
+  "ms": 503,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/rollback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/migrate",
+  "status": 404,
+  "ms": 279,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/migrate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/migration",
+  "status": 404,
+  "ms": 349,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/migration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/seed",
+  "status": 404,
+  "ms": 352,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/seed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sql",
+  "status": 404,
+  "ms": 323,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sql</pre> </body> </html> "
+ },
+ {
+  "path": "/api/query",
+  "status": 404,
+  "ms": 352,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/query</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sqlite",
+  "status": 404,
+  "ms": 354,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sqlite</pre> </body> </html> "
+ },
+ {
+  "path": "/api/db",
+  "status": 404,
+  "ms": 386,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/db</pre> </body> </html> "
+ },
+ {
+  "path": "/api/redis",
+  "status": 404,
+  "ms": 360,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/redis</pre> </body> </html> "
+ },
+ {
+  "path": "/api/database",
+  "status": 404,
+  "ms": 377,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/database</pre> </body> </html> "
+ },
+ {
+  "path": "/api/mongo",
+  "status": 404,
+  "ms": 344,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/mongo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/oauth",
+  "status": 404,
+  "ms": 497,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/oauth</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sso",
+  "status": 404,
+  "ms": 586,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sso</pre> </body> </html> "
+ },
+ {
+  "path": "/api/token",
+  "status": 404,
+  "ms": 480,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/token</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tokens",
+  "status": 404,
+  "ms": 2112,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tokens</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sessions",
+  "status": 404,
+  "ms": 1970,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sessions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/session",
+  "status": 404,
+  "ms": 2016,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/session</pre> </body> </html> "
+ },
+ {
+  "path": "/api/keys",
+  "status": 404,
+  "ms": 1006,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/keys</pre> </body> </html> "
+ },
+ {
+  "path": "/api/secret",
+  "status": 404,
+  "ms": 1535,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/secret</pre> </body> </html> "
+ },
+ {
+  "path": "/api/key",
+  "status": 404,
+  "ms": 1714,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/key</pre> </body> </html> "
+ },
+ {
+  "path": "/api/secrets",
+  "status": 404,
+  "ms": 1280,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/secrets</pre> </body> </html> "
+ },
+ {
+  "path": "/api/password",
+  "status": 404,
+  "ms": 1021,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/password</pre> </body> </html> "
+ },
+ {
+  "path": "/api/user",
+  "status": 404,
+  "ms": 616,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/user</pre> </body> </html> "
+ },
+ {
+  "path": "/api/passwords",
+  "status": 404,
+  "ms": 1278,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/passwords</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admin",
+  "status": 404,
+  "ms": 1841,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/admins",
+  "status": 404,
+  "ms": 1835,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/admins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/users",
+  "status": 404,
+  "ms": 2269,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/users</pre> </body> </html> "
+ },
+ {
+  "path": "/api/permission",
+  "status": 404,
+  "ms": 601,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/permission</pre> </body> </html> "
+ },
+ {
+  "path": "/api/roles",
+  "status": 404,
+  "ms": 830,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/roles</pre> </body> </html> "
+ },
+ {
+  "path": "/api/role",
+  "status": 404,
+  "ms": 1149,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/role</pre> </body> </html> "
+ },
+ {
+  "path": "/api/permissions",
+  "status": 404,
+  "ms": 720,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/permissions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/configuration",
+  "status": 404,
+  "ms": 626,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/configuration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/config",
+  "status": 404,
+  "ms": 1156,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/config</pre> </body> </html> "
+ },
+ {
+  "path": "/api/settings",
+  "status": 200,
+  "ms": 658,
+  "len": 58,
+  "ctype": "",
+  "snippet": "{\"code\":1,\"msg\":\"没有需要保存的设置\",\"data\":null}"
+ },
+ {
+  "path": "/api/options",
+  "status": 404,
+  "ms": 769,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/options</pre> </body> </html> "
+ },
+ {
+  "path": "/api/option",
+  "status": 404,
+  "ms": 850,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/option</pre> </body> </html> "
+ },
+ {
+  "path": "/api/setting",
+  "status": 404,
+  "ms": 1063,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/setting</pre> </body> </html> "
+ },
+ {
+  "path": "/api/flags",
+  "status": 404,
+  "ms": 755,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/flags</pre> </body> </html> "
+ },
+ {
+  "path": "/api/features",
+  "status": 404,
+  "ms": 756,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/features</pre> </body> </html> "
+ },
+ {
+  "path": "/api/feature",
+  "status": 404,
+  "ms": 1010,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/feature</pre> </body> </html> "
+ },
+ {
+  "path": "/api/license",
+  "status": 404,
+  "ms": 769,
+  "len": 548,
+  "ctype": "",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and"
+ },
+ {
+  "path": "/api/deactivate",
+  "status": 404,
+  "ms": 727,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/deactivate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/activate",
+  "status": 404,
+  "ms": 1013,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/activate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/verify",
+  "status": 404,
+  "ms": 897,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/verify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/check",
+  "status": 404,
+  "ms": 927,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/validate",
+  "status": 404,
+  "ms": 1388,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/validate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/repair",
+  "status": 404,
+  "ms": 665,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/repair</pre> </body> </html> "
+ },
+ {
+  "path": "/api/diagnose",
+  "status": 404,
+  "ms": 1974,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/diagnose</pre> </body> </html> "
+ },
+ {
+  "path": "/api/fix",
+  "status": 404,
+  "ms": 1304,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/fix</pre> </body> </html> "
+ },
+ {
+  "path": "/api/init",
+  "status": 404,
+  "ms": 1567,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/init</pre> </body> </html> "
+ },
+ {
+  "path": "/api/initialize",
+  "status": 404,
+  "ms": 540,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/initialize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/setup",
+  "status": 404,
+  "ms": 688,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/setup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/bootstrap",
+  "status": 404,
+  "ms": 825,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/bootstrap</pre> </body> </html> "
+ },
+ {
+  "path": "/api/wizard",
+  "status": 404,
+  "ms": 1235,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/wizard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/onboard",
+  "status": 404,
+  "ms": 1226,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/onboard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/temp",
+  "status": 404,
+  "ms": 1277,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/temp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/logs-download",
+  "status": 404,
+  "ms": 1384,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/logs-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tmp",
+  "status": 404,
+  "ms": 1385,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tmp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/download-logs",
+  "status": 404,
+  "ms": 670,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/download-logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/export-data",
+  "status": 404,
+  "ms": 720,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/export-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/backup-download",
+  "status": 404,
+  "ms": 721,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/backup-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/import-data",
+  "status": 404,
+  "ms": 658,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/import-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/oss-test",
+  "status": 404,
+  "ms": 589,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/oss-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/oss",
+  "status": 404,
+  "ms": 591,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/oss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/storage",
+  "status": 404,
+  "ms": 1093,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/storage</pre> </body> </html> "
+ },
+ {
+  "path": "/api/storage-test",
+  "status": 404,
+  "ms": 1558,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/storage-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/cos",
+  "status": 404,
+  "ms": 1556,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/cos</pre> </body> </html> "
+ },
+ {
+  "path": "/api/s3",
+  "status": 404,
+  "ms": 1048,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/s3</pre> </body> </html> "
+ },
+ {
+  "path": "/api/minio",
+  "status": 404,
+  "ms": 920,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/minio</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ftp",
+  "status": 404,
+  "ms": 969,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/sftp",
+  "status": 404,
+  "ms": 736,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/sftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ssh",
+  "status": 404,
+  "ms": 1086,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ssh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/scp",
+  "status": 404,
+  "ms": 1052,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/scp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/rsync",
+  "status": 404,
+  "ms": 942,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/rsync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/socket",
+  "status": 404,
+  "ms": 1423,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/socket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/telnet",
+  "status": 404,
+  "ms": 2938,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/telnet</pre> </body> </html> "
+ },
+ {
+  "path": "/api/websocket",
+  "status": 404,
+  "ms": 12388,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/websocket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ws",
+  "status": 404,
+  "ms": 13930,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ws</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ai",
+  "status": 404,
+  "ms": 11178,
+  "len": 146,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ai</pre> </body> </html> "
+ },
+ {
+  "path": "/api/prompt",
+  "status": 404,
+  "ms": 411,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/prompt</pre> </body> </html> "
+ },
+ {
+  "path": "/api/llm",
+  "status": 404,
+  "ms": 494,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/llm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/model",
+  "status": 404,
+  "ms": 351,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/model</pre> </body> </html> "
+ },
+ {
+  "path": "/api/models",
+  "status": 404,
+  "ms": 440,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/models</pre> </body> </html> "
+ },
+ {
+  "path": "/api/embedding",
+  "status": 404,
+  "ms": 417,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/embedding</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tts",
+  "status": 404,
+  "ms": 312,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/asr",
+  "status": 404,
+  "ms": 308,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/asr</pre> </body> </html> "
+ },
+ {
+  "path": "/api/image",
+  "status": 404,
+  "ms": 428,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/image</pre> </body> </html> "
+ },
+ {
+  "path": "/api/images",
+  "status": 404,
+  "ms": 414,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/images</pre> </body> </html> "
+ },
+ {
+  "path": "/api/resize",
+  "status": 404,
+  "ms": 426,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/resize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/watermark",
+  "status": 404,
+  "ms": 311,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/watermark</pre> </body> </html> "
+ },
+ {
+  "path": "/api/thumbnail",
+  "status": 404,
+  "ms": 347,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/thumbnail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/pdf",
+  "status": 404,
+  "ms": 367,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/pdf</pre> </body> </html> "
+ },
+ {
+  "path": "/api/convert",
+  "status": 404,
+  "ms": 357,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/convert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/office",
+  "status": 404,
+  "ms": 356,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/office</pre> </body> </html> "
+ },
+ {
+  "path": "/api/docx",
+  "status": 404,
+  "ms": 322,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/docx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/xlsx",
+  "status": 404,
+  "ms": 450,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/xlsx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/template-render",
+  "status": 404,
+  "ms": 513,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/template-render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/report",
+  "status": 404,
+  "ms": 678,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/report</pre> </body> </html> "
+ },
+ {
+  "path": "/api/reports",
+  "status": 404,
+  "ms": 648,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/reports</pre> </body> </html> "
+ },
+ {
+  "path": "/api/invoice",
+  "status": 404,
+  "ms": 579,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/invoice</pre> </body> </html> "
+ },
+ {
+  "path": "/api/invoices",
+  "status": 404,
+  "ms": 338,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/invoices</pre> </body> </html> "
+ },
+ {
+  "path": "/api/refund",
+  "status": 404,
+  "ms": 284,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/refund</pre> </body> </html> "
+ },
+ {
+  "path": "/api/tasks",
+  "status": 404,
+  "ms": 346,
+  "len": 149,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/worker",
+  "status": 404,
+  "ms": 366,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/worker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/queue-status",
+  "status": 404,
+  "ms": 710,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/queue-status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/pm2",
+  "status": 404,
+  "ms": 653,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/pm2</pre> </body> </html> "
+ },
+ {
+  "path": "/api/supervisor",
+  "status": 404,
+  "ms": 504,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/supervisor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/docker",
+  "status": 404,
+  "ms": 472,
+  "len": 150,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/docker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/container",
+  "status": 404,
+  "ms": 628,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/container</pre> </body> </html> "
+ },
+ {
+  "path": "/api/containers",
+  "status": 404,
+  "ms": 491,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/containers</pre> </body> </html> "
+ },
+ {
+  "path": "/api/k8s",
+  "status": 404,
+  "ms": 322,
+  "len": 147,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/k8s</pre> </body> </html> "
+ },
+ {
+  "path": "/api/kubectl",
+  "status": 404,
+  "ms": 316,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/kubectl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/helm",
+  "status": 404,
+  "ms": 358,
+  "len": 148,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/helm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/ansible",
+  "status": 404,
+  "ms": 345,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/ansible</pre> </body> </html> "
+ },
+ {
+  "path": "/api/terraform",
+  "status": 404,
+  "ms": 350,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/terraform</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/backup",
+  "status": 404,
+  "ms": 295,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/backup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/backups",
+  "status": 404,
+  "ms": 822,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/backups</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dump",
+  "status": 404,
+  "ms": 795,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dump</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/restore",
+  "status": 404,
+  "ms": 828,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/restore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/export",
+  "status": 404,
+  "ms": 324,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/export</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/exec",
+  "status": 404,
+  "ms": 297,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/exec</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/import",
+  "status": 404,
+  "ms": 323,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/import</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/execute",
+  "status": 404,
+  "ms": 296,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/execute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/run",
+  "status": 404,
+  "ms": 286,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/run</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cmd",
+  "status": 404,
+  "ms": 292,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cmd</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/command",
+  "status": 404,
+  "ms": 569,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/command</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/shell",
+  "status": 404,
+  "ms": 582,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/shell</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/terminal",
+  "status": 404,
+  "ms": 575,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/terminal</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/console",
+  "status": 404,
+  "ms": 314,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/console</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/debug",
+  "status": 404,
+  "ms": 307,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/debug</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/eval",
+  "status": 404,
+  "ms": 309,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/eval</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dev",
+  "status": 404,
+  "ms": 299,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dev</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ping",
+  "status": 404,
+  "ms": 275,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ping</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/test",
+  "status": 404,
+  "ms": 317,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/traceroute",
+  "status": 404,
+  "ms": 308,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/traceroute</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dns",
+  "status": 404,
+  "ms": 343,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dns</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/nslookup",
+  "status": 404,
+  "ms": 359,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/nslookup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dig",
+  "status": 404,
+  "ms": 369,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/curl",
+  "status": 404,
+  "ms": 306,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/curl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/wget",
+  "status": 404,
+  "ms": 295,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/wget</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/proxy",
+  "status": 404,
+  "ms": 340,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/proxy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/fetch",
+  "status": 404,
+  "ms": 315,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/fetch</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/url",
+  "status": 404,
+  "ms": 439,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/url</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/request",
+  "status": 404,
+  "ms": 388,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/request</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/http",
+  "status": 404,
+  "ms": 370,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/http</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/webhook",
+  "status": 404,
+  "ms": 278,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/webhook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/callback",
+  "status": 404,
+  "ms": 335,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/callback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/hooks",
+  "status": 404,
+  "ms": 297,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/hooks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/hook",
+  "status": 404,
+  "ms": 317,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/hook</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/notification",
+  "status": 404,
+  "ms": 337,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/notification</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/notify",
+  "status": 404,
+  "ms": 390,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/notify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/mail",
+  "status": 404,
+  "ms": 304,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/email",
+  "status": 404,
+  "ms": 419,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sendmail",
+  "status": 404,
+  "ms": 378,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sendmail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/smtp",
+  "status": 404,
+  "ms": 394,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/smtp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/send-mail",
+  "status": 404,
+  "ms": 321,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/send-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/test-email",
+  "status": 404,
+  "ms": 329,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/test-email</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/test-mail",
+  "status": 404,
+  "ms": 337,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/test-mail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/logs",
+  "status": 404,
+  "ms": 313,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/audit",
+  "status": 404,
+  "ms": 334,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/audit</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/log",
+  "status": 404,
+  "ms": 437,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/log</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/trace",
+  "status": 404,
+  "ms": 508,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/trace</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/errors",
+  "status": 404,
+  "ms": 431,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/errors</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/error",
+  "status": 404,
+  "ms": 528,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/error</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/env",
+  "status": 404,
+  "ms": 352,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/env</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/environment",
+  "status": 404,
+  "ms": 358,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/environment</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/environ",
+  "status": 404,
+  "ms": 367,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/environ</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/info",
+  "status": 404,
+  "ms": 307,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/info</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sysinfo",
+  "status": 404,
+  "ms": 320,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sysinfo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/system",
+  "status": 404,
+  "ms": 336,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/system</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/status",
+  "status": 404,
+  "ms": 326,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/health",
+  "status": 404,
+  "ms": 303,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/health</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/healthz",
+  "status": 404,
+  "ms": 288,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/healthz</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/metrics",
+  "status": 404,
+  "ms": 330,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/metrics</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/monitor",
+  "status": 404,
+  "ms": 301,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/monitor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/stats",
+  "status": 404,
+  "ms": 359,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/stats</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/version",
+  "status": 404,
+  "ms": 269,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/version</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/about",
+  "status": 404,
+  "ms": 307,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/about</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/update",
+  "status": 404,
+  "ms": 312,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/upgrade",
+  "status": 404,
+  "ms": 364,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/upgrade</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/upgrade-check",
+  "status": 404,
+  "ms": 379,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/upgrade-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/check-update",
+  "status": 404,
+  "ms": 357,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/check-update</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/install",
+  "status": 404,
+  "ms": 1053,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/install</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/plugin",
+  "status": 404,
+  "ms": 1043,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/plugin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/uninstall",
+  "status": 404,
+  "ms": 1097,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/uninstall</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/theme",
+  "status": 404,
+  "ms": 288,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/theme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/extension",
+  "status": 404,
+  "ms": 347,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/extension</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/plugins",
+  "status": 404,
+  "ms": 484,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/plugins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/render",
+  "status": 404,
+  "ms": 544,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/templates",
+  "status": 404,
+  "ms": 545,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/templates</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/template",
+  "status": 404,
+  "ms": 724,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/template</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/preview",
+  "status": 404,
+  "ms": 299,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/preview</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/compile",
+  "status": 404,
+  "ms": 325,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/compile</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/build",
+  "status": 404,
+  "ms": 353,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/build</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/pack",
+  "status": 404,
+  "ms": 335,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/pack</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/package",
+  "status": 404,
+  "ms": 387,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/package</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/apk",
+  "status": 404,
+  "ms": 311,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/apk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/app",
+  "status": 404,
+  "ms": 370,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/app</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/generate",
+  "status": 404,
+  "ms": 314,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/generate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/gen",
+  "status": 404,
+  "ms": 352,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/gen</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/splash",
+  "status": 404,
+  "ms": 391,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/splash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/icon",
+  "status": 404,
+  "ms": 414,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/icon</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cert",
+  "status": 404,
+  "ms": 330,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sign",
+  "status": 404,
+  "ms": 408,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sign</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/zip",
+  "status": 404,
+  "ms": 369,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/zip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/keystore",
+  "status": 404,
+  "ms": 418,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/keystore</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/unzip",
+  "status": 404,
+  "ms": 336,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/unzip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/compress",
+  "status": 404,
+  "ms": 382,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/compress</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tar",
+  "status": 404,
+  "ms": 385,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tar</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/extract",
+  "status": 404,
+  "ms": 368,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/extract</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/archive",
+  "status": 404,
+  "ms": 330,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/archive</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/upload",
+  "status": 404,
+  "ms": 459,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/upload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/files",
+  "status": 404,
+  "ms": 366,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/files</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/download",
+  "status": 404,
+  "ms": 633,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/file",
+  "status": 404,
+  "ms": 617,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/file</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/save",
+  "status": 404,
+  "ms": 584,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/save</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/read",
+  "status": 404,
+  "ms": 704,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/read</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/write",
+  "status": 404,
+  "ms": 1002,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/write</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/remove",
+  "status": 404,
+  "ms": 981,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/remove</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/delete",
+  "status": 404,
+  "ms": 1237,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/delete</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/list",
+  "status": 404,
+  "ms": 920,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/list</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/view",
+  "status": 404,
+  "ms": 417,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/view</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/show",
+  "status": 404,
+  "ms": 644,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/show</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/open",
+  "status": 404,
+  "ms": 841,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/open</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/path",
+  "status": 404,
+  "ms": 984,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/path</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dir",
+  "status": 404,
+  "ms": 687,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/directory",
+  "status": 404,
+  "ms": 603,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/directory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/mkdir",
+  "status": 404,
+  "ms": 362,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/mkdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/rmdir",
+  "status": 404,
+  "ms": 430,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/rmdir</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/rename",
+  "status": 404,
+  "ms": 1043,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/rename</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/move",
+  "status": 404,
+  "ms": 1142,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/move</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/copy",
+  "status": 404,
+  "ms": 1016,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/copy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/chmod",
+  "status": 404,
+  "ms": 682,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/chmod</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/awk",
+  "status": 404,
+  "ms": 445,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/awk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/chown",
+  "status": 404,
+  "ms": 584,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/chown</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sed",
+  "status": 404,
+  "ms": 675,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/bash",
+  "status": 404,
+  "ms": 664,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/bash</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sh",
+  "status": 404,
+  "ms": 680,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/python",
+  "status": 404,
+  "ms": 260,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/python</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/npm",
+  "status": 404,
+  "ms": 336,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/npm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/node",
+  "status": 404,
+  "ms": 491,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/node</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/git",
+  "status": 404,
+  "ms": 429,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/git</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/svn",
+  "status": 404,
+  "ms": 354,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/svn</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/deploy",
+  "status": 404,
+  "ms": 395,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/deploy</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/publish",
+  "status": 404,
+  "ms": 288,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/publish</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sync",
+  "status": 404,
+  "ms": 313,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/reload",
+  "status": 404,
+  "ms": 346,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/reload</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/restart",
+  "status": 404,
+  "ms": 418,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/restart</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/stop",
+  "status": 404,
+  "ms": 353,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/stop</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/start",
+  "status": 404,
+  "ms": 311,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/start</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/process",
+  "status": 404,
+  "ms": 305,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/process</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/kill",
+  "status": 404,
+  "ms": 408,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/kill</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/processes",
+  "status": 404,
+  "ms": 482,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/processes</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cron",
+  "status": 404,
+  "ms": 323,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cron</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tasks",
+  "status": 404,
+  "ms": 431,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/schedule",
+  "status": 404,
+  "ms": 286,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/schedule</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/queue",
+  "status": 404,
+  "ms": 271,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/queue</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/job",
+  "status": 404,
+  "ms": 323,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/job</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/jobs",
+  "status": 404,
+  "ms": 337,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/jobs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cache",
+  "status": 404,
+  "ms": 302,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/clear-cache",
+  "status": 404,
+  "ms": 386,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/clear-cache</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/flush",
+  "status": 404,
+  "ms": 501,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/flush</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/memory",
+  "status": 404,
+  "ms": 353,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/memory</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/mem",
+  "status": 404,
+  "ms": 510,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/mem</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cpu",
+  "status": 404,
+  "ms": 385,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cpu</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/df",
+  "status": 404,
+  "ms": 386,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/df</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/disk",
+  "status": 404,
+  "ms": 430,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/disk</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/free",
+  "status": 404,
+  "ms": 622,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/free</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ps",
+  "status": 404,
+  "ms": 493,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ps</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/top",
+  "status": 404,
+  "ms": 542,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/top</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/netstat",
+  "status": 404,
+  "ms": 345,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/netstat</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ifconfig",
+  "status": 404,
+  "ms": 473,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ifconfig</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ss",
+  "status": 404,
+  "ms": 494,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ip",
+  "status": 404,
+  "ms": 336,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ip</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/hosts",
+  "status": 404,
+  "ms": 335,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/hosts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/host",
+  "status": 404,
+  "ms": 324,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/host</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/resolve",
+  "status": 404,
+  "ms": 351,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/resolve</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/domains",
+  "status": 404,
+  "ms": 320,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/domains</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/domain",
+  "status": 404,
+  "ms": 322,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/domain</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/domain-check",
+  "status": 404,
+  "ms": 525,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/domain-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/dns-check",
+  "status": 404,
+  "ms": 524,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/dns-check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ssl",
+  "status": 404,
+  "ms": 526,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ssl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/acme",
+  "status": 404,
+  "ms": 441,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/acme</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/certificate",
+  "status": 404,
+  "ms": 641,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/certificate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/certbot",
+  "status": 404,
+  "ms": 531,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/certbot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/snapshot",
+  "status": 404,
+  "ms": 535,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/snapshot</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/rollback",
+  "status": 404,
+  "ms": 777,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/rollback</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/migrate",
+  "status": 404,
+  "ms": 756,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/migrate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/seed",
+  "status": 404,
+  "ms": 821,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/seed</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sql",
+  "status": 404,
+  "ms": 956,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sql</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/migration",
+  "status": 404,
+  "ms": 1265,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/migration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/db",
+  "status": 404,
+  "ms": 1168,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/db</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/query",
+  "status": 404,
+  "ms": 1305,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/query</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sqlite",
+  "status": 404,
+  "ms": 1173,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sqlite</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/redis",
+  "status": 404,
+  "ms": 270,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/redis</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/database",
+  "status": 404,
+  "ms": 275,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/database</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/mongo",
+  "status": 404,
+  "ms": 537,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/mongo</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sso",
+  "status": 404,
+  "ms": 344,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sso</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/oauth",
+  "status": 404,
+  "ms": 347,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/oauth</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tokens",
+  "status": 404,
+  "ms": 739,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tokens</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/token",
+  "status": 404,
+  "ms": 901,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/token</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/session",
+  "status": 404,
+  "ms": 741,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/session</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sessions",
+  "status": 404,
+  "ms": 840,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sessions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/key",
+  "status": 404,
+  "ms": 848,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/key</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/keys",
+  "status": 404,
+  "ms": 848,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/keys</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/secret",
+  "status": 404,
+  "ms": 443,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/secret</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/password",
+  "status": 404,
+  "ms": 442,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/password</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/secrets",
+  "status": 404,
+  "ms": 479,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/secrets</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/user",
+  "status": 404,
+  "ms": 14843,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/user</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/passwords",
+  "status": 404,
+  "ms": 14855,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/passwords</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/users",
+  "status": 404,
+  "ms": 14808,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/users</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/admin",
+  "status": 404,
+  "ms": 317,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/admin</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/role",
+  "status": 404,
+  "ms": 422,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/role</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/admins",
+  "status": 404,
+  "ms": 500,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/admins</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/roles",
+  "status": 404,
+  "ms": 455,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/roles</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/permissions",
+  "status": 404,
+  "ms": 424,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/permissions</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/permission",
+  "status": 404,
+  "ms": 807,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/permission</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/configuration",
+  "status": 404,
+  "ms": 6926,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/configuration</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/config",
+  "status": 404,
+  "ms": 7080,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/config</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/settings",
+  "status": 404,
+  "ms": 6843,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/settings</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/option",
+  "status": 404,
+  "ms": 432,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/option</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/setting",
+  "status": 404,
+  "ms": 434,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/setting</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/options",
+  "status": 404,
+  "ms": 399,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/options</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/features",
+  "status": 404,
+  "ms": 467,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/features</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/feature",
+  "status": 404,
+  "ms": 548,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/feature</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/activate",
+  "status": 404,
+  "ms": 1466,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/activate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/flags",
+  "status": 404,
+  "ms": 1907,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/flags</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/license",
+  "status": 404,
+  "ms": 1622,
+  "len": 548,
+  "ctype": "",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and"
+ },
+ {
+  "path": "/api/auth/validate",
+  "status": 404,
+  "ms": 1229,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/validate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/check",
+  "status": 404,
+  "ms": 363,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/check</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/verify",
+  "status": 404,
+  "ms": 1940,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/verify</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/deactivate",
+  "status": 404,
+  "ms": 1945,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/deactivate</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/diagnose",
+  "status": 404,
+  "ms": 318,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/diagnose</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/fix",
+  "status": 404,
+  "ms": 407,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/fix</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/repair",
+  "status": 404,
+  "ms": 413,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/repair</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/init",
+  "status": 404,
+  "ms": 527,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/init</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/initialize",
+  "status": 404,
+  "ms": 678,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/initialize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/setup",
+  "status": 404,
+  "ms": 676,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/setup</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/wizard",
+  "status": 404,
+  "ms": 514,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/wizard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/bootstrap",
+  "status": 404,
+  "ms": 373,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/bootstrap</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/onboard",
+  "status": 404,
+  "ms": 481,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/onboard</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/temp",
+  "status": 404,
+  "ms": 339,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/temp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tmp",
+  "status": 404,
+  "ms": 370,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tmp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/download-logs",
+  "status": 404,
+  "ms": 485,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/download-logs</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/logs-download",
+  "status": 404,
+  "ms": 508,
+  "len": 162,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/logs-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/backup-download",
+  "status": 404,
+  "ms": 343,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/backup-download</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/import-data",
+  "status": 404,
+  "ms": 283,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/import-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/export-data",
+  "status": 404,
+  "ms": 422,
+  "len": 160,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/export-data</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/oss",
+  "status": 404,
+  "ms": 322,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/oss</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/oss-test",
+  "status": 404,
+  "ms": 324,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/oss-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/storage",
+  "status": 404,
+  "ms": 419,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/storage</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/storage-test",
+  "status": 404,
+  "ms": 383,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/storage-test</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/cos",
+  "status": 404,
+  "ms": 413,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/cos</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/s3",
+  "status": 404,
+  "ms": 396,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/s3</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/minio",
+  "status": 404,
+  "ms": 351,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/minio</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ftp",
+  "status": 404,
+  "ms": 500,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/sftp",
+  "status": 404,
+  "ms": 371,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/sftp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ssh",
+  "status": 404,
+  "ms": 388,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ssh</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/scp",
+  "status": 404,
+  "ms": 330,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/scp</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/rsync",
+  "status": 404,
+  "ms": 318,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/rsync</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/telnet",
+  "status": 404,
+  "ms": 374,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/telnet</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/socket",
+  "status": 404,
+  "ms": 453,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/socket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ws",
+  "status": 404,
+  "ms": 397,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ws</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/websocket",
+  "status": 404,
+  "ms": 330,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/websocket</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ai",
+  "status": 404,
+  "ms": 353,
+  "len": 151,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ai</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/llm",
+  "status": 404,
+  "ms": 390,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/llm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/prompt",
+  "status": 404,
+  "ms": 410,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/prompt</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/models",
+  "status": 404,
+  "ms": 291,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/models</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/embedding",
+  "status": 404,
+  "ms": 318,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/embedding</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/model",
+  "status": 404,
+  "ms": 401,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/model</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tts",
+  "status": 404,
+  "ms": 305,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tts</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/image",
+  "status": 404,
+  "ms": 584,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/image</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/asr",
+  "status": 404,
+  "ms": 589,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/asr</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/images",
+  "status": 404,
+  "ms": 864,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/images</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/thumbnail",
+  "status": 404,
+  "ms": 640,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/thumbnail</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/resize",
+  "status": 404,
+  "ms": 662,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/resize</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/pdf",
+  "status": 404,
+  "ms": 573,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/pdf</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/watermark",
+  "status": 404,
+  "ms": 711,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/watermark</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/convert",
+  "status": 404,
+  "ms": 582,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/convert</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/office",
+  "status": 404,
+  "ms": 5859,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/office</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/xlsx",
+  "status": 404,
+  "ms": 5831,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/xlsx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/docx",
+  "status": 404,
+  "ms": 5837,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/docx</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/template-render",
+  "status": 404,
+  "ms": 302,
+  "len": 164,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/template-render</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/report",
+  "status": 404,
+  "ms": 326,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/report</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/reports",
+  "status": 404,
+  "ms": 345,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/reports</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/invoices",
+  "status": 404,
+  "ms": 329,
+  "len": 157,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/invoices</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/invoice",
+  "status": 404,
+  "ms": 356,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/invoice</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/refund",
+  "status": 404,
+  "ms": 355,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/refund</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/worker",
+  "status": 404,
+  "ms": 377,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/worker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/tasks",
+  "status": 404,
+  "ms": 380,
+  "len": 154,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/tasks</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/queue-status",
+  "status": 404,
+  "ms": 351,
+  "len": 161,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/queue-status</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/supervisor",
+  "status": 404,
+  "ms": 323,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/supervisor</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/docker",
+  "status": 404,
+  "ms": 397,
+  "len": 155,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/docker</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/pm2",
+  "status": 404,
+  "ms": 433,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/pm2</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/container",
+  "status": 404,
+  "ms": 315,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/container</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/containers",
+  "status": 404,
+  "ms": 313,
+  "len": 159,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/containers</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/k8s",
+  "status": 404,
+  "ms": 308,
+  "len": 152,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/k8s</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/kubectl",
+  "status": 404,
+  "ms": 549,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/kubectl</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/ansible",
+  "status": 404,
+  "ms": 672,
+  "len": 156,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/ansible</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/helm",
+  "status": 404,
+  "ms": 687,
+  "len": 153,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/helm</pre> </body> </html> "
+ },
+ {
+  "path": "/api/auth/terraform",
+  "status": 404,
+  "ms": 606,
+  "len": 158,
+  "ctype": "",
+  "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head> <body> <pre>Cannot POST /api/auth/terraform</pre> </body> </html> "
+ }
+]
