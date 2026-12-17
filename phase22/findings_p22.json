@@ -1,0 +1,55 @@
+{
+  "phase": "phase22",
+  "target": "yjkftzczczc.yjkft.bbroot.com",
+  "ip": "206.187.201.175",
+  "scope": "audit tooling fix + regression verification + playbook tightening + host profile (no source delivered)",
+  "items": [
+    {
+      "id": "P22-01",
+      "type": "tooling",
+      "title": "source_audit.sh v2: remove eval, argv arrays, hidden/no-ignore, broad file types, explicit excludes, git history section",
+      "status": "fixed",
+      "verification": "phase22/verify_result.txt 37 PASS / 0 FAIL",
+      "details": [
+        "no eval; grep/rg args passed as arrays",
+        "rg shim argv test: receives literal '*.js' with top-level server.js present; --hidden --no-ignore; -g !node_modules/** !dist/**",
+        "hidden files covered: .env and .config/secrets.yaml; .env ignored by .gitignore still scanned",
+        "types covered: js/mjs/cjs/jsx/ts/tsx/json/sh/sql/yaml/yml/toml/ini/conf/cfg/service/timer/socket/.env*/Dockerfile*/docker-compose*/xml",
+        "git history: deleted files (routes/debug.js, .env.bak), secret-like paths, -E -G pattern hits"
+      ]
+    },
+    {
+      "id": "P22-02",
+      "type": "audit-criteria",
+      "title": "DB engine must be confirmed before applying SQLite or MySQL file-write branches",
+      "status": "documented",
+      "details": "127.0.0.1:3306 is only a non-HTTP open port; suspected MySQL but unconfirmed; app DB engine unconfirmed. Engine verdict now emitted as DB_ENGINE_VERDICT."
+    },
+    {
+      "id": "P22-03",
+      "type": "audit-criteria",
+      "title": "uploads writable by Node is not RCE by itself",
+      "status": "documented",
+      "details": "Requires both attacker-controlled write target and file being loaded/executed/extracted/consumed by server or privileged task, plus permission closure."
+    },
+    {
+      "id": "P22-04",
+      "type": "audit-criteria",
+      "title": "Runtime snapshot expanded; distinguish container UID 0 from host root",
+      "status": "documented",
+      "details": "E1-E6: OS/kernel, effective UID/GID/Groups/Capabilities/NoNewPrivs/Seccomp, cgroup/namespaces/uid_map/mountinfo, dir ownership/mount, systemd User/ExecStart/EnvironmentFiles, container-vs-host root criteria."
+    },
+    {
+      "id": "P22-05",
+      "type": "host-profile",
+      "title": "Detailed target host profile compiled from phase1-phase21 observations",
+      "status": "delivered",
+      "path": "phase22/TARGET_HOST_PROFILE.md",
+      "unknowns": [
+        "kernel version", "Node/Express exact versions", "Node process UID/GID/caps/NoNewPrivs/Seccomp",
+        "systemd units / container namespace state", "DB engine and ownership of 3306",
+        "directory ownership/mount of site root and uploads", "nginx version/config", "firewall/cron/backup scripts"
+      ]
+    }
+  ]
+}

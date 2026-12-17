@@ -1,0 +1,10 @@
+[Unit]
+Description=audit test app
+[Service]
+User=app
+WorkingDirectory=/opt/app
+EnvironmentFile=/etc/app.env
+ExecStart=/usr/bin/node /opt/app/server.js
+Restart=always
+[Install]
+WantedBy=multi-user.target

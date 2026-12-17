@@ -1,0 +1,48 @@
+== 0. static checks on scanner ==
+PASS  bash -n syntax
+PASS  no eval "$@"
+PASS  no eval command line
+
+== 1. normal run (grep fallback, or ripgrep if installed) ==
+PASS  scanner exit 0
+PASS  report non-empty
+PASS  top-level server.js is scanned
+PASS  nested route routes/users.js is scanned
+PASS  deep nested route routes/admin/panel.js is scanned
+PASS  hidden-dir config .config/secrets.yaml is scanned
+PASS  .env key names extracted (DB_HOST)
+PASS  .env key names extracted (JWT_SECRET)
+PASS  build script scripts/build.sh is scanned
+PASS  shell build script dangerous op found
+PASS  SQL schema db/schema.sql is scanned
+PASS  SQLite syntax in SQL file found
+PASS  CREATE TABLE in SQL file found
+PASS  DB engine detected as MYSQL
+PASS  mysql2 dependency/driver marker present
+
+== 2. git history checks ==
+PASS  history: deleted routes/debug.js listed
+PASS  history: deleted .env.bak listed
+PASS  working tree SQL concat found
+PASS  history scan ran
+
+== 3. exclusion checks ==
+PASS  node_modules excluded from working-tree scan
+PASS  dist excluded from working-tree scan
+PASS  no node_modules/evil paths in output
+
+== 4. ripgrep argv check (shim; reproduces the top-level *.js case) ==
+PASS  shim run exit 0
+PASS  rg receives literal glob *.js
+PASS  glob was NOT expanded to server.js
+PASS  rg uses --hidden
+PASS  rg uses --no-ignore
+PASS  rg excludes node_modules/**
+PASS  rg excludes dist/**
+PASS  rg includes *.sql
+PASS  rg includes *.yaml
+PASS  rg includes *.sh
+PASS  rg includes hidden .env*
+PASS  -g followed by literal *.js pair
+
+ALL CHECKS PASSED
