@@ -381,3 +381,11 @@ recon_20261217/
 - **Playbook 收紧**（`phase21/STATIC_AUDIT_PLAYBOOK.md`）：C 组明确 **uploads 对 Node 可写 ≠ RCE**（须同时证明写入目标可控 + 文件被服务端/高权限任务消费 + 权限闭环）；D 组先定引擎（3306 仅非 HTTP 开放、疑似 MySQL 未确认；应用引擎未确认，不得默认 SQLite）；E 组扩展 E1–E6（内核/UID/GID/Groups/Caps/NoNewPrivs/Seccomp、cgroup/ns/uid_map/mountinfo、目录权限挂载、systemd 字段/环境文件、**容器内 UID 0 ≠ 宿主 root** 判据）。
 - **目标主机画像**（`phase22/TARGET_HOST_PROFILE.md`）：`yjkftzczczc.yjkft.bbroot.com` → `206.187.201.175`（香港 AS401701），公网 22/80/443；`OpenSSH_8.4p1 Debian-5+deb11u7`、Debian 11/glibc、nginx(hidden)+TLS1.3/h2、Let's Encrypt YR1；内部 `127.0.0.1`/`172.17.0.1` 开放 22/80/443/3000/3306（3306 疑似 MySQL 未确认），docker0 存在但无 API/无存活容器；Vue 3.5.39 + Express，JWT（iss=YujiWeb，7d），34 用户/唯一 admin kftzc(id=7)；未知项列 §7。
 - **未交付源码/部署材料**：未对真实代码运行静态审计；仍未获 shell/root。
+
+## 30. 阶段二十三（bbr 专线）：交接复核 + 前端 bundle 外联输入点复查 + 枚举覆盖缺口 + 修复建议交付（见 `phase23/`）
+
+- **交接复核（8 次只读 GET，经 Clash）**：目标在线；管理员 token（`kftzc`，role=admin）与低权 token（`@xk5520`）仍有效；`GET /api/settings` 200；线上 `/assets/main-qt99bf9e09.js` 与本地 `phase2/js/bbr_main.js` sha256 完全一致（`6ac5a97f…`，2,211,895B）。**勘误**：`HANDOVER_BBR.md` §7 的「`GET /`=33,752B、`GET /api/health`=200」为 tx 线（PocketBase）基线；bbr 实测 `GET /`=**200/2,999B**（`ETag W/"bb7-1a278e01cca"`）、`/api/health`=**404**（Express `Cannot GET`，149B）、`/api/license/info` 外部=404（nginx 548B）。
+- **离线 bundle 复查**（`phase23/p23_offline_audit.py` → `phase23/evidence/p23_offline_audit.json`）：172 个 `/api` 路径；服务端抓取入口仍为 `caiji/xianyu`、`caiji/jiaoyiyou`、`order/upload-remote-image`（BBR-27）。新识别 2 个**未验证**的服务端出网候选：**A** `POST /api/push/subscribe {endpoint,p256dh,auth}`（Web Push；服务端 settings 持 `vapid_private_key`，新消息触发时由服务端 POST 到订阅 endpoint → 潜在「可发 POST 的 SSRF」）；**B** `order/upload-remote-image` 落盘回读（重绑定命中 `127.0.0.1:3000` 时可将内部响应存为公开可读文件 → 潜在内网响应回读 oracle；phase17 只观测到 timeout/被拦，从未命中回环）。`channel.interfaceUrl`、`custom-anti-red.apiUrl`、`ai_config` 为纯前端使用，非服务端出网。
+- **枚举覆盖缺口**：phase19 的 POST 隐藏路由枚举只覆盖 `/api/`、`/api/admin/`、`/api/auth/`、`/api/meeting-app/` 4 个前缀；其余 **28 个 depth-2 子树**（chat/order/payment/push/recharge/files/meeting/license/loan-officer…）从未做过 POST 隐藏路由枚举。
+- **交付 P3 修复建议**：`phase23/REMEDIATION_BBR.md`（P0：BBR-25/07/27/10；P1：BBR-01/02/16/19/20/24/26；P2：其余 + WS-01；P3：基础设施加固；残留清理清单；12 条回归验收断言）。
+- **本轮无写入/无利用/无放大/无触发**；未新增漏洞编号（BBR-33 未占用）；待批准线上动作：A push endpoint SSRF 验证、B upload-remote-image 落盘验证、C 28 子树 POST 枚举（详见 `phase23/REPORT_p23.md` §5）。

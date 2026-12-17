@@ -1,0 +1,60 @@
+{
+ "ts": "2026-12-18 03:25:17",
+ "proxy": "http://127.0.0.1:7897",
+ "checks": {
+  "root": {
+   "status": 200,
+   "len": 2999,
+   "md5": "01e78f4e6a8332f48f679ee8a10cff07",
+   "ms": 1068,
+   "error": null,
+   "head": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n  <meta nam",
+   "auth": "none"
+  },
+  "health": {
+   "status": 404,
+   "len": 149,
+   "md5": "7a466e46ff7bbed835e1b4937a61692b",
+   "ms": 288,
+   "error": null,
+   "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/health</pre>\n</body>\n</html>\n",
+   "auth": "none"
+  },
+  "license_external": {
+   "status": 404,
+   "len": 548,
+   "md5": "370e16c3b7dba286cff055f93b9a94d8",
+   "ms": 1747,
+   "error": null,
+   "head": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to di",
+   "auth": "none"
+  },
+  "me_admin": {
+   "status": 200,
+   "len": 363,
+   "md5": "1d9d828280f0cecfe174ce26e4a779f3",
+   "ms": 345,
+   "error": null,
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":{\"account\":\"kftzc\",\"role\":\"admin\",\"balance\":1314451,\"expireDays\":9999,\"token\":null,\"isExpired\":false,\"canUseChat\":true,\"isGuest\":false,\"hasGuestPassword\":false,\"visitCount\":0,\"guestCanSpend\":false,\"guestCanRecharge\":false,\"uid\":\"95c9bae6-c5c6-9efc-e2df-3d2d69b81282\",",
+   "auth": "phase15/admin_token.txt"
+  },
+  "me_lowpriv": {
+   "status": 200,
+   "len": 356,
+   "md5": "9ed79e5f6c5382af6b6ab67f8ddd3387",
+   "ms": 289,
+   "error": null,
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":{\"account\":\"@xk5520\",\"role\":\"user\",\"balance\":0,\"expireDays\":38,\"token\":null,\"isExpired\":false,\"canUseChat\":true,\"isGuest\":false,\"hasGuestPassword\":false,\"visitCount\":0,\"guestCanSpend\":false,\"guestCanRecharge\":false,\"uid\":\"23449281-6ec4-4cf5-ab8e-39b378abfb42\",\"hasSec",
+   "auth": "phase19/token_xk5520_p19.txt"
+  },
+  "settings_admin": {
+   "status": 200,
+   "len": 2775,
+   "md5": "2013f2b2ccb380bee9929d05c9f6da9f",
+   "ms": 520,
+   "error": null,
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":{\"site_name\":\"雨季\",\"recharge_min_amount\":\"1\",\"recharge_expire_minutes\":\"10\",\"default_platform\":\"xy\",\"enable_registration\":\"0\",\"enable_guest\":\"0\",\"announcement_text\":\"\",\"contact_info\":\"\",\"ai_provider\":\"\",\"ai_api_key\":\"\",\"ai_model\":\"qwen-turbo\",\"tg_title\":\"客服台",
+   "auth": "phase15/admin_token.txt"
+  }
+ }
+}

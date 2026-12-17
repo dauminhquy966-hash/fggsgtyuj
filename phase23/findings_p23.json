@@ -1,0 +1,77 @@
+{
+ "phase": 23,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc (role=admin, token phase15/admin_token.txt); @xk5520 (role=user, phase19/token_xk5520_p19.txt)",
+ "requests_this_phase": "8 read-only GET (6 baseline + 1 root + 1 bundle hash); no writes/exploits/amplification/triggers",
+ "findings": [
+  {
+   "id": "P23-01",
+   "severity": "info",
+   "status": "analysis",
+   "title": "交接复核通过 + 基线勘误：bbr GET / = 200/2999B（非 33752B），/api/health = 404（交接文档该项为 tx 线 PocketBase 基线）",
+   "detail": "GET / -> 200 2999B md5 01e78f4e6a8332f48f679ee8a10cff07 ETag W/\"bb7-1a278e01cca\"; GET /api/health -> 404 149B Express Cannot GET; GET /api/license/info external -> 404 548B nginx; admin token /api/auth/me -> 200 role=admin; lowpriv token -> 200 role=user; GET /api/settings (admin) -> 200 2775B.",
+   "evidence": ["phase23/evidence/baseline_20261218_032529.json", "phase23/evidence/root_index_20261218.html"]
+  },
+  {
+   "id": "P23-02",
+   "severity": "info",
+   "status": "analysis",
+   "title": "前端 bundle 与本地一致（sha256 6ac5a97f…），172 个 /api 路径；服务端出网输入点仍为 caiji×2 + upload-remote-image",
+   "detail": "Served /assets/main-qt99bf9e09.js 2211895B sha256 equals local phase2/js/bbr_main.js. URL-ish request inputs classified: server_fetch_confirmed = caiji/xianyu, caiji/jiaoyiyou, order/upload-remote-image; client_side_only = channel.interfaceUrl, custom-anti-red.apiUrl, ai_config(localStorage); stored_only = api-links url/urls, chat cards link, domain bind, landingFile.",
+   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase23/p23_offline_audit.py"]
+  },
+  {
+   "id": "P23-03",
+   "severity": "candidate-unverified",
+   "status": "untested",
+   "title": "候选 A：POST /api/push/subscribe 的 endpoint 字段 —— Web Push 服务端 POST 出网（潜在可发 POST 的 SSRF）",
+   "detail": "Server keeps vapid_private_key in settings and exposes /api/push/vapid-key, so it sends Web Push on new chat messages. Subscription body {endpoint,p256dh,auth} is client supplied; phase6 stored https://example.invalid/pp (id 34) without validation. Send-time validation, http:// support, and trigger point unverified. Requires operator approval (VPS probe + subscribe + trigger message).",
+   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase6/REPORT_bbr_p6.md"]
+  },
+  {
+   "id": "P23-04",
+   "severity": "candidate-unverified",
+   "status": "untested",
+   "title": "候选 B：order/upload-remote-image 落盘回读 —— 重绑定命中 127.0.0.1:3000 时可将内部响应存为公开可读文件（潜在内网响应回读 oracle）",
+   "detail": "upload-remote-image downloads URL and saves to /uploads returning imagePath readable anonymously via /api/order/image/<path>. phase17 rebinding attempts to :3000 never hit 127.0.0.1 (only timeout/blocked). Content-type/magic validation and non-image save behavior unverified. Requires operator approval.",
+   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase17/evidence/p17_rebind_upload_remote_image.json"]
+  },
+  {
+   "id": "P23-05",
+   "severity": "info",
+   "status": "gap",
+   "title": "枚举覆盖缺口：28 个 depth-2 API 子树从未做过 POST 隐藏路由枚举",
+   "detail": "phase19 POST scan covered only /api/, /api/admin/, /api/auth/, /api/meeting-app/ (286 words each). Uncovered subtrees: announcement, caiji, cardkey, channel, chat-page-config, chat-room-product, chat, custom-anti-red, domain, files, kakou-card, landing, license, loan-officer, meeting, order, pangxie, panzhi, payment, phrases, push, recharge, redirect, registerkey, renew, settings, user, zagent (28). High-value guesses: payment/notify|callback, recharge/notify, push/send|test, channel/test, files/download.",
+   "evidence": ["phase23/evidence/p23_offline_audit.json"]
+  },
+  {
+   "id": "P23-06",
+   "severity": "deliverable",
+   "status": "done",
+   "title": "P3 修复建议交付：REMEDIATION_BBR.md（BBR-01..32 + WS-01 + 基础设施 + 12 条回归断言 + 残留清理清单）",
+   "detail": "P0 (BBR-25/07/27/10), P1 (BBR-01/02/16/19/20/24/26), P2 (remaining), P3 hardening (nginx not sole boundary, upload domain isolation, EOL Debian 11, key rotation, default-deny auth middleware, DTO validation, rate limiting/audit).",
+   "evidence": ["phase23/REMEDIATION_BBR.md"]
+  }
+ ],
+ "negatives": [
+  "No new vulnerability confirmed this phase (BBR-33 unused); no writes/exploits/triggers issued",
+  "channel.interfaceUrl and custom-anti-red.apiUrl are client-side link concatenation only (not server-side fetch)",
+  "ai_config is localStorage-only; AI calls are browser-side",
+  "Front-end bundle unchanged since phase2 download"
+ ],
+ "side_effects": [
+  "None: only 8 read-only GETs via Clash; no VPS probe started; no records created"
+ ],
+ "artifacts": [
+  "phase23/p23_baseline.py",
+  "phase23/evidence/baseline_20261218_032529.json",
+  "phase23/evidence/root_index_20261218.html",
+  "phase23/p23_offline_audit.py",
+  "phase23/evidence/p23_offline_audit.json",
+  "phase23/REMEDIATION_BBR.md",
+  "phase23/REPORT_p23.md",
+  "phase23/findings_p23.json"
+ ]
+}

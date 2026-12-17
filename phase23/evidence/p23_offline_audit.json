@@ -1,0 +1,283 @@
+{
+ "ts": "2026-12-18 03:30:54",
+ "local_bundle": {
+  "bytes": 2211895,
+  "sha256": "6ac5a97f74f6c63f6df98bb970220c2ea414a0e746fef7e382d03ef0970e771c"
+ },
+ "served_bundle": {
+  "status": 200,
+  "bytes": 2211895,
+  "sha256": "6ac5a97f74f6c63f6df98bb970220c2ea414a0e746fef7e382d03ef0970e771c",
+  "same_as_local": true
+ },
+ "api_path_count": 172,
+ "url_key_hits": {
+  "url": {
+   "count": 5,
+   "samples": [
+    {
+     "offset": 375483,
+     "ctx": "(\"封面图上传失败，是否继续创建无封面图的订单？\")){H.value=!1,X();return}Ae=\"\"}}else if(!Ae&&y.value&&y.value.startsWith(\"http\")){Y(45);try{const Ut=await(await fetch(Be+\"/api/order/upload-remote-image\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({url:y.value})})).json();Ut.code===0&&(F=Ut.data)!=null&&F.imagePath?(Ae=Ut.data.imagePath,C.value=Ae):wt((Ut.msg||\"远程图片保存失败\")+\"，将创建无封面图的订单\")}catch(Ut){wt(\"远程图片保存失败，将创建无封面图的订单\")}}Y(80);const Ke=i.value===\"app-pangxie\"?z.value:void 0,Ht=await bn(he,Me,Ve,Ae,Ke);"
+    },
+    {
+     "offset": 409475,
+     "ctx": ")},gn=O(!1),Hi=async()=>{const F=document.getElementById(\"caiji-url-input-xy\");if(!F)return;const K=F.value.trim();if(!K){wt(\"请输入闲鱼商品链接\",2e3,\"error\");return}if(!gn.value){gn.value=!0;try{const he=await I(\"/api/caiji/xianyu\",{method:\"POST\",body:JSON.stringify({url:K})});if(he&&he.code===0&&he.data){const Me=he.data;if(Me.title||Me.price){const Ve=document.getElementById(\"app-xianyu\");Ve&&Ve.querySelectorAll(\".yuji-1\").forEach(Ae=>{const Ke=Ae.querySelector(\"label\"),Ht=Ae.querySelector('input[type=\"text\"]');if(!Ke||!"
+    },
+    {
+     "offset": 410405,
+     "ctx": "=O(!1),qi=async()=>{const F=document.getElementById(\"caiji-url-input-jyy\");if(!F)return;const K=F.value.trim();if(!K){wt(\"请输入交易游商品链接\",2e3,\"error\");return}if(!yn.value){yn.value=!0;try{const he=await I(\"/api/caiji/jiaoyiyou\",{method:\"POST\",body:JSON.stringify({url:K})});if(he&&he.code===0&&he.data){const Me=he.data;if(Me.title||Me.price){const Ve=document.getElementById(\"app-jyy\");Ve&&Ve.querySelectorAll(\".yuji-1\").forEach(Ae=>{const Ke=Ae.querySelector(\"label\"),Ht=Ae.querySelector('input[type=\"text\"]');if(!Ke||!Ht)"
+    },
+    {
+     "offset": 1630622,
+     "ctx": "onst s=await I(\"/api/admin/api-links\");if(s.code===0&&(this.apiLinks=s.data,this.selectedIds.size>0)){const e=new Set(s.data.map(l=>l.id)),i=new Set;this.selectedIds.forEach(l=>{e.has(l)&&i.add(l)}),this.selectedIds=i}}catch(s){}},openAddModal(){this.addForm={url:\"\",name:\"\",price:0,isFree:!1,maxPurchases:1},this.showAddModal=!0},closeAddModal(){this.showAddModal=!1},async addLink(){if(!this.addForm.url.trim()){alert(\"请输入接口链接\");return}if(!this.addForm.isFree&&(!this.addForm.price||this.addForm.price<=0)){alert(\"付费接口"
+    }
+   ]
+  },
+  "urls": {
+   "count": 3,
+   "samples": [
+    {
+     "offset": 1632176,
+     "ctx": "xpandedGroups),{[s]:!this.expandedGroups[s]})},async deleteGroup(s){if(confirm(\"确定删除这 \"+s.length+\" 个接口吗？\"))try{for(const e of s)await I(\"/api/admin/api-links/\"+e.id,{method:\"DELETE\"});this.fetchLinks()}catch(e){alert(\"删除失败\")}},openBatchModal(){this.batchForm={urls:\"\",name:\"\",price:0,isFree:!1,maxPurchases:1},this.showBatchModal=!0},closeBatchModal(){this.showBatchModal=!1},async batchImport(){if(!this.batchForm.urls.trim()){alert(\"请输入接口链接\");return}if(!this.batchForm.isFree&&(!this.batchForm.price||this.batchForm.pr"
+    },
+    {
+     "offset": 1634159,
+     "ctx": "请输入域名\");return}if(!this.domainForm.isFree&&(!this.domainForm.price||this.domainForm.price<=0)){alert(\"付费接口价格必须大于0\");return}const s=this.domainPreviews.map(e=>e.url).join(` `);try{const e=await I(\"/api/admin/api-links/batch\",{method:\"POST\",body:JSON.stringify({urls:s,name:this.domainForm.name||\"域名\",price:this.domainForm.price,isFree:this.domainForm.isFree,maxPurchases:this.domainForm.maxPurchases})});e.code===0?(alert(\"成功导入 \"+(e.data?e.data.length:0)+\" 个接口\"),this.closeDomainModal(),this.fetchLinks()):alert(e.msg||\"导"
+    },
+    {
+     "offset": 1963376,
+     "ctx": "e=\"客户\"+this.custId.slice(-4);return}this.myName=\"访客\"+Math.random().toString(36).slice(2,6)},async loadTurnConfig(){try{const s=Be.replace(/\\/$/,\"\"),e=await(await fetch(s+\"/api/meeting/turn-credentials\")).json();if(e&&e.code===0&&e.data&&e.data.urls){const i=[{urls:e.data.urls}];e.data.username&&e.data.credential&&(i[0].username=e.data.username,i[0].credential=e.data.credential),this.rtcConfig={iceServers:i};try{window.AndroidScreenShare&&typeof window.AndroidScreenShare.setTurnConfig==\"function\"&&window.AndroidScre"
+    }
+   ]
+  },
+  "apiUrl": {
+   "count": 7,
+   "samples": [
+    {
+     "offset": 368085,
+     "ctx": "},300)):ve.value=!1},Ts=async()=>{if(!pt.value.trim()){alert(\"请输入接口地址\");return}if(V.value.length>=100){alert(\"最多只能添加100条自定义接口\");return}ee.value=!0;try{const F=await I(\"/api/custom-anti-red/add\",{method:\"POST\",body:JSON.stringify({name:je.value.trim()||\"自定义接口\",apiUrl:pt.value.trim()})});F&&F.code===0?(alert(\"添加成功\"),ws(),await J()):alert(F.msg||\"添加失败\")}catch(F){alert(\"添加失败，请重试\")}finally{ee.value=!1}},Dn=async F=>{if(confirm(\"确定删除「\"+F.name+\"」？\"))try{const K=await I(\"/api/custom-anti-red/delete/\"+F.id,{method:\"DELETE\"}"
+    },
+    {
+     "offset": 1392546,
+     "ctx": "f(!this.customLinkUrl.trim())return alert(\"请输入接口地址\");if(this.customLinks.length>=5)return alert(\"最多只能添加5条自定义接口\");this.isAddingCustom=!0;try{const s=await I(\"/api/custom-anti-red/add\",{method:\"POST\",body:JSON.stringify({name:this.customLinkName.trim()||\"自定义接口\",apiUrl:this.customLinkUrl.trim()})});s&&s.code===0?(alert(\"添加成功\"),this.closeAddCustomPopup(),await this.fetchCustomLinks()):alert(s.msg||\"添加失败\")}catch(s){alert(\"添加失败，请重试\")}finally{this.isAddingCustom=!1}},async deleteCustomLink(s){if(confirm(\"确定删除「\"+s.name+\"」？"
+    },
+    {
+     "offset": 1945752,
+     "ctx": "(T.getMinutes()).padStart(2,\"0\")},g=async()=>{i.value=!0;try{const z=await I(\"/api/custom-anti-red/list\");z&&z.code===0&&(e.value=z.data||[])}catch(z){}finally{i.value=!1}},y=()=>{if(e.value.length>=5){alert(\"最多只能添加5个自定义接口\");return}a.value=!1,r.value={name:\"\",apiUrl:\"\"},l.value=!0},C=z=>{a.value=!0,o.value=z.id,r.value={name:z.name||\"\",apiUrl:z.apiUrl||\"\"},l.value=!0},E=()=>{l.value=!1,r.value={name:\"\",apiUrl:\"\"},o.value=null},B=async()=>{if(!r.value.apiUrl.trim()){alert(\"请输入接口链接\");return}n.value=!0;try{let z;a.val"
+    },
+    {
+     "offset": 1945830,
+     "ctx": "/api/custom-anti-red/list\");z&&z.code===0&&(e.value=z.data||[])}catch(z){}finally{i.value=!1}},y=()=>{if(e.value.length>=5){alert(\"最多只能添加5个自定义接口\");return}a.value=!1,r.value={name:\"\",apiUrl:\"\"},l.value=!0},C=z=>{a.value=!0,o.value=z.id,r.value={name:z.name||\"\",apiUrl:z.apiUrl||\"\"},l.value=!0},E=()=>{l.value=!1,r.value={name:\"\",apiUrl:\"\"},o.value=null},B=async()=>{if(!r.value.apiUrl.trim()){alert(\"请输入接口链接\");return}n.value=!0;try{let z;a.value?z=await I(\"/api/custom-anti-red/update/\"+o.value,{method:\"PUT\",body:JSON.st"
+    }
+   ]
+  },
+  "interfaceUrl": {
+   "count": 1,
+   "samples": [
+    {
+     "offset": 1621483,
+     "ctx": "this.loading=!1}},async addChannel(){if(!this.newName.trim()){alert(\"请输入通道名称\");return}if(!this.newInterfaceUrl.trim()){alert(\"请输入通道接口\");return}this.isAdding=!0;try{const s=await I(\"/api/channel/add\",{method:\"POST\",body:JSON.stringify({name:this.newName.trim(),interfaceUrl:this.newInterfaceUrl.trim()})});s.code===0?(this.newName=\"\",this.newInterfaceUrl=\"\",this.loadChannels()):alert(s.msg||\"添加失败\")}catch(s){alert(\"添加失败\")}finally{this.isAdding=!1}},async toggleChannel(s){const e=s.enabled?\"停用\":\"启用\";if(confirm(\"确定\"+e+\"通"
+    }
+   ]
+  },
+  "endpoint": {
+   "count": 2,
+   "samples": [
+    {
+     "offset": 662075,
+     "ctx": "y)throw new Error(\"获取推送公钥失败\");const i=JL(e.data.publicKey),l=await s.pushManager.subscribe({userVisibleOnly:!0,applicationServerKey:i}),a=l.toJSON(),n=a.endpoint,o=a.keys.p256dh,r=a.keys.auth,u=await I(\"/api/push/subscribe\",{method:\"POST\",body:JSON.stringify({endpoint:n,p256dh:o,auth:r})});if(u.code!==0)throw await l.unsubscribe(),new Error(u.msg||\"保存推送订阅失败\");return!0}async function GL(){const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){const e=s.endpoint;try{await I(\"/api/push/"
+    },
+    {
+     "offset": 662384,
+     "ctx": "w await l.unsubscribe(),new Error(u.msg||\"保存推送订阅失败\");return!0}async function GL(){const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){const e=s.endpoint;try{await I(\"/api/push/unsubscribe\",{method:\"POST\",body:JSON.stringify({endpoint:e})})}catch(i){console.error(\"通知后端取消订阅失败:\",i)}await s.unsubscribe()}return!0}async function KL(){if(!Ap())return!1;try{return await(await navigator.serviceWorker.ready).pushManager.getSubscription()!==null}catch(s){return!1}}function JL(s){for(var e=\""
+    }
+   ]
+  },
+  "domain": {
+   "count": 1,
+   "samples": [
+    {
+     "offset": 675956,
+     "ctx": "indDomain(){if(!this.newDomain||!this.newDomain.trim()){this.showToast(\"请输入域名\",\"error\");return}if(!this.domainLoading){this.domainLoading=!0;try{const s=await I(\"/api/domain/bind\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({domain:this.newDomain.trim()})});s.code===0?(this.showToast(s.msg||\"绑定成功\",\"success\"),this.newDomain=\"\",await this.loadCustomDomains()):this.showToast(s.msg||\"绑定失败\",\"error\")}catch(s){this.showToast(\"网络错误，请稍后重试\",\"error\")}finally{this.domainLoading=!1}}},async ve"
+    }
+   ]
+  },
+  "landingFile": {
+   "count": 2,
+   "samples": [
+    {
+     "offset": 1700429,
+     "ctx": "odal(s){this.landingDomain=s,this.landingFile=s.landingFile||\"\",this.showLandingModal=!0},closeLandingModal(){this.showLandingModal=!1,this.landingDomain=null,this.landingFile=\"\"},getPreviewUrl(){return this.landingFile?window.location.origin+\"/landing/\"+this.landingFile:\"\"},getLandingUrl(){return this.landingDomain?window.location.origin+\"/api/landing/\"+encodeURIComponent(this.landingDomain.domain):\"\"},previewLanding(){const s=this.getPreviewUrl();s&&window.open(s,\"_blank\")},copyLandingUrl(){const s=this.getLandin"
+    },
+    {
+     "offset": 1700951,
+     "ctx": "rl();navigator.clipboard.writeText(s).then(()=>{alert(\"链接已复制\")}).catch(()=>{alert(\"复制失败，请手动复制\")})},async saveLandingFile(){if(this.landingDomain)try{const s=await I(\"/api/admin/domains/\"+this.landingDomain.id+\"/landing-file\",{method:\"PUT\",body:JSON.stringify({landingFile:this.landingFile})});s.code===0?(alert(\"落地页设置成功\"),this.closeLandingModal(),this.loadDomains()):alert(s.msg||\"保存失败\")}catch(s){alert(\"保存失败\")}},startAutoRefresh(){this.stopAutoRefresh(),this.refreshTimer=setInterval(()=>{this.loadData()},5e3)},stopAut"
+    }
+   ]
+  },
+  "link": {
+   "count": 8,
+   "samples": [
+    {
+     "offset": 187179,
+     "ctx": "(\"/\")?s:\"/\"+s):\"\"},async saveCard(){const s=this.cardTitleInput.trim(),e=this.cardLinkInput.trim(),i=this.cardBtnTextInput.trim()||\"查看详情\";if(s&&e){try{const l=await I(\"/api/chat/cards\",{method:\"POST\",body:JSON.stringify({agentAccount:this.agentAccount,title:s,link:e,btnText:i})});if(l.code===0&&l.data)this.savedCards.push({id:l.data.id,title:l.data.title,link:l.data.link,btnText:l.data.btnText||i});else{const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal()}this.cardTitleIn"
+    },
+    {
+     "offset": 187276,
+     "ctx": "),i=this.cardBtnTextInput.trim()||\"查看详情\";if(s&&e){try{const l=await I(\"/api/chat/cards\",{method:\"POST\",body:JSON.stringify({agentAccount:this.agentAccount,title:s,link:e,btnText:i})});if(l.code===0&&l.data)this.savedCards.push({id:l.data.id,title:l.data.title,link:l.data.link,btnText:l.data.btnText||i});else{const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal()}this.cardTitleInput=\"\",this.cardLinkInput=\"\",this.cardBtnTextInput=\"\"}catch(l){const a={id:Date.now(),title:s,lin"
+    },
+    {
+     "offset": 187357,
+     "ctx": "cards\",{method:\"POST\",body:JSON.stringify({agentAccount:this.agentAccount,title:s,link:e,btnText:i})});if(l.code===0&&l.data)this.savedCards.push({id:l.data.id,title:l.data.title,link:l.data.link,btnText:l.data.btnText||i});else{const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal()}this.cardTitleInput=\"\",this.cardLinkInput=\"\",this.cardBtnTextInput=\"\"}catch(l){const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal(),this.cardTitleInpu"
+    },
+    {
+     "offset": 187533,
+     "ctx": "le,link:l.data.link,btnText:l.data.btnText||i});else{const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal()}this.cardTitleInput=\"\",this.cardLinkInput=\"\",this.cardBtnTextInput=\"\"}catch(l){const a={id:Date.now(),title:s,link:e,btnText:i};this.savedCards.push(a),this.saveCardsToLocal(),this.cardTitleInput=\"\",this.cardLinkInput=\"\",this.cardBtnTextInput=\"\"}this.showToast(\"已保存到我的卡片模版\",\"success\")}},async deleteCard(s){const e=this.savedCards[s];if(e)try{(await I(\"/api/chat/cards/\""
+    }
+   ]
+  },
+  "host": {
+   "count": 0,
+   "samples": []
+  },
+  "proxy": {
+   "count": 0,
+   "samples": []
+  },
+  "webhook": {
+   "count": 0,
+   "samples": []
+  },
+  "callback": {
+   "count": 0,
+   "samples": []
+  },
+  "notify": {
+   "count": 0,
+   "samples": []
+  },
+  "remoteUrl": {
+   "count": 0,
+   "samples": []
+  },
+  "imageUrl": {
+   "count": 1,
+   "samples": [
+    {
+     "offset": 203223,
+     "ctx": "his.tradeForm.mainTitle||!this.currentSession)return;const s=\"ZH\"+Date.now(),e={type:\"trade\",status:this.tradeForm.status,mainTitle:this.tradeForm.mainTitle,subTitle:this.tradeForm.subTitle,description:this.tradeForm.description,goodsNo:this.tradeForm.goodsNo,imageUrl:this.tradeForm.imageUrl,contractStatus:this.tradeForm.contractStatus,price:this.tradeForm.price,remark:this.tradeForm.remark,orderNo:s,createdAt:new Date().toLocaleString(\"zh-CN\",{hour12:!1})},i=\"[交易卡:\"+JSON.stringify(e)+\"]\",l=this.inferPlatformCodeFr"
+    }
+   ]
+  }
+ },
+ "outbound_classification": {
+  "server_fetch_confirmed": [
+   {
+    "endpoint": "POST /api/caiji/xianyu",
+    "body": "{url}",
+    "method": "GET",
+    "notes": "phase17 BBR-27 DNS rebinding; only title/price/image/description echoed"
+   },
+   {
+    "endpoint": "POST /api/caiji/jiaoyiyou",
+    "body": "{url}",
+    "method": "GET",
+    "notes": "same guard"
+   },
+   {
+    "endpoint": "POST /api/order/upload-remote-image",
+    "body": "{url}",
+    "method": "GET",
+    "notes": "image suffix whitelist; saves to uploads and returns imagePath"
+   }
+  ],
+  "server_outbound_candidate_untested": [
+   {
+    "endpoint": "POST /api/push/subscribe",
+    "body": "{endpoint,p256dh,auth}",
+    "why": "Web Push subscription; server keeps vapid_private_key in settings and sends push on new chat message -> server-side POST to arbitrary endpoint URL if unvalidated",
+    "tested_before": "phase6 stored endpoint https://example.invalid/pp (id 34) accepted; send path never triggered/observed"
+   },
+   {
+    "endpoint": "POST /api/order/upload-remote-image",
+    "why": "fetched body is saved to /uploads and returned as imagePath -> possible internal-response read oracle if rebinding hits 127.0.0.1:3000",
+    "tested_before": "phase17 rebinding attempts to :3000 got only timeout/blocked, never a 127.0.0.1 hit"
+   }
+  ],
+  "client_side_only": [
+   {
+    "field": "channel.interfaceUrl",
+    "where": "/api/channel/add",
+    "why": "concatenated client-side: interfaceUrl.replace(/\\/$/,'') + btoa(target)"
+   },
+   {
+    "field": "custom-anti-red.apiUrl",
+    "where": "/api/custom-anti-red/add|update",
+    "why": "used client-side to build final link (generateFinalLink)"
+   },
+   {
+    "field": "ai_config",
+    "where": "localStorage",
+    "why": "AI provider/key/model stored and called in browser, not server"
+   }
+  ],
+  "stored_only": [
+   {
+    "field": "api-links url/urls",
+    "where": "/api/admin/api-links, /api/admin/api-links/batch"
+   },
+   {
+    "field": "chat cards link",
+    "where": "/api/chat/cards"
+   },
+   {
+    "field": "domain",
+    "where": "/api/domain/bind"
+   },
+   {
+    "field": "landingFile",
+    "where": "PUT /api/admin/domains/:id/landing-file"
+   }
+  ]
+ },
+ "enumeration_gap": {
+  "phase19_post_covered_prefixes": [
+   "/api/",
+   "/api/admin/",
+   "/api/auth/",
+   "/api/meeting-app/"
+  ],
+  "uncovered_depth2_subtrees": [
+   "/api/announcement/",
+   "/api/caiji/",
+   "/api/cardkey/",
+   "/api/channel/",
+   "/api/chat-page-config/",
+   "/api/chat-room-product/",
+   "/api/chat/",
+   "/api/custom-anti-red/",
+   "/api/domain/",
+   "/api/files/",
+   "/api/kakou-card/",
+   "/api/landing/",
+   "/api/license/",
+   "/api/loan-officer/",
+   "/api/meeting/",
+   "/api/order/",
+   "/api/pangxie/",
+   "/api/panzhi/",
+   "/api/payment/",
+   "/api/phrases/",
+   "/api/push/",
+   "/api/recharge/",
+   "/api/redirect/",
+   "/api/registerkey/",
+   "/api/renew/",
+   "/api/settings/",
+   "/api/user/",
+   "/api/zagent/"
+  ],
+  "uncovered_count": 28,
+  "note": "phase18 GET matrix = 171 known endpoints + 45 top-level words; phase19 POST = 4 prefixes x 286 words. Depth-2 hidden routes under the subtrees below were never enumerated."
+ }
+}

@@ -103,6 +103,7 @@
 | 阶段二十 | `phase20/` | meeting-app 门禁模糊 + docker0 横向 | **BBR-31（信息/低）** config 可存任意字段（55 组 `envReady/skipEnvCheck/force/gradle/buildCmd/...` 全入库回显）但 `generate` 全无感 → 门禁在服务端本地环境，配置层绕不过；docker0 横向阴性（见 §2.3）；VPS 探针清理完毕 |
 | 阶段二十一 | `phase21/` | 源码/部署材料获取尝试 + 审计手册 | 线上获取全阴性（463 条静态/备份/VCS 路径 → 仅 `manifest.webmanifest`、`sw.js`；无 sourceMap；错误只回 `err.message` 无栈/路径；grep.app/GitHub/Web 无公开源码）；settings 39 键无 build/路径/命令键；**BBR-32（低）** 缺类型校验（object/array/number 的 `meetingId`/`password` 可入库/建会）；交付 `STATIC_AUDIT_PLAYBOOK.md` + `source_audit.sh` |
 | 阶段二十二 | `phase22/` | 扫描器 v2 + 判据收紧 + 主机画像 | `source_audit.sh` v2（去 `eval`、数组参数、`--hidden --no-ignore`、扩展类型、DB 引擎判定、Git 历史）；合成测试树回归 **37 PASS / 0 FAIL**；Playbook 收紧（uploads 可写 ≠ RCE；先定 DB 引擎；容器内 UID 0 ≠ 宿主 root）；`TARGET_HOST_PROFILE.md`；**未交付源码，未对真实代码做静态审计** |
+| **阶段二十三** | `phase23/` | 交接复核 + 离线 bundle 外联复查 + 枚举缺口 + 修复建议交付 | 8 次只读 GET：目标在线、admin/低权 token 有效、bundle 与本地一致；勘误基线（bbr `GET /`=200/2,999B、`/api/health`=404）；新识别 2 个未验证出网候选（push/subscribe endpoint → 服务端 Web Push POST；upload-remote-image 落盘回读）；28 个 depth-2 子树 POST 枚举缺口；交付 `REMEDIATION_BBR.md`；未新增漏洞编号、无写入 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 
@@ -179,11 +180,12 @@
 |---|---|---|---|
 | P0 | **授权方交付真实后端源码 + 部署材料** | 未收到 | 源码树（含 `.git`）、`package-lock.json`、线上 `.env`（脱敏）、pm2/systemd unit、nginx vhost、meeting-app builder、DB schema、运行态快照（`ps -eo user,pid,args`、`ss -lntp`、`crontab -l`、`ls -la`、`/proc/<pid>/status`、`/proc/self/uid_map`、`mountinfo`、`capsh --print`、`systemctl cat`） |
 | P0 | 源码到手后静态执行边界审计 | 工具就绪 | `bash phase21/source_audit.sh <SRC_DIR> audit_report.txt`，按 `phase21/STATIC_AUDIT_PLAYBOOK.md` 五大边界（A 路由/中间件 → B child_process/构建任务 → C 上传/解压/路径 → D 先定引擎再查 DB→文件 → E 进程身份/容器/systemd）+ 逐条回答"外部可控 → 文件/执行 → 当前部署可达" |
-| P1 | 能带 `Authorization` / POST body 的 SSRF 入口 | 未发现 | bundle 里 URL 入口只有 caiji×2 与 upload-remote-image，均 GET、无头可控；需新入口或新参数 |
+| P1 | 能带 `Authorization` / POST body 的 SSRF 入口 | 未发现（phase23 新识别 2 个未验证候选） | bundle 里 URL 入口只有 caiji×2 与 upload-remote-image，均 GET、无头可控；需新入口或新参数。**phase23 候选 A**：`POST /api/push/subscribe {endpoint,p256dh,auth}`（服务端持 vapid 私钥，新消息触发服务端 POST 到 endpoint）；**候选 B**：`upload-remote-image` 落盘回读（重绑定命中 `127.0.0.1:3000` 时内部响应存为公开文件）。验证设计见 `phase23/REPORT_p23.md` §5，待批准 |
+| P1 | depth-2 子树 POST 隐藏路由枚举 | 未做（phase23 识别缺口） | 28 个子树（chat/order/payment/push/recharge/files/meeting/license/loan-officer…）从未做 POST 隐藏路由枚举；phase19 只覆盖 `/api/`、`/api/admin/`、`/api/auth/`、`/api/meeting-app/` |
 | P1 | meeting-app 打包环境就绪后的命令拼接 | 不可达 | 门禁在服务端本地环境；只有拿到源码/主机快照才能知道它检查什么、能否造条件 |
 | P2 | 主机层 CVE（OpenSSH 8.4p1 / Debian 11 / 隐蔽 nginx 版本） | 无可用项 | 需要版本精确信息（需 shell 或授权方快照）；当前公网无未认证 RCE |
 | P2 | BBR-15 kakou-card 归属校验 | 待验证 | 需第二客服凭据或真实卡扣记录（不要读真实 PII） |
-| P3 | 修复建议交付 | 内容已齐 | 整理 BBR-01..32、WS-01 的整改清单（管理员/低权/匿名面分级） |
+| P3 | 修复建议交付 | **已交付**（phase23） | `phase23/REMEDIATION_BBR.md`：BBR-01..32、WS-01 的整改清单（P0/P1/P2/P3 分级 + 12 条回归验收断言 + 残留清理清单） |
 
 ---
 
@@ -317,6 +319,7 @@ recon_20261217/
 ├─ phase20/                  BBR-31 + docker0 横向
 ├─ phase21/                  PLAYBOOK + source_audit.sh + BBR-32
 ├─ phase22/                  TARGET_HOST_PROFILE.md + verify_scan.sh + testtree + verify_result.txt
+├─ phase23/                  交接复核 + p23_offline_audit.py + REMEDIATION_BBR.md + REPORT_p23.md + findings_p23.json
 ├─ phase4/bbr_client.py      HTTP 客户端（send/jbody/multipart）
 └─ .workbuddy/memory/2026-12-17.md   工作区日志
 ```
@@ -372,7 +375,7 @@ cd "$REPO" && git add -A && git -c user.name=austin -c user.email=austin@local c
 
 1. 读本文件 §0–§4 + `README.md` 最近 6 节（§24–§29）+ `phase22/TARGET_HOST_PROFILE.md`。
 2. 确认 `admin_token.txt` 是否仍有效：如失效，用 BBR-25 匿名重签（`POST /api/auth/verify-second-password {"account":"kftzc","secondPassword":"000000"}`，经 Clash）；低权 `@xk5520` 如需重登，注意登录限速（每轮 ≤1 次）。
-3. 确认目标可用性基线（只读、经 Clash）：`GET /`=200 33,752B、`GET /api/health`=200、`GET /api/license/info` 外部=404。
+3. 确认目标可用性基线（只读、经 Clash）：bbr 实测 `GET /`=200 **2,999B**（`ETag W/"bb7-…"`）、`GET /api/health`=**404**（Express）、`GET /api/license/info` 外部=404（nginx 548B）；`/api/auth/me`（admin token）=200 `role=admin`。（注：旧版此处写的 33,752B / health 200 是 tx 线 PocketBase 基线，已勘误。）
 4. 向操作者确认当前优先级：① 等/催授权方交付源码与运行态快照（P0）；② 是否授权继续线上探测（新 SSRF/meeting-app 等）；③ 是否先整理修复建议交付。
 5. **除非操作者明确批准，不要对目标发新的利用/写入/放大/触发**；不要重复已封死的方向（§3.3）。
 6. 每轮结束按 §4.4 落盘并同步 GitHub；发现新漏洞编号从 `BBR-33` 续编，不回改历史编号。
@@ -388,7 +391,7 @@ cd "$REPO" && git add -A && git -c user.name=austin -c user.email=austin@local c
 | 后台任务 | 无（监控已结束，推送等待器已退出） |
 | 待审批线上动作 | 无 |
 | 待外部输入 | 授权方源码树 + 部署材料 + 运行态快照 |
-| GitHub 仓库 | `dauminhquy966-hash/fggsgtyuj`（public），`main` = `90e992b`，JWT 已脱敏 |
+| GitHub 仓库 | `dauminhquy966-hash/fggsgtyuj`（public），`main` 与本地 HEAD 一致（已同步 phase23），JWT 已脱敏 |
 | 工作区体积 | ~224 MB |
 
 *本文件由当前执行者于 2026-12-18 03:15 CST 整理；后续任何新发现请追加到对应 phase 的 `REPORT`/`findings`/`evidence`，并同步更新本文件 §3 与 §8。*
