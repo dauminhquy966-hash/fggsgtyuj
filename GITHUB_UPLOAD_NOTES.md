@@ -5,4 +5,6 @@
   `eyJ...` 仅保留 header 与 payload 前 24 字符，签名段替换为 `<REDACTED_PUBLIC_REPO>`；原工作区文件未改动。
 - 未包含：`phase6/wordlists/rockyou.txt`（139 MB，超过 GitHub 单文件 100 MB 硬限制）。
   其余文件（含 `phase10_tx` 内 66 MB 靶场镜像包）均完整上传。
-- 目录结构与原工作区一致：`README.md` 为总报告（§1–§25），`phase*/` 为各阶段报告、findings JSON、脚本与证据。
+- 目录结构与原工作区一致：`README.md` 为总报告（§1–§27），`phase*/` 为各阶段报告、findings JSON、脚本与证据。
+
+- 已追加 `phase20/`（meeting-app 配置字段模糊测试 + docker0 私网横向探测，BBR-31）与 `.workbuddy/memory/2026-12-17.md` 最新日志；推送走 Clash 7897 代理（`~/.ssh/config` Host `github-fggsgtyuj` 的 ProxyCommand）。
