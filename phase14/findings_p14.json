@@ -1,0 +1,107 @@
+{
+  "phase": "phase14",
+  "date": "2026-12-17",
+  "target": "https://yjkftzczczc.yjkft.bbroot.com",
+  "egress": "Clash http://127.0.0.1:7897 (168.144.131.3)",
+  "account": "@xk5520 (role=user, device 111 kicked)",
+  "findings": [
+    {
+      "id": "BBR-24",
+      "severity": "medium",
+      "title": "Meeting-app icon upload keeps arbitrary extension and serves active HTML/SVG from the main origin (low-priv stored XSS)",
+      "endpoints": [
+        "POST /api/meeting/create (auth)",
+        "POST /api/meeting-app/config (auth, multipart icon)",
+        "GET /uploads/app-icons/<file> (anonymous)"
+      ],
+      "observed": [
+        "Any authenticated low-priv user can create a meeting (id=4, meetingId=6zwt5yr7kscb) and POST multipart config with meetingId/appName/version/origin/icon.",
+        "Server renames icon to /uploads/app-icons/appicon-<ms>-<rand>.<original_ext> without extension whitelist.",
+        "Uploaded p14icon.html containing HTML/script -> saved as appicon-1797516591262-82879.html, anonymously GET 200 with Content-Type text/html; charset=UTF-8 (nosniff present but HTML document is active content).",
+        "Uploaded p14i.svg -> appicon-1797516628125-6840.svg served image/svg+xml; p14i.php -> appicon-1797516631566-15506.php served application/x-httpd-php and returned raw source (not executed).",
+        "A low-priv user can thus host arbitrary active content on the main origin; if an admin opens the link while logged in, script can read localStorage.token like BBR-10. Requires link click; no server-side code execution."
+      ],
+      "evidence": [
+        "phase14/evidence/p14_cmd_traversal.json",
+        "phase14/evidence/p14_icon_more.json"
+      ],
+      "remediation": "Whitelist icon MIME/extension + magic bytes, re-encode to PNG, force .png name; serve /uploads with sandbox CSP/Content-Disposition attachment or on a cookie-less domain."
+    },
+    {
+      "id": "BBR-04-EXT",
+      "severity": "medium",
+      "title": "Anonymous POST /api/zagent/avatar multipart upload replaces admin kftzc avatar",
+      "endpoints": [
+        "POST /api/zagent/avatar (anonymous multipart)"
+      ],
+      "observed": [
+        "Anonymous multipart upload of 70B PNG -> 200 {code:0,msg:客服头像已更新,data:{agentAccount:kftzc,avatar:/uploads/avatars/av-1797516485695-0b0c308337e745e385ff1344a5792267.png}}.",
+        "Confirms phase2 BBR-04 clear branch; upload branch writes to fixed admin account kftzc with no auth.",
+        "Restored to empty baseline via anonymous empty JSON body -> {code:0,msg:已清除,data:{agentAccount:kftzc,avatar:''}}."
+      ],
+      "evidence": [
+        "phase14/evidence/p14_uploads_authz.json",
+        "phase14/evidence/p14_avatar_restore.json"
+      ],
+      "remediation": "Require agent/admin session; resolve agentAccount from token, never default to kftzc; validate/re-encode image."
+    },
+    {
+      "id": "BBR-08-RECHECK",
+      "severity": "medium",
+      "title": "Anonymous image upload endpoints accept arbitrary bytes with whitelisted extensions",
+      "endpoints": [
+        "POST /api/order/upload-image (anonymous)",
+        "POST /api/chat/upload-image (anonymous)",
+        "POST /api/auth/avatar/upload (auth)"
+      ],
+      "observed": [
+        "order/upload-image anon PNG -> 200 /uploads/1797516482530-dfaf8c33.png; .txt rejected (仅支持 jpeg/jpg/png/gif/webp).",
+        "chat/upload-image anon PNG -> 200 /uploads/1797516487268-70ab216b.png.",
+        "auth/avatar/upload with token -> 200 /uploads/avatars/av-1797516488844-dc7c35a0a08949d89c443dc587e7e486.png (removed via DELETE /api/auth/avatar).",
+        "Traversal filename ../../p14avypf.png was ignored and renamed 1797516490598-3db25dd7.png.",
+        "Stored files served anonymously as image/png with nosniff (no direct XSS)."
+      ],
+      "evidence": [
+        "phase14/evidence/p14_uploads_authz.json"
+      ],
+      "remediation": "Require auth/ownership, rate+size limits, content magic check, re-encode images, separate upload domain."
+    }
+  ],
+  "negatives": [
+    "/api/admin/upload low-priv token bypass variants all 403: trailing slash, //, uppercase, %75, ;.json, XFF/X-Real-IP 127.0.0.1, X-Forwarded-User kftzc/X-User-Role admin, X-Original-URL/X-Rewrite-URL, X-HTTP-Method-Override/X-Admin. //api/admin/upload -> 404 Express.",
+    "POST /api/settings -> 403; POST /api/admin/test-oss -> 403; GET /api/admin/monitoring/dashboard -> 403 with low-priv token.",
+    "POST /api/meeting-app/generate on own meeting -> code 1 打包环境未就绪，配置已保存; no build, no buildLog (appName/version/origin not executed).",
+    "Command injection timing negative: caiji/xianyu baseline 707ms vs ;sleep${IFS}6 1742ms, $(sleep${IFS}6) 1480ms, |sleep${IFS}6 1632ms (no 6s delay; finalUrl percent-encoded by fetch).",
+    "upload-remote-image rejects non-image extension (远程地址不是允许的图片类型); .png path probe returned 404 in 384ms, no shell execution.",
+    "Traversal reads: /api/order/image/ and /api/chat/image/ with ..%2f / ..%252f / ....// -> 404 图片不存在; /api/meeting-app/download/....//....//etc/passwd -> 404 Express; encoded slashes -> code 1 尚未生成会议APP配置 (no file read).",
+    "POST /api/meeting-app/config anonymous -> 401."
+  ],
+  "side_effects": {
+    "restored": [
+      "kftzc avatar cleared back to empty (same as phase2 baseline)",
+      "@xk5520 avatar removed via DELETE /api/auth/avatar",
+      "self meeting id=4 (6zwt5yr7kscb) ended; meeting/my-active empty",
+      "device 111 kicked; /api/auth/me 401"
+    ],
+    "leftover_files": [
+      "/uploads/1797516482530-dfaf8c33.png",
+      "/uploads/1797516487268-70ab216b.png",
+      "/uploads/1797516490598-3db25dd7.png",
+      "/uploads/avatars/av-1797516485695-0b0c308337e745e385ff1344a5792267.png",
+      "/uploads/avatars/av-1797516488844-dc7c35a0a08949d89c443dc587e7e486.png",
+      "/uploads/app-icons/appicon-1797516370826-83040.png",
+      "/uploads/app-icons/appicon-1797516591262-82879.html",
+      "/uploads/app-icons/appicon-1797516628125-6840.svg",
+      "/uploads/app-icons/appicon-1797516631566-15506.php"
+    ],
+    "db_records": "meeting-app config row for meeting id=4 (appName p14ph7k2)"
+  },
+  "artifacts": [
+    "phase14/REPORT_p14.md",
+    "phase14/findings_p14.json",
+    "phase14/p14_meeting_app.py",
+    "phase14/p14_uploads_authz.py",
+    "phase14/p14_cmd_traversal.py",
+    "phase14/evidence/*"
+  ]
+}

@@ -1,0 +1,128 @@
+=== nmap -sV (all 5) 11:27:51
+Host is up (0.033s latency).
+
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      OpenSSH 7.4 (protocol 2.0)
+|_banner: SSH-2.0-OpenSSH_7.4
+80/tcp   open  http     nginx 1.20.1
+443/tcp  open  ssl/http nginx 1.20.1
+|_http-server-header: nginx/1.20.1
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Issuer: commonName=YR1/organizationName=Let's Encrypt/countryName=US
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-09T10:50:07
+| Not valid after:  2027-03-09T10:50:06
+| MD5:   fc1b:d5bd:5fc3:dfcf:3554:857f:d189:70f5
+|_SHA-1: 0b05:4c3d:cba8:6fc0:21f5:dd09:9fc7:9359:7722:2575
+2083/tcp open  ssl/http nginx
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Issuer: commonName=YR1/organizationName=Let's Encrypt/countryName=US
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-09T10:50:07
+| Not valid after:  2027-03-09T10:50:06
+| MD5:   fc1b:d5bd:5fc3:dfcf:3554:857f:d189:70f5
+|_SHA-1: 0b05:4c3d:cba8:6fc0:21f5:dd09:9fc7:9359:7722:2575
+8443/tcp open  ssl/http nginx
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Issuer: commonName=YR1/organizationName=Let's Encrypt/countryName=US
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-09T10:50:07
+| Not valid after:  2027-03-09T10:50:06
+| MD5:   fc1b:d5bd:5fc3:dfcf:3554:857f:d189:70f5
+|_SHA-1: 0b05:4c3d:cba8:6fc0:21f5:dd09:9fc7:9359:7722:2575
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+=== TLS cert fingerprints
+--- port 443
+subject=CN = txzxkf.com issuer=C = US, O = Let's Encrypt, CN = YR1 notBefore=Dec  9 10:50:07 2026 GMT notAfter=Mar  9 10:50:06 2027 GMT sha256 Fingerprint=29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80 X509v3 Subject Alternative Name:      DNS:txzxkf.com, DNS:www.txzxkf.com 
+--- port 2083
+subject=CN = txzxkf.com issuer=C = US, O = Let's Encrypt, CN = YR1 notBefore=Dec  9 10:50:07 2026 GMT notAfter=Mar  9 10:50:06 2027 GMT sha256 Fingerprint=29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80 X509v3 Subject Alternative Name:      DNS:txzxkf.com, DNS:www.txzxkf.com 
+--- port 8443
+subject=CN = txzxkf.com issuer=C = US, O = Let's Encrypt, CN = YR1 notBefore=Dec  9 10:50:07 2026 GMT notAfter=Mar  9 10:50:06 2027 GMT sha256 Fingerprint=29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80 X509v3 Subject Alternative Name:      DNS:txzxkf.com, DNS:www.txzxkf.com 
+
+=== HTTP HEAD per port (Host: txzxkf.com)
+--- port 80
+curl: (35) OpenSSL/3.0.13: error:0A00010B:SSL routines::wrong version number
+--- port 443
+HTTP/2 200 
+server: nginx
+date: Thu, 17 Dec 2026 11:28:32 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+vary: Accept-Encoding
+etag: "6b216124-83d8"
+cache-control: no-cache
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+--- port 2083
+HTTP/2 200 
+server: nginx
+date: Thu, 17 Dec 2026 11:28:32 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+vary: Accept-Encoding
+etag: "6b216124-83d8"
+cache-control: no-cache
+strict-transport-security: max-age=0
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+--- port 8443
+HTTP/2 200 
+server: nginx
+date: Thu, 17 Dec 2026 11:28:32 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+vary: Accept-Encoding
+etag: "6b216124-83d8"
+cache-control: no-cache
+strict-transport-security: max-age=0
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+--- port 80 http
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.20.1
+Date: Thu, 17 Dec 2026 11:28:32 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://txzxkf.com/
+
+
+=== title/body hash per TLS port
+port 443: http=200 len=33752
+<title>在线客服中心</title>
+md5=a2f3cd05d688d413669d5375a434db8f
+port 2083: http=200 len=33752
+<title>在线客服中心</title>
+md5=a2f3cd05d688d413669d5375a434db8f
+port 8443: http=200 len=33752
+<title>在线客服中心</title>
+md5=a2f3cd05d688d413669d5375a434db8f
+
+=== baota-ish header check (server/panel markers) on 5 ports
+--- 80
+--- 443
+--- 2083
+server: nginx
+--- 8443
+server: nginx

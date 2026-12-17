@@ -1,0 +1,32 @@
+{
+ "ts": "2026-12-17T14:05:40.959286+00:00",
+ "host": "38.55.99.8",
+ "port": 22,
+ "cve": "CVE-2018-15473",
+ "script_sha256": "e9eadd63eaa4c5f1deb0e290ffb1327aed96580acd5574f89b19eaf3979480d4",
+ "paramiko": "5.1.0",
+ "results": [
+  {
+   "user": "root",
+   "outcome": "INVALID",
+   "error": "Bad authentication type; allowed types: ['password']",
+   "elapsed_ms": 353,
+   "banner": null
+  },
+  {
+   "user": "nonexistent_probe_9f3a",
+   "outcome": "INVALID",
+   "error": "Bad authentication type; allowed types: ['password']",
+   "elapsed_ms": 350,
+   "banner": null
+  },
+  {
+   "user": "admin",
+   "outcome": "INVALID",
+   "error": "Bad authentication type; allowed types: ['password']",
+   "elapsed_ms": 367,
+   "banner": null
+  }
+ ],
+ "verdict": "ALL_INVALID_OR_NO_VALID_TESTED"
+}

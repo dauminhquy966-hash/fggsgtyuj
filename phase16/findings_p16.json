@@ -1,0 +1,74 @@
+{
+ "phase": 16,
+ "date": "2026-12-17",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc (role=admin, token via BBR-25)",
+ "findings": [],
+ "negatives": [
+  {
+   "id": "P16-N1",
+   "title": "landing-file 设置 + /landing/<file> 路径穿越读",
+   "endpoints": ["PUT /api/admin/domains/3/landing-file", "GET /landing/<file>"],
+   "observed": "写入 ../ 与 ..%2f 变体后 GET：单层 ../ -> nginx 404 或 Express 404 Not Found；两层及以上 -> nginx 400；..%2f -> nginx 404；无任何文件内容回显；已恢复 landingFile 为空"
+  },
+  {
+   "id": "P16-N2",
+   "title": "caiji / upload-remote-image SSRF 守卫绕过",
+   "endpoints": ["POST /api/caiji/xianyu", "POST /api/order/upload-remote-image"],
+   "observed": "127.0.0.1/127.1/2130706433/0x7f000001/0177.0.0.1/0/127.0.0.1./localhost/169.254.169.254 全被拦；[::1]/[::ffff:127.0.0.1] 解析失败；%00 URL 不合法；userinfo 指向 127.0.0.1 被拦；nip.io(->127.0.0.1) 解析后被拦；未测 DNS rebinding"
+  },
+  {
+   "id": "P16-N3",
+   "title": "huobi_api_host 配置外发（verify-huobi / recharge create / confirm）",
+   "endpoints": ["POST /api/settings", "POST /api/recharge/admin/verify-huobi", "POST /api/recharge/create", "POST /api/recharge/admin/confirm/<orderId>"],
+   "observed": "verify-huobi 只校验金额格式（host=127.0.0.1:1 仍 valid:true）；recharge/create 不访问 host；confirm 直接置 success 不访问 host；host 为 file://、gopher:// 亦无外发；设置已清空"
+  },
+  {
+   "id": "P16-N4",
+   "title": "meeting-app config/generate 字段命令注入（时间盲测）",
+   "endpoints": ["POST /api/meeting-app/config", "POST /api/meeting-app/generate"],
+   "observed": "appName/version/origin 填 ';sleep 6;#'：config 307ms、generate 311ms（良性 310/366ms），无延迟，仍返回 '打包环境未就绪，配置已保存'"
+  },
+  {
+   "id": "P16-N5",
+   "title": "domain/bind 命令注入",
+   "endpoints": ["POST /api/domain/bind", "POST /api/domain/<id>/verify", "DELETE /api/domain/<id>"],
+   "observed": "含 ';sleep 6;#' 的域名被 '域名格式不正确' 拒绝（547ms）；合法探测域名仅入库 status=pending，未触发 nginx/命令；已 DELETE 解绑"
+  },
+  {
+   "id": "P16-N6",
+   "title": "GET /api/license/info",
+   "observed": "主域返回 nginx 404 HTML，未暴露"
+  }
+ ],
+ "notable_behavior": [
+  "GET /api/admin/domains 仅列 3 个系统域名（ytt30.bxzrfd.icu / qcnwrjd9.xxxhhh.ddns.me / localhost）；用户绑定域名在 /api/domain/list，删除用 DELETE /api/domain/<id> 而非 /api/admin/domains/<id>",
+  "POST /api/recharge/create 需要 body {amount:N}（{usdtAmount:N} 会被拒：缺少或非法的 amount）",
+  "POST /api/recharge/admin/confirm/<orderId> 无需任何链上校验即置 success 并增加余额（管理员自充值，对 root 无增益）",
+  "/api/recharge/admin/cancel/<orderId> 对 success 订单返回 '该订单状态为 success，无法取消'"
+ ],
+ "exposure_sizing": "管理员 token 已可调用全部 156 个前端可见端点及 /api/settings、/api/admin/upload；本轮未找到应用→主机的执行入口",
+ "side_effects": [
+  "recharge 订单 id=2(amount 10)/id=3(amount 1) 已取消 status=failed；id=4(amount 2) 已确认 status=success",
+  "kftzc 余额因订单 4 变为 1314453，已 PUT /api/admin/users/7 回滚为 1314451",
+  "huobi_api_host/huobi_api_key/huobi_secret_key 已清空为 ''",
+  "meeting id=5 (3wiwicuqdwtp) 已结束；meeting-app 配置已覆写为 benign，记录残留 status=not_started",
+  "domain id=4 q7k2probe.example.com 已解绑删除；domain id=3 landingFile 已恢复 null",
+  "kftzc updatedAt 变更"
+ ],
+ "artifacts": [
+  "phase16/p16_landing_file.py",
+  "phase16/p16_huobi_ssrf.py",
+  "phase16/p16_meeting_domain_inj.py",
+  "phase16/evidence/p16_landing_file.json",
+  "phase16/evidence/p16_huobi_ssrf.json",
+  "phase16/evidence/p16_meeting_domain_inj.json",
+  "phase16/evidence/p16_consolidated.json",
+  "phase16/evidence/p16_cleanup.json",
+  "phase16/REPORT_p16.md",
+  "phase16/findings_p16.json",
+  "phase15/REPORT_p15.md",
+  "phase15/findings_p15.json"
+ ]
+}

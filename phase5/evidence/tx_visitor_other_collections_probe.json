@@ -1,0 +1,68 @@
+[
+ {
+  "col": "rcs_uploads",
+  "filter": "ticket='gupwc8nxd7y87t1'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_uploads",
+  "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_uploads",
+  "filter": "user_id='wvnj5nfobf3u6j2'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_uploads",
+  "filter": "1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_visits",
+  "filter": "user_id='wvnj5nfobf3u6j2'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_visits",
+  "filter": "user_id='wvnj5nfobf3u6j2' || 1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_visits",
+  "filter": "id='wvnj5nfobf3u6j2'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_replies",
+  "filter": "ticket='gupwc8nxd7y87t1'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_replies",
+  "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_notes",
+  "filter": "ticket='gupwc8nxd7y87t1'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "col": "rcs_notes",
+  "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ }
+]

@@ -1,0 +1,1267 @@
+[
+ {
+  "target": "GET /api/collections",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/collections",
+  "headers": {},
+  "status": 401,
+  "len": 92,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/collections/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/92 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//collections",
+  "headers": {},
+  "status": 301,
+  "len": 51,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/92 vs 变体 301/51",
+  "snippet": "<a href=\"/api/collections\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/collections/./",
+  "headers": {},
+  "status": 301,
+  "len": 52,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/92 vs 变体 301/52",
+  "snippet": "<a href=\"/api/collections/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/collections/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/92 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/collections",
+  "headers": {
+   "X-Original-URL": "/api/collections"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/collections",
+  "headers": {
+   "X-Rewrite-URL": "/api/collections"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/collections",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/collections",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/collections",
+  "headers": {},
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/logs",
+  "headers": {},
+  "status": 401,
+  "len": 92,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/logs/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/92 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//logs",
+  "headers": {},
+  "status": 301,
+  "len": 44,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/92 vs 变体 301/44",
+  "snippet": "<a href=\"/api/logs\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/logs/./",
+  "headers": {},
+  "status": 301,
+  "len": 45,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/92 vs 变体 301/45",
+  "snippet": "<a href=\"/api/logs/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/logs/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/92 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/logs",
+  "headers": {
+   "X-Original-URL": "/api/logs"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/logs",
+  "headers": {
+   "X-Rewrite-URL": "/api/logs"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/logs",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 92,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/92",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+ },
+ {
+  "target": "GET /api/logs",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/logs",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/92 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/me",
+  "headers": {},
+  "status": 301,
+  "len": 46,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/46",
+  "snippet": "<a href=\"/api/rcs/me\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me/./",
+  "headers": {},
+  "status": 301,
+  "len": 47,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/47",
+  "snippet": "<a href=\"/api/rcs/me/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me",
+  "headers": {
+   "X-Original-URL": "/api/rcs/me"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/me"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/me",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/me",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/me",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/admins",
+  "headers": {},
+  "status": 301,
+  "len": 50,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/50",
+  "snippet": "<a href=\"/api/rcs/admins\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins/./",
+  "headers": {},
+  "status": 301,
+  "len": 51,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/51",
+  "snippet": "<a href=\"/api/rcs/admins/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins",
+  "headers": {
+   "X-Original-URL": "/api/rcs/admins"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/admins"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/admins",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/agents",
+  "headers": {},
+  "status": 301,
+  "len": 50,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/50",
+  "snippet": "<a href=\"/api/rcs/agents\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents/./",
+  "headers": {},
+  "status": 301,
+  "len": 51,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/51",
+  "snippet": "<a href=\"/api/rcs/agents/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents",
+  "headers": {
+   "X-Original-URL": "/api/rcs/agents"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/agents"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/agents",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/links/overview",
+  "headers": {},
+  "status": 301,
+  "len": 58,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/58",
+  "snippet": "<a href=\"/api/rcs/links/overview\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview/./",
+  "headers": {},
+  "status": 301,
+  "len": 59,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/59",
+  "snippet": "<a href=\"/api/rcs/links/overview/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview",
+  "headers": {
+   "X-Original-URL": "/api/rcs/links/overview"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/links/overview"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/links/overview",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/links/overview",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/links/overview",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/logs",
+  "headers": {},
+  "status": 301,
+  "len": 48,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/48",
+  "snippet": "<a href=\"/api/rcs/logs\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs/./",
+  "headers": {},
+  "status": 301,
+  "len": 49,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/49",
+  "snippet": "<a href=\"/api/rcs/logs/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs",
+  "headers": {
+   "X-Original-URL": "/api/rcs/logs"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/logs"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/logs",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/logs",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/logs",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/stats",
+  "headers": {},
+  "status": 301,
+  "len": 49,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/49",
+  "snippet": "<a href=\"/api/rcs/stats\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats/./",
+  "headers": {},
+  "status": 301,
+  "len": 50,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/50",
+  "snippet": "<a href=\"/api/rcs/stats/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats",
+  "headers": {
+   "X-Original-URL": "/api/rcs/stats"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/stats"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/stats",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/stats",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/stats",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session",
+  "headers": {},
+  "status": 401,
+  "len": 27,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"尚未登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/27 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//rcs/session",
+  "headers": {},
+  "status": 301,
+  "len": 51,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/27 vs 变体 301/51",
+  "snippet": "<a href=\"/api/rcs/session\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session/./",
+  "headers": {},
+  "status": 301,
+  "len": 52,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/27 vs 变体 301/52",
+  "snippet": "<a href=\"/api/rcs/session/\">Moved Permanently</a>.\n\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/27 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session",
+  "headers": {
+   "X-Original-URL": "/api/rcs/session"
+  },
+  "status": 401,
+  "len": 27,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/27",
+  "snippet": "{\"message\":\"尚未登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/session"
+  },
+  "status": 401,
+  "len": 27,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/27",
+  "snippet": "{\"message\":\"尚未登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/rcs/session",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 27,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/27",
+  "snippet": "{\"message\":\"尚未登录\"}\n"
+ },
+ {
+  "target": "GET /api/rcs/session",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/rcs/session",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/27 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "基线(无凭据)",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "末尾加斜杠",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update/",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "双斜杠",
+  "req_method": "POST",
+  "req_path": "/api//rcs/admins/update",
+  "headers": {},
+  "status": 301,
+  "len": 0,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/0",
+  "snippet": ""
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "路径归一化 /./",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update/./",
+  "headers": {},
+  "status": 301,
+  "len": 0,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/0",
+  "snippet": ""
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "编码的点 /%2e/",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "X-Original-URL",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update",
+  "headers": {
+   "X-Original-URL": "/api/rcs/admins/update"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "X-Rewrite-URL",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/admins/update"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "POST",
+  "req_path": "/api/rcs/admins/update",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/admins/update",
+  "variant": "方法互换 POST→GET",
+  "req_method": "GET",
+  "req_path": "/api/rcs/admins/update",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "基线(无凭据)",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create",
+  "headers": {},
+  "status": 401,
+  "len": 48,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "末尾加斜杠",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create/",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "双斜杠",
+  "req_method": "POST",
+  "req_path": "/api//rcs/agents/create",
+  "headers": {},
+  "status": 301,
+  "len": 0,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/0",
+  "snippet": ""
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "路径归一化 /./",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create/./",
+  "headers": {},
+  "status": 301,
+  "len": 0,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 301/0",
+  "snippet": ""
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "编码的点 /%2e/",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 74,
+  "verdict": "变体差异",
+  "reason": "变体响应与基线不同: 基线 401/48 vs 变体 404/74",
+  "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "X-Original-URL",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create",
+  "headers": {
+   "X-Original-URL": "/api/rcs/agents/create"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "X-Rewrite-URL",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create",
+  "headers": {
+   "X-Rewrite-URL": "/api/rcs/agents/create"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "POST",
+  "req_path": "/api/rcs/agents/create",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 48,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/48",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "target": "POST /api/rcs/agents/create",
+  "variant": "方法互换 POST→GET",
+  "req_method": "GET",
+  "req_path": "/api/rcs/agents/create",
+  "headers": {},
+  "status": 404,
+  "len": 53,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/48 vs 变体 404/53",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+ }
+]

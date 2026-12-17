@@ -1,0 +1,100 @@
+[
+ {
+  "path": "/package.json",
+  "status": 404,
+  "len": 548,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</c"
+ },
+ {
+  "path": "/.env",
+  "status": 404,
+  "len": 548,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</c"
+ },
+ {
+  "path": "/app.js",
+  "status": 404,
+  "len": 9,
+  "ctype": "text/plain; charset=utf-8",
+  "preview": "Not Found"
+ },
+ {
+  "path": "/server.js",
+  "status": 404,
+  "len": 9,
+  "ctype": "text/plain; charset=utf-8",
+  "preview": "Not Found"
+ },
+ {
+  "path": "/.git/HEAD",
+  "status": 404,
+  "len": 548,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</c"
+ },
+ {
+  "path": "/landing/",
+  "status": 200,
+  "len": 3043,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,"
+ },
+ {
+  "path": "/uploads/",
+  "status": 200,
+  "len": 3043,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,"
+ },
+ {
+  "path": "/uploads/common/",
+  "status": 200,
+  "len": 3043,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,"
+ },
+ {
+  "path": "/api/files/",
+  "status": 404,
+  "len": 149,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/"
+ },
+ {
+  "path": "/robots.txt",
+  "status": 404,
+  "len": 9,
+  "ctype": "text/plain; charset=utf-8",
+  "preview": "Not Found"
+ },
+ {
+  "path": "/sitemap.xml",
+  "status": 404,
+  "len": 9,
+  "ctype": "text/plain; charset=utf-8",
+  "preview": "Not Found"
+ },
+ {
+  "path": "/backend/package.json",
+  "status": 404,
+  "len": 548,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</c"
+ },
+ {
+  "path": "/api/package.json",
+  "status": 404,
+  "len": 548,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</c"
+ },
+ {
+  "path": "/health",
+  "status": 200,
+  "len": 3043,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,"
+ }
+]

@@ -1,0 +1,172 @@
+[
+ {
+  "user": "kftzc",
+  "password_tried": "kftzc",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "17",
+   "RateLimit-Reset": "794"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "123456",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "16",
+   "RateLimit-Reset": "792"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "kftzc123",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "15",
+   "RateLimit-Reset": "789"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "12345678",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "14",
+   "RateLimit-Reset": "787"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "123456",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "13",
+   "RateLimit-Reset": "784"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "admin123",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "12",
+   "RateLimit-Reset": "782"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "admin",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "11",
+   "RateLimit-Reset": "779"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "admin888",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "10",
+   "RateLimit-Reset": "775"
+  },
+  "ok": false
+ },
+ {
+  "user": "xk5520",
+  "password_tried": "123456",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "9",
+   "RateLimit-Reset": "772"
+  },
+  "ok": false
+ },
+ {
+  "user": "xk5520",
+  "password_tried": "xk5520",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "8",
+   "RateLimit-Reset": "770"
+  },
+  "ok": false
+ }
+]

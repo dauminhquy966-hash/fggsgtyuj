@@ -1,0 +1,9 @@
+[*] 原 sysctl: rmem_max=4194304 wmem_max=4194304
+[*] 调优后: rmem_max=134217728 tcp_wmem=4096	262144	134217728
+[*] worker pid=149388 HZ=100
+--- 10 秒窗口内 CPU 占用（占单核百分比）---
+    客户端(exploit.py)  : 0.0%
+    客户端(streamer)    : 0.0%
+    目标(nginx worker)  : 100.0%
+--- 耗时 ---
+[*] 恢复 sysctl

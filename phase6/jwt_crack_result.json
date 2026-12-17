@@ -1,0 +1,9 @@
+{
+  "found": false,
+  "candidates_checked": 14344390,
+  "elapsed_sec": 30.36,
+  "rate_per_sec": 472542,
+  "wordlist": "wordlists/rockyou.txt",
+  "wordlist_bytes": 139921497,
+  "token_sha256_16": "7878a5db08ed3f4b"
+}

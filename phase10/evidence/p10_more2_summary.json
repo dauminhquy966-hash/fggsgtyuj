@@ -1,0 +1,44 @@
+{
+ "records": [
+  {
+   "tag": "pub_byprod_79",
+   "path": "/api/loan-officer/public/by-product?productId=79",
+   "status": 200
+  },
+  {
+   "tag": "pub_byprod_94",
+   "path": "/api/loan-officer/public/by-product?productId=94",
+   "status": 200
+  },
+  {
+   "tag": "pub_byprod_54",
+   "path": "/api/loan-officer/public/by-product?productId=54",
+   "status": 200
+  },
+  {
+   "tag": "pub_byprod_58",
+   "path": "/api/loan-officer/public/by-product?productId=58",
+   "status": 200
+  },
+  {
+   "tag": "pub_byprod_114_again",
+   "path": "/api/loan-officer/public/by-product?productId=114",
+   "status": 200
+  },
+  {
+   "tag": "pub_officer_msgs_18",
+   "path": "/api/loan-officer/messages?token=HBsxyBd7aRwKs3BOxP9jqxoK&sessionId=officer-18-default&limit=5",
+   "status": 200
+  },
+  {
+   "tag": "chat_session_kftzc_detail",
+   "path": "/api/chat/session/pz2026_wbxskft_kftzc",
+   "status": 200
+  },
+  {
+   "tag": "chat_block_status_kftzc",
+   "path": "/api/chat/block/status?sessionKey=pz2026_wbxskft_kftzc",
+   "status": 200
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+=== 1. 容器运行时 ===
+  docker                                   ✅ 29.10.2
+=== 2. 编译与运行时 ===
+  cc (编译 streamer.c)                   ✅ cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3
+  python3 >= 3.10                          ✅ 3.12 (/usr/bin/python3)
+  OpenSSL(client)                          OpenSSL 3.0.13 30 Jan 2024
+=== 3. CPU 特性（硬约束） ===
+  CPU avx512f                              ❌ 不支持 → RCE 无法完成（仅能跑 --quick oracle）
+  CPU avx512vl                             ❌ 不支持 → RCE 无法完成（仅能跑 --quick oracle）
+  CPU 型号                               DO-Regular
+=== 4. 资源 ===
+  磁盘可用                             ✅ 46823 MB
+  提示                                   单次利用上行约 100–120 GiB，注意带宽/流量监控
+=== 5. 网络可达性 ===
+  nginx.org                                ✅ 可达
+  靶标镜像                             ✅ 已导入（nginx-rce-target:1.31.8）
+=== 6. 离线包（全程不联网所需） ===
+  利用源码离线副本                 ✅ 33 个文件
+  Python wheel 离线包                   ✅ 4 个文件, 4.9M
+  镜像离线包                          ❌ 缺失（将联网 pull）
+
+=== 结果：通过 8 项，失败 3 项 ===
+存在失败项，请先解决再继续（见 docs/03-troubleshooting.md）

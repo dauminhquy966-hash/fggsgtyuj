@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js","/assets/AdminChatPage-CS8MYa_0.js"]],["/mgr-k7v3q9x2tn8w",["/assets/admin-shell-CMpDjB45.js","/assets/AdminLoginPage-Dguk3Udm.js"]],["/chat/",["/assets/ChatPage-Csg2JIhg.js"]],["/wechat-help/",["/assets/WeChatHelpDetailPage-DRufwusY.js"]],["/wechat-help",["/assets/WeChatHelpPage-Cya8PdD7.js"]],["/app/webex",["/assets/AppDownloadPage-DZq35QDv.js"]],["/refund",["/assets/HomePage-DzNwlmG6.js"]],["/minor-refund",["/assets/MinorRefundPage-CRXQmJS1.js"]],["/privacy",["/assets/PolicyPage-N7rK6pi9.js"]],["/a/",[]],["/",["/assets/TencentServicePage-DCxLq8O8.js"]]];var p=location.pathname;for(var i=0;i<t.length;i++){var k=t[i][0];if(p===k||p.indexOf(k)===0){var a=t[i][1];for(var j=0;j<a.length;j++){var l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=a[j];document.head.appendChild(l);}break;}}})();</script>
+    <script>
+      /* 老手机自带内核兜底：补几个新版 JS 方法，避免页面白屏 / 报错。
+         整段用 try 包住、每项单独 no-op 兜底 —— 再老的内核也不会在这里抛错把页面卡死。 */
+      (function () {
+        var g = (typeof globalThis !== 'undefined' && globalThis) || window;
+        var step = function (name, fn) { try { fn(); } catch (e) { /* 个别方法补不上不影响其它 */ void name; } };
+
+        step('withResolvers', function () {
+          if (typeof g.Promise === 'function' && typeof g.Promise.withResolvers !== 'function') {
+            g.Promise.withResolvers = function () {
+              var resolve, reject;
+              var promise = new g.Promise(function (res, rej) { resolve = res; reject = rej; });
+              return { promise: promise, resolve: resolve, reject: reject };
+            };
+          }
+        });
+        step('hasOwn', function () {
+          if (!Object.hasOwn) {
+            Object.hasOwn = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
+          }
+        });
+        step('arrayAt', function () {
+          if (!Array.prototype.at) {
+            Array.prototype.at = function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              return n < 0 || n >= this.length ? undefined : this[n];
+            };
+          }
+        });
+        step('stringAt', function () {
+          if (!String.prototype.at) {
+            String.prototype.at = function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              return n < 0 || n >= this.length ? undefined : this[n];
+            };
+          }
+        });
+        step('replaceAll', function () {
+          if (!String.prototype.replaceAll) {
+            String.prototype.replaceAll = function (search, replacement) {
+              return this.split(search).join(replacement);
+            };
+          }
+        });
+        step('findLast', function () {
+          if (!Array.prototype.findLast) {
+            Array.prototype.findLast = function (fn, thisArg) {
+              for (var i = this.length - 1; i >= 0; i--) { if (fn.call(thisArg, this[i], i, this)) return this[i]; }
+              return undefined;
+            };
+          }
+          if (!Array.prototype.findLastIndex) {
+            Array.prototype.findLastIndex = function (fn, thisArg) {
+              for (var i = this.length - 1; i >= 0; i--) { if (fn.call(thisArg, this[i], i, this)) return i; }
+              return -1;
+            };
+          }
+        });
+        step('structuredClone', function () {
+          if (typeof g.structuredClone !== 'function') {
+            g.structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); };
+          }
+        });
+        step('fromEntries', function () {
+          if (!Object.fromEntries) {
+            Object.fromEntries = function (entries) {
+              var o = {};
+              var list = entries ? Array.prototype.slice.call(entries) : [];
+              for (var i = 0; i < list.length; i++) o[list[i][0]] = list[i][1];
+              return o;
+            };
+          }
+        });
+        step('arrayFlat', function () {
+          if (!Array.prototype.flat) {
+            Array.prototype.flat = function (depth) {
+              var d = typeof depth === 'number' ? depth : 1;
+              if (d < 1) return Array.prototype.slice.call(this);
+              return Array.prototype.reduce.call(this, function (acc, v) {
+                return acc.concat(Array.isArray(v) ? Array.prototype.flat.call(v, d - 1) : v);
+              }, []);
+            };
+          }
+          if (!Array.prototype.flatMap) {
+            Array.prototype.flatMap = function (fn, thisArg) {
+              return Array.prototype.map.call(this, fn, thisArg).flat();
+            };
+          }
+        });
+        step('matchAll', function () {
+          if (!String.prototype.matchAll) {
+            String.prototype.matchAll = function (re) {
+              var flags = re.flags.indexOf('g') >= 0 ? re.flags : re.flags + 'g';
+              var rx = new RegExp(re.source, flags);
+              var out = [];
+              var m;
+              while ((m = rx.exec(this)) !== null) out.push(m);
+              return out;
+            };
+          }
+        });
+        step('allSettled', function () {
+          if (typeof g.Promise === 'function' && !g.Promise.allSettled) {
+            g.Promise.allSettled = function (list) {
+              return g.Promise.all(Array.prototype.map.call(list, function (p) {
+                return g.Promise.resolve(p).then(
+                  function (value) { return { status: 'fulfilled', value: value }; },
+                  function (reason) { return { status: 'rejected', reason: reason }; }
+                );
+              }));
+            };
+          }
+        });
+        step('promiseFinally', function () {
+          if (typeof g.Promise === 'function' && !g.Promise.prototype.finally) {
+            g.Promise.prototype.finally = function (fn) {
+              var run = typeof fn === 'function' ? fn : function () {};
+              return this.then(function (v) { run(); return v; }, function (e) { run(); throw e; });
+            };
+          }
+        });
+        step('queueMicrotask', function () {
+          if (typeof g.queueMicrotask !== 'function') {
+            g.queueMicrotask = function (fn) {
+              g.Promise.resolve().then(fn).catch(function (e) { setTimeout(function () { throw e; }, 0); });
+            };
+          }
+        });
+        step('idleCallback', function () {
+          if (typeof g.requestIdleCallback !== 'function') {
+            g.requestIdleCallback = function (fn) {
+              var start = Date.now();
+              return setTimeout(function () {
+                fn({ didTimeout: false, timeRemaining: function () { return Math.max(0, 50 - (Date.now() - start)); } });
+              }, 1);
+            };
+            g.cancelIdleCallback = function (id) { clearTimeout(id); };
+          }
+        });
+        step('resizeObserver', function () {
+          if (typeof g.ResizeObserver !== 'function') {
+            g.ResizeObserver = function () {
+              this.observe = function () {};
+              this.unobserve = function () {};
+              this.disconnect = function () {};
+            };
+          }
+        });
+        step('intersectionObserver', function () {
+          if (typeof g.IntersectionObserver !== 'function') {
+            /* 老内核没有就当作「已进入视口」，动画和内容照常显示，不会空白 */
+            g.IntersectionObserver = function (cb) {
+              var self = this;
+              this.observe = function (el) {
+                try { cb([{ target: el, isIntersecting: true, intersectionRatio: 1 }], self); } catch (e) {}
+              };
+              this.unobserve = function () {};
+              this.disconnect = function () {};
+              this.takeRecords = function () { return []; };
+            };
+          }
+        });
+        step('randomUUID', function () {
+          if (g.crypto && !g.crypto.randomUUID && g.crypto.getRandomValues) {
+            g.crypto.randomUUID = function () {
+              var b = new Uint8Array(16);
+              g.crypto.getRandomValues(b);
+              b[6] = (b[6] & 15) | 64;
+              b[8] = (b[8] & 63) | 128;
+              var h = [];
+              for (var i = 0; i < 16; i++) h.push((b[i] + 256).toString(16).slice(1));
+              return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') +
+                '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
+            };
+          }
+        });
+        step('globalThis', function () {
+          if (typeof globalThis === 'undefined') window.globalThis = window;
+        });
+      })();
+    </script>
+    <script>
+      /* 首屏自救：不管是网络问题还是手机内核太旧，都不许停在一片白。
+         只要 #root 迟迟没渲染出内容，就换成一张中文提示卡 + 三个按钮。 */
+      (function () {
+        var reason = '';
+        var shown = false;
+
+        function remember(msg) {
+          if (!msg) return;
+          var text = String(msg.message || msg).slice(0, 200);
+          if (reason.indexOf(text) >= 0) return;
+          reason = reason ? reason + ' / ' + text : text;
+        }
+
+        window.addEventListener('error', function (e) { remember(e && (e.message || e.type)); }, true);
+        window.addEventListener('unhandledrejection', function (e) { remember((e && e.reason) || 'promise'); });
+
+        function clearCaches(done) {
+          var jobs = [];
+          try {
+            if (window.caches && caches.keys) {
+              jobs.push(caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }));
+            }
+          } catch (e1) {}
+          try {
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+                return Promise.all(rs.map(function (r) { return r.unregister(); }));
+              }));
+            }
+          } catch (e2) {}
+          Promise.all(jobs).then(function () { done(); }, function () { done(); });
+        }
+
+        function btn(css, text, fn) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.style.cssText = css;
+          b.textContent = text;
+          b.onclick = fn;
+          return b;
+        }
+
+        function paint() {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (root && root.childNodes && root.childNodes.length > 0) return;
+          shown = true;
+
+          var wrap = document.createElement('div');
+          wrap.setAttribute('style', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;');
+          var box = document.createElement('div');
+          box.setAttribute('style', 'max-width:26rem;margin:0 auto;padding:56px 22px 40px;text-align:center;');
+
+          var icon = document.createElement('div');
+          icon.setAttribute('style', 'width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:#EEF4FF;color:#1876F2;font-size:30px;line-height:64px;');
+          icon.textContent = '!';
+          box.appendChild(icon);
+
+          var h = document.createElement('div');
+          h.setAttribute('style', 'font-size:18px;font-weight:600;color:#1A1A1A;');
+          h.textContent = '页面没能正常加载';
+          box.appendChild(h);
+
+          var p = document.createElement('p');
+          p.setAttribute('style', 'margin:10px 0 22px;font-size:13px;line-height:1.7;color:#8A8A8A;');
+          p.textContent = '通常是网络不稳，或者手机系统版本太旧。点下面的按钮多半就好了；一直不行就截图发给客服。';
+          box.appendChild(p);
+
+          box.appendChild(btn('display:block;width:100%;height:46px;border:0;border-radius:12px;background:#07C160;color:#fff;font-size:16px;-webkit-appearance:none;', '重新加载', function () { location.reload(); }));
+
+          var b2 = btn('display:block;width:100%;height:46px;margin-top:10px;border:0;border-radius:12px;background:#F2F4F7;color:#333;font-size:16px;-webkit-appearance:none;', '清理缓存后重载', function () {
+            b2.textContent = '正在清理…';
+            clearCaches(function () {
+              var u = location.href.split('#')[0];
+              location.replace(u + (u.indexOf('?') >= 0 ? '&' : '?') + 'r=' + Date.now());
+            });
+          });
+          box.appendChild(b2);
+
+          var b3 = btn('display:block;width:100%;height:46px;margin-top:10px;border:0;border-radius:12px;background:#F2F4F7;color:#333;font-size:16px;-webkit-appearance:none;', '复制网址', function () {
+            var url = location.href;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url);
+              } else {
+                var ta = document.createElement('textarea');
+                ta.value = url;
+                ta.style.cssText = 'position:fixed;opacity:0;';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+              }
+              b3.textContent = '已复制，粘到浏览器打开';
+            } catch (e) {
+              b3.textContent = url;
+            }
+          });
+          box.appendChild(b3);
+
+          var tip = document.createElement('p');
+          tip.setAttribute('style', 'margin:20px 0 0;font-size:12px;line-height:1.7;color:#B2B2B2;');
+          tip.textContent = '如果你是「添加到主屏幕」之后打不开：把桌面那个图标删掉，用浏览器重新打开一次再添加。';
+          box.appendChild(tip);
+
+          if (reason) {
+            var det = document.createElement('details');
+            det.setAttribute('style', 'margin-top:16px;text-align:left;font-size:11px;color:#B2B2B2;');
+            var sum = document.createElement('summary');
+            sum.setAttribute('style', 'cursor:pointer;color:#8A8A8A;');
+            sum.textContent = '详情（截图发给客服）';
+            det.appendChild(sum);
+            var pre = document.createElement('div');
+            pre.setAttribute('style', 'margin-top:6px;word-break:break-all;line-height:1.6;');
+            pre.textContent = reason;
+            det.appendChild(pre);
+            box.appendChild(det);
+          }
+
+          wrap.appendChild(box);
+          (document.body || document.documentElement).appendChild(wrap);
+        }
+
+        // 渲染成功就一直不显示；到点还没内容才弹卡片
+        // 从桌面图标（独立窗口）冷启动时，网络常常还没就绪 —— 这时候既要多等一会儿，
+        // 也不能一直白着：等够时间还没内容，自动重新加载一次（只一次，避免来回刷）。
+        var standalone = false;
+        try {
+          standalone = window.navigator.standalone === true ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        } catch (e) {}
+
+        function retryOnce() {
+          if (!standalone) return false;
+          try {
+            if (sessionStorage.getItem('boot-retried')) return false;
+            sessionStorage.setItem('boot-retried', '1');
+            location.reload();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        var checks = 0;
+        var timer = setInterval(function () {
+          checks += 1;
+          var root = document.getElementById('root');
+          if (root && root.childNodes && root.childNodes.length > 0) {
+            clearInterval(timer);
+            return;
+          }
+          if (checks >= (standalone ? 8 : 6)) {
+            clearInterval(timer);
+            if (retryOnce()) return;
+            paint();
+          }
+        }, standalone ? 2000 : 1500);
+
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            if (!retryOnce()) paint();
+          }, standalone ? 5000 : 2500);
+        });
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/app-logo-v3.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- iOS 启动图：点桌面图标到页面出来之间，iOS 会先显示这张。
+         没有它就是一整块白屏（用户说的「难看的网页加载界面」）。
+         iOS 只认 device-width / device-height / 像素比三者完全对得上的那一张，
+         差一个像素就退回白屏 —— 所以每代机型都单独写一条，不能省。 -->
+    <link rel="apple-touch-startup-image" href="/splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#1876F2" />
+    <!-- iPhone 添加到主屏幕：以独立应用方式打开（不加这几行，iOS 只会当书签用，
+         独立打开时还可能因为缺少应用配置直接白屏） -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="在线客服中心" />
+    <script>
+      /* 后台和用户端是两套入口：加到主屏幕时，桌面名字和打开地址必须当场就对上。
+         iOS 抓的是点「添加」那一刻页面上的值，所以这里在解析阶段就改，
+         不能等前端脚本加载完（之前子账号加桌面看着像「加了个用户端」就是这个原因）。 */
+      (function () {
+        try {
+          var isAdmin = location.pathname.indexOf('/mgr-k7v3q9x2tn8w') === 0;
+          var mf = document.querySelector('link[rel="manifest"]');
+          if (mf) mf.setAttribute('href', isAdmin ? '/manifest-admin.json' : '/manifest.json');
+          var t = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+          if (t) t.setAttribute('content', isAdmin ? '年少有为' : '腾讯客服');
+          if (isAdmin) {
+            /* 后台单独一套品牌：主屏图标用「年少有为」圆标，别和给客户看的页面混在一起 */
+            var links = document.querySelectorAll('link[rel="apple-touch-icon"]');
+            for (var i = 0; i < links.length; i++) {
+              var sz = parseInt(links[i].getAttribute('sizes') || '180', 10) || 180;
+              links[i].setAttribute('href', '/brand-nsw-' + sz + '.png');
+            }
+            var fv = document.querySelector('link[rel="icon"]');
+            if (fv) fv.setAttribute('href', '/brand-nsw-192.png');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="在线客服中心，提供在线咨询、进度查询与人工服务。所有服务均在本站办理，请认准本站地址，谨防冒充。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="在线客服中心" />
+    <meta property="og:title" content="在线客服中心" />
+    <meta
+      property="og:description"
+      content="在线客服中心，提供在线咨询、进度查询与人工服务。所有服务均在本站办理，请认准本站地址，谨防冒充。"
+    />
+    <meta property="og:url" content="https://wcntk.com/" />
+    <meta property="og:image" content="https://wcntk.com/share-card.png" />
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="400" />
+    <meta property="og:image:alt" content="在线客服中心" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://wcntk.com/share-card.png" />
+    <title>在线客服中心</title>
+    <script type="module" crossorigin src="/assets/index-CPFBfXs3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-db-C2a2cwOk.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons--S9LI9qA.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-BsivsVOC.js">
+    <link rel="modulepreload" crossorigin href="/assets/nav-DGKj8RBx.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-preload-B1P13AFO.js">
+    <link rel="stylesheet" href="/assets/app-f9fa0efb.css">
+  </head>
+  <body>
+    <!-- 首屏骨架：弱网下页面主体还没下载完的这段时间，先给用户一个「页面正在出来」的画面，
+         而不是白屏干等。样式全部内联（不等外链 CSS），也不加载任何图片（不抢带宽）。
+         真正的页面一挂载就把它摘掉；万一脚本没跑起来，8 秒后自动撤走，不会挡着页面。 -->
+    <div id="boot" class="on" data-static="1" aria-hidden="true"><div data-access-guard="ok" style="display: contents;"><div class="kf-portal"><img class="wrap-bg" alt="" aria-hidden="true" src="/kf/bg.webp"><div class="wrap-content"><div class="title-row"><div class="title"><img class="kf-img" alt="腾讯客服" src="/kf/title-header.svg"></div><div class="top-actions"><button type="button" class="top-btn" aria-label="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></button><button type="button" class="top-btn" aria-label="在线客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></button></div></div><div class="content"><div class="content-item"><div class="item-title"><div class="title-img-new"><img class="kf-img" alt="" src="/kf/title-online.webp"></div></div><p class="item-desc">在腾讯客服小程序进行智能问答、人工客服等</p><div class="item-example"><img class="kf-img" alt="" src="/kf/example.webp"></div><div class="item-btn"><div class="btn-wrap" id="online-entry" role="button" tabindex="0"><p class="btn-txt">前往「腾讯客服」微信小程序</p></div></div><div class="item-tip" id="wx-unsupported-entry" role="button" tabindex="0"><img class="tip-icon" alt="" src="/kf/tip-question.svg"><span class="tip-txt">微信无法正常使用</span></div></div><div class="content-item"><img class="artificial-bg" alt="" aria-hidden="true" src="/kf/agent.webp"><div class="item-title"><div class="title-img w-140"><img class="kf-img" alt="" src="/kf/title-hotline.webp"></div></div><p class="item-desc">可优先在线咨询，如需电话请拨打专线</p><div class="item-tels"><div class="tel-wrap"><div class="tel-item item-bg radius flex-1"><div class="tel-item-li radius"><p class="tel-item-txt">微信支付/财付通专线： <span class="tel-item-num"><a class="tel-btn" href="tel:95017">95017</a></span></p><p class="tel-item-txt grey">海外及港澳台地区请拨打： <span class="tel-item-num"><a class="tel-btn" href="tel:+8657195017">+86 571 95017</a></span></p><p class="tel-item-txt grey">服务时间：9:00-21:30</p></div></div></div><div class="tel-wrap"><div class="tel-item item-bg radius left"><div class="tel-item-li"><a class="tel-btn" href="tel:+85239291666"><p class="tel-item-txt">WeChat Pay HK专线</p><p class="tel-item-num">+852 39291666</p></a><p class="tel-item-txt grey">服务时间：9:00-21:30</p></div></div><div class="tel-item item-bg radius right"><div class="tel-item-li"><a class="tel-btn" href="tel:95788"><p class="tel-item-txt">理财通服务专线</p><p class="tel-item-num">95788</p></a><p class="tel-item-txt grey">服务时间：9:00-21:30</p></div></div></div><div class="tel-wrap"><div class="tel-item item-bg radius left"><div class="tel-item-li"><p class="tel-item-txt">腾讯综合服务热线： <span class="tel-item-num"><a class="tel-btn" href="tel:4006700700">4006 700 700</a></span></p><p class="tel-item-txt grey">不明确专线时可拨打此号码，由客服协助转接</p><p class="tel-item-txt grey">服务时间：9:00-21:30</p></div></div><div class="tel-item item-bg radius right"><div class="tel-item-li"><a class="tel-btn" href="tel:4008812345"><p class="tel-item-txt">心悦游戏服务专线</p><p class="tel-item-num">4008 812 345</p></a><p class="tel-item-txt grey">服务时间：9:15-21:30</p></div></div></div><div class="tel-wrap"><div class="tel-item item-bg radius left"><div class="tel-item-li"><a class="tel-btn" href="tel:95092666"><p class="tel-item-txt">未成年人家长服务热线</p><p class="tel-item-num">95092666</p></a><p class="tel-item-txt grey">服务时间：9:15-21:30</p></div></div><div class="tel-item item-bg radius right"><div class="tel-item-li"><p class="tel-item-txt">游戏超核管家专线： <span class="tel-item-num"><a class="tel-btn" href="tel:95092888">95092888</a></span></p><p class="tel-item-txt grey">服务时间：9:00-22:00</p></div></div></div></div><div class="unsupport-entry" id="unsupport-entry" role="button" tabindex="0"><img class="unsupport-icon" alt="" aria-hidden="true" src="/kf/unsupport-icon.webp"><span class="unsupport-txt">查看腾讯客服暂不支持的业务</span></div></div><div class="content-item"><img class="service-bg" alt="" aria-hidden="true" src="/kf/service-bg.webp"><div class="item-title"><div class="title-img"><img class="kf-img" alt="" src="/kf/title-parent.webp"></div></div><div class="item-service position-relative" id="minors_mini"><div class="service-top"><div class="service-top-left"><div class="img-wrap"><img class="kf-img" alt="腾讯未成年人家长服务平台" src="/kf/logo-parent.svg"></div></div><div class="service-top-right"><div class="service-btn" role="button" tabindex="0"><span class="txt">去使用</span></div></div></div><p class="service-bottom">协助家长做好家庭教育及管理，引导孩子健康上网。汇聚志愿者分享教育经验，帮助家长科学监护孩子成长</p></div><div class="item-title mt-15"><div class="title-img"><img class="kf-img" alt="" src="/kf/title-report.webp"></div></div><div class="item-service jubao position-relative" id="report_mini"><div class="service-top"><div class="service-top-left"><div class="img-wrap jubao"><img class="kf-img" alt="腾讯卫士" src="/kf/logo-report.svg"></div></div><div class="service-top-right"><div class="service-btn" role="button" tabindex="0"><span class="txt">去举报</span></div></div></div><p class="service-bottom">打击存在违法违规行为的微信/QQ账号，为用户提供全面的安全教育内容。共筑清朗环境，捍卫用户权益</p></div></div></div><div class="footer"><p class="footer-txt copyright">Copyright © 1998 - 2026 Tencent.</p><p class="footer-txt">All Rights Reserved. 腾讯公司 版权所有</p></div></div></div><div class="pointer-events-none fixed left-1/2 top-4 z-[9999] flex w-[min(92vw,26rem)] -translate-x-1/2 flex-col gap-2"></div></div></div><link rel="stylesheet" href="/assets/app-f9fa0efb.css">
+    <script>
+      // 首页才有这层骨架：别的页面（下载页 / 后台 / 客服会话）挂上来是别的内容，
+      // 先闪一下首页纯属添乱，直接摘掉。
+      (function () {
+        var path = location.pathname.replace(/\/+$/, '');
+        if (path !== '' && path !== '/index.html') {
+          // 不是首页：首页那层骨架换成通用骨架（一条顶栏 + 几张卡），
+          // 不再先闪一下腾讯客服首页，也不会开头一片白
+          var b = document.getElementById('boot');
+          if (b && b.parentNode) b.parentNode.removeChild(b);
+          // 通用骨架的显示交给它自己后面那段脚本（这段跑的时候它还没解析出来）
+          return;
+        }
+        // 首页首屏要用的几张图，提前拉，别等骨架出来才慢慢补
+        ['/kf/bg.webp', '/kf/title-header.svg', '/kf/example.webp'].forEach(function (href) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.href = href;
+          document.head.appendChild(l);
+        });
+      })();
+      // 300ms 还没出真页面才把骨架亮出来；页面一挂载（见 src/main.tsx）就整体摘掉。
+      setTimeout(function () {
+        var b = document.getElementById('boot');
+        if (b && document.getElementById('root').childElementCount === 0) b.className = 'on';
+      }, 300);
+    </script>
+    <!-- 非首页的通用骨架：下载页、客服会话、后台都是别的版面，
+         这里只给一个中性的「正在加载」，不冒充任何具体页面，也就不会跳版。 -->
+    <div id="boot-generic" aria-hidden="true" style="display:none">
+      <div class="bg-top"></div>
+      <div class="bg-card"></div>
+      <div class="bg-card"></div>
+      <div class="bg-tip"><span class="bg-spin"></span><span>正在加载…</span></div>
+    </div>
+    <script>
+      // 走到这里通用骨架已经解析出来了：非首页才显示它
+      (function () {
+        var path = location.pathname.replace(/\/+$/, '');
+        if (path === '' || path === '/index.html') return;
+        var g = document.getElementById('boot-generic');
+        if (g) g.style.display = 'block';
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/app-f9fa0efb.css">
+    <!-- 分享名片缩略图：微信 / 其他 App 抓取页面时会挑一张方形图当卡片左图。
+         放在文档最前面 + 真实尺寸渲染，抓到的就是这一张（不占位、不影响任何交互）。
+         loading=lazy：真实浏览器不会为它花流量（图在可视区外，抓取器读的是标签本身，
+         不靠真的把像素加载出来），弱网下这一下省掉近 20KB。 -->
+    <img
+      src="/share-card.png"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="400"
+      style="position:absolute;left:-10000px;top:0;width:400px;height:400px;opacity:0.01;pointer-events:none"
+    />
+    <div id="root"></div>
+  </body>
+</html>

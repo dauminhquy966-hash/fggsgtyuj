@@ -1,0 +1,128 @@
+[
+ {
+  "name": "latest_bogus",
+  "method": "GET",
+  "path": "/api/kakou-card/latest/kakou_wbprobe_none",
+  "status": 200,
+  "len": 52,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "name": "check_kftzc_code_pre",
+  "method": "GET",
+  "path": "/api/kakou-card/check/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 118,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": false,
+    "code": "kakou_pz2026_wbxskft_kftzc",
+    "status": null,
+    "available": false
+   }
+  }
+ },
+ {
+  "name": "latest_kftzc_pre",
+  "method": "GET",
+  "path": "/api/kakou-card/latest/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 52,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "name": "blocked_sessions_kftzc",
+  "method": "GET",
+  "path": "/api/chat/blocked-sessions?agentAccount=kftzc",
+  "status": 200,
+  "len": 36,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": []
+  }
+ },
+ {
+  "name": "submit_fake_kftzc",
+  "method": "POST",
+  "path": "/api/kakou-card/submit",
+  "status": 200,
+  "len": 42,
+  "body": {
+   "code": 1,
+   "msg": "缺少 code",
+   "data": null
+  }
+ },
+ {
+  "name": "check_kftzc_code_post",
+  "method": "GET",
+  "path": "/api/kakou-card/check/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 118,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": false,
+    "code": "kakou_pz2026_wbxskft_kftzc",
+    "status": null,
+    "available": false
+   }
+  }
+ },
+ {
+  "name": "latest_kftzc_post",
+  "method": "GET",
+  "path": "/api/kakou-card/latest/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 52,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "name": "reset_del_kftzc",
+  "method": "DELETE",
+  "path": "/api/kakou-card/reset/kakou_pz2026_wbxskft_kftzc",
+  "status": 404,
+  "len": 189,
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /api/kakou-card/reset/kakou_pz2026_wbxskft"
+ },
+ {
+  "name": "reset_post_kftzc",
+  "method": "POST",
+  "path": "/api/kakou-card/reset/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 52,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "name": "latest_kftzc_after_reset",
+  "method": "GET",
+  "path": "/api/kakou-card/latest/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "len": 52,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ }
+]

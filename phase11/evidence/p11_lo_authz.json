@@ -1,0 +1,112 @@
+[
+ {
+  "tag": "create_pid_5",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "创建成功",
+   "data": {
+    "id": 21,
+    "agentAccount": "@xk5520",
+    "productId": 5,
+    "officerName": "j5n40s9",
+    "officerAvatar": "",
+    "token": "mGAu8e9n9YuvKZSwnWsLmicN",
+    "expiresAt": "2027-03-01T00:00:00",
+    "status": "active",
+    "createdAt": "2026-12-17 21:11:07",
+    "updatedAt": "2026-12-17 21:11:07",
+    "product": null
+   }
+  }
+ },
+ {
+  "tag": "anon_update",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "auth_get_after_anon_update",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "id": 21,
+    "agentAccount": "@xk5520",
+    "productId": 5,
+    "officerName": "j5n40s9",
+    "officerAvatar": "",
+    "token": "mGAu8e9n9YuvKZSwnWsLmicN",
+    "expiresAt": "2027-03-01T00:00:00",
+    "status": "active",
+    "createdAt": "2026-12-17 21:11:07",
+    "updatedAt": "2026-12-17 21:11:07",
+    "product": null
+   }
+  }
+ },
+ {
+  "tag": "anon_delete",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "auth_get_after_anon_delete",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "id": 21,
+    "agentAccount": "@xk5520",
+    "productId": 5,
+    "officerName": "j5n40s9",
+    "officerAvatar": "",
+    "token": "mGAu8e9n9YuvKZSwnWsLmicN",
+    "expiresAt": "2027-03-01T00:00:00",
+    "status": "active",
+    "createdAt": "2026-12-17 21:11:07",
+    "updatedAt": "2026-12-17 21:11:07",
+    "product": null
+   }
+  }
+ },
+ {
+  "tag": "auth_delete_cleanup",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "删除成功",
+   "data": {
+    "id": "21"
+   }
+  }
+ },
+ {
+  "tag": "auth_get_final",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "代理不存在",
+   "data": null
+  }
+ },
+ {
+  "summary": {
+   "id": 21,
+   "record_name": "j5n40s9",
+   "new_name": "jncfxlsx",
+   "anon_update_effective": false,
+   "still_exists_after_anon_delete": true
+  }
+ }
+]

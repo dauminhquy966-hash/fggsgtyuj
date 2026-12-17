@@ -1,0 +1,107 @@
+[
+ {
+  "tag": "bind_ticket_v1",
+  "method": "PATCH",
+  "path": "/api/collections/tickets/records/gupwc8nxd7y87t1",
+  "visitor": "wvnj5nfobf3u6j2",
+  "req_body": {
+   "user_id": "wvnj5nfobf3u6j2"
+  },
+  "status": 200,
+  "body": "{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}\n"
+ },
+ {
+  "tag": "get_ticket_v1_after_bind",
+  "method": "GET",
+  "path": "/api/collections/tickets/records/gupwc8nxd7y87t1",
+  "visitor": "wvnj5nfobf3u6j2",
+  "req_body": null,
+  "status": 200,
+  "body": "{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}\n"
+ },
+ {
+  "tag": "get_ticket_v2_after_bind",
+  "method": "GET",
+  "path": "/api/collections/tickets/records/gupwc8nxd7y87t1",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": null,
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_tickets_filter_v1",
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=5&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+  "visitor": "wvnj5nfobf3u6j2",
+  "req_body": null,
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}],\"page\":1,\"perPage\":5,\"totalItems\":1,\"totalPages\":1}\n"
+ },
+ {
+  "tag": "list_tickets_filter_v1_as_v2",
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=5&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": null,
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "privacy_ticket_v1",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=gupwc8nxd7y87t1",
+  "visitor": "wvnj5nfobf3u6j2",
+  "req_body": {},
+  "status": 200,
+  "body": "{\"contact_phone\":\"13800000000\",\"id\":\"gupwc8nxd7y87t1\",\"minor_profile\":\"\"}\n"
+ },
+ {
+  "tag": "privacy_ticket_v2",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=gupwc8nxd7y87t1",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": {},
+  "status": 403,
+  "body": "{\"message\":\"无权查看\"}\n"
+ },
+ {
+  "tag": "messages_filter_v1",
+  "method": "GET",
+  "path": "/api/collections/messages/records?perPage=50&filter=ticket%3D%27gupwc8nxd7y87t1%27",
+  "visitor": "wvnj5nfobf3u6j2",
+  "req_body": null,
+  "status": 200,
+  "body": "{\"items\":[],\"page\":1,\"perPage\":50,\"totalItems\":0,\"totalPages\":0}\n"
+ },
+ {
+  "tag": "messages_filter_v1_as_v2",
+  "method": "GET",
+  "path": "/api/collections/messages/records?perPage=50&filter=ticket%3D%27gupwc8nxd7y87t1%27",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": null,
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "patch_ticket_by_v2",
+  "method": "PATCH",
+  "path": "/api/collections/tickets/records/gupwc8nxd7y87t1",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": {
+   "user_id": "7dhzvvyjownn8lw"
+  },
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "patch_ticket_reason_by_v2",
+  "method": "PATCH",
+  "path": "/api/collections/tickets/records/gupwc8nxd7y87t1",
+  "visitor": "7dhzvvyjownn8lw",
+  "req_body": {
+   "reason": "zz_probe"
+  },
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ }
+]

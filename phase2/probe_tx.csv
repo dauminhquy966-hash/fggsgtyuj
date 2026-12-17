@@ -1,0 +1,79 @@
+﻿method,path,verdict,reason,noauth_status,noauth_len,badauth_status,badauth_len,ms
+GET,/a/xnvnnufu,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,351
+GET,/admin/,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,150
+GET,/api/backups,路由不存在,HTTP 404,404,146,404,146,106
+GET,/api/batch,路由不存在,HTTP 404,404,53,404,53,116
+GET,/api/collections,有鉴权,HTTP 401,401,92,401,92,112
+GET,/api/collections/messages/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,106
+GET,/api/collections/rcs_notes/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,112
+GET,/api/collections/rcs_replies/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,111
+GET,/api/collections/rcs_settings/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,117
+GET,/api/collections/rcs_uploads/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,115
+GET,/api/collections/rcs_users/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,109
+GET,/api/collections/rcs_visits/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,110
+GET,/api/collections/tickets/records?perPage=1,有鉴权,HTTP 401,401,48,401,48,112
+GET,/api/crons,有鉴权,HTTP 401,401,92,401,92,113
+GET,/api/files/token,路由不存在,HTTP 404,404,53,404,53,110
+GET,/api/health,公开配置,白名单接口 HTTP 200 len=51,200,51,200,51,109
+GET,/api/logs,有鉴权,HTTP 401,401,92,401,92,110
+GET,/api/oauth2-redirect,待人工,HTTP 307 len=0,307,0,307,0,109
+GET,/api/rcs/admins,有鉴权,HTTP 401,401,48,401,48,111
+POST,/api/rcs/admins,有鉴权,HTTP 401,401,48,401,48,113
+POST,/api/rcs/admins/update,有鉴权,HTTP 401,401,48,401,48,122
+GET,/api/rcs/agents,有鉴权,HTTP 401,401,48,401,48,111
+POST,/api/rcs/agents/create,有鉴权,HTTP 401,401,48,401,48,111
+POST,/api/rcs/agents/delete,有鉴权,HTTP 401,401,48,401,48,111
+POST,/api/rcs/agents/notify,有鉴权,HTTP 401,401,48,401,48,110
+GET,/api/rcs/agents/notify-status,有鉴权,HTTP 401,401,48,401,48,113
+POST,/api/rcs/agents/update,有鉴权,HTTP 401,401,48,401,48,110
+POST,/api/rcs/app/hit,待人工,HTTP 200 len=12 非白名单接口返回数据,200,12,200,12,114
+GET,/api/rcs/app/stats,有鉴权,HTTP 401,401,48,401,48,109
+GET,/api/rcs/app/webex,公开配置,白名单接口 HTTP 200 len=872,200,872,200,872,109
+POST,/api/rcs/app/webex,有鉴权,HTTP 401,401,48,401,48,118
+GET,/api/rcs/assign/options?ticket_id=1,有鉴权,HTTP 401,401,48,401,48,109
+GET,/api/rcs/block-check,公开配置,白名单接口 HTTP 200 len=40,200,40,200,40,112
+GET,/api/rcs/blocks,有鉴权,HTTP 401,401,35,401,35,112
+POST,/api/rcs/blocks/add,有鉴权,HTTP 401,401,35,401,35,110
+POST,/api/rcs/blocks/remove,有鉴权,HTTP 401,401,35,401,35,111
+POST,/api/rcs/customers/delete,有鉴权,HTTP 401,401,48,401,48,108
+GET,/api/rcs/data/epoch,公开配置,白名单接口 HTTP 200 len=13,200,13,200,13,109
+POST,/api/rcs/device/read,有鉴权,HTTP 401,401,48,401,48,115
+GET,/api/rcs/device/reads,有鉴权,HTTP 401,401,48,401,48,109
+POST,/api/rcs/links/generate,有鉴权,HTTP 401,401,48,401,48,110
+GET,/api/rcs/links/mine,有鉴权,HTTP 401,401,48,401,48,111
+GET,/api/rcs/links/overview,有鉴权,HTTP 401,401,48,401,48,113
+POST,/api/rcs/links/request,有鉴权,HTTP 401,401,48,401,48,120
+GET,/api/rcs/links/requests,有鉴权,HTTP 401,401,48,401,48,133
+POST,/api/rcs/links/requests/decide,有鉴权,HTTP 401,401,48,401,48,123
+GET,/api/rcs/links/verify?code=test,待人工,HTTP 404 len=51,404,51,404,51,114
+POST,/api/rcs/lock-state,待人工,HTTP 200 len=43 非白名单接口返回数据,200,43,200,43,118
+POST,/api/rcs/login-salt,待人工,HTTP 200 len=80 非白名单接口返回数据,200,80,200,80,118
+POST,/api/rcs/login-submit,有鉴权,HTTP 401,401,65,401,65,115
+GET,/api/rcs/logs,有鉴权,HTTP 401,401,48,401,48,125
+GET,/api/rcs/me,有鉴权,HTTP 401,401,48,401,48,113
+GET,/api/rcs/notify/policy,有鉴权,HTTP 401,401,48,401,48,110
+POST,/api/rcs/notify/report,有鉴权,HTTP 401,401,48,401,48,114
+POST,/api/rcs/presence,待人工,HTTP 404 len=74,404,74,404,74,114
+POST,/api/rcs/presence/bye,有鉴权,HTTP 401,401,30,401,30,115
+POST,/api/rcs/privacy/key,有鉴权,HTTP 401,401,27,401,27,111
+GET,/api/rcs/privacy/ticket?id=1,路由不存在,HTTP 404,404,53,404,53,117
+GET,/api/rcs/ref/check?code=test,待人工,HTTP 200 len=26 非白名单接口返回数据,200,26,200,26,131
+POST,/api/rcs/ref/claim,待人工,HTTP 404 len=74,404,74,404,74,125
+GET,/api/rcs/session,有鉴权,HTTP 401,401,27,401,27,124
+POST,/api/rcs/session,待人工,HTTP 404 len=74,404,74,404,74,113
+GET,/api/rcs/stats,有鉴权,HTTP 401,401,48,401,48,118
+POST,/api/rcs/tickets/transfer,有鉴权,HTTP 401,401,48,401,48,114
+GET,/api/realtime,错误,请求异常:TimeoutError('The read operation timed out'),-1,0,-1,0,15130
+GET,/api/settings,路由不存在,HTTP 404,404,146,404,146,108
+GET,/api/sql,路由不存在,HTTP 404,404,53,404,53,113
+GET,/apply,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,150
+GET,/auth/,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,151
+GET,/chat/,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,150
+GET,/kf/xnvnnufu,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,897,200,897,116
+GET,/login,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,151
+GET,/mgr-k7v3q9x2tn8w,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,153
+GET,/minor-refund,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,154
+GET,/privacy,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,151
+GET,/refund,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,152
+GET,/robots.txt,待人工,HTTP 200 len=481 非白名单接口返回数据,200,481,200,481,109
+GET,/wechat-help,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,150

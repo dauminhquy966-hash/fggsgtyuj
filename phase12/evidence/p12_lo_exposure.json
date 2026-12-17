@@ -1,0 +1,274 @@
+{
+ "roles": [
+  {
+   "q": "@xk5520",
+   "status": 200,
+   "exists": true,
+   "account": "@xk5520",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "@SoulmateYolo",
+   "status": 200,
+   "exists": true,
+   "account": "@SoulmateYolo",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "@kftcb",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "sb250",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "tt11",
+   "status": 200,
+   "exists": true,
+   "account": "tt11",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "mi",
+   "status": 200,
+   "exists": true,
+   "account": "mi",
+   "role": "user",
+   "isOnline": true,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "hz",
+   "status": 200,
+   "exists": true,
+   "account": "hz",
+   "role": "user",
+   "isOnline": true,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "xm2",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "xtbb989",
+   "status": 200,
+   "exists": true,
+   "account": "xtbb989",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "yu",
+   "status": 200,
+   "exists": true,
+   "account": "yu",
+   "role": "user",
+   "isOnline": true,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "Luz",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "yuu",
+   "status": 200,
+   "exists": true,
+   "account": "yuu",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "kftzc",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "@kftcb",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "kftcb",
+   "status": 200,
+   "exists": true,
+   "account": "kftzc",
+   "role": "admin",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "bbnb886",
+   "status": 200,
+   "exists": true,
+   "account": "bbnb886",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "keke1",
+   "status": 200,
+   "exists": true,
+   "account": "keke1",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  },
+  {
+   "q": "nsyw",
+   "status": 200,
+   "exists": true,
+   "account": "nsyw",
+   "role": "user",
+   "isOnline": false,
+   "canUseChat": true,
+   "isExpired": false
+  }
+ ],
+ "officers": [
+  {
+   "productId": 114,
+   "status": 200,
+   "code": 0,
+   "officerId": 18,
+   "agentAccount": "nsyw",
+   "officerName": "财务放款客服",
+   "expiresAt": "2027-01-15T00:54:23",
+   "token_len": 24,
+   "sessions_code": 0,
+   "sessions_count": 1,
+   "session_keys_sample": [
+    "officer-18-default"
+   ],
+   "messages_probe": [
+    {
+     "sid": "officer-18-default",
+     "code": 0,
+     "returned": 0
+    }
+   ]
+  },
+  {
+   "productId": 79,
+   "status": 200,
+   "code": 0,
+   "officerId": 12,
+   "agentAccount": "bbnb886",
+   "officerName": "徐新哲",
+   "expiresAt": "2027-01-12T13:11:04",
+   "token_len": 24,
+   "sessions_code": 0,
+   "sessions_count": 1,
+   "session_keys_sample": [
+    "officer-12-default"
+   ],
+   "messages_probe": [
+    {
+     "sid": "officer-12-default",
+     "code": 0,
+     "returned": 0
+    }
+   ]
+  },
+  {
+   "productId": 94,
+   "status": 200,
+   "code": 0,
+   "officerId": 13,
+   "agentAccount": "keke1",
+   "officerName": "可可",
+   "expiresAt": "2027-01-13T09:01:39",
+   "token_len": 24,
+   "sessions_code": 0,
+   "sessions_count": 1,
+   "session_keys_sample": [
+    "officer-13-default"
+   ],
+   "messages_probe": [
+    {
+     "sid": "officer-13-default",
+     "code": 0,
+     "returned": 0
+    }
+   ]
+  },
+  {
+   "productId": 54,
+   "status": 200,
+   "code": 0,
+   "officerId": 8,
+   "agentAccount": "yu",
+   "officerName": "小才1028",
+   "expiresAt": null,
+   "token_len": 24,
+   "sessions_code": 0,
+   "sessions_count": 1,
+   "session_keys_sample": [
+    "officer-8-default"
+   ],
+   "messages_probe": [
+    {
+     "sid": "officer-8-default",
+     "code": 0,
+     "returned": 0
+    }
+   ]
+  }
+ ]
+}

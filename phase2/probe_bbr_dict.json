@@ -1,0 +1,597 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/docs",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 147,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/docs</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 147
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/swagger",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 150,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/swagger</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 150
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/swagger.json",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 155,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/swagger.json</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 155
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/openapi.json",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 155,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/openapi.json</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 155
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/debug",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 148,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/debug</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 148
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/test",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 147,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/test</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 147
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/export",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 149,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/export</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 149
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/users",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 148,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/users</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 148
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/orders",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 149,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/orders</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 149
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/config",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 149,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/config</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 149
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/version",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 150,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/version</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 150
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/status",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 149,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/status</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 149
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/healthz",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 150,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/healthz</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 150
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/actuator",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/actuator</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 151
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/actuator",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 3043,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-title\" content=\"�"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 3043
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/actuator/health",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 3043,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-title\" content=\"�"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 3043
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/druid/index.html",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=9",
+  "noauth": {
+   "status": 404,
+   "len": 9,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "Not Found"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 9
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/swagger-ui.html",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=9",
+  "noauth": {
+   "status": 404,
+   "len": 9,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "Not Found"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 9
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/v2/api-docs",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 3043,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-title\" content=\"�"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 3043
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/phpinfo.php",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=9",
+  "noauth": {
+   "status": 404,
+   "len": 9,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "Not Found"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 9
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/.env",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/.git/HEAD",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/backup",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 149,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/backup</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 149
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/backup.zip",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=9",
+  "noauth": {
+   "status": 404,
+   "len": 9,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "Not Found"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 9
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/www.zip",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=9",
+  "noauth": {
+   "status": 404,
+   "len": 9,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "Not Found"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 9
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/console",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 150,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/console</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 150
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/debug",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 152,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/debug</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 152
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/health",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 153,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/health</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 153
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/version",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 154,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/version</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 154
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/config",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 153,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/config</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 153
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/status",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 153,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/status</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 153
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/info",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/rcs/info</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 151
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/announcement/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/announcement/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/payment/list",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 156,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/payment/list</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 156
+  }
+ }
+]

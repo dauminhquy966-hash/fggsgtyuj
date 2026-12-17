@@ -1,0 +1,109 @@
+[
+ {
+  "label": "own_agent_global_only",
+  "query": "agentAccount=%40xk5520&token=<token>",
+  "events": [
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "global"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "global",
+     "sessionKey": null,
+     "content": null,
+     "msg": null
+    }
+   },
+   {
+    "dir": "trigger",
+    "status": 200,
+    "msg": "发送成功"
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "newMessage",
+     "sessionId": "pz2026_wbtestx1_@xk5520",
+     "sessionKey": "pz2026_wbtestx1_@xk5520",
+     "content": "WS_GLOBAL_TEST",
+     "msg": null
+    }
+   }
+  ],
+  "opened": true
+ },
+ {
+  "label": "cross_account_kftzc_global",
+  "query": "agentAccount=kftzc&token=<token>",
+  "events": [
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "global"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "global",
+     "sessionKey": null,
+     "content": null,
+     "msg": null
+    }
+   },
+   {
+    "dir": "trigger",
+    "status": 200,
+    "msg": "发送成功"
+   }
+  ],
+  "opened": true
+ },
+ {
+  "label": "cross_subscribe_kftzc_session",
+  "query": "agentAccount=%40xk5520&token=<token>",
+  "events": [
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "pz2026_wbxsws_kftzc"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "pz2026_wbxsws_kftzc",
+     "sessionKey": null,
+     "content": null,
+     "msg": null
+    }
+   },
+   {
+    "dir": "trigger",
+    "status": 200,
+    "msg": "发送成功"
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "newMessage",
+     "sessionId": "pz2026_wbxsws_kftzc",
+     "sessionKey": "pz2026_wbxsws_kftzc",
+     "content": "WS_PING_2",
+     "msg": null
+    }
+   }
+  ],
+  "opened": true
+ }
+]

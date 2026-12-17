@@ -1,0 +1,22 @@
+[
+ {
+  "user": "admin",
+  "ok": false,
+  "submit_status": 401,
+  "resp": {
+   "fails": 6,
+   "lockedUntil": 1797499900068,
+   "message": "账号或密码不正确"
+  },
+  "lock_state": {
+   "enabled": true,
+   "fails": 6,
+   "lockedUntil": 1797499900068
+  },
+  "salt_meta": {
+   "algo": "pbkdf2",
+   "iterations": 250000
+  },
+  "password_tried": "12345678"
+ }
+]

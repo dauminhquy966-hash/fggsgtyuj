@@ -1,0 +1,986 @@
+{
+ "ts": "2026-12-17T13:35:27.555466+00:00",
+ "target": "38.55.99.8:443",
+ "sni": "txzxkf.com",
+ "path": "/index.html",
+ "body_size": 896,
+ "python": "3.12.3",
+ "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+ "poc_basis": "Rapid7 simple-trigger-poc.py ebff45f1b52e70f135fcdb70e3eb334095680fd3 (stop before crash amplifier)",
+ "script_sha256": "e075d3698edd084916a46cfc3fe204ec93ac4406d6c745c9378cdef0f58d9a73",
+ "alpn": "h2",
+ "tls_version": "TLSv1.3",
+ "mode": "direct",
+ "sent_bytes": 143,
+ "keyupdates": 0,
+ "send_elapsed": 0.5,
+ "alive_after_event": false,
+ "event_stage_plaintext_len": 3477,
+ "frames_count": 158,
+ "frames": [
+  {
+   "kind": "SETTINGS",
+   "flags": 0,
+   "stream": 0,
+   "len": 18
+  },
+  {
+   "kind": "WINDOW_UPDATE",
+   "flags": 0,
+   "stream": 0,
+   "len": 4
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 1,
+   "len": 808
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 1,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 3,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 3,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 5,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 5,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 7,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 7,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 9,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 9,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 11,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 11,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 13,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 13,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 15,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 15,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 17,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 17,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 19,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 19,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 21,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 21,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 23,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 23,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 25,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 25,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 27,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 27,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 29,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 29,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 31,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 31,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 33,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 33,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 35,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 35,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 37,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 37,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 39,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 39,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 41,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 41,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 43,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 43,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 45,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 45,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 47,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 47,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 49,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 49,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 51,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 51,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 53,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 53,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 55,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 55,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 57,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 57,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 59,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 59,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 61,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 61,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 63,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 63,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 65,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 65,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 67,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 67,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 69,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 69,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 71,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 71,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 73,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 73,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 75,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 75,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 77,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 77,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 79,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 79,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 81,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 81,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 83,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 83,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 85,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 85,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 87,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 87,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 89,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 89,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 91,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 91,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 93,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 93,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 95,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 95,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 97,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 97,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 99,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 99,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 101,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 101,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 103,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 103,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 105,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 105,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 107,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 107,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 109,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 109,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 111,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 111,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 113,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 113,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 115,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 115,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 117,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 117,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 119,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 119,
+   "len": 896
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 121,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 123,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 125,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 127,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 129,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 131,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 133,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 135,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 137,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 139,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 141,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 143,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 145,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 147,
+   "len": 806
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 121,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 123,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 125,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 127,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 129,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 131,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 133,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 135,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 137,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 139,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 141,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 143,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 145,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 147,
+   "len": 127
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 149,
+   "len": 807
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 151,
+   "len": 807
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 149,
+   "len": 896
+  },
+  {
+   "kind": "DATA",
+   "flags": 1,
+   "stream": 151,
+   "len": 896
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "GOAWAY",
+   "flags": 0,
+   "stream": 0,
+   "len": 8,
+   "last_stream": 151,
+   "err": 3
+  }
+ ],
+ "frame_kind_counts": {
+  "SETTINGS": 4,
+  "WINDOW_UPDATE": 1,
+  "HEADERS": 76,
+  "DATA": 76,
+  "GOAWAY": 1
+ },
+ "reset_errors": {},
+ "public_body_len": 896,
+ "release_body_len": 0,
+ "release_matches_first10": false,
+ "release_data_frames": 0,
+ "verdict": "INCONCLUSIVE_OR_NOT_VULNERABLE",
+ "detail": "server did not reset both over-credited streams / release expected range bytes"
+}

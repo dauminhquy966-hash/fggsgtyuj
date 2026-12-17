@@ -1,0 +1,45 @@
+{
+ "account": "@xk5520",
+ "ts_utc": "2026-12-17T11:50:56Z",
+ "status": 200,
+ "ratelimit": {
+  "RateLimit-Policy": "20;w=900",
+  "RateLimit-Limit": "20",
+  "RateLimit-Remaining": "18",
+  "RateLimit-Reset": "894"
+ },
+ "code": 0,
+ "msg": "success",
+ "data_keys": [
+  "account",
+  "balance",
+  "canUseChat",
+  "expireDays",
+  "guestCanRecharge",
+  "guestCanSpend",
+  "hasGuestPassword",
+  "hasSecondaryPassword",
+  "isExpired",
+  "isGuest",
+  "role",
+  "secondaryPasswordEnabled",
+  "token",
+  "uid",
+  "visitCount"
+ ],
+ "role": "user",
+ "expireDays": 38,
+ "token_len": 253,
+ "token_sha256_16": "6839de663662a1dc",
+ "jwt_payload": {
+  "role": "user",
+  "tokenVersion": 0,
+  "sub": "@xk5520",
+  "isGuest": false,
+  "deviceId": 105,
+  "iat": 1797508257,
+  "exp": 1798113057,
+  "iss": "YujiWeb"
+ },
+ "token_saved": true
+}

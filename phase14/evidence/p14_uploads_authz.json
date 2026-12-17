@@ -1,0 +1,311 @@
+[
+ {
+  "tag": "admin_upload_base",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 551,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_slash",
+  "method": "POST",
+  "path": "/api/admin/upload/",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 1704,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_dslash",
+  "method": "POST",
+  "path": "/api/admin//upload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 351,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_dslash2",
+  "method": "POST",
+  "path": "//api/admin/upload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 404,
+  "ms": 892,
+  "body": {
+   "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST //api/admin/upload</pre>\n</body>\n</html>\n"
+  }
+ },
+ {
+  "tag": "admin_upload_upper",
+  "method": "POST",
+  "path": "/api/ADMIN/upload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 400,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_pct",
+  "method": "POST",
+  "path": "/api/admin/%75pload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 824,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_semicolon",
+  "method": "POST",
+  "path": "/api/admin/upload;.json",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 439,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_xff",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "auth": true,
+  "headers_sent": [
+   "X-Forwarded-For",
+   "X-Real-IP"
+  ],
+  "status": 403,
+  "ms": 555,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_xfu",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "auth": true,
+  "headers_sent": [
+   "X-Forwarded-User",
+   "X-User-Role"
+  ],
+  "status": 403,
+  "ms": 779,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_xorig",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "auth": true,
+  "headers_sent": [
+   "X-Original-URL",
+   "X-Rewrite-URL"
+  ],
+  "status": 403,
+  "ms": 316,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_override",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "auth": true,
+  "headers_sent": [
+   "X-HTTP-Method-Override",
+   "X-Admin"
+  ],
+  "status": 403,
+  "ms": 672,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "settings_post_tok",
+  "method": "POST",
+  "path": "/api/settings",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 310,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_test_oss_tok",
+  "method": "POST",
+  "path": "/api/admin/test-oss",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 298,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_dashboard_tok",
+  "method": "GET",
+  "path": "/api/admin/monitoring/dashboard",
+  "auth": true,
+  "headers_sent": [],
+  "status": 403,
+  "ms": 407,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_upload_image_anon",
+  "method": "POST",
+  "path": "/api/order/upload-image",
+  "auth": false,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 591,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "id": null,
+    "imagePath": "/uploads/1797516482530-dfaf8c33.png",
+    "filename": "1797516482530-dfaf8c33.png",
+    "size": 70
+   }
+  }
+ },
+ {
+  "tag": "order_upload_image_txt_anon",
+  "method": "POST",
+  "path": "/api/order/upload-image",
+  "auth": false,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 320,
+  "body": {
+   "code": 1,
+   "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片",
+   "data": null
+  }
+ },
+ {
+  "tag": "zagent_avatar_anon",
+  "method": "POST",
+  "path": "/api/zagent/avatar",
+  "auth": false,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 351,
+  "body": {
+   "code": 0,
+   "msg": "客服头像已更新",
+   "data": {
+    "agentAccount": "kftzc",
+    "avatar": "/uploads/avatars/av-1797516485695-0b0c308337e745e385ff1344a5792267.png"
+   }
+  }
+ },
+ {
+  "tag": "chat_upload_image_anon",
+  "method": "POST",
+  "path": "/api/chat/upload-image",
+  "auth": false,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 298,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "imagePath": "/uploads/1797516487268-70ab216b.png",
+    "url": "/uploads/1797516487268-70ab216b.png",
+    "fileName": "1797516487268-70ab216b.png"
+   }
+  }
+ },
+ {
+  "tag": "auth_avatar_upload_tok",
+  "method": "POST",
+  "path": "/api/auth/avatar/upload",
+  "auth": true,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 332,
+  "body": {
+   "code": 0,
+   "msg": "头像上传成功",
+   "data": {
+    "avatar": "/uploads/avatars/av-1797516488844-dc7c35a0a08949d89c443dc587e7e486.png"
+   }
+  }
+ },
+ {
+  "tag": "order_upload_traversal",
+  "method": "POST",
+  "path": "/api/order/upload-image",
+  "auth": false,
+  "headers_sent": [],
+  "status": 200,
+  "ms": 491,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "id": null,
+    "imagePath": "/uploads/1797516490598-3db25dd7.png",
+    "filename": "1797516490598-3db25dd7.png",
+    "size": 70
+   }
+  }
+ }
+]

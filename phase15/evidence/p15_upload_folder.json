@@ -1,0 +1,58 @@
+[
+ {
+  "tag": "upload_folder_form",
+  "path": "/api/admin/upload",
+  "form": {
+   "folder": "../../p15tmp",
+   "dir": "../../p15tmp",
+   "subdir": "../../p15tmp",
+   "path": "../../p15tmp"
+  },
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "upload_folder_query",
+  "path": "/api/admin/upload?folder=../../p15tmp&dir=../../p15tmp&subdir=../../p15tmp",
+  "form": null,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518895060-74903afd149a4d4281e2b4515801f299.txt",
+    "originalname": "pnmlrnq.txt",
+    "path": "common/1797518895060-74903afd149a4d4281e2b4515801f299.txt",
+    "url": "/uploads/common/1797518895060-74903afd149a4d4281e2b4515801f299.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "upload_type_form",
+  "path": "/api/admin/upload",
+  "form": {
+   "type": "../../p15tmp",
+   "bucket": "../../p15tmp",
+   "category": "../../p15tmp"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518896647-76c796ec52ed4afca74e6a3a03122319.txt",
+    "originalname": "rdqnaso.txt",
+    "path": "common/1797518896647-76c796ec52ed4afca74e6a3a03122319.txt",
+    "url": "/uploads/common/1797518896647-76c796ec52ed4afca74e6a3a03122319.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ }
+]

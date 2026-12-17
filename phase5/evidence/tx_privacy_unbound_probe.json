@@ -1,0 +1,44 @@
+[
+ {
+  "tag": "privacy_unbound_vnaed3",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=vnaed37xbly3hro",
+  "status": 403,
+  "body": "{\"message\":\"无权查看\"}\n"
+ },
+ {
+  "tag": "privacy_unbound_up4qk4",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=up4qk4kj2glwc9x",
+  "status": 403,
+  "body": "{\"message\":\"无权查看\"}\n"
+ },
+ {
+  "tag": "privacy_unbound_jui020",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=jui020wcpnlfa8y",
+  "status": 403,
+  "body": "{\"message\":\"无权查看\"}\n"
+ },
+ {
+  "tag": "get_unbound_ticket_v1",
+  "method": "GET",
+  "path": "/api/collections/tickets/records/vnaed37xbly3hro",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "get_unbound_ticket_novisitor",
+  "method": "GET",
+  "path": "/api/collections/tickets/records/vnaed37xbly3hro",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "privacy_ours_v1",
+  "method": "POST",
+  "path": "/api/rcs/privacy/ticket?id=gupwc8nxd7y87t1",
+  "status": 200,
+  "body": "{\"contact_phone\":\"13800000000\",\"id\":\"gupwc8nxd7y87t1\",\"minor_profile\":\"\"}\n"
+ }
+]

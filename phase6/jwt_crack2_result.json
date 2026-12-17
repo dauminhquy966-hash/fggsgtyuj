@@ -1,0 +1,13 @@
+{
+  "found": false,
+  "phase_a_candidates": 107931,
+  "phase_b_candidates": 11999988,
+  "total_candidates": 12107919,
+  "elapsed_sec": 19.02,
+  "rate_per_sec": 636700,
+  "sources": [
+    "wordlists/jwt.secrets.list (103979)",
+    "app_dict",
+    "rockyou top 1M x 12 rules"
+  ]
+}

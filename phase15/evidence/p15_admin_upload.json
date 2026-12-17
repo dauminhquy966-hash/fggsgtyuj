@@ -1,0 +1,234 @@
+[
+ {
+  "tag": "upload_png",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 200,
+  "ms": 462,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518306424-05ebef13672c4d8684bda10767870ac2.png",
+    "originalname": "q7m2x9kd.png",
+    "path": "common/1797518306424-05ebef13672c4d8684bda10767870ac2.png",
+    "url": "/uploads/common/1797518306424-05ebef13672c4d8684bda10767870ac2.png",
+    "size": 70,
+    "mimetype": "image/png"
+   }
+  }
+ },
+ {
+  "tag": "upload_png_get_filename",
+  "url": "/api/files/1797518306424-05ebef13672c4d8684bda10767870ac2.png",
+  "status": 200,
+  "headers": {
+   "Content-Type": "image/png",
+   "Content-Length": "70",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0001\b\u0006\u0000\u0000\u0000\u001f\u0015ĉ\u0000\u0000\u0000\rIDATx�c���P\u000f\u0000\u0004�\u0001����!\u0000\u0000\u0000\u0000IEND�B`�"
+ },
+ {
+  "tag": "upload_png_get_url",
+  "url": "/uploads/common/1797518306424-05ebef13672c4d8684bda10767870ac2.png",
+  "status": 200,
+  "headers": {
+   "Content-Type": "image/png",
+   "Content-Length": "70",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0001\b\u0006\u0000\u0000\u0000\u001f\u0015ĉ\u0000\u0000\u0000\rIDATx�c���P\u000f\u0000\u0004�\u0001����!\u0000\u0000\u0000\u0000IEND�B`�"
+ },
+ {
+  "tag": "upload_js",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 500,
+  "ms": 483,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "upload_html",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 500,
+  "ms": 533,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "upload_svg",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 500,
+  "ms": 935,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "upload_txt",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 200,
+  "ms": 489,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518317384-c1e22d0c1b1f4d2fa4b67fa0d17dc9d8.txt",
+    "originalname": "d3n7k9fv.txt",
+    "path": "common/1797518317384-c1e22d0c1b1f4d2fa4b67fa0d17dc9d8.txt",
+    "url": "/uploads/common/1797518317384-c1e22d0c1b1f4d2fa4b67fa0d17dc9d8.txt",
+    "size": 10,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "upload_txt_get_filename",
+  "url": "/api/files/1797518317384-c1e22d0c1b1f4d2fa4b67fa0d17dc9d8.txt",
+  "status": 200,
+  "headers": {
+   "Content-Type": "text/plain; charset=UTF-8",
+   "Content-Length": "10",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2 test\n"
+ },
+ {
+  "tag": "upload_txt_get_url",
+  "url": "/uploads/common/1797518317384-c1e22d0c1b1f4d2fa4b67fa0d17dc9d8.txt",
+  "status": 200,
+  "headers": {
+   "Content-Type": "text/plain; charset=UTF-8",
+   "Content-Length": "10",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2 test\n"
+ },
+ {
+  "tag": "upload_noext",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 200,
+  "ms": 348,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518322767-7ee7b61086924b819d50e49e53abe41b",
+    "originalname": "m6x2p9wr",
+    "path": "common/1797518322767-7ee7b61086924b819d50e49e53abe41b",
+    "url": "/uploads/common/1797518322767-7ee7b61086924b819d50e49e53abe41b",
+    "size": 5,
+    "mimetype": "application/octet-stream"
+   }
+  }
+ },
+ {
+  "tag": "upload_noext_get_filename",
+  "url": "/api/files/1797518322767-7ee7b61086924b819d50e49e53abe41b",
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/octet-stream",
+   "Content-Length": "5",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2\n"
+ },
+ {
+  "tag": "upload_noext_get_url",
+  "url": "/uploads/common/1797518322767-7ee7b61086924b819d50e49e53abe41b",
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/octet-stream",
+   "Content-Length": "5",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2\n"
+ },
+ {
+  "tag": "upload_traversal",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 200,
+  "ms": 453,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518327334-de18b393a8ec42fc9520d8c3e3ea5450.txt",
+    "originalname": "z8q4m2vt.txt",
+    "path": "common/1797518327334-de18b393a8ec42fc9520d8c3e3ea5450.txt",
+    "url": "/uploads/common/1797518327334-de18b393a8ec42fc9520d8c3e3ea5450.txt",
+    "size": 5,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "upload_traversal_get_filename",
+  "url": "/api/files/1797518327334-de18b393a8ec42fc9520d8c3e3ea5450.txt",
+  "status": 200,
+  "headers": {
+   "Content-Type": "text/plain; charset=UTF-8",
+   "Content-Length": "5",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2\n"
+ },
+ {
+  "tag": "upload_traversal_get_url",
+  "url": "/uploads/common/1797518327334-de18b393a8ec42fc9520d8c3e3ea5450.txt",
+  "status": 200,
+  "headers": {
+   "Content-Type": "text/plain; charset=UTF-8",
+   "Content-Length": "5",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "preview": "q7k2\n"
+ },
+ {
+  "tag": "files_trav_enc",
+  "method": "GET",
+  "path": "/api/files/..%2f..%2fpackage.json",
+  "status": 404,
+  "ms": 344,
+  "body": {
+   "_raw": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n"
+  }
+ },
+ {
+  "tag": "files_trav_mix",
+  "method": "GET",
+  "path": "/api/files/....//....//package.json",
+  "status": 404,
+  "ms": 293,
+  "body": {
+   "_raw": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n"
+  }
+ },
+ {
+  "tag": "files_trav_abs",
+  "method": "GET",
+  "path": "/api/files/%2fetc%2fpasswd",
+  "status": 404,
+  "ms": 431,
+  "body": {
+   "code": 404,
+   "msg": "文件不存在",
+   "data": null
+  }
+ }
+]

@@ -1,0 +1,101 @@
+{
+  "phase": "phase10_bbr_loan_officer_and_chat_session_idor",
+  "date": "2026-12-17",
+  "target": "yjkftzczczc.yjkft.bbroot.com",
+  "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+  "account": "@xk5520 (role=user; token invalidated via kick of device 107)",
+  "findings": [
+    {
+      "id": "BBR-16",
+      "severity": "high",
+      "title": "Loan-officer (放款客服) token disclosure + missing ownership checks on loan-officer API (public/by-product & ?id=) -> anonymous access/impersonation in other agents' loan-officer chats",
+      "endpoints": [
+        "GET /api/loan-officer/public/by-product?productId=N (anonymous)",
+        "GET /api/loan-officer?id=N (any low-priv token)",
+        "GET /api/loan-officer/info?token= (anonymous)",
+        "GET /api/loan-officer/sessions?token= (anonymous)",
+        "GET /api/loan-officer/messages?token=&sessionId= (anonymous)",
+        "POST /api/loan-officer/send {token,...} (anonymous)"
+      ],
+      "observed": [
+        "Anonymous GET /api/loan-officer/public/by-product?productId=114 -> code 0, data id=18, agentAccount=nsyw, token(24 chars), expiresAt 2027-01-15T00:54:23, plus embedded product with customerName/productImage base64.",
+        "Same anonymous disclosure confirmed for productId 79 (id=12, bbnb886, exp 2027-01-12), 94 (id=13, keke1, exp 2027-01-13), 54 (id=8, yu, expiresAt null), 58 (id=9, keke1, expired), 37 (id=2, @kftcb, expired), 102 (id=14, xjxj, expired), 9 (@xk5520, expired).",
+        "Low-priv token GET /api/loan-officer?id=2 -> 200 code 0 returns record of @kftcb with token, expiresAt, and embedded product (productNo GVO56U, productName 测试, tradeAmount 999, etc.). Enumeration id=1..30 listed existing records 1,2,3,4,6,8,9,10,11,12,13,14,18 across @xk5520, @kftcb, xy123, yu, keke1, 1234, bbnb886, xjxj, nsyw; missing ids return '代理不存在' instead of 403.",
+        "Anonymous GET /api/loan-officer/info?token=<id8/12/13/18 tokens> -> 200 code 0 returns officer record; expired records (id1/2) -> code 1 '链接无效或已过期'.",
+        "Anonymous GET /api/loan-officer/sessions?token=<id12 token> -> 200 [{sessionKey:officer-12-default,...}]; token from anonymous public endpoint for productId 114 (id18) -> sessions returns officer-18-default; messages for officer-18-default -> 200 [].",
+        "POST /api/loan-officer/send with own freshly-created officer token id=20 (no Authorization) {sessionId:officer-20-default, content:<rand9>} -> 200 code 0 '已发送' sender=officer senderName=b7ma4nx; anonymous GET messages returned same content. Record id=20 deleted afterwards.",
+        "Note: frontend expects data.jwt from info but backend currently omits jwt; token directly authorizes the loan-officer chat endpoints."
+      ],
+      "impact": "Unauthenticated attacker can enumerate productId from 1 to harvest active 24-char loan-officer tokens for multiple real agents (snapshot: nsyw id18, bbnb886 id12, keke1 id13, yu id8), read their loan-officer sessions/messages, and send messages impersonating the loan officer (e.g. '财务放款客服') into customer chats. Also leaks embedded product data incl. customerName and base64 images. Any low-priv login can enumerate all 13 loan-officer records via ?id=.",
+      "recommendations": [
+        "public/by-product: return only display fields; never return token or full product.",
+        "Enforce ownership by token agentAccount on GET ?id=, update, delete (admin-only cross-account).",
+        "Bind loan token to single officer/short TTL, rotate exposed tokens, rate limit info/sessions/messages/send.",
+        "Review whether product.customerName/productImage must be returned."
+      ],
+      "evidence": [
+        "evidence/p10_ro.json",
+        "evidence/p10_lo_enum.json",
+        "evidence/p10_lo_exploit2.json",
+        "evidence/p10_more.json",
+        "evidence/p10_lo_send.json",
+        "evidence/p10_pub_byprod_114_redacted.json"
+      ],
+      "third_party_write": "none (only read-only sessions/messages checks on leaked tokens id12/id18; send tested only on own officer id20 which was deleted)"
+    },
+    {
+      "id": "BBR-17",
+      "severity": "low",
+      "title": "GET /api/chat/session/<sessionKey> lacks ownership check: cross-agent session metadata disclosure (senderIp, deviceInfo, note, isOnline, isBlocked, unreadCount)",
+      "endpoints": ["GET /api/chat/session/<sessionKey>", "GET /api/chat/block/status?sessionKey="],
+      "observed": "With @xk5520 token, GET /api/chat/session/pz2026_wbxskft_kftzc returned 200 code 0 with agentAccount kftzc, customerName, platform, lastMessage, lastMessageTime, isOnline, isBlocked, senderIp, deviceInfo, note, unreadCount. GET /api/chat/block/status?sessionKey=pz2026_wbxskft_kftzc returned {isBlocked:false}. Contrast: GET /api/chat/sessions?agentAccount=kftzc -> 403 (phase4).",
+      "impact": "Low-priv user with a known/guessable sessionKey can read another agent's session metadata incl. customer IP, device info, internal note, online/blocked status.",
+      "recommendations": ["Enforce session ownership by token agentAccount; restrict note/senderIp/deviceInfo to owning agent or admin."],
+      "evidence": ["evidence/p10_chat_session_detail.json"]
+    },
+    {
+      "id": "BBR-18",
+      "severity": "low",
+      "title": "Anonymous GET /api/meeting/exists?meetingId= discloses meeting status/agentAccount/createdAt",
+      "endpoints": ["GET /api/meeting/exists?meetingId="],
+      "observed": "Anonymous request for old test meeting vqdef2ttjw5c returned exists:true, status:ended, ended:true, hasPassword:false, title:'', agentAccount:'@xk5520', createdAt.",
+      "impact": "Low info exposure for anyone holding a meetingId link; meetingId is random 12-char so not enumerable.",
+      "recommendations": ["Return only exists/hasPassword anonymously."],
+      "evidence": ["evidence/p10_ro.json"]
+    }
+  ],
+  "negatives": [
+    "POST /api/chat/cards with agentAccount=kftzc -> server bound card to token account @xk5520 (id=26), then deleted; no cross-account write.",
+    "POST /api/user/api-links/apply/1826 -> code 1 '未找到该 API 链接购买记录' (purchase check enforced).",
+    "Login rate limit: X-Forwarded-For 203.0.113.7 and 198.51.100.9 did not reset bucket (RateLimit-Remaining 18->17->16).",
+    "meeting-app download traversal attempts (..%2f, %2e%2e%2f, double-encoded) -> nginx 404 / '尚未生成会议APP配置'.",
+    "GET /api/recharge/status/1 with token -> '充值订单不存在'.",
+    "POST /api/loan-officer/create with kftzc productId 34 -> bound to token account @xk5520 (id=19, deleted); no cross-account owner.",
+    "GET /api/chat-room-product/my?pageType=pz&agentAccount=kftzc -> ignored param, own [] only.",
+    "Anonymous GET /api/loan-officer?id=12 -> 401 (requires any login)."
+  ],
+  "side_effects": [
+    "Success login 1 (device 107); kicked 107 -> /api/auth/me 401.",
+    "3 failed logins for nonexistent account (RateLimit-Remaining 19->16).",
+    "Creator records id=19 (productId=34, kftzc product) and id=20 (productId=9, own) created and deleted; orphan message id=5 in officer-20-default (random content) remains.",
+    "Chat card id=26 created and deleted.",
+    "No writes to third-party accounts; no third-party session messages sent; leaked tokens used only for read-only sessions/messages checks (id12/id18)."
+  ],
+  "artifacts": [
+    "REPORT_p10.md",
+    "p10_probe_ro.py",
+    "p10_lo_enum.py",
+    "p10_lo_exploit.py",
+    "p10_lo_exploit2.py",
+    "p10_lo_create.py",
+    "p10_lo_send.py",
+    "p10_more.py",
+    "evidence/p10_ro.json",
+    "evidence/p10_lo_enum.json",
+    "evidence/p10_lo_create.json",
+    "evidence/p10_lo_send.json",
+    "evidence/p10_more.json",
+    "evidence/p10_chat_session_detail.json",
+    "evidence/p10_kick.json"
+  ]
+}

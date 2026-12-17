@@ -1,0 +1,50 @@
+{
+  "phase": "phase9_bbr_stealth_checks",
+  "target": "yjkftzczczc.yjkft.bbroot.com",
+  "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+  "ts_utc": "2026-12-17T12:10:00Z",
+  "naming_convention": "Target-visible test strings use 6-8 char random base36 only (e.g. k9f3q, p9x4k2m7); no readable markers",
+  "results": [
+    {
+      "id": "P9-01",
+      "title": "Order list authorization holds",
+      "detail": "anon -> 401; token @xk5520 own list 200; token agentAccount=kftzc -> 403 无权查看其他客服的订单; token no-param -> own list only",
+      "verdict": "negative (no new finding)"
+    },
+    {
+      "id": "P9-02",
+      "title": "kakou-card ownership (BBR-15) still unverified",
+      "detail": "token agent send speakerType=2 to own synthetic session accepted (sender=agent), but check still exists:false -> card record not created by chat message. Cross-account send to kftzc session -> 403 无权操作该会话. Submit to non-existent card -> 卡扣卡片不存在.",
+      "verdict": "unverified lead"
+    },
+    {
+      "id": "P9-03",
+      "title": "Order 713 readable title cannot be edited/deleted",
+      "detail": "PUT/POST /api/order/713, POST /api/order/update|edit|update/713 -> 404; anonymous GET /api/order/713 still returns title WB_TEST_未授权下单痕迹_勿用; needs operator DB cleanup",
+      "verdict": "remnant"
+    },
+    {
+      "id": "P9-04",
+      "title": "Old readable marker message 32715 in kftzc session not deletable with low-priv token",
+      "detail": "POST /api/chat/messages/batch-delete {messageIds:[32715]} -> deleted 0; session has 3 msgs: 32466 (XSS payload), 32713 (card marker), 32715 (old marker)",
+      "verdict": "remnant"
+    }
+  ],
+  "cleanup": [
+    "synthetic session pz2026_p9x4k2m7_@xk5520 created then deleted via /api/chat/sessions/batch-delete (1 session, 2 messages)"
+  ],
+  "side_effects": [
+    "1 login @xk5520 (device 106, RateLimit remaining 17 at 12:05Z); device 106 kicked at end; /api/auth/me -> 401 (token invalidated)",
+    "collector_hit.json absent; kftzc offline; collector session has 1 msg (COL_INIT 32465)"
+  ],
+  "artifacts": [
+    "REPORT_p9.md",
+    "p9_probe.py",
+    "evidence/p9_probe.json",
+    "evidence/p9_card2.json",
+    "evidence/p9_orderlist.json",
+    "evidence/p9_order_update.json",
+    "evidence/p9_cleanup_check.json",
+    "evidence/p9_msg_cleanup.json"
+  ]
+}

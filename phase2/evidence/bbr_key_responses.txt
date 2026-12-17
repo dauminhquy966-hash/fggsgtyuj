@@ -1,0 +1,40 @@
+=== POST /api/chat/heartbeat | verdict=待人工 | HTTP 200 len=64 非白名单接口返回数据
+status=200 len=64 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"ok","data":{"time":"2026-12-17T08:43:37.756Z"}}
+
+=== POST /api/chat/online-status | verdict=待人工 | HTTP 200 len=81 非白名单接口返回数据
+status=200 len=81 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"状态已更新","data":{"userType":"customer","isOnline":true}}
+
+=== POST /api/chat/register-visit | verdict=待人工 | HTTP 200 len=53 非白名单接口返回数据
+status=200 len=53 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"访问已记录","data":{"id":8130}}
+
+=== GET /api/domain/resolve | verdict=待人工 | HTTP 200 len=58 非白名单接口返回数据
+status=200 len=58 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","agentAccount":null,"data":null}
+
+=== GET /api/meeting/turn-credentials | verdict=待人工 | HTTP 200 len=148 非白名单接口返回数据
+status=200 len=148 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","data":{"urls":["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"],"username":"","credential":"","ttl":3600}}
+
+=== GET /api/pangxie/detail/1 | verdict=待人工 | HTTP 200 len=996 非白名单接口返回数据
+status=200 len=996 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","data":{"id":1,"username":"jitaimei","productName":"1","productCode":"P5CRBR","productCodeFull":"P5CRBR","amount":"1","buyerName":"放过","sellerName":null,"kefuName":"蟹钳","kefuType":"螃蟹交付专员","tradeIdentity":"seller","compensationType":"全额包赔","contractStatus":"未签署","status":"开启","stepProgress":"{\"确认账号信息\":\"current\",\"买�
+
+=== GET /api/panzhi/detail/1 | verdict=待人工 | HTTP 200 len=924 非白名单接口返回数据
+status=200 len=924 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","data":{"id":1,"username":"jitaimei","productName":"1","productCode":"IME4DP","productCodeFull":"IME4DP","amount":"1","buyerName":null,"sellerName":null,"kefuName":null,"kefuType":"商品交易专员","tradeIdentity":"buyer","compensationType":"全额包赔","contractStatus":null,"status":"开启","stepProgress":"{\"资料提交\":\"pending\",\"买家验号\":\"pending\",
+
+=== GET /api/settings/public/site_main_title | verdict=公开配置 | 白名单接口 HTTP 200 len=48
+status=200 len=48 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","data":"雨季科技"}
+
+=== GET /api/settings/public/tg_username | verdict=公开配置 | 白名单接口 HTTP 200 len=41
+status=200 len=41 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"success","data":"kftzc"}
+
+=== POST /api/zagent/avatar | verdict=待人工 | HTTP 200 len=72 非白名单接口返回数据
+status=200 len=72 ct=application/json; charset=utf-8
+body: {"code":0,"msg":"已清除","data":{"agentAccount":"kftzc","avatar":""}}
+

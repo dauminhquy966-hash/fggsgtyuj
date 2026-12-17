@@ -1,0 +1,11 @@
+38.55.99.8:443
+38.55.99.8:80
+38.55.99.8:8443
+38.55.99.8:2083
+38.55.99.8:22
+---seg union
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+2083/tcp open  radsec
+8443/tcp open  https-alt

@@ -1,0 +1,92 @@
+[
+ {
+  "name": "baseline",
+  "filter": "user_id='wvnj5nfobf3u6j2'",
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}],\"page\":1,\"perPage\":5,\"totalItems\":1,\"totalPages\":1}\n"
+ },
+ {
+  "name": "or_true",
+  "filter": "user_id='wvnj5nfobf3u6j2' || 1=1",
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"\",\"created\":\"2026-12-15 15:53:44.064Z\",\"handled\":false,\"id\":\"jui020wcpnlfa8y\",\"last_message_at\":\"2026-12-15 15:55:31.773Z\",\"minor_profile\":\"\",\"owner\":\"uxehcu9sp24loaj\",\"owner_code\":\"xnvnnufu\",\"owner_name\":\"\",\"phone_tail\":\"\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261215943381\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-16 20:17:57.980Z\",\"user_id\":\"\",\"work_cleared\":false},{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"\",\"created\":\"2026-12-15 23:33:31.898Z\",\"handled\":false,\"id\":\"xegv7qkzlrnqep2\",\"last_message_at\":\"2026-12-15 23:33:32.114Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"\",\"reason\":\"微信无法正常使用 · 需要人工协助\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261216818438\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-16 20:17:56.061Z\",\"user_id\":\"\",\"work_cleared\":false},{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_330"
+ },
+ {
+  "name": "or_true2",
+  "filter": "user_id='wvnj5nfobf3u6j2' or 1=1",
+  "status": 400,
+  "body": "{\"data\":{},\"message\":\"Something went wrong while processing your request.\",\"status\":400}\n"
+ },
+ {
+  "name": "neq",
+  "filter": "user_id!='wvnj5nfobf3u6j2'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "name": "all",
+  "filter": "1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "name": "tautology",
+  "filter": "id!=''",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "name": "or_other",
+  "filter": "user_id='wvnj5nfobf3u6j2' || user_id!='wvnj5nfobf3u6j2'",
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"\",\"created\":\"2026-12-15 15:53:44.064Z\",\"handled\":false,\"id\":\"jui020wcpnlfa8y\",\"last_message_at\":\"2026-12-15 15:55:31.773Z\",\"minor_profile\":\"\",\"owner\":\"uxehcu9sp24loaj\",\"owner_code\":\"xnvnnufu\",\"owner_name\":\"\",\"phone_tail\":\"\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261215943381\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-16 20:17:57.980Z\",\"user_id\":\"\",\"work_cleared\":false},{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"\",\"created\":\"2026-12-15 23:33:31.898Z\",\"handled\":false,\"id\":\"xegv7qkzlrnqep2\",\"last_message_at\":\"2026-12-15 23:33:32.114Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"\",\"reason\":\"微信无法正常使用 · 需要人工协助\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261216818438\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-16 20:17:56.061Z\",\"user_id\":\"\",\"work_cleared\":false},{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_330"
+ },
+ {
+  "name": "paren",
+  "filter": "(user_id='wvnj5nfobf3u6j2')",
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}],\"page\":1,\"perPage\":5,\"totalItems\":1,\"totalPages\":1}\n"
+ },
+ {
+  "name": "id_not",
+  "filter": "id!='gupwc8nxd7y87t1' && user_id='wvnj5nfobf3u6j2'",
+  "status": 200,
+  "body": "{\"items\":[],\"page\":1,\"perPage\":5,\"totalItems\":0,\"totalPages\":0}\n"
+ },
+ {
+  "name": "ticket_no_like",
+  "filter": "ticket_no~'TK' && user_id='wvnj5nfobf3u6j2'",
+  "status": 200,
+  "body": "{\"items\":[{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":false,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"在线咨询\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"pending\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:04:04.475Z\",\"user_id\":\"wvnj5nfobf3u6j2\",\"work_cleared\":false}],\"page\":1,\"perPage\":5,\"totalItems\":1,\"totalPages\":1}\n"
+ },
+ {
+  "name": "msg_baseline",
+  "filter": "ticket='gupwc8nxd7y87t1'",
+  "status": 200,
+  "body": "{\"items\":[],\"page\":1,\"perPage\":5,\"totalItems\":0,\"totalPages\":0}\n"
+ },
+ {
+  "name": "msg_or_true",
+  "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+  "status": 200,
+  "body": "{\"items\":[],\"page\":1,\"perPage\":5,\"totalItems\":0,\"totalPages\":0}\n"
+ },
+ {
+  "name": "msg_neq",
+  "filter": "ticket!='gupwc8nxd7y87t1'",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "name": "msg_all",
+  "filter": "1=1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "name": "msg_own_and_all",
+  "filter": "ticket='gupwc8nxd7y87t1' || ticket!='gupwc8nxd7y87t1'",
+  "status": 200,
+  "body": "{\"items\":[],\"page\":1,\"perPage\":5,\"totalItems\":0,\"totalPages\":0}\n"
+ }
+]

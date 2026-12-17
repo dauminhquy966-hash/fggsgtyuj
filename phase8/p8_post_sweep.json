@@ -1,0 +1,171 @@
+[
+ {
+  "name": "online_status_fake",
+  "method": "POST",
+  "path": "/api/chat/online-status",
+  "status": 200,
+  "len": 79,
+  "body": {
+   "code": 0,
+   "msg": "状态已更新",
+   "data": {
+    "userType": "agent",
+    "isOnline": false
+   }
+  }
+ },
+ {
+  "name": "heartbeat_fake",
+  "method": "POST",
+  "path": "/api/chat/heartbeat",
+  "status": 200,
+  "len": 64,
+  "body": {
+   "code": 0,
+   "msg": "ok",
+   "data": {
+    "time": "2026-12-17T11:49:59.177Z"
+   }
+  }
+ },
+ {
+  "name": "session_note_fake",
+  "method": "POST",
+  "path": "/api/chat/session/note",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "mark_read_fake",
+  "method": "POST",
+  "path": "/api/chat/mark-read",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "read_position_fake",
+  "method": "POST",
+  "path": "/api/chat/read-position",
+  "status": 200,
+  "len": 47,
+  "body": {
+   "code": 1,
+   "msg": "缺少 sessionId",
+   "data": null
+  }
+ },
+ {
+  "name": "track_visit_fake",
+  "method": "POST",
+  "path": "/api/chat/track-visit?linkId=999999&linkType=wbprobe",
+  "status": 200,
+  "len": 50,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "visitCount": 1
+   }
+  }
+ },
+ {
+  "name": "block_session_fake",
+  "method": "POST",
+  "path": "/api/chat/block-session",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "kakou_submit_empty",
+  "method": "POST",
+  "path": "/api/kakou-card/submit",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "kakou_reset_fake",
+  "method": "DELETE",
+  "path": "/api/kakou-card/reset/wbprobe_no_such",
+  "status": 404,
+  "len": 178,
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /api/kakou-card/reset/wbprobe_no_such</pre>\n</body>\n</html>\n"
+ },
+ {
+  "name": "clear_images_get_anon",
+  "method": "GET",
+  "path": "/api/chat/clear-images",
+  "status": 404,
+  "len": 160,
+  "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/chat/clear-images</pre>\n</body>\n</html>\n"
+ },
+ {
+  "name": "sessions_batchdel_anon",
+  "method": "POST",
+  "path": "/api/chat/sessions/batch-delete",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "messages_batchdel_anon",
+  "method": "POST",
+  "path": "/api/chat/messages/batch-delete",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "admin_upload_anon",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "status": 401,
+  "len": 69,
+  "body": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "cors_https://evil.example",
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "name": "cors_null",
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ }
+]

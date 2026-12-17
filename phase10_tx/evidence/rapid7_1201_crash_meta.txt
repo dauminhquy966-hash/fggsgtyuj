@@ -1,0 +1,16 @@
+CVE-2026-123007 full crash reproduction on nginx:1.20.1 (local lab)
+
+Target: VPS local docker container lab1201, nginx:1.20.1, TLS1.3 + h2, 127.0.0.1:19443
+Page: /index.html 896 bytes (required by Rapid7 PoC accounting equation)
+PoC: Rapid7 rapid7_simple_trigger.py, run with system CPython 3.12 + libssl.so.3 (only version gate relaxed to accept 3.12)
+Config change in lab only: added `ssl_protocols TLSv1.2 TLSv1.3;`
+Run window: 2026-12-17 14:38:20 UTC -> 14:46:13 UTC (7m53s total; amplifier 418.5s)
+Result lines:
+  cleanup over-credit confirmed; starting signed-window crash amplifier
+  carriers start 0.1 ... (512 x 16MiB carrier HEADERS frames)
+  tranche 0 ... tranche 127 418.5
+  Nginx worker crashed in the signed-window memcpy consumer
+nginx container log at 14:46:13 UTC:
+  2026/12/17 14:46:13 [alert] 1#1: worker process 25 exited on signal 11 (core dumped)
+Container status after: Up (master respawned worker)
+Artifacts: rapid7_1201_crash.out (full progress log), rapid7_1201_prog.py (instrumented copy)

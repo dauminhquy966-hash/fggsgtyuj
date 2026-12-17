@@ -1,0 +1,18 @@
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 17 Dec 2026 10:35:29 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 3043
+Connection: keep-alive
+Vary: Accept-Encoding
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-XSS-Protection: 1; mode=block
+Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Cache-Control: no-store, no-cache, must-revalidate
+ETag: W/"be3-5IAGhDcVohlugds79oQR+45h22c"
+

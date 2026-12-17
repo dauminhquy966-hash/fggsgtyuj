@@ -1,0 +1,88 @@
+{
+ "phase": "phase13",
+ "date": "2026-12-17 (UTC 13:50-14:15)",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com / 206.187.201.175",
+ "egress": "Clash 127.0.0.1:7897 (HTTPS via HTTP proxy; SSH via CONNECT 206.187.201.175:22 tunnel); no direct host IP",
+ "account": "no login this phase",
+ "fingerprint": {
+  "22/tcp": "SSH-2.0-OpenSSH_8.4p1 Debian-5+deb11u7; auth_none allowed=['password']; final Debian 11 bullseye LTS package (DLA-4584-1, 2026-05-15)",
+  "80/tcp": "nginx 301 -> https; Server: nginx (version hidden)",
+  "443/tcp": "nginx TLS1.3, ALPN h2; Express backend (default 404 'Cannot GET /api/health'), X-Powered-By absent; malformed JSON -> {code:1,msg:'Unexpected end of JSON input'} no stack",
+  "os_inference": "Debian 11 bullseye (EOL 2024-08-14, end of LTS 2026-08-31 per debian.org/releases)"
+ },
+ "cve_matrix": [
+  {
+   "cve": "CVE-2026-123158",
+   "name": "SSHole",
+   "component": "OpenSSH < 10.6p2 (musl libc, no PAM) password auth bypass, CVSS 8.1, CISA KEV",
+   "applies": false,
+   "reason": "Requires musl libc (Alpine/OpenWrt); target is Debian glibc build. Public PoC exists (GitHub SkrudjReal/sshhole-exploit etc.).",
+   "poc_attempt": "phase13/p13_ssh_poc.py via paramiko through Clash CONNECT: banner, auth_none, 8-byte primer, 300-byte password for root -> all Authentication failed (verdict AUTH_REJECTED)."
+  },
+  {
+   "cve": "CVE-2024-6387",
+   "name": "regreSSHion",
+   "component": "OpenSSH sshd signal race (upstream 8.5p1-9.7p1)",
+   "applies": false,
+   "reason": "Debian tracker: [bullseye] openssh <not affected> (vulnerable code introduced in 8.5p1); target 8.4p1-5+deb11u7. Not attempted (no effect, crash risk)."
+  },
+  {
+   "cve": "CVE-2026-60000",
+   "component": "OpenSSH < 10.4 sshd GSSAPIAuthentication MaxAuthTries resource exhaustion (remote DoS)",
+   "applies": "unpatched in bullseye (post-LTS) but DoS only",
+   "reason": "No RCE/root; not attempted to avoid DoS."
+  },
+  {
+   "cve": "CVE-2026-60001",
+   "component": "OpenSSH < 10.4 sshd minimum authentication delay not always honored (minor)",
+   "applies": "Debian [bullseye] postponed (minor issue)",
+   "reason": "No RCE/root."
+  },
+  {
+   "cve": "CVE-2026-60002 / 59995-59999 / 73281-73283 / 106552-106587 / 106584 / 55654",
+   "component": "OpenSSH 2026 open issues (client UAF, ssh-agent, sshd forwarding/auth-delay/logic, sftp/scp, DoS)",
+   "applies": "bullseye LTS ended 2026-08-31; several unfixed/postponed",
+   "reason": "Per Debian security tracker none is a pre-auth RCE/root; no public root PoC found."
+  },
+  {
+   "cve": "nginx 2026 advisories (CVE-2026-141132/141133/141138/123007/123633/123634/137663/42533/42945/125283 etc.)",
+   "component": "nginx <=1.31.x (worker memory corruption, buffer overflow/overread, UAF, info leak, DoS)",
+   "applies": "possible depending on hidden nginx version/config (HTTP/2 enabled via ALPN h2); version not disclosed",
+   "reason": "No public unauth root/RCE PoC; worker non-root; not triggered (would risk crash)."
+  },
+  {
+   "cve": "Express/Node.js CVEs (e.g. CVE-2024-29041, CVE-2024-43796, CVE-2024-45590)",
+   "component": "Express / Node.js backend",
+   "applies": "unknown (version hidden)",
+   "reason": "Open redirect / XSS / DoS classes; no pre-auth RCE/root; version not disclosed."
+  }
+ ],
+ "findings": [
+  {
+   "id": "BBR-23",
+   "severity": "low",
+   "title": "Anonymous POST /api/chat/send type confusion: object sessionKey coerced to '[object Object]' -> junk session/message created",
+   "endpoints": ["POST /api/chat/send (anonymous)", "GET /api/chat/messages?sessionId=[object Object] (anonymous)"],
+   "observed": [
+    "Body {\"sessionKey\":{\"$ne\":1},\"content\":\"x\"} -> 200 code:0 发送成功, message id=33290, sessionKey/sessionId='[object Object]', sender=customer, speakerType=1, createdAt 2026-12-17 21:58:24 (local time display).",
+    "Anonymous GET /api/chat/messages?sessionId=%5Bobject%20Object%5D returns the message; anonymous GET /api/chat/session/%5Bobject%20Object%5D -> 401.",
+    "Other malformed inputs did not error: POST /api/chat/send body [] -> 缺少 sessionKey 或 sessionId; /api/order/abc -> 订单不存在; /api/meeting/exists?meetingId[]=1 -> meetingId '1'; /api/order/1?x[$ne]=1 normal."
+   ],
+   "impact": "Anonymous write into an unintended sessionKey bucket (storage pollution / junk session); no XSS or privilege gain observed.",
+   "remediation": "Validate sessionKey/sessionId as strings matching expected format; reject non-string types.",
+   "evidence": ["phase13/REPORT_p13.md §4"],
+   "side_effect": "Residual: message id 33290 in sessionKey '[object Object]' (content 'x'); anonymous cannot delete, GET session detail 401."
+  }
+ ],
+ "negatives": [
+  "No unauthenticated RCE/root CVE applicable: SSHole PoC (CVE-2026-123158) rejected (glibc vs musl); regreSSHion not applicable to bullseye; remaining OpenSSH 2026 CVEs are DoS/minor; nginx/Express have no root PoC.",
+  "No version disclosure: Server: nginx; X-Powered-By absent; malformed JSON error sanitized; Express default 404 only.",
+  "ALPN h2 confirmed (HTTP/2 enabled) but no HTTP/2 exploit attempts performed."
+ ],
+ "side_effects": [
+  "4 failed SSH password auths total for root (2 attempts per script run x 2 runs; demo with 8-byte primer and 300-byte password); no successful auth, no lockout observed.",
+  "1 residual junk chat message id=33290 under sessionKey '[object Object]' from type-coercion probe; not deleted (anonymous delete 401).",
+  "No login, no token used; monitor_collector.py 7200 still running in background (kftzc remains offline)."
+ ],
+ "artifacts": ["phase13/REPORT_p13.md", "phase13/findings_p13.json", "phase13/p13_ssh_poc.py", "phase13/evidence/p13_ssh_poc.json"]
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "tag": "self_no2nd",
+  "account": "@xk5520",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "account": "@xk5520",
+    "role": "user",
+    "balance": 0,
+    "expireDays": 38,
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsInRv.<REDACTED_PUBLIC_REPO>",
+    "isExpired": false,
+    "canUseChat": true,
+    "isGuest": false,
+    "hasGuestPassword": false,
+    "visitCount": 0,
+    "guestCanSpend": false,
+    "guestCanRecharge": false,
+    "uid": "23449281-6ec4-4cf5-ab8e-39b378abfb42",
+    "hasSecondaryPassword": false,
+    "secondaryPasswordEnabled": false
+   }
+  },
+  "headers": {},
+  "ms": 489
+ },
+ {
+  "tag": "kftzc_empty",
+  "account": "kftzc",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "参数不完整",
+   "data": null
+  },
+  "headers": {},
+  "ms": 463
+ },
+ {
+  "tag": "kftzc_000000",
+  "account": "kftzc",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "account": "kftzc",
+    "role": "admin",
+    "balance": 1314451,
+    "expireDays": 9999,
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJ0.<REDACTED_PUBLIC_REPO>",
+    "isExpired": false,
+    "canUseChat": true,
+    "isGuest": false,
+    "hasGuestPassword": false,
+    "visitCount": 0,
+    "guestCanSpend": false,
+    "guestCanRecharge": false,
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+    "hasSecondaryPassword": false,
+    "secondaryPasswordEnabled": false
+   }
+  },
+  "headers": {},
+  "ms": 301
+ },
+ {
+  "tag": "kftzc_123456",
+  "account": "kftzc",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "account": "kftzc",
+    "role": "admin",
+    "balance": 1314451,
+    "expireDays": 9999,
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJ0.<REDACTED_PUBLIC_REPO>",
+    "isExpired": false,
+    "canUseChat": true,
+    "isGuest": false,
+    "hasGuestPassword": false,
+    "visitCount": 0,
+    "guestCanSpend": false,
+    "guestCanRecharge": false,
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+    "hasSecondaryPassword": false,
+    "secondaryPasswordEnabled": false
+   }
+  },
+  "headers": {},
+  "ms": 469
+ },
+ {
+  "tag": "nouser",
+  "account": "zz_nouser_9x",
+  "status": 200,
+  "body": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "headers": {},
+  "ms": 362
+ }
+]

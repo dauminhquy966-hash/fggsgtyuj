@@ -1,0 +1,36 @@
+﻿method,path,verdict,reason,noauth_status,noauth_len,badauth_status,badauth_len,ms
+GET,/api/docs,路由不存在,HTTP 404,404,147,404,147,736
+GET,/api/swagger,路由不存在,HTTP 404,404,150,404,150,294
+GET,/api/swagger.json,路由不存在,HTTP 404,404,155,404,155,318
+GET,/api/openapi.json,路由不存在,HTTP 404,404,155,404,155,950
+GET,/api/debug,路由不存在,HTTP 404,404,148,404,148,330
+GET,/api/test,路由不存在,HTTP 404,404,147,404,147,364
+GET,/api/admin,有鉴权,HTTP 401,401,69,401,75,352
+GET,/api/export,路由不存在,HTTP 404,404,149,404,149,314
+GET,/api/users,路由不存在,HTTP 404,404,148,404,148,379
+GET,/api/orders,路由不存在,HTTP 404,404,149,404,149,384
+GET,/api/config,路由不存在,HTTP 404,404,149,404,149,304
+GET,/api/version,路由不存在,HTTP 404,404,150,404,150,286
+GET,/api/status,路由不存在,HTTP 404,404,149,404,149,295
+GET,/api/healthz,路由不存在,HTTP 404,404,150,404,150,313
+GET,/api/actuator,路由不存在,HTTP 404,404,151,404,151,894
+GET,/actuator,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,3043,200,3043,362
+GET,/actuator/health,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,3043,200,3043,361
+GET,/druid/index.html,待人工,HTTP 404 len=9,404,9,404,9,292
+GET,/swagger-ui.html,待人工,HTTP 404 len=9,404,9,404,9,271
+GET,/v2/api-docs,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,3043,200,3043,282
+GET,/phpinfo.php,待人工,HTTP 404 len=9,404,9,404,9,290
+GET,/.env,路由不存在,HTTP 404,404,146,404,146,261
+GET,/.git/HEAD,路由不存在,HTTP 404,404,146,404,146,359
+GET,/api/backup,路由不存在,HTTP 404,404,149,404,149,439
+GET,/backup.zip,待人工,HTTP 404 len=9,404,9,404,9,287
+GET,/www.zip,待人工,HTTP 404 len=9,404,9,404,9,324
+GET,/api/console,路由不存在,HTTP 404,404,150,404,150,318
+GET,/api/rcs/debug,路由不存在,HTTP 404,404,152,404,152,309
+GET,/api/rcs/health,路由不存在,HTTP 404,404,153,404,153,310
+GET,/api/rcs/version,路由不存在,HTTP 404,404,154,404,154,283
+GET,/api/rcs/config,路由不存在,HTTP 404,404,153,404,153,333
+GET,/api/rcs/status,路由不存在,HTTP 404,404,153,404,153,433
+GET,/api/rcs/info,路由不存在,HTTP 404,404,151,404,151,313
+GET,/api/announcement/1,路由不存在,HTTP 404,404,157,404,157,295
+POST,/api/payment/list,路由不存在,HTTP 404,404,156,404,156,290

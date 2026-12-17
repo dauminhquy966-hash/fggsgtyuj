@@ -1,0 +1,419 @@
+[
+ {
+  "tag": "domains_before",
+  "method": "GET",
+  "path": "/api/admin/domains",
+  "status": 200,
+  "ms": 607,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 3,
+     "domain": "ytt30.bxzrfd.icu",
+     "isBlocked": false,
+     "remark": null,
+     "isLanding": false,
+     "landingFile": null,
+     "accessCount": 0,
+     "blockedHits": 0,
+     "firstAccessAt": null,
+     "lastAccessAt": null,
+     "lastIp": null,
+     "createdAt": "2026-12-02 14:29:34"
+    },
+    {
+     "id": 2,
+     "domain": "qcnwrjd9.xxxhhh.ddns.me",
+     "isBlocked": false,
+     "remark": null,
+     "isLanding": false,
+     "landingFile": null,
+     "accessCount": 0,
+     "blockedHits": 0,
+     "firstAccessAt": null,
+     "lastAccessAt": null,
+     "lastIp": null,
+     "createdAt": "2026-12-02 14:28:12"
+    },
+    {
+     "id": 1,
+     "domain": "localhost",
+     "isBlocked": false,
+     "remark": "本地开发",
+     "isLanding": false,
+     "landingFile": "notfound.html",
+     "accessCount": 1,
+     "blockedHits": 0,
+     "firstAccessAt": "2026-12-17 22:44:02",
+     "lastAccessAt": "2026-12-17 22:44:02",
+     "lastIp": "168.144.131.3",
+     "createdAt": "2026-11-15 01:18:32"
+    }
+   ]
+  }
+ },
+ {
+  "tag": "land_set_plain",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 708,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "q7k2probe.html",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_plain",
+  "path": "/landing/q7k2probe.html",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/plain; charset=utf-8",
+   "Content-Length": "9"
+  },
+  "len": 9,
+  "preview": "Not Found"
+ },
+ {
+  "tag": "land_get_enc_plain",
+  "path": "/landing/q7k2probe.html",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/plain; charset=utf-8",
+   "Content-Length": "9"
+  },
+  "len": 9,
+  "preview": "Not Found"
+ },
+ {
+  "tag": "land_set_up1",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 623,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "../package.json",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_up1",
+  "path": "/landing/../package.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "548"
+  },
+  "len": 548,
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to di"
+ },
+ {
+  "tag": "land_get_enc_up1",
+  "path": "/landing/..%2Fpackage.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "548"
+  },
+  "len": 548,
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to di"
+ },
+ {
+  "tag": "land_set_up2",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 678,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "../../package.json",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_up2",
+  "path": "/landing/../../package.json",
+  "status": 400,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "150"
+  },
+  "len": 150,
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "land_get_enc_up2",
+  "path": "/landing/..%2F..%2Fpackage.json",
+  "status": 400,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "150"
+  },
+  "len": 150,
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "land_set_up3",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 1259,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "../../../etc/passwd",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_up3",
+  "path": "/landing/../../../etc/passwd",
+  "status": 400,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "150"
+  },
+  "len": 150,
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "land_get_enc_up3",
+  "path": "/landing/..%2F..%2F..%2Fetc%2Fpasswd",
+  "status": 400,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "150"
+  },
+  "len": 150,
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "land_set_enc",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 2004,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "..%2fpackage.json",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_enc",
+  "path": "/landing/..%2fpackage.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/html",
+   "Content-Length": "548"
+  },
+  "len": 548,
+  "preview": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to di"
+ },
+ {
+  "tag": "land_get_enc_enc",
+  "path": "/landing/..%252fpackage.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/plain; charset=utf-8",
+   "Content-Length": "9"
+  },
+  "len": 9,
+  "preview": "Not Found"
+ },
+ {
+  "tag": "land_set_enc2",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 373,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": "..%252fpackage.json",
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "land_get_raw_enc2",
+  "path": "/landing/..%252fpackage.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/plain; charset=utf-8",
+   "Content-Length": "9"
+  },
+  "len": 9,
+  "preview": "Not Found"
+ },
+ {
+  "tag": "land_get_enc_enc2",
+  "path": "/landing/..%25252fpackage.json",
+  "status": 404,
+  "headers": {
+   "Content-Type": "text/plain; charset=utf-8",
+   "Content-Length": "9"
+  },
+  "len": 9,
+  "preview": "Not Found"
+ },
+ {
+  "tag": "land_restore",
+  "method": "PUT",
+  "path": "/api/admin/domains/3/landing-file",
+  "status": 200,
+  "ms": 356,
+  "body": {
+   "code": 0,
+   "msg": "落地页文件更新成功",
+   "data": {
+    "id": 3,
+    "domain": "ytt30.bxzrfd.icu",
+    "isBlocked": false,
+    "remark": null,
+    "isLanding": false,
+    "landingFile": null,
+    "accessCount": 0,
+    "blockedHits": 0,
+    "firstAccessAt": null,
+    "lastAccessAt": null,
+    "lastIp": null,
+    "createdAt": "2026-12-02 14:29:34"
+   }
+  }
+ },
+ {
+  "tag": "domains_after",
+  "method": "GET",
+  "path": "/api/admin/domains",
+  "status": 200,
+  "ms": 356,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 3,
+     "domain": "ytt30.bxzrfd.icu",
+     "isBlocked": false,
+     "remark": null,
+     "isLanding": false,
+     "landingFile": null,
+     "accessCount": 0,
+     "blockedHits": 0,
+     "firstAccessAt": null,
+     "lastAccessAt": null,
+     "lastIp": null,
+     "createdAt": "2026-12-02 14:29:34"
+    },
+    {
+     "id": 2,
+     "domain": "qcnwrjd9.xxxhhh.ddns.me",
+     "isBlocked": false,
+     "remark": null,
+     "isLanding": false,
+     "landingFile": null,
+     "accessCount": 0,
+     "blockedHits": 0,
+     "firstAccessAt": null,
+     "lastAccessAt": null,
+     "lastIp": null,
+     "createdAt": "2026-12-02 14:28:12"
+    },
+    {
+     "id": 1,
+     "domain": "localhost",
+     "isBlocked": false,
+     "remark": "本地开发",
+     "isLanding": false,
+     "landingFile": "notfound.html",
+     "accessCount": 1,
+     "blockedHits": 0,
+     "firstAccessAt": "2026-12-17 22:44:02",
+     "lastAccessAt": "2026-12-17 22:44:02",
+     "lastIp": "168.144.131.3",
+     "createdAt": "2026-11-15 01:18:32"
+    }
+   ]
+  }
+ }
+]

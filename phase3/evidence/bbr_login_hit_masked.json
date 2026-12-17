@@ -1,0 +1,10 @@
+{
+ "note": "POST /api/auth/login @xk5520/@xk5520 -> code 0; token masked",
+ "account": "@xk5520",
+ "role": "user",
+ "balance": 0,
+ "expireDays": 38,
+ "expireNote": "exp=iat+604800 (7 天)",
+ "token_prefix": "eyJhbGciOiJIUzI1NiIsInR5...6IRH2KjY",
+ "token_len": 253
+}

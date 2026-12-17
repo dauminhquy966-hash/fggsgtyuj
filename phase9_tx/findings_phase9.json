@@ -1,0 +1,131 @@
+{
+  "phase": 9,
+  "name": "pocketbase-version + old-stack-cve-inventory",
+  "date": "2026-12-17",
+  "target": "txzxkf.com -> 38.55.99.8 (AS42960 VH Global, HK, CentOS7-era stack)",
+  "egress": "VPS 104.248.156.75 only",
+  "target_writes": "none (read-only probes; no login attempts, no DoS/exploit payloads)",
+  "pocketbase": {
+    "server_version_range": "[0.27.0, 0.36.0)",
+    "exact_version": "not disclosed; blocked admin UI (/_/), no version header/body; pinned only by behavioral markers",
+    "js_sdk_bundled": "0.28.2 (npm 2026-11-01)",
+    "auth_config": {
+      "_superusers": "password enabled (email), oauth2 disabled, mfa disabled, otp disabled",
+      "users": "collection exists, password enabled (email), oauth2 disabled, mfa disabled, otp disabled"
+    }
+  },
+  "findings": [
+    {
+      "id": "TX-06",
+      "severity": "low",
+      "title": "nginx 对管理路径的拒绝规则可按原始 URI 百分号编码绕过（后端 PB 仍鉴权；仅泄露公开的 auth-methods 配置）",
+      "detail": "GET /api/collections/%5Fsuperusers/auth-methods -> 200 (PB public endpoint), /api/%73ettings -> 401 PB, /api/%62ackups -> 401 PB, /api/%6cogs -> 401 PB; plain paths return nginx 404 page.",
+      "impact": "Deny-list not robust; currently only exposes PB public auth-methods config for _superusers/users (no OAuth/MFA/OTP). If future unauth PB endpoints live under blocked prefixes they become reachable. No auth bypass on PB.",
+      "evidence": "evidence/route_matrix.txt"
+    },
+    {
+      "id": "CVE-PB-01",
+      "severity": "medium",
+      "title": "PocketBase 服务端版本落在 CVE-2026-82410 / GHSA-84vh-m24q-wjjx 影响区间 (<0.39.7)",
+      "cve": "CVE-2026-82410",
+      "advisory": "GHSA-84vh-m24q-wjjx / GO-2026-6489",
+      "cvss_v4": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "affected": "PocketBase 0.23.0 - 0.39.6 (fixed 0.39.7; 0.22 branch fixed 0.22.48)",
+      "target_status": "version range [0.27.0,0.36.0) is inside affected range",
+      "mechanism": "panic-recover middleware only wraps regular request handling; panic in internal child/worker goroutines can terminate the process (DoS)",
+      "precondition": "need a reachable panic trigger in a worker goroutine (not published in advisory; not attempted)",
+      "exploit_tested": false
+    },
+    {
+      "id": "CVE-PB-02",
+      "severity": "not_applicable",
+      "title": "PocketBase OAuth2 自动关联预劫持 (CVE-2026-44166 / GHSA-pq7p-mc74-g65w, fixed 0.37.4/0.22.42; CVE-2024-38351 fixed 0.22.14)",
+      "reason": "oauth2.enabled=false on both _superusers and users collections; password-only auth"
+    }
+  ],
+  "service_cve_inventory": {
+    "nginx_1_20_1": {
+      "source": "https://nginx.org/en/security_advisories.html (fetched 2026-12-17 UTC)",
+      "version_evidence": "80/tcp nginx/1.20.1 (301), 443 HTTP/1.1 GET with Connection: close -> Server nginx/1.20.1; 2083/8443 nginx hidden version",
+      "remote_features_confirmed": ["HTTP/1.1", "HTTP/2 via ALPN h2 on 443/2083/8443", "TLS1.2/TLS1.3 on 443", "TLS1.1 accepted on 2083/8443", "reverse proxy in front of Go/PB", "static SPA index + uploaded files via /api/files/"],
+      "advisories_covering_1_20_1": [
+        {"cve": "CVE-2026-137663", "title": "Use-after-free when discarding request body", "range": "0.8.21-1.31.10", "precondition": "request body discard path", "priority": "high"},
+        {"cve": "CVE-2026-123007", "title": "Memory corruption in HTTP/2 flow control", "range": "1.9.5-1.31.8", "precondition": "HTTP/2 enabled (confirmed)", "priority": "high"},
+        {"cve": "CVE-2026-123633", "title": "Use-after-free in HTTP/2", "range": "1.19.7-1.31.8", "precondition": "HTTP/2 enabled (confirmed)", "priority": "high"},
+        {"cve": "CVE-2026-9256", "title": "Buffer overflow in ngx_http_rewrite_module", "range": "0.1.17-1.31.0", "precondition": "rewrite module directive in use (likely for SPA/proxy)", "priority": "high"},
+        {"cve": "CVE-2026-42945", "title": "Buffer overflow in ngx_http_rewrite_module", "range": "0.6.27-1.30.0", "precondition": "rewrite module directive in use", "priority": "high"},
+        {"cve": "CVE-2026-42533", "title": "Buffer overflow when using map and regex", "range": "0.9.6-1.31.2", "precondition": "map+regex config", "priority": "medium"},
+        {"cve": "CVE-2026-48142", "title": "Buffer overread in ngx_http_charset_module", "range": "0.3.50-1.31.1", "precondition": "charset module used", "priority": "medium"},
+        {"cve": "CVE-2026-42934", "title": "Buffer overread in ngx_http_charset_module", "range": "0.3.50-1.30.0", "precondition": "charset module used", "priority": "medium"},
+        {"cve": "CVE-2026-141128", "title": "Segmentation fault in TLS 1.3 keepalive connections", "range": "1.13.0-1.31.10", "precondition": "TLS1.3 (confirmed)", "priority": "medium (DoS)"},
+        {"cve": "CVE-2026-118899", "title": "Infinite loop while reading client request body over TLS 1.3", "range": "1.13.0-1.31.8", "precondition": "TLS1.3 (confirmed)", "priority": "medium (DoS)"},
+        {"cve": "CVE-2026-141133", "title": "Memory disclosure via $document_root", "range": "0.7.44-1.31.10", "precondition": "config using $document_root in non-root location", "priority": "medium"},
+        {"cve": "CVE-2026-123634", "title": "Use-after-free during response processing in resolver", "range": "0.6.18-1.31.8", "precondition": "resolver directive used", "priority": "medium"},
+        {"cve": "CVE-2026-40701", "title": "resolver use-after-free in OCSP", "range": "1.19.0-1.30.0", "precondition": "resolver + OCSP", "priority": "medium"},
+        {"cve": "CVE-2025-23419", "title": "SSL session reuse vulnerability (cross virtual-server)", "range": "1.11.4-1.27.3", "precondition": "multiple server blocks / shared session cache", "priority": "low-medium"},
+        {"cve": "CVE-2023-44487", "title": "HTTP/2 Rapid Reset (protocol-level DoS)", "range": "HTTP/2 implementations incl. nginx 1.20.1 (fixed 1.25.3)", "precondition": "HTTP/2 enabled (confirmed)", "priority": "medium (DoS only; not tested)"},
+        {"cve": "CVE-2026-125283", "title": "Buffer overflow when using alias with try_files", "range": "0.9.6-1.31.8", "precondition": "alias + try_files config", "priority": "conditional"},
+        {"cve": "CVE-2026-15176", "title": "Buffer overflow when using alias with rewrite", "range": "0.1.29-1.31.6", "precondition": "alias + rewrite config", "priority": "conditional"},
+        {"cve": "CVE-2026-42055", "title": "Buffer overflow in ngx_http_proxy_v2_module and ngx_http_grpc_module", "range": "1.13.10-1.31.1", "precondition": "grpc_pass / proxy_v2 upstream", "priority": "conditional"},
+        {"cve": "CVE-2026-1642", "title": "SSL upstream injection", "range": "1.3.0-1.29.4", "precondition": "proxy_pass https upstream", "priority": "conditional"},
+        {"cve": "CVE-2026-60005", "title": "Memory disclosure when using ngx_http_slice_module", "range": "1.15.8-1.31.2", "precondition": "slice module used", "priority": "conditional"},
+        {"cve": "CVE-2026-56434", "title": "Use-after-free when using ngx_http_ssi_module", "range": "0.8.11-1.31.2", "precondition": "SSI used", "priority": "conditional"},
+        {"cve": "CVE-2026-97205", "title": "Use-after-free when using asynchronous file I/O (AIO)", "range": "0.8.11-1.31.6", "precondition": "aio directive", "priority": "conditional"},
+        {"cve": "CVE-2026-27654", "title": "Buffer overflow in ngx_http_dav_module", "range": "0.5.13-1.29.6", "precondition": "dav module configured", "priority": "conditional"},
+        {"cve": "CVE-2026-27784", "title": "Buffer overflow in ngx_http_mp4_module", "range": "1.1.19-1.29.6", "precondition": "mp4 directive", "priority": "conditional"},
+        {"cve": "CVE-2026-32647", "title": "Buffer overflow in ngx_http_mp4_module", "range": "1.1.19-1.29.6", "precondition": "mp4 directive", "priority": "conditional"},
+        {"cve": "CVE-2026-141138", "title": "Buffer overflow in ngx_http_mp4_module", "range": "1.21.4-1.31.10", "precondition": "not 1.20.1", "priority": "n/a"},
+        {"cve": "CVE-2024-7347", "title": "Buffer overread in ngx_http_mp4_module", "range": "1.5.13-1.27.0", "precondition": "mp4 directive", "priority": "conditional"},
+        {"cve": "CVE-2022-41741", "title": "Memory corruption in ngx_http_mp4_module", "range": "1.1.3-1.23.1", "precondition": "mp4 directive", "priority": "conditional"},
+        {"cve": "CVE-2022-41742", "title": "Memory disclosure in ngx_http_mp4_module", "range": "1.1.3-1.23.1", "precondition": "mp4 directive", "priority": "conditional"}
+      ],
+      "not_affecting_1_20_1": [
+        "CVE-2021-23017 (fixed in 1.20.1)",
+        "CVE-2026-141132 (underscores_in_headers, from 1.23.0)",
+        "CVE-2026-132779 (TLS1.3 ssl_early_data, from 1.21.4)",
+        "CVE-2026-97629 (TLS session tickets, from 1.23.2)",
+        "HTTP/3-only advisories (1.25+)",
+        "mail/stream-only advisories (unless configured; not observed)"
+      ],
+      "exploit_tested": false,
+      "note": "1.20.1 is a 2021 stable release; EPEL7/CentOS7 is EOL (2024-06-30), so no backports expected. Presence of specific modules/directives inferred only from HTTP behavior; conditional items need config confirmation."
+    },
+    "openssh_7_4p1": {
+      "banner": "SSH-2.0-OpenSSH_7.4",
+      "hostkeys": ["ssh-rsa 2048 4d:79:45:05:9c:a3:6d:dc:30:b5:b5:f0:59:c8:32:01", "ecdsa 256 4f:6b:d1:0a:b3:03:58:99:36:f1:ee:58:5b:83:b3:88", "ed25519 256 a0:5a:4a:60:8f:e1:6f:7d:ad:ac:c6:94:7c:58:ef:50"],
+      "auth_methods": ["password"],
+      "weak_crypto_confirmed": ["diffie-hellman-group1-sha1 (1024-bit)", "diffie-hellman-group-exchange-sha1", "diffie-hellman-group14-sha1", "ssh-rsa host key", "AES-CBC/3DES-CBC/blowfish/cast128 CBC ciphers", "hmac-sha1 / umac-64"],
+      "cves": [
+        {"cve": "CVE-2023-48795", "title": "Terrapin prefix truncation (MITM)", "status": "affects OpenSSH <9.6 incl. 7.4p1; chacha20-poly1305 and CBC-EtM offered; no strict-KEX", "precondition": "on-path MITM position"},
+        {"cve": "CVE-2018-15473", "title": "Username enumeration via invalid auth requests", "status": "upstream 7.4p1 vulnerable (fixed 7.7); CentOS patch-level unknown from banner", "precondition": "none", "tested": false},
+        {"cve": "CVE-2024-6387", "title": "regreSSHion pre-auth RCE", "status": "not applicable per NVD ranges (7.4 outside 4.4/8.5p1-9.8 ranges; vendor patch assumptions)", "tested": false},
+        {"cve": "CVE-2025-26465", "title": "VerifyHostKeyDNS client MITM", "status": "client-side; affects 6.9-9.8 clients, not sshd", "tested": false},
+        {"cve": "CVE-2025-26466", "title": "sshd ping/pong pre-auth memory DoS", "status": "not applicable (9.5p1-9.8p1 per NVD)", "tested": false},
+        {"cve": "CVE-2026-123158", "title": "musl/no-PAM password bypass", "status": "not applicable (glibc/PAM CentOS7)", "tested": false}
+      ],
+      "config_risk": "password-only auth with legacy KEX/ciphers; CentOS7 EOL; brute-force exposure but not attempted per rules"
+    },
+    "tls_endpoints": {
+      "443": "TLS1.2+TLS1.3 only, h2, HSTS max-age=31536000 includeSubDomains",
+      "2083_8443": "TLS1.1 accepted (deprecated), TLS1.2/1.3, h2, CBC+RSA-kex suites offered, HSTS max-age=0 (disables HSTS)",
+      "cert": "Let's Encrypt YR1, SAN txzxkf.com + www.txzxkf.com, valid 2026-12-09 to 2027-03-09, RSA 2048, SHA256 29:3C:44:98:...:52:2D:80"
+    },
+    "udp": "quick scan of 15 common UDP ports: all open|filtered or filtered (no definitive UDP service; inconclusive)",
+    "other_services": "no additional TCP ports in 1-65535 (phase7 naabu+nmap union); ports 80/443/2083/8443 terminate on nginx 1.20.1"
+  },
+  "next_steps": [
+    "if authorized to go beyond read-only: validate nginx 2026 HTTP/2/rewrite CVEs against a replica or request permission for single non-destructive trigger checks (not done)",
+    "no PB exact version leak found; if superuser/auth obtained, /api/settings or admin UI asset hashes would pin exact PB patch",
+    "continue waiting for messages data + fails reset as previously noted"
+  ],
+  "evidence_files": [
+    "evidence/pb_markers.json",
+    "evidence/target_pb_corpus.json",
+    "evidence/local_0.23.0.json",
+    "evidence/local_0.40.6.json",
+    "evidence/ver_probe_target.json",
+    "evidence/nmap_services.txt",
+    "evidence/route_matrix.txt",
+    "evidence/udp_scan.txt"
+  ]
+}

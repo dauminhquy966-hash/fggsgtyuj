@@ -1,0 +1,4 @@
+# Nmap 7.94SVN scan initiated Thu Dec 17 07:59:05 2026 as: nmap -Pn -n -p- --max-rate 1000 --max-retries 3 -T4 -oA scan/nmap_txzxkf 38.55.99.8
+Host: 38.55.99.8 ()	Status: Up
+Host: 38.55.99.8 ()	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 443/open/tcp//https///, 2083/open/tcp//radsec///, 8443/open/tcp//https-alt///	Ignored State: filtered (65530)
+# Nmap done at Thu Dec 17 08:01:19 2026 -- 1 IP address (1 host up) scanned in 133.57 seconds

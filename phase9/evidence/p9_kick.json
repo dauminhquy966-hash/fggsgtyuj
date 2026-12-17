@@ -1,0 +1,13 @@
+{
+ "kick": {
+  "code": 0,
+  "msg": "设备已踢出，该设备需要重新登录",
+  "data": null
+ },
+ "me_after": {
+  "code": 401,
+  "msg": "用户不存在或 token 已失效，请重新登录",
+  "data": null
+ },
+ "me_status": 401
+}

@@ -1,0 +1,80 @@
+{
+ "phase": 15,
+ "date": "2026-12-17",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc (role=admin, token obtained via BBR-25) / @xk5520 (role=user, control)",
+ "findings": [
+  {
+   "id": "BBR-25",
+   "severity": "critical",
+   "title": "POST /api/auth/verify-second-password 对无二级密码账号匿名返回有效 JWT（含管理员 kftzc），且无速率限制",
+   "endpoints": ["POST /api/auth/verify-second-password"],
+   "observed": [
+    "body {account:'kftzc', secondPassword:'000000', deviceInfo:UA} -> HTTP 200 {code:0,msg:'success'}，data.token 为 role=admin JWT（sub=kftzc, tokenVersion=4, iss=YujiWeb, exp 7d）",
+    "body {account:'@xk5520', secondPassword:'000000'} -> code 0，role=user JWT（hasSecondaryPassword:false）",
+    "secondPassword 任意非空值（000000 / 123456）均成功；secondPassword 为空 -> code 1 参数不完整；不存在账号 -> code 2 账号或密码错误",
+    "响应无 RateLimit-* 头，无 429/验证码；可对用户列表 34 个账号批量签名",
+    "根因：hasSecondaryPassword=false 时跳过比对直接签发完整 JWT，未绑定登录第一步的短期票据，也未校验账号归属"
+   ],
+   "evidence": ["phase15/evidence/p15_secondpw_probe.json", "phase15/admin_token.txt"],
+   "remediation": "verify-second-password 必须校验第一步登录签发的一次性 loginTicket（绑定 account、5 分钟过期、单次使用）；无二级密码账号不在本接口签发 JWT；对该接口做账号+IP 限速与失败锁定；轮换现有 token（递增 tokenVersion）。"
+  },
+  {
+   "id": "BBR-26",
+   "severity": "medium",
+   "title": "POST /api/admin/upload 扩展名黑名单可用 .xhtml/.shtml 绕过，落盘 /uploads/common 同源匿名可读活动 HTML",
+   "endpoints": ["POST /api/admin/upload", "GET /uploads/common/<file>", "GET /api/files/<file>"],
+   "observed": [
+    ".js/.html/.htm/.svg/.sh/.php（含大小写）-> HTTP 500 {code:1,msg:'服务器内部错误'}",
+    ".xhtml -> 200，落盘 common/1797518828300-ce173aed090f402480694fc9fd453be7.xhtml，匿名 GET 200 Content-Type application/xhtml+xml",
+    ".shtml -> 200，落盘 common/1797518831713-7dc4d57bb90343d3993b2b1037071238.shtml，匿名 GET 200 Content-Type text/html; charset=UTF-8（<!--#echo --> 原样返回，无 SSI）",
+    ".ejs/.pug/.xml/.json/.txt/.png/.jpg/无扩展名均 200 且静态返回",
+    "dir 字段仅 common 可接受；folder/subdir/path/uploadDir/filename/name/originalname/fileName/objectName 均无效；../../x.txt 被改名"
+   ],
+   "evidence": ["phase15/evidence/p15_upload_ext.json", "phase15/evidence/p15_upload_dir_vals.json", "phase15/evidence/p15_upload_field_iso.json", "phase15/evidence/p15_upload_override_tg.json"],
+   "remediation": "扩展名改白名单+魔数校验并强制重写扩展名；/uploads 加 CSP sandbox 或独立无 Cookie 域；非图片响应加 Content-Disposition: attachment。"
+  }
+ ],
+ "negatives": [
+  "POST /api/admin/test-oss -> 404 Cannot POST（路由不存在）",
+  "GET /api/admin/<候选词> 全 404；/api/admin 404",
+  "/package.json /.env /app.js /server.js /.git/HEAD /robots.txt /sitemap.xml /backend/package.json /api/package.json 全 404",
+  "/api/files/ 穿越变体（..%2f、..%252f、%2fetc%2fpasswd、....//、..%5c）全 404 文件不存在",
+  "POST /api/settings 的可疑值（telegram_bot_token/proxy_host/proxy_port 写入 ; sleep 4; # 等）无命令执行延迟，已恢复为空",
+  "/landing/notfound.html 404 Not Found；/landing/、/uploads/、/uploads/common/ 返回 SPA index（非目录列举）",
+  "/api/landing/check?domain=127.0.0.1 -> allowed:true；/api/landing/..%2f..%2fetc%2fpasswd 仅回显字符串，未读文件"
+ ],
+ "admin_surface_observations": {
+  "settings_keys": 27,
+  "users_total": 34,
+  "admin_users": ["kftzc(id=7)"],
+  "vapid_private_key_exposed": true,
+  "admin_login_user": "POST /api/auth/admin-login-user {userId:7} -> 一键登录成功签发 admin token",
+  "server_runtime": {"memoryUsedMB": 30, "memoryMaxMB": 61.4, "threadCount": 8, "uptime": "13h7m", "sessionsTotal": 2220}
+ },
+ "side_effects": [
+  "25 个测试文件落盘 /uploads/common/（含 .xhtml/.shtml 两个活动文档），无删除接口，需运营清理",
+  "POST /api/settings telegram_bot_token/telegram_proxy_host/telegram_proxy_port 已恢复为空串",
+  "kftzc 设备表新增 id=113（代理出口 168.144.131.3）",
+  "phase15/admin_token.txt 仅本地保存"
+ ],
+ "artifacts": [
+  "phase15/REPORT_p15.md",
+  "phase15/findings_p15.json",
+  "phase15/p15_admin_upload.py",
+  "phase15/evidence/p15_secondpw_probe.json",
+  "phase15/evidence/p15_admin_ro.json",
+  "phase15/evidence/p15_admin_more.json",
+  "phase15/evidence/p15_admin_upload.json",
+  "phase15/evidence/p15_upload_ext.json",
+  "phase15/evidence/p15_upload_dir_vals.json",
+  "phase15/evidence/p15_upload_folder.json",
+  "phase15/evidence/p15_upload_field_iso.json",
+  "phase15/evidence/p15_upload_override_tg.json",
+  "phase15/evidence/p15_static_files.json",
+  "phase15/evidence/p15_landing_routes.json",
+  "phase15/evidence/p15_misc_probe.json",
+  "phase15/evidence/p15_tg_probe.json"
+ ]
+}

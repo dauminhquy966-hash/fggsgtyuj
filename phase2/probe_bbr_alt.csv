@@ -1,0 +1,32 @@
+﻿method,path,verdict,reason,noauth_status,noauth_len,badauth_status,badauth_len,ms
+GET,/api/auth/avatar,有鉴权,HTTP 401,401,69,401,75,618
+GET,/api/auth/devices,有鉴权,HTTP 401,401,69,401,75,593
+POST,/api/auth/devices/1,路由不存在,HTTP 404,404,158,404,158,651
+GET,/api/auth/devices/1,路由不存在,HTTP 404,404,157,404,157,625
+GET,/api/auth/me,有鉴权,HTTP 401,401,69,401,75,559
+GET,/api/auth/second-password-status,有鉴权,HTTP 401,401,69,401,75,598
+GET,/api/caiji/jiaoyiyou,路由不存在,HTTP 404,404,158,404,158,662
+GET,/api/cardkey/1,路由不存在,HTTP 404,404,152,404,152,592
+GET,/api/channel/admin/all,有鉴权,HTTP 401,401,69,401,75,605
+GET,/api/channel/delete/1,路由不存在,HTTP 404,404,159,404,159,567
+GET,/api/chat/image-stats,有鉴权,HTTP 401,401,69,401,75,602
+GET,/api/chat/image/1,待人工,HTTP 200 len=109956 非白名单接口返回数据,200,109956,200,109956,863
+POST,/api/chat/mark-read,有鉴权,HTTP 401,401,69,401,75,744
+GET,/api/chat/messages,命中,HTTP 200 len=54 含敏感字段:session,200,54,200,54,686
+GET,/api/chat/poll,命中,HTTP 200 len=54 含敏感字段:session,200,54,200,54,588
+GET,/api/chat/session/1,有鉴权,HTTP 401,401,69,401,75,587
+GET,/api/chat/sessions,有鉴权,HTTP 401,401,69,401,75,588
+GET,/api/chat/verify-agent,待人工,HTTP 200 len=203 非白名单接口返回数据,200,203,200,203,605
+GET,/api/custom-anti-red/1,路由不存在,HTTP 404,404,160,404,160,946
+GET,/api/domain/1,路由不存在,HTTP 404,404,151,404,151,810
+GET,/api/domain/list,有鉴权,HTTP 401,401,69,401,75,587
+GET,/api/files/1,待人工,HTTP 404 len=48,404,48,404,48,674
+POST,/api/license/info,路由不存在,HTTP 404,404,146,404,146,570
+GET,/api/loan-officer,有鉴权,HTTP 401,401,69,401,75,570
+GET,/api/order/1,待人工,HTTP 200 len=512 非白名单接口返回数据,200,512,200,512,599
+GET,/api/order/image/1,待人工,HTTP 404 len=48,404,48,404,48,667
+GET,/api/push/vapid-key,公开配置,白名单接口 HTTP 200 len=152,200,152,200,152,604
+GET,/api/recharge/config,公开配置,白名单接口 HTTP 200 len=68,200,68,200,68,578
+GET,/api/registerkey/1,路由不存在,HTTP 404,404,156,404,156,609
+GET,/api/settings/public/register_enabled,公开配置,白名单接口 HTTP 200 len=41,200,41,200,41,673
+GET,/api/user/api-links/1,路由不存在,HTTP 404,404,159,404,159,588

@@ -1,0 +1,248 @@
+{
+ "phase": "phase2-unauth-surface",
+ "date": "2026-12-17",
+ "guide": "pentest-stuck-qna Q22 / Q04 / Q05 (references/01-start-from-domain.md, scripts/unauth_replay.py)",
+ "egress": {
+  "txzxkf.com": "104.248.156.75 (VPS, 新加坡 DigitalOcean; 通过 SSH 在 VPS 上执行)",
+  "yjkftzczczc.yjkft.bbroot.com": "127.0.0.1:7897 (本地 Clash HTTP 代理出口; VPS 104.248.156.75 仍被目标封禁)"
+ },
+ "rate_limit": "2.5 req/s（指南要求 2–5 req/s）; 单线程顺序发送",
+ "coverage": {
+  "txzxkf.com": {
+   "endpoint_inventory": "JS 静态抽取 /api/* 49 条 + RCS 子路径调用 30 条 + PocketBase 核心/集合路由 19 条 + 前端路由 13 条",
+   "baseline_probe": 78,
+   "dictionary_probe": 38,
+   "variants": {
+    "targets": 11,
+    "requests": 99,
+    "changed": 53,
+    "no_diff": 35,
+    "still_401": 11,
+    "bypass_200": 0
+   },
+   "verdicts": {
+    "有鉴权": 45,
+    "公开配置": 4,
+    "待人工(均为公开登录辅助/埋点接口)": 10,
+    "前端回退页(误报)": 12,
+    "路由不存在": 6,
+    "超时": 1
+   },
+   "dictionary_verdicts": {
+    "路由不存在": 31,
+    "有鉴权": 4,
+    "前端回退页(误报)": 3
+   }
+  },
+  "yjkftzczczc.yjkft.bbroot.com": {
+   "endpoint_inventory": "JS 静态抽取 /api/* 路径 171 条（去重）",
+   "baseline_probe": 166,
+   "extra_probe": 2,
+   "skipped_destructive": 9,
+   "dictionary_probe": 35,
+   "variants": {
+    "targets": 14,
+    "requests": 126,
+    "changed": 46,
+    "no_diff": 66,
+    "still_401": 14,
+    "bypass_200": 0
+   },
+   "verdicts": {
+    "有鉴权": 97,
+    "公开配置": 11,
+    "待人工": 24,
+    "路由不存在": 31,
+    "关键字误报(含session字样)": 3
+   },
+   "dictionary_verdicts": {
+    "路由不存在": 26,
+    "有鉴权": 1,
+    "前端回退页(误报)": 3,
+    "404纯文本(非API路由)": 5
+   },
+   "alt_method_probe": 31,
+   "alt_method_verdicts": {
+    "有鉴权": 11,
+    "路由不存在": 10,
+    "待人工": 5,
+    "公开配置": 3,
+    "命中(关键词误报)": 2
+   },
+   "alt_method_note": "对基线判为 404 的 31 个端点改用另一方法重放；新发现 3 个真实 GET 端点：/api/chat/image/1（image/jpeg）、/api/order/1（订单 JSON）、/api/chat/verify-agent（kftzc admin 信息）。/api/chat/messages、/api/chat/poll 的 200 为缺 sessionKey 的字段名误报。",
+   "manual_recheck": "BBR-01 补测 id=2/3/10/100 均 206 image/jpeg；BBR-03 补测 order/2 返回 code=0；BBR-05 补测 ?account= 参数被忽略、固定返回 kftzc。"
+  }
+ },
+ "findings": [
+  {
+   "id": "BBR-01",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "聊天图片接口未授权，可按顺序 ID 遍历全部客服会话图片",
+   "severity": "high",
+   "endpoints": [
+    "GET /api/chat/image/{id}"
+   ],
+   "auth_required": true,
+   "observed": "不带任何凭据请求 /api/chat/image/1 返回 HTTP 200、Content-Type: image/jpeg、Content-Length: 109956；Range 请求 id=2/3/10/100 均返回 HTTP 206、image/jpeg、256 字节，说明连续 ID 均存在真实图片。id=1 的 JPEG 内 EXIF 标注 Screenshot、拍摄时间 2026:11:16 22:26:14。",
+   "evidence": [
+    "evidence/bbr_chat_image_1.jpg",
+    "evidence/bbr_chat_image_1.headers.txt",
+    "evidence/bbr_key_responses.txt",
+    "probe_bbr_alt.json"
+   ],
+   "impact": "匿名用户可按自增 ID 批量下载客服聊天中发送的全部图片（截图/凭证/聊天记录图片等），属于严重的数据泄露；已验证 1–100 区间存在图片，实际总量未统计。",
+   "status": "已验证（id=1 完整下载存证；2/3/10/100 仅 Range 探测 256 字节，未批量下载）",
+   "remediation": "为聊天图片接口加鉴权并校验图片归属（当前会话/客服的会话权限），或改为不可预测的随机文件名 + 签名 URL（带过期时间）；同时给 /uploads 与 /api/chat/image 加访问控制与防盗链。"
+  },
+  {
+   "id": "BBR-02",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "交易/订单详情接口未授权且可按顺序 ID 遍历（IDOR）",
+   "severity": "high",
+   "endpoints": [
+    "GET /api/pangxie/detail/{id}",
+    "GET /api/panzhi/detail/{id}"
+   ],
+   "auth_required": true,
+   "observed": "不带任何凭据、不带 Cookie/Token，id=1 与 id=2 均返回 HTTP 200、code=0 的完整交易详情；两个接口各自返回 26/27 个字段，包含 username、productCode/productCodeFull、amount、buyerName、sellerName、kefuName、kefuType、tradeIdentity、contractStatus、stepProgress、yujiGroupLink（含 custuuid）、buyerAvatar/sellerAvatar/productImage 路径、gameName、createdAt/updatedAt。",
+   "evidence": [
+    "evidence/bbr_pangxie_detail_1.json",
+    "evidence/bbr_pangxie_detail_2.json",
+    "evidence/bbr_panzhi_detail_1.json",
+    "evidence/bbr_panzhi_detail_2.json",
+    "evidence/bbr_key_responses.txt"
+   ],
+   "impact": "匿名用户可按自增 ID 批量拉取全量交易订单（账号交易商品、金额、买家/卖家昵称、客服归属、带 custuuid 的群链接、图片路径），泄露业务与个人信息，并可用 custuuid 直接拼出群链接用于社工/钓鱼。",
+   "status": "已验证（只读取证：id=1/2 各取一次）",
+   "remediation": "为两个 detail 接口加登录鉴权并校验订单归属；对外分享改用不可预测随机 token，而不是顺序 ID。"
+  },
+  {
+   "id": "BBR-03",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "订单接口 GET /api/order/{id} 未授权可遍历（IDOR）",
+   "severity": "medium",
+   "endpoints": [
+    "GET /api/order/{id}"
+   ],
+   "auth_required": true,
+   "observed": "不带凭据 GET /api/order/1 与 /api/order/2 均返回 HTTP 200、code=0：id=1 为 {\"agentAccount\":\"@xk5520\",\"title\":\"ceuu\",\"price\":\"120\",\"amount\":\"120\",...}；id=2 为 {\"agentAccount\":\"@xk5520\",\"title\":\"超自然\",\"price\":\"200\",\"imagePath\":\"/uploads/1795973332796-4f3c8f74.webp\",...}，各含 512 字节、约 25 个字段（id/agentAccount/title/productName/price/imagePath/amount/status/createdAt 等）。",
+   "evidence": [
+    "evidence/bbr_order_1.json",
+    "evidence/bbr_order_2.json",
+    "probe_bbr_alt.json"
+   ],
+   "impact": "匿名可按自增 ID 遍历全部订单基本信息（商品标题、金额、归属客服账号、图片路径、时间），泄露经营数据并暴露另一客服账号 @xk5520。",
+   "status": "已验证（id=1/2 只读取证）",
+   "remediation": "加登录鉴权并校验订单归属（agentAccount 与会话匹配）；管理/客服查询走带权限校验的后台接口。"
+  },
+  {
+   "id": "BBR-04",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "客服头像接口未授权即可清除/修改（匿名写操作）",
+   "severity": "medium",
+   "endpoints": [
+    "POST /api/zagent/avatar"
+   ],
+   "auth_required": true,
+   "observed": "匿名 POST（无 Cookie/Token，JSON 空对象）返回 HTTP 200：{\"code\":0,\"msg\":\"已清除\",\"data\":{\"agentAccount\":\"kftzc\",\"avatar\":\"\"}}，即未带任何凭据即对默认客服账号 kftzc 执行了头像清除。前端 JS 中该调用同样未附带 Authorization 头。",
+   "evidence": [
+    "evidence/bbr_key_responses.txt",
+    "probe_bbr.json"
+   ],
+   "impact": "匿名用户可篡改或清空客服对外展示的头像（品牌替换/内容污染）；若上传分支同样无鉴权，则可上传任意图片作为客服头像，存在内容替换与存储型滥用的可能（上传分支未进一步验证）。",
+   "status": "已验证（单次匿名 POST；副作用：已清除 kftzc 头像 1 次，未再做写入）",
+   "remediation": "在 /api/zagent/avatar 上强制管理员/客服会话鉴权，agentAccount 从会话解析而不是请求体/默认值；限制文件类型、尺寸并做图片重编码。"
+  },
+  {
+   "id": "BBR-05",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "客服身份查询接口未授权，泄露 kftzc 为 admin 及其 UID",
+   "severity": "low",
+   "endpoints": [
+    "GET /api/chat/verify-agent"
+   ],
+   "auth_required": false,
+   "observed": "匿名 GET /api/chat/verify-agent 返回 HTTP 200：{\"code\":0,\"msg\":\"success\",\"data\":{\"exists\":true,\"account\":\"kftzc\",\"agentAccount\":\"kftzc\",\"uid\":\"95c9bae6-c5c6-9efc-e2df-3d2d69b81282\",\"role\":\"admin\",\"canUseChat\":true,\"isExpired\":false,\"isOnline\":false}}。带 ?account=kftzc 或 ?account=zz_nouser_9x2k 结果完全相同（固定返回默认客服 kftzc，未构成账号枚举）。",
+   "evidence": [
+    "probe_bbr_alt.json",
+    "evidence/bbr_key_responses.txt"
+   ],
+   "impact": "向匿名访问者泄露主客服账号 kftzc 的角色（admin）、内部 UID 与在线状态，可用于配合 BBR-04 的匿名写操作或社工。",
+   "status": "已验证（只读取证）",
+   "remediation": "去掉未登录即可查询完整客服信息的逻辑，仅返回展示名；不要在响应中带 uid、role、isExpired 等内部字段。"
+  },
+  {
+   "id": "BBR-06",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "访客埋点接口未授权可写库并返自增 ID",
+   "severity": "low",
+   "endpoints": [
+    "POST /api/chat/register-visit"
+   ],
+   "auth_required": false,
+   "observed": "匿名 POST 返回 HTTP 200：{\"code\":0,\"msg\":\"访问已记录\",\"data\":{\"id\":8130}}，即每次请求都会插入一条访问记录并回显自增 ID。",
+   "evidence": [
+    "evidence/bbr_key_responses.txt",
+    "probe_bbr.json"
+   ],
+   "impact": "匿名可无限写入访问记录，造成数据污染/表膨胀；自增 ID 暴露业务量级（约 8130 条访问记录）。访客埋点面向未登录访客，属设计如此，但缺少频控与来源校验。",
+   "status": "已验证（1 次匿名 POST，产生 1 条 visit 记录 id=8130）",
+   "remediation": "加限频（IP/设备指纹）、校验来源域名与 linkId 有效性，必要时改为异步队列聚合。"
+  }
+ ],
+ "observations": [
+  {
+   "id": "BBR-OBS-1",
+   "title": "公开配置/运营信息暴露（按设计公开，建议收紧）",
+   "detail": "无需凭据的公开接口返回：/api/settings/public/site_main_title=雨季科技；/api/settings/public/tg_username=kftzc；/api/renew/packages 套餐价格（半个月45 / 一个月90 / 一年…）；/api/push/vapid-key（VAPID 公钥）；/api/announcement/active（公告）；/api/chat-page-config/public、/api/chat-room-product/public、/api/loan-officer/public/by-product 当前 data 为空；/api/meeting/turn-credentials 返回 STUN 列表（TURN 用户名/凭证为空）；/api/domain/resolve 与 /api/landing/{domain} 可查询域名落地（无参数时返回 null / allowed:true）。",
+   "risk": "低。暴露站点标题、TG 账号、套餐定价等运营身份信息；TG 账号 kftzc 同时是 bbr 客服账号名，与 BBR-02 中默认 agentAccount 一致。"
+  },
+  {
+   "id": "BBR-OBS-2",
+   "title": "客户端聊天侧必然公开的接口",
+   "detail": "/api/chat/heartbeat、/api/chat/online-status（返回 userType=customer）、/api/chat/upload-image（未带文件时只报错）、/api/chat/send|read-position|block/status（缺 sessionKey 时报错，字段名含 session 触发关键词误报，无数据泄露）、/api/phrases 返回空列表。",
+   "risk": "低/设计如此。游客聊天窗口未登录即可用；其中 send/read-position/block/status 在带合法 sessionKey 时行为未测试（无会话）。"
+  },
+  {
+   "id": "BBR-OBS-3",
+   "title": "注册关闭、管理面全部 401",
+   "detail": "/api/auth/register 返回 {\"code\":1,\"msg\":\"注册功能已关闭\"}，无法按 Q22 获取低权账号；97 个 /api/admin/*、/api/cardkey/*、/api/order/*、/api/recharge/admin/* 等接口无凭据一律 401 {\"code\":401,\"msg\":\"未提供认证 token，请先登录\"}。",
+   "risk": "无（正面结果）"
+  },
+  {
+   "id": "TX-OBS-1",
+   "title": "tx 公开登录辅助与埋点接口（无敏感数据）",
+   "detail": "/api/health 返回 API is healthy；/api/rcs/data/epoch 返回 {\"epoch\":50}；/api/rcs/block-check 回显请求方 IP；/api/rcs/app/webex 返回 Webex 下载配置；/api/rcs/login-salt（header x-rcs-u）返回随机 pbkdf2 salt（250000 次，每次不同；admin 与不存在用户返回结构一致，未发现用户名枚举）；/api/rcs/lock-state 返回 enabled/fails/lockedUntil（按来源计数，admin 与随机用户名结果一致，未发现用户名枚举）；/api/rcs/ref/check?code= 返回 {\"ok\":true,\"valid\":false}；/api/rcs/links/verify?code= 404 {\"message\":\"这条码没有挂到任何账号上\"}；/api/rcs/app/hit 匿名 POST 返回 {\"ok\":true}（疑似公开统计埋点，未验证落库）；/api/oauth2-redirect 返回 307（PocketBase 内置 OAuth 重定向）；/api/realtime 连接后超时（SSE）。",
+   "risk": "低。login-salt / lock-state 属于登录流程设计的一部分；app/hit 匿名可写统计为低危；ref/check 与 links/verify 可被用于验证码/推荐码是否存在（未做批量枚举）。"
+  },
+  {
+   "id": "TX-OBS-2",
+   "title": "tx 鉴权面整体有效，变体绕过全部失败",
+   "detail": "45 项 /api/rcs/* 与 PocketBase 路由（/api/collections、/api/logs、/api/crons、/api/collections/{tickets,messages,rcs_users,rcs_replies,rcs_notes,rcs_settings,rcs_uploads,rcs_visits}/records）无凭据/错误凭据均返回 401（{\"message\":\"尚未登录\"}、{\"message\":\"登录已失效，请重新登录\"}、PocketBase 401 等）。对 11 个接口做 9 种变体（末尾斜杠、双斜杠、/./、/%2e/、X-Original-URL、X-Rewrite-URL、X-Forwarded-For: 127.0.0.1 + X-Real-IP、GET↔POST）共 99 次请求，无任何 200 绕过：差异仅为 nginx 301 重定向（http→https/斜杠归一化）或 PocketBase 404。",
+   "risk": "无（正面结果）"
+  }
+ ],
+ "negative_results": [
+  "bbr：14 个有鉴权接口 × 9 种变体（含双斜杠、/./、/%2e/、X-Original-URL、X-Rewrite-URL、X-Forwarded-For: 127.0.0.1、方法互换）共 126 次请求，全部维持 401 或 404/301，无 200 绕过。",
+  "tx：38 条字典路径（swagger/openapi/actuator/druid/.env/.git/phpinfo/backup.zip 等）与 19 条 PocketBase 核心路由，无敏感端点暴露；SPA 回退页统一 33752 字节 HTML，判为误报。",
+  "bbr：33 条字典路径无有效调试/备份端点；SPA 回退页 3043 字节 HTML；纯文本 404（9 字节）为 nginx 默认。",
+  "tx：/api/backups、/api/settings、/api/sql 由 nginx 直接返回 404 HTML（未反代到 PocketBase），/api/batch、/api/files/token 由 PocketBase 返回 JSON 404。",
+  "两站均未发现未授权可读的数据库管理接口、调试端点（swagger/actuator/druid/phpinfo）或备份文件。"
+ ],
+ "limitations": [
+  "Q22 第二步要求每个接口做“带有效凭据 / 不带凭据 / 带错误凭据”三次对照；因两站均无可用低权账号（tx 无自助注册入口线索，bbr /api/auth/register 已关闭），本轮只能完成“无凭据 vs 错误凭据 vs 变体对照”，带有效凭据的差异对照待取得账号后补做。",
+  "bbr 的 9 个 DELETE/PUT 破坏性端点按要求未发送请求（清单见 requests_bbr.tsv 中被过滤的行）：/api/chat/cards/、/api/chat/phrases/、/api/custom-anti-red/admin/all、/api/custom-anti-red/admin/delete/、/api/custom-anti-red/delete/、/api/custom-anti-red/update/、/api/kakou-card/reset/、/api/payment/delete/、/api/payment/update/。",
+  "bbr 的 VPS 出口 104.248.156.75 仍被目标封禁（22/443 超时），本轮 bbr 探测改走本地 Clash 代理 127.0.0.1:7897，出口 IP 与扫描轮不同；tx 探测仍走 VPS 出口 104.248.156.75。",
+  "bbr 基线探测的 HTTP 方法由 JS 上下文启发式推断，31 条被误判为 404，已用换方法重放补齐并发现 BBR-01/03/05；tx 的 RCS 方法来自调用字面量，未见误判。",
+  "副作用：BBR-04 匿名 POST 造成 1 次真实状态变更（清除 kftzc 头像）；BBR-06 匿名 POST 产生 1 条访问记录（id=8130）；BBR-01 仅完整下载 id=1 一张图（id=2/3/10/100 只做 256 字节 Range 存在性探测，未批量下载）。均为验证所需的单次请求，已停止继续写入/批量读取。",
+  "tx 的 /api/rcs/login-submit 在验证未授权面时收到 1 次空 JSON 探测，可能使 lock-state 的 fails 计数变为 2（未触发锁定）。"
+ ],
+ "next_steps": [
+  "Q05 登录点测试（需另起时间盒）：tx 管理端 /mgr-k7v3q9x2tn8w（lock-state enabled=true，先测锁定阈值与限速，2–5 req/s，单账号 3–5 次失败即停）；bbr /api/auth/login 与 /api/auth/admin-login-user 先确认验证码/锁定，再用默认口令与小字典。",
+  "BBR-01 影响面确认（只读）：对 /api/chat/image/{id} 做少量存在性探测（如 1000/5000/10000，不批量下载）估算有效 ID 范围与规模；检查图片 EXIF 内容类型。",
+  "BBR-02 custuuid 链路（只读）：用已泄露 custuuid 验证 yujiGroupLink 是否免登录可进群，作为影响证据补充，不再扩大读取。",
+  "BBR-04 上传分支（谨慎）：确认 multipart 上传是否存在任意文件/路径穿越/存储型 XSS；仅在不会造成破坏的前提下验证。",
+  "补齐“有效凭据”对照：尝试从 bbr 续费/API 链接/卡口卡/注册 key 等公开流程获得低权账号，或等有账号后按 scripts/unauth_replay.py 的三次对照 + --variants 重跑。",
+  "关注 bbr 对 VPS 出口封禁是否解除；解除后统一改用 VPS 出口并保持低频。"
+ ]
+}

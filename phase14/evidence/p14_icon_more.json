@@ -1,0 +1,137 @@
+[
+ {
+  "tag": "icon_svg",
+  "method": "POST",
+  "path": "/api/meeting-app/config",
+  "status": 200,
+  "ms": 404,
+  "body": {
+   "code": 0,
+   "msg": "配置已保存",
+   "data": {
+    "meetingId": "6zwt5yr7kscb",
+    "agentAccount": "@xk5520",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "6zwt5yr7kscb",
+     "appName": "p14sv7k2",
+     "version": "1.0",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com",
+     "icon": "/uploads/app-icons/appicon-1797516628125-6840.svg"
+    },
+    "createdAt": "2026-12-17 22:06:10",
+    "updatedAt": "2026-12-17 22:10:28",
+    "appName": "p14sv7k2",
+    "version": "1.0",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com",
+    "icon": "/uploads/app-icons/appicon-1797516628125-6840.svg"
+   }
+  }
+ },
+ {
+  "tag": "icon_svg_fetch",
+  "path": "/uploads/app-icons/appicon-1797516628125-6840.svg",
+  "status": 200,
+  "headers": {
+   "Content-Type": "image/svg+xml",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "body": "<svg xmlns='http://www.w3.org/2000/svg' onload=\"document.title='p14'\"></svg>"
+ },
+ {
+  "tag": "icon_php",
+  "method": "POST",
+  "path": "/api/meeting-app/config",
+  "status": 200,
+  "ms": 631,
+  "body": {
+   "code": 0,
+   "msg": "配置已保存",
+   "data": {
+    "meetingId": "6zwt5yr7kscb",
+    "agentAccount": "@xk5520",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "6zwt5yr7kscb",
+     "appName": "p14ph7k2",
+     "version": "1.0",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com",
+     "icon": "/uploads/app-icons/appicon-1797516631566-15506.php"
+    },
+    "createdAt": "2026-12-17 22:06:10",
+    "updatedAt": "2026-12-17 22:10:31",
+    "appName": "p14ph7k2",
+    "version": "1.0",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com",
+    "icon": "/uploads/app-icons/appicon-1797516631566-15506.php"
+   }
+  }
+ },
+ {
+  "tag": "icon_php_fetch",
+  "path": "/uploads/app-icons/appicon-1797516631566-15506.php",
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/x-httpd-php",
+   "X-Content-Type-Options": "nosniff"
+  },
+  "body": "<?php echo 1; ?>"
+ },
+ {
+  "tag": "download_own",
+  "method": "GET",
+  "path": "/api/meeting-app/download/6zwt5yr7kscb",
+  "status": 200,
+  "ms": 507,
+  "body": {
+   "code": 1,
+   "msg": "安装包尚未生成，请先生成配置",
+   "data": null
+  }
+ },
+ {
+  "tag": "remote_png_semicolon",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 384,
+  "body": {
+   "code": 1,
+   "msg": "下载远程图片失败: HTTP 404",
+   "data": null
+  }
+ },
+ {
+  "tag": "meeting_end",
+  "method": "POST",
+  "path": "/api/meeting/end",
+  "status": 200,
+  "ms": 303,
+  "body": {
+   "code": 0,
+   "msg": "会议已结束",
+   "data": {
+    "meetingId": "6zwt5yr7kscb",
+    "status": "ended"
+   }
+  }
+ },
+ {
+  "tag": "meeting_my_active",
+  "method": "GET",
+  "path": "/api/meeting/my-active",
+  "status": 200,
+  "ms": 529,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": []
+  }
+ }
+]

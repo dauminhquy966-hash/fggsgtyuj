@@ -1,0 +1,36 @@
+[
+ {
+  "name": "submit_fake",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "name": "check_after",
+  "path": "/api/kakou-card/check/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": false,
+    "code": "kakou_pz2026_wbxskft_kftzc",
+    "status": null,
+    "available": false
+   }
+  }
+ },
+ {
+  "name": "latest_after",
+  "path": "/api/kakou-card/latest/kakou_pz2026_wbxskft_kftzc",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ }
+]

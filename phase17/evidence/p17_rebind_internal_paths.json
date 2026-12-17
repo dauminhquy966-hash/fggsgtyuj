@@ -1,0 +1,368 @@
+[
+ {
+  "path": "/",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1350,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 15802,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/",
+     "data": null
+    }
+   },
+   {
+    "i": 2,
+    "ms": 1194,
+    "body": {
+     "code": 0,
+     "msg": "采集成功",
+     "data": {
+      "url": "http://68f89c4b.7f000001.rbndr.us:3000/",
+      "title": "官方客服",
+      "price": "",
+      "image": "",
+      "description": "",
+      "sellerName": "",
+      "source": "unknown",
+      "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/",
+      "collectedAt": "2026-12-17T15:52:45.533Z"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/settings/public/site_name",
+  "events": [
+   {
+    "i": 0,
+    "ms": 919,
+    "body": {
+     "code": 0,
+     "msg": "采集成功",
+     "data": {
+      "url": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/site_name",
+      "title": "",
+      "price": "",
+      "image": "",
+      "description": "",
+      "sellerName": "",
+      "source": "unknown",
+      "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/site_name",
+      "collectedAt": "2026-12-17T15:52:46.737Z"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/license/info",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1079,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 1132,
+    "body": {
+     "code": 1,
+     "msg": "采集失败，目标返回状态码 401",
+     "data": null
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/auth/me",
+  "events": [
+   {
+    "i": 0,
+    "ms": 831,
+    "body": {
+     "code": 1,
+     "msg": "采集失败，目标返回状态码 401",
+     "data": null
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/admin/monitoring/dashboard",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1198,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 4058,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 2,
+    "ms": 807,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 3,
+    "ms": 781,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 4,
+    "ms": 785,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 5,
+    "ms": 966,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 6,
+    "ms": 15782,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/api/admin/monitoring/dashboard",
+     "data": null
+    }
+   },
+   {
+    "i": 7,
+    "ms": 887,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   }
+  ]
+ },
+ {
+  "path": "/q7k2nonexistent",
+  "events": [
+   {
+    "i": 0,
+    "ms": 15803,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/q7k2nonexistent",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 16287,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/q7k2nonexistent",
+     "data": null
+    }
+   },
+   {
+    "i": 2,
+    "ms": 821,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 3,
+    "ms": 721,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 4,
+    "ms": 15612,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/q7k2nonexistent",
+     "data": null
+    }
+   },
+   {
+    "i": 5,
+    "ms": 492,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 6,
+    "ms": 652,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 7,
+    "ms": 802,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/q7k2nonexistent",
+  "events": [
+   {
+    "i": 0,
+    "ms": 790,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 15889,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/api/q7k2nonexistent",
+     "data": null
+    }
+   },
+   {
+    "i": 2,
+    "ms": 1077,
+    "body": {
+     "code": 1,
+     "msg": "采集失败，目标返回状态码 404",
+     "data": null
+    }
+   }
+  ]
+ },
+ {
+  "path": "/api/auth/login",
+  "events": [
+   {
+    "i": 0,
+    "ms": 782,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 1,
+    "ms": 857,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 2,
+    "ms": 1044,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 3,
+    "ms": 16077,
+    "body": {
+     "code": 1,
+     "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/api/auth/login",
+     "data": null
+    }
+   },
+   {
+    "i": 4,
+    "ms": 722,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 5,
+    "ms": 507,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 6,
+    "ms": 556,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   },
+   {
+    "i": 7,
+    "ms": 566,
+    "body": {
+     "code": 1,
+     "msg": "不允许访问内网地址",
+     "data": null
+    }
+   }
+  ]
+ }
+]

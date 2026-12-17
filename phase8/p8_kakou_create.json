@@ -1,0 +1,46 @@
+[
+ {
+  "tag": "send_card_marker",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "发送成功",
+   "data": {
+    "id": 32713,
+    "messageId": 32713,
+    "sessionKey": "pz2026_wbxskft_kftzc",
+    "sessionId": "pz2026_wbxskft_kftzc",
+    "sender": "customer",
+    "speakerType": 1,
+    "content": "[卡片:身份验证:点我去验证:kakou://verify?pageCode=kakou_pz2026_wbxskft_kftzc]",
+    "messageType": "text",
+    "imagePath": null,
+    "isRead": false,
+    "createdAt": "2026-12-17 19:52:11"
+   }
+  }
+ },
+ {
+  "tag": "check",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": false,
+    "code": "kakou_pz2026_wbxskft_kftzc",
+    "status": null,
+    "available": false
+   }
+  }
+ },
+ {
+  "tag": "latest",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ }
+]

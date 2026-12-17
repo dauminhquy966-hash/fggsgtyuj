@@ -1,0 +1,67 @@
+{
+ "phase": "phase12",
+ "date": "2026-12-17 (UTC 13:30-13:40)",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "Clash http://127.0.0.1:7897 -> 168.144.131.3 (no direct host IP)",
+ "account": "@xk5520 (role=user); 1 login device 110 (kicked, /api/auth/me 401); RateLimit remaining 18/20",
+ "findings": [
+  {
+   "id": "BBR-21",
+   "severity": "low",
+   "title": "Meeting verify endpoint has no attempt throttling + numeric 1-8 digit password policy + anonymous meeting metadata oracle",
+   "endpoints": [
+    "POST /api/meeting/verify (anonymous)",
+    "GET /api/meeting/exists?meetingId= (anonymous)",
+    "POST /api/meeting/create (auth required)",
+    "POST /api/meeting/end (auth required)"
+   ],
+   "observed": [
+    "Self-created meeting via @xk5520 token: id=3, meetingId=xc9swbvw7amg, password=4931 (response includes plaintext password for own meeting).",
+    "8 consecutive wrong-password POST /api/meeting/verify calls at ~0.4s spacing all returned HTTP 200 {code:1,msg:会议密码错误}; no 429/lockout/captcha. 9th call with correct password returned code:0 验证通过.",
+    "Frontend password rule is /^\\d{1,8}$/ (1-8 numeric digits) -> brute-forceable online if meetingId is known.",
+    "meetingId is 12-char random (xc9swbvw7amg), obtained via invite links/messages; anonymous GET /api/meeting/exists leaks exists/status/hasPassword/title/agentAccount/createdAt (extends BBR-18).",
+    "Anonymous POST /api/meeting/end and /api/meeting/create -> 401 未提供认证 token; token meeting/end on own meeting succeeded, exists shows status=ended."
+   ],
+   "impact": "If a meeting invitation/link is observed, the numeric short password can be brute-forced without throttling to join the meeting room; anonymous exists oracle exposes host agentAccount/title.",
+   "remediation": "Add per-meeting and per-IP rate limit/backoff/lockout on meeting/verify; require >=6 chars with letters; drop agentAccount/title from /api/meeting/exists response.",
+   "evidence": ["phase12/evidence/p12_meeting.json", "phase12/evidence/p12_anon2.json"]
+  },
+  {
+   "id": "BBR-22",
+   "severity": "info-low",
+   "title": "GET /api/chat/verify-agent falls back to primary admin account kftzc for any unknown agentAccount -> admin account/uid/role disclosure",
+   "endpoints": ["GET /api/chat/verify-agent?agentAccount=<any> (anonymous)"],
+   "observed": [
+    "Unknown values zzz_no_such_9x, admin, administrator, root, kftzc2, sb250, @kftcb, kftcb, Luz, xm2 all returned exists:true, account:kftzc, agentAccount:kftzc, uid:95c9bae6-c5c6-9efc-e2df-3d2d69b81282, role:admin.",
+    "Existing accounts resolve to themselves: @xk5520/tt11/mi/hz/xtbb989/yu/yuu/bbnb886/keke1/nsyw -> role:user; kftzc -> role:admin.",
+    "Order records from BBR-19 with agentAccount values @kftcb/sb250/Luz/xm2 are not real user accounts (fallback names)."
+   ],
+   "impact": "Anonymous confirmation of the primary admin account (kftzc), its uid and role; account existence oracle behavior is inconsistent; default-agent fallback logic may confuse customer chat routing.",
+   "remediation": "Return exists:false/404 for unknown accounts instead of defaulting to primary agent; strip role/uid from public verify-agent response.",
+   "evidence": ["phase12/evidence/p12_verify_alias.json", "phase12/evidence/p12_lo_exposure.json"]
+  }
+ ],
+ "negatives": [
+  "Payment: self-created payment id=12 (orderNumber p12n9htvz, amount 0.01) via token; anonymous GET /api/payment/order/<no>, PUT /api/payment/update/<no>, DELETE /api/payment/delete/<no> all 401; token DELETE succeeded and payment/list returned empty.",
+  "kakou-card: anonymous POST /api/kakou-card/submit (empty/fake) -> 401; anonymous check/latest -> 401.",
+  "SQL/type probes: /api/order/1', 1''', 1 OR 1=1, -1, 0, huge, /api/pangxie/detail/1', /api/panzhi/detail/1' -> business not-found envelopes, no SQL errors/delay; /api/order/1.0 coerced to id=1 via parseInt (type coercion, not injection); /api/chat/session/<key>' -> 401.",
+  "GET /api/settings/public/custom_admin_path anonymous -> 200 data:null (not configured).",
+  "GET /api/auth/devices anonymous -> 401; with token returns only own 2 devices (110 168.144.131.3; historical device 25 Safari on macOS 182.131.61.238 last active 12-11).",
+  "Anonymous GET /api/chat/poll?sessionId=pz2026_wbxskft_kftzc&lastId=0 returns full messages (same anonymous message-read issue as phase8; includes msg 32466 payload).",
+  "Upload/SSRF re-check skipped: phase4 already established anonymous upload + image/png nosniff (no XSS) and private-IP SSRF blocked."
+ ],
+ "exposure_sizing": {
+  "BBR-16": "4 active loan-officer tokens re-fetched anonymously (productId 114->id18 nsyw, 79->id12 bbnb886, 94->id13 keke1, 54->id8 yu): each sessions?token= returns 1 session officer-<id>-default; messages?token=&sessionId= currently 0 messages (no content accessed)."
+ },
+ "side_effects": [
+  "Write: payment record id=12 created then deleted by token (list empty); meeting id=3 / xc9swbvw7amg created then ended (status=ended).",
+  "Login device 110 kicked; /api/auth/me 401.",
+  "kftzc offline; monitor_collector.py 7200 running (logs only on state change)."
+ ],
+ "artifacts": [
+  "phase12/REPORT_p12.md", "phase12/findings_p12.json",
+  "phase12/p12_auth_probe.py", "phase12/p12_meeting.py", "phase12/p12_lo_exposure.py",
+  "phase12/evidence/p12_auth_probe.json", "phase12/evidence/p12_anon2.json", "phase12/evidence/p12_meeting.json", "phase12/evidence/p12_verify_alias.json", "phase12/evidence/p12_lo_exposure.json", "phase12/evidence/p12_kick.json",
+  "phase12/login_p12.json", "phase12/token_p12.txt (invalidated)"
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "tag": "create_on_kftzc_product34",
+  "status": 200,
+  "code": 0,
+  "msg": "创建成功",
+  "data": {
+   "id": 19,
+   "agentAccount": "@xk5520",
+   "productId": 34,
+   "officerName": "pevm7i6",
+   "expiresAt": "2027-02-01T00:00:00",
+   "status": "active"
+  }
+ },
+ {
+  "tag": "cleanup_delete",
+  "delete_status": 200,
+  "delete_body": {
+   "code": 0,
+   "msg": "删除成功",
+   "data": {
+    "id": "19"
+   }
+  },
+  "after": {
+   "code": 1,
+   "msg": "代理不存在",
+   "data": null
+  }
+ }
+]

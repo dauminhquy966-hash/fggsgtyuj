@@ -1,0 +1,46 @@
+{
+ "phase": 18,
+ "date": "2026-12-17/18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc (role=admin, token phase15/admin_token.txt)",
+ "findings": [
+  {
+   "id": "BBR-28",
+   "severity": "info",
+   "title": "隐藏 license 模块：nginx 屏蔽 /api/license* 与 /api/admin/license*，内部 Express :3000 存在 /api/license/info 与带 router 级鉴权的 /api/admin/license（均 401）",
+   "endpoints": ["/api/license/info", "/api/admin/license", "/api/admin/license/*"],
+   "observed": [
+    "外部 GET /api/license* 与 /api/admin/license* 返回 nginx 原生 404（548B HTML），与 Express 404（150-190B Cannot GET）可区分",
+    "内部 :3000（经 BBR-27 DNS 重绑定）GET /api/license/info → 401，GET /api/admin/license → 401；/api/admin/license/<36 候选词> 全部 401（router.use 鉴权先于路由匹配），/api/license/<其它 35 词> 均 404",
+    "nginx 绕过变体 24 种（编码斜杠/点/大小写/分号/双斜杠/../ / %00 / 头部重写 X-Original-URL 等）全部 404/400，无 401/200"
+   ],
+   "evidence": ["phase18/evidence/p18_internal_enum.json", "phase18/evidence/p18_external_baseline.json", "phase18/evidence/p18_license_subpaths.json"],
+   "remediation": "license 路由不应仅依赖 nginx 404 隐藏；统一在应用层做鉴权与最小暴露；避免在生产域名下保留未使用的 hidden 模块"
+  }
+ ],
+ "negatives": [
+  "216 条外部 vs 内部 GET 矩阵仅 2 条差异（上述 license 路由），无其它 nginx 屏蔽前缀/内部隐藏 API；40 条公开 200 与外部一致；0 条内部 500",
+  "云元数据 169.254.169.254（rebind 169.254.169.254⇄8.8.8.8）无任何 HTTP 状态码（全部被拦或超时）→ 无元数据服务可达",
+  "内部 nginx :80（Host=rebind 域名）全部 404 → SSRF 无法伪造 Host 头命中主站 vhost",
+  "自定义域名：ytt30.bxzrfd.icu NXDOMAIN；qcnwrjd9.xxxhhh.ddns.me → 23.140.244.242 全 403",
+  "custom_admin_path 设置可写但未产生新路由（/q7k2x 返回通用 3043B index）；已恢复 ''",
+  "路径参数穿越 8 个路由 × 7 种编码全阴性；/api/meeting-app/status/<payload> 仅回显解码后的 meetingId",
+  "/api/admin/test-oss 内外部均 404",
+  "外部端口：VPS 侧 22/80/443/3000/3306 均不可达（源 IP 过滤）；Clash CONNECT 仅 22 返回 OpenSSH_8.4p1 banner，3306 无握手 → 未对外暴露"
+ ],
+ "side_effects": [
+  "POST /api/settings custom_admin_path 设为 q7k2x 后恢复 ''（settings 残留无变化）",
+  "phase18 无新增 upload；phase15-17 残留 /uploads/common/* 约 25 个（含 2 个活动 .xhtml/.shtml）仍待清理",
+  "phase18 未写入/修改任何业务数据"
+ ],
+ "artifacts": [
+  "phase18/p18_internal_enum.py",
+  "phase18/p18_internal_enum2.py",
+  "phase18/evidence/p18_external_baseline.json",
+  "phase18/evidence/p18_internal_enum.json",
+  "phase18/evidence/p18_license_subpaths.json",
+  "phase18/evidence/p18_consolidated.json",
+  "phase18/REPORT_p18.md"
+ ]
+}

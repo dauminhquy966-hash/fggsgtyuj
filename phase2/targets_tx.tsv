@@ -1,0 +1,11 @@
+GET	/api/collections
+GET	/api/logs
+GET	/api/rcs/me
+GET	/api/rcs/admins
+GET	/api/rcs/agents
+GET	/api/rcs/links/overview
+GET	/api/rcs/logs
+GET	/api/rcs/stats
+GET	/api/rcs/session
+POST	/api/rcs/admins/update	{}
+POST	/api/rcs/agents/create	{}

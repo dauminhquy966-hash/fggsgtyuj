@@ -1,0 +1,19 @@
+== segment 1-11000 11:24:47
+rc=0
+== segment 11001-22000 11:25:16
+rc=0
+== segment 22001-33000 11:25:45
+rc=0
+== segment 33001-44000 11:26:13
+rc=0
+== segment 44001-55000 11:26:41
+rc=0
+== segment 55001-65535 11:27:09
+rc=0
+== union open ports
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+2083/tcp open  radsec
+8443/tcp open  https-alt
+== done 11:27:39

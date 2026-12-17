@@ -1,0 +1,2246 @@
+{
+ "external": {
+  "/api/admin/api-links": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/api-links/batch": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/api-links/batch-delete": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/api-links/batch-refund": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/domains": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/monitoring/dashboard": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/test-oss": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/upload": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/users": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/users/my-permissions": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/announcement": {
+   "status": 404,
+   "ct": "",
+   "len": 155
+  },
+  "/api/announcement/active": {
+   "status": 200,
+   "ct": "",
+   "len": 386
+  },
+  "/api/announcement/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/admin-login-user": {
+   "status": 404,
+   "ct": "",
+   "len": 164
+  },
+  "/api/auth/avatar": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/avatar/upload": {
+   "status": 404,
+   "ct": "",
+   "len": 161
+  },
+  "/api/auth/blocked-redirect": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/change-password": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/auth/check-second-password": {
+   "status": 404,
+   "ct": "",
+   "len": 169
+  },
+  "/api/auth/devices": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/devices/history": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/guest-permissions": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/login": {
+   "status": 404,
+   "ct": "",
+   "len": 153
+  },
+  "/api/auth/me": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/register": {
+   "status": 404,
+   "ct": "",
+   "len": 156
+  },
+  "/api/auth/second-password-status": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/auth/set-guest-password": {
+   "status": 404,
+   "ct": "",
+   "len": 166
+  },
+  "/api/auth/set-second-password": {
+   "status": 404,
+   "ct": "",
+   "len": 167
+  },
+  "/api/auth/verify-second-password": {
+   "status": 404,
+   "ct": "",
+   "len": 170
+  },
+  "/api/caiji/jiaoyiyou": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/caiji/xianyu": {
+   "status": 404,
+   "ct": "",
+   "len": 155
+  },
+  "/api/cardkey": {
+   "status": 404,
+   "ct": "",
+   "len": 150
+  },
+  "/api/cardkey/batch-delete": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/cardkey/generate": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/cardkey/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/cardkey/recharge": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/channel/add": {
+   "status": 404,
+   "ct": "",
+   "len": 154
+  },
+  "/api/channel/admin/all": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/channel/delete": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/channel/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/channel/toggle": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/chat-page-config": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/chat-page-config/customer-override": {
+   "status": 404,
+   "ct": "",
+   "len": 177
+  },
+  "/api/chat-page-config/customer-override/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat-page-config/customer-override/public": {
+   "status": 200,
+   "ct": "",
+   "len": 38
+  },
+  "/api/chat-page-config/my": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat-page-config/public": {
+   "status": 200,
+   "ct": "",
+   "len": 38
+  },
+  "/api/chat-room-product": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat-room-product/my": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat-room-product/public": {
+   "status": 200,
+   "ct": "",
+   "len": 36
+  },
+  "/api/chat/agent-status": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/block-session": {
+   "status": 404,
+   "ct": "",
+   "len": 161
+  },
+  "/api/chat/block/status": {
+   "status": 200,
+   "ct": "",
+   "len": 48
+  },
+  "/api/chat/blocked-sessions": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/cards": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/clear-images": {
+   "status": 404,
+   "ct": "",
+   "len": 160
+  },
+  "/api/chat/heartbeat": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/chat/image-stats": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/image": {
+   "status": 404,
+   "ct": "",
+   "len": 153
+  },
+  "/api/chat/mark-read": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/chat/messages": {
+   "status": 200,
+   "ct": "",
+   "len": 54
+  },
+  "/api/chat/messages/batch-delete": {
+   "status": 404,
+   "ct": "",
+   "len": 169
+  },
+  "/api/chat/online-status": {
+   "status": 200,
+   "ct": "",
+   "len": 75
+  },
+  "/api/chat/phrases": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/pinned": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/poll": {
+   "status": 200,
+   "ct": "",
+   "len": 54
+  },
+  "/api/chat/read-position": {
+   "status": 200,
+   "ct": "",
+   "len": 54
+  },
+  "/api/chat/register-visit": {
+   "status": 404,
+   "ct": "",
+   "len": 162
+  },
+  "/api/chat/send": {
+   "status": 404,
+   "ct": "",
+   "len": 152
+  },
+  "/api/chat/session": {
+   "status": 404,
+   "ct": "",
+   "len": 155
+  },
+  "/api/chat/session/note": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/sessions": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/chat/sessions/batch-delete": {
+   "status": 404,
+   "ct": "",
+   "len": 169
+  },
+  "/api/chat/sessions/batch-note": {
+   "status": 404,
+   "ct": "",
+   "len": 167
+  },
+  "/api/chat/track-visit": {
+   "status": 200,
+   "ct": "",
+   "len": 51
+  },
+  "/api/chat/unblock-session": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/chat/upload-image": {
+   "status": 404,
+   "ct": "",
+   "len": 160
+  },
+  "/api/chat/verify-agent": {
+   "status": 200,
+   "ct": "",
+   "len": 203
+  },
+  "/api/custom-anti-red": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/custom-anti-red/add": {
+   "status": 404,
+   "ct": "",
+   "len": 162
+  },
+  "/api/custom-anti-red/admin/all": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/custom-anti-red/admin/delete": {
+   "status": 404,
+   "ct": "",
+   "len": 171
+  },
+  "/api/custom-anti-red/apply": {
+   "status": 404,
+   "ct": "",
+   "len": 164
+  },
+  "/api/custom-anti-red/cancel": {
+   "status": 404,
+   "ct": "",
+   "len": 165
+  },
+  "/api/custom-anti-red/delete": {
+   "status": 404,
+   "ct": "",
+   "len": 165
+  },
+  "/api/custom-anti-red/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/custom-anti-red/update": {
+   "status": 404,
+   "ct": "",
+   "len": 165
+  },
+  "/api/domain": {
+   "status": 404,
+   "ct": "",
+   "len": 149
+  },
+  "/api/domain/bind": {
+   "status": 404,
+   "ct": "",
+   "len": 154
+  },
+  "/api/domain/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/domain/resolve": {
+   "status": 200,
+   "ct": "",
+   "len": 58
+  },
+  "/api/files": {
+   "status": 404,
+   "ct": "",
+   "len": 148
+  },
+  "/api/kakou-card/check": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/kakou-card/latest": {
+   "status": 404,
+   "ct": "",
+   "len": 160
+  },
+  "/api/kakou-card/reset": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/kakou-card/submit": {
+   "status": 404,
+   "ct": "",
+   "len": 160
+  },
+  "/api/landing": {
+   "status": 404,
+   "ct": "",
+   "len": 150
+  },
+  "/api/landing/check": {
+   "status": 200,
+   "ct": "",
+   "len": 62
+  },
+  "/api/license/info": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/loan-officer": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/loan-officer/by-product": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/loan-officer/create": {
+   "status": 404,
+   "ct": "",
+   "len": 162
+  },
+  "/api/loan-officer/info": {
+   "status": 200,
+   "ct": "",
+   "len": 55
+  },
+  "/api/loan-officer/messages": {
+   "status": 200,
+   "ct": "",
+   "len": 55
+  },
+  "/api/loan-officer/public/by-product": {
+   "status": 200,
+   "ct": "",
+   "len": 38
+  },
+  "/api/loan-officer/send": {
+   "status": 404,
+   "ct": "",
+   "len": 160
+  },
+  "/api/loan-officer/sessions": {
+   "status": 200,
+   "ct": "",
+   "len": 55
+  },
+  "/api/loan-officer/update": {
+   "status": 404,
+   "ct": "",
+   "len": 162
+  },
+  "/api/meeting-app/config": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/meeting-app/download": {
+   "status": 200,
+   "ct": "",
+   "len": 46
+  },
+  "/api/meeting-app/generate": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/meeting-app/status": {
+   "status": 404,
+   "ct": "",
+   "len": 161
+  },
+  "/api/meeting/create": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/meeting/end": {
+   "status": 404,
+   "ct": "",
+   "len": 154
+  },
+  "/api/meeting/exists": {
+   "status": 200,
+   "ct": "",
+   "len": 65
+  },
+  "/api/meeting/my-active": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/meeting/turn-credentials": {
+   "status": 200,
+   "ct": "",
+   "len": 148
+  },
+  "/api/meeting/verify": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/order": {
+   "status": 404,
+   "ct": "",
+   "len": 148
+  },
+  "/api/order/create": {
+   "status": 200,
+   "ct": "",
+   "len": 46
+  },
+  "/api/order/image": {
+   "status": 200,
+   "ct": "",
+   "len": 46
+  },
+  "/api/order/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/order/upload-image": {
+   "status": 200,
+   "ct": "",
+   "len": 46
+  },
+  "/api/order/upload-remote-image": {
+   "status": 200,
+   "ct": "",
+   "len": 46
+  },
+  "/api/pangxie/detail": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/panzhi/detail": {
+   "status": 404,
+   "ct": "",
+   "len": 156
+  },
+  "/api/payment/create": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/payment/delete": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/payment/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/payment/order": {
+   "status": 404,
+   "ct": "",
+   "len": 156
+  },
+  "/api/payment/update": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/phrases": {
+   "status": 200,
+   "ct": "",
+   "len": 69
+  },
+  "/api/push/subscribe": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/push/unsubscribe": {
+   "status": 404,
+   "ct": "",
+   "len": 159
+  },
+  "/api/push/vapid-key": {
+   "status": 200,
+   "ct": "",
+   "len": 152
+  },
+  "/api/recharge/admin/cancel": {
+   "status": 404,
+   "ct": "",
+   "len": 164
+  },
+  "/api/recharge/admin/confirm": {
+   "status": 404,
+   "ct": "",
+   "len": 165
+  },
+  "/api/recharge/admin/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/recharge/admin/verify-huobi": {
+   "status": 404,
+   "ct": "",
+   "len": 170
+  },
+  "/api/recharge/config": {
+   "status": 200,
+   "ct": "",
+   "len": 68
+  },
+  "/api/recharge/create": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/recharge/status": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/registerkey": {
+   "status": 404,
+   "ct": "",
+   "len": 154
+  },
+  "/api/registerkey/batch-delete": {
+   "status": 404,
+   "ct": "",
+   "len": 167
+  },
+  "/api/registerkey/generate": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/registerkey/list": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/renew/packages": {
+   "status": 200,
+   "ct": "",
+   "len": 333
+  },
+  "/api/renew/purchase": {
+   "status": 404,
+   "ct": "",
+   "len": 157
+  },
+  "/api/renew/user-info": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/settings": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/settings/public/custom_admin_path": {
+   "status": 200,
+   "ct": "",
+   "len": 38
+  },
+  "/api/settings/public/payment_method": {
+   "status": 200,
+   "ct": "",
+   "len": 38
+  },
+  "/api/settings/public/register_enabled": {
+   "status": 200,
+   "ct": "",
+   "len": 41
+  },
+  "/api/settings/public/site_main_title": {
+   "status": 200,
+   "ct": "",
+   "len": 48
+  },
+  "/api/settings/public/tg_username": {
+   "status": 200,
+   "ct": "",
+   "len": 41
+  },
+  "/api/user/api-links": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/user/api-links/apply": {
+   "status": 404,
+   "ct": "",
+   "len": 163
+  },
+  "/api/user/api-links/available": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/user/api-links/cancel": {
+   "status": 404,
+   "ct": "",
+   "len": 164
+  },
+  "/api/user/api-links/paid-price": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/user/api-links/purchase": {
+   "status": 404,
+   "ct": "",
+   "len": 166
+  },
+  "/api/user/api-links/purchased": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/user/api-links/toggle": {
+   "status": 404,
+   "ct": "",
+   "len": 164
+  },
+  "/api/zagent/avatar": {
+   "status": 200,
+   "ct": "",
+   "len": 57809
+  },
+  "/api/license": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/verify": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/activate": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/status": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/check": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/update": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/renew": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/download": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/key": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/list": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/license/validate": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/health": {
+   "status": 404,
+   "ct": "",
+   "len": 149
+  },
+  "/api/status": {
+   "status": 404,
+   "ct": "",
+   "len": 149
+  },
+  "/api/version": {
+   "status": 404,
+   "ct": "",
+   "len": 150
+  },
+  "/api/debug": {
+   "status": 404,
+   "ct": "",
+   "len": 148
+  },
+  "/api/config": {
+   "status": 404,
+   "ct": "",
+   "len": 149
+  },
+  "/api/env": {
+   "status": 404,
+   "ct": "",
+   "len": 146
+  },
+  "/api/metrics": {
+   "status": 404,
+   "ct": "",
+   "len": 150
+  },
+  "/api/system": {
+   "status": 404,
+   "ct": "",
+   "len": 149
+  },
+  "/api/internal": {
+   "status": 404,
+   "ct": "",
+   "len": 151
+  },
+  "/api/internal/health": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/internal/status": {
+   "status": 404,
+   "ct": "",
+   "len": 158
+  },
+  "/api/admin/backup": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/logs": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/export": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/exec": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/shell": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/cmd": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/system": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/settings": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/env": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/debug": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/config": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/monitoring": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/upload-config": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/license": {
+   "status": 404,
+   "ct": "",
+   "len": 548
+  },
+  "/api/admin/dashboard": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/overview": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/stats": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/server": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/maintenance": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/restart": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/update": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/test-email": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/test-sms": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/api/admin/test-telegram": {
+   "status": 401,
+   "ct": "",
+   "len": 69
+  },
+  "/metrics": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  },
+  "/health": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  },
+  "/status": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  },
+  "/debug": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  },
+  "/env": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  },
+  "/version": {
+   "status": 200,
+   "ct": "",
+   "len": 3043
+  }
+ },
+ "internal": {
+  "/api/admin/api-links": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 7
+  },
+  "/api/admin/api-links/batch": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 4
+  },
+  "/api/admin/api-links/batch-delete": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/api-links/batch-refund": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/backup": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/cmd": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/config": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/dashboard": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/debug": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/domains": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/env": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 13
+  },
+  "/api/admin/exec": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 7
+  },
+  "/api/admin/export": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 4
+  },
+  "/api/admin/license": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/logs": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/maintenance": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/monitoring": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/monitoring/dashboard": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/overview": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/restart": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/server": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/settings": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/shell": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/stats": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/system": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/test-email": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 4
+  },
+  "/api/admin/test-oss": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/test-sms": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/test-telegram": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/update": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/admin/upload": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/admin/upload-config": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 6
+  },
+  "/api/admin/users": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/admin/users/my-permissions": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/announcement": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/announcement/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/auth/admin-login-user": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/auth/avatar": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/auth/avatar/upload": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/auth/blocked-redirect": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/auth/check-second-password": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/auth/change-password": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/announcement/active": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/announcement/active",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/auth/devices/history": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/auth/guest-permissions": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/auth/devices": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/auth/register": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/auth/me": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 3
+  },
+  "/api/auth/second-password-status": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/auth/login": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 5
+  },
+  "/api/auth/set-guest-password": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/auth/set-second-password": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/auth/verify-second-password": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/caiji/jiaoyiyou": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/cardkey": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/cardkey/batch-delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/cardkey/generate": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/caiji/xianyu": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/cardkey/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/cardkey/recharge": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/channel/admin/all": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/channel/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/channel/add": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/channel/toggle": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/channel/delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 4
+  },
+  "/api/chat-page-config/customer-override": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat-page-config": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/chat-page-config/customer-override/public": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat-page-config/customer-override/public",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/chat-page-config/my": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/chat-page-config/customer-override/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/chat-page-config/public": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat-page-config/public",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat-room-product": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/chat-room-product/public": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat-room-product/public",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/block-session": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/cards": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 5
+  },
+  "/api/chat/heartbeat": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/image": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/mark-read": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/chat/messages/batch-delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/messages": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/messages",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/chat/image-stats": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 5
+  },
+  "/api/chat/online-status": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/online-status",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/poll": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/poll",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/pinned": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/chat/phrases": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 4
+  },
+  "/api/chat/send": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/register-visit": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/chat/session": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/sessions": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/custom-anti-red/add": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red/admin/all": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/custom-anti-red/admin/delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red/apply": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/custom-anti-red/delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red/cancel": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/domain": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/custom-anti-red/update": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/domain/bind": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/files": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/domain/resolve": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/domain/resolve",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/kakou-card/check": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/kakou-card/latest": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/kakou-card/reset": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/domain/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 4
+  },
+  "/api/kakou-card/submit": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/landing/check": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/landing/check",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/landing": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/license/info": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/loan-officer": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/loan-officer/by-product": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/loan-officer/messages": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/loan-officer/messages",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/loan-officer/info": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/loan-officer/info",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/loan-officer/create": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/loan-officer/public/by-product": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/loan-officer/public/by-product",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/loan-officer/send": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/loan-officer/sessions": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/loan-officer/sessions",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/loan-officer/update": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/meeting-app/config": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/meeting-app/download": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/meeting-app/download",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/meeting-app/status": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/meeting/create": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/meeting-app/generate": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/meeting/end": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/meeting/exists": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/meeting/exists",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/meeting/my-active": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/meeting/turn-credentials": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/meeting/turn-credentials",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/order": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/meeting/verify": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/order/create": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/order/create",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/order/upload-image": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/order/upload-image",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/order/upload-remote-image": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/order/upload-remote-image",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/pangxie/detail": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/order/image": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/order/image",
+   "source": "unknown",
+   "tries": 5
+  },
+  "/api/panzhi/detail": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/payment/create": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 5
+  },
+  "/api/payment/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/payment/delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 4
+  },
+  "/api/payment/update": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/payment/order": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/push/subscribe": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/push/unsubscribe": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/phrases": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/phrases",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/recharge/admin/cancel": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/recharge/admin/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/recharge/admin/confirm": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/recharge/admin/verify-huobi": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/recharge/create": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/recharge/config": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/recharge/config",
+   "source": "unknown",
+   "tries": 3
+  },
+  "/api/push/vapid-key": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/push/vapid-key",
+   "source": "unknown",
+   "tries": 7
+  },
+  "/api/registerkey": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/recharge/status": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/registerkey/generate": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/registerkey/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/registerkey/batch-delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/renew/user-info": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/renew/purchase": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/settings/public/custom_admin_path": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/custom_admin_path",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/settings/public/payment_method": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/payment_method",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/settings": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/settings/public/site_main_title": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/site_main_title",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/settings/public/tg_username": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/tg_username",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/user/api-links": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/settings/public/register_enabled": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/settings/public/register_enabled",
+   "source": "unknown",
+   "tries": 3
+  },
+  "/api/user/api-links/available": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/user/api-links/apply": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/user/api-links/paid-price": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/user/api-links/cancel": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/user/api-links/purchased": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/user/api-links/purchase": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/user/api-links/toggle": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/zagent/avatar": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/zagent/avatar",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/license": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/license/verify": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/license/status": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/license/update": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/license/check": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/license/activate": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 4
+  },
+  "/api/license/key": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/license/renew": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/license/download": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 5
+  },
+  "/api/license/list": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 4
+  },
+  "/api/license/validate": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 4
+  },
+  "/api/status": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/health": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 3
+  },
+  "/api/debug": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/version": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/env": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/metrics": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/config": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/internal": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/internal/health": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/internal/status": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/system": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/metrics": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/metrics",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/health": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/health",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/status": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/status",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/env": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/env",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/version": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/version",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/debug": {
+   "status": 200,
+   "title": "官方客服",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/debug",
+   "source": "unknown",
+   "tries": 3
+  },
+  "/api/chat-room-product/my": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/chat/block/status": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/block/status",
+   "source": "unknown",
+   "tries": 2
+  },
+  "/api/chat/blocked-sessions": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/chat/clear-images": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/read-position": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/read-position",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/session/note": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/chat/sessions/batch-delete": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/chat/track-visit": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/track-visit",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/sessions/batch-note": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 2
+  },
+  "/api/chat/agent-status": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 2
+  },
+  "/api/chat/unblock-session": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 1
+  },
+  "/api/order/list": {
+   "status": 401,
+   "msg": "采集失败，目标返回状态码 401",
+   "tries": 1
+  },
+  "/api/renew/packages": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/renew/packages",
+   "source": "unknown",
+   "tries": 1
+  },
+  "/api/chat/verify-agent": {
+   "status": 200,
+   "title": "",
+   "finalUrl": "http://68f89c4b.7f000001.rbndr.us:3000/api/chat/verify-agent",
+   "source": "unknown",
+   "tries": 3
+  },
+  "/api/chat/upload-image": {
+   "status": 404,
+   "msg": "采集失败，目标返回状态码 404",
+   "tries": 9
+  }
+ }
+}

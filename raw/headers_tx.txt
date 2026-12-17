@@ -1,0 +1,63 @@
+### tx https://txzxkf.com/ via 16178
+HTTP/1.1 200 Connection Established
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 17 Dec 2026 08:25:44 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 33752
+Last-Modified: Tue, 15 Dec 2026 15:47:48 GMT
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: "6b216124-83d8"
+Cache-Control: no-cache
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+X-XSS-Protection: 1; mode=block
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https://ipwho.is https://ipapi.co https://api.vore.top https://api.ip.sb https://api.ipify.org https://pv.sohu.com; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+Accept-Ranges: bytes
+
+
+### tx http://txzxkf.com/ (port 80)
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.20.1
+Date: Thu, 17 Dec 2026 08:25:45 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://txzxkf.com/
+
+
+### tx robots.txt
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /login
+Disallow: /minor-refund
+Disallow: /refund
+Disallow: /apply
+Disallow: /api/
+
+# 后台页面不收录、不索引
+User-agent: Baiduspider
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund
+
+User-agent: Googlebot
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund

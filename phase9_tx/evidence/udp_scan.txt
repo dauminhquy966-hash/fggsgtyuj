@@ -1,0 +1,23 @@
+# Nmap 7.94SVN scan initiated Thu Dec 17 12:14:17 2026 as: nmap -sU -Pn -n -p 53,67,68,69,123,137,138,161,162,500,514,1900,4500,5353,11211 --max-retries 1 --host-timeout 90s -oN udp_scan.txt 38.55.99.8
+Warning: 38.55.99.8 giving up on port because retransmission cap hit (1).
+Nmap scan report for 38.55.99.8
+Host is up (0.033s latency).
+
+PORT      STATE         SERVICE
+53/udp    open|filtered domain
+67/udp    filtered      dhcps
+68/udp    open|filtered dhcpc
+69/udp    open|filtered tftp
+123/udp   open|filtered ntp
+137/udp   open|filtered netbios-ns
+138/udp   open|filtered netbios-dgm
+161/udp   filtered      snmp
+162/udp   open|filtered snmptrap
+500/udp   open|filtered isakmp
+514/udp   filtered      syslog
+1900/udp  filtered      upnp
+4500/udp  open|filtered nat-t-ike
+5353/udp  filtered      zeroconf
+11211/udp open|filtered memcache
+
+# Nmap done at Thu Dec 17 12:14:19 2026 -- 1 IP address (1 host up) scanned in 1.44 seconds

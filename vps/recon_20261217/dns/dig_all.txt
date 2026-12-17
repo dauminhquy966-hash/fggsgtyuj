@@ -1,0 +1,492 @@
+########## yumem.myddns.me
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yumem.myddns.me A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23241
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yumem.myddns.me.		IN	A
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 4 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yumem.myddns.me AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60627
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yumem.myddns.me.		IN	AAAA
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 4 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yumem.myddns.me CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27731
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yumem.myddns.me.		IN	CNAME
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 3 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yumem.myddns.me NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29400
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yumem.myddns.me.		IN	NS
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 3 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+########## myddns.me
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 myddns.me A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48663
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;myddns.me.			IN	A
+
+;; ANSWER SECTION:
+myddns.me.		60	IN	A	8.23.224.108
+
+;; Query time: 5 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 54
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 myddns.me AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48971
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;myddns.me.			IN	AAAA
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 3 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 98
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 myddns.me CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60780
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;myddns.me.			IN	CNAME
+
+;; AUTHORITY SECTION:
+myddns.me.		60	IN	SOA	nf1.no-ip.com. hostmaster.no-ip.com. 26073025 10800 1800 604800 1800
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 98
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 myddns.me NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49328
+;; flags: qr rd ra; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;myddns.me.			IN	NS
+
+;; ANSWER SECTION:
+myddns.me.		300	IN	NS	nf4.no-ip.com.
+myddns.me.		300	IN	NS	nf2.no-ip.com.
+myddns.me.		300	IN	NS	nf3.no-ip.com.
+myddns.me.		300	IN	NS	nf1.no-ip.com.
+myddns.me.		300	IN	NS	nf5.no-ip.com.
+
+;; Query time: 4 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 137
+
+########## yjkftzczczc.yjkft.bbroot.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yjkftzczczc.yjkft.bbroot.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15480
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yjkftzczczc.yjkft.bbroot.com.	IN	A
+
+;; ANSWER SECTION:
+yjkftzczczc.yjkft.bbroot.com. 300 IN	A	206.187.201.175
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 73
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yjkftzczczc.yjkft.bbroot.com AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 53531
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yjkftzczczc.yjkft.bbroot.com.	IN	AAAA
+
+;; AUTHORITY SECTION:
+bbroot.com.		111	IN	SOA	a.nic.dnshe.org. dns.dnshe.org. 2026316761 3600 3600 86400 600
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 112
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yjkftzczczc.yjkft.bbroot.com CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37370
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yjkftzczczc.yjkft.bbroot.com.	IN	CNAME
+
+;; AUTHORITY SECTION:
+bbroot.com.		300	IN	SOA	a.nic.dnshe.org. dns.dnshe.org. 2026316761 3600 3600 86400 600
+
+;; Query time: 174 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 112
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 yjkftzczczc.yjkft.bbroot.com NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 78
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;yjkftzczczc.yjkft.bbroot.com.	IN	NS
+
+;; AUTHORITY SECTION:
+bbroot.com.		300	IN	SOA	a.nic.dnshe.org. dns.dnshe.org. 2026316761 3600 3600 86400 600
+
+;; Query time: 175 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:19 UTC 2026
+;; MSG SIZE  rcvd: 112
+
+########## bbroot.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 bbroot.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40929
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;bbroot.com.			IN	A
+
+;; ANSWER SECTION:
+bbroot.com.		300	IN	A	13.250.16.35
+
+;; Query time: 163 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 55
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 bbroot.com AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60753
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;bbroot.com.			IN	AAAA
+
+;; AUTHORITY SECTION:
+bbroot.com.		300	IN	SOA	a.nic.dnshe.org. dns.dnshe.org. 2026316761 3600 3600 86400 600
+
+;; Query time: 158 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 94
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 bbroot.com CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62924
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;bbroot.com.			IN	CNAME
+
+;; AUTHORITY SECTION:
+bbroot.com.		300	IN	SOA	a.nic.dnshe.org. dns.dnshe.org. 2026316761 3600 3600 86400 600
+
+;; Query time: 174 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 94
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 bbroot.com NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 8698
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;bbroot.com.			IN	NS
+
+;; ANSWER SECTION:
+bbroot.com.		300	IN	NS	b.nic.dnshe.org.
+bbroot.com.		300	IN	NS	a.nic.dnshe.org.
+
+;; Query time: 176 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 84
+
+########## txzxkf.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 txzxkf.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9593
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;txzxkf.com.			IN	A
+
+;; ANSWER SECTION:
+txzxkf.com.		183	IN	A	38.55.99.8
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 55
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 txzxkf.com AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25312
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;txzxkf.com.			IN	AAAA
+
+;; AUTHORITY SECTION:
+txzxkf.com.		109	IN	SOA	dns23.hichina.com. hostmaster.hichina.com. 2026120917 3600 1200 86400 600
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:20 UTC 2026
+;; MSG SIZE  rcvd: 100
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 txzxkf.com CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50048
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;txzxkf.com.			IN	CNAME
+
+;; AUTHORITY SECTION:
+txzxkf.com.		300	IN	SOA	dns23.hichina.com. hostmaster.hichina.com. 2026120917 3600 1200 86400 600
+
+;; Query time: 194 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:21 UTC 2026
+;; MSG SIZE  rcvd: 100
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 txzxkf.com NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2089
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;txzxkf.com.			IN	NS
+
+;; ANSWER SECTION:
+txzxkf.com.		300	IN	NS	dns24.hichina.com.
+txzxkf.com.		300	IN	NS	dns23.hichina.com.
+
+;; Query time: 204 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:21 UTC 2026
+;; MSG SIZE  rcvd: 87
+
+########## www.txzxkf.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 www.txzxkf.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60662
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;www.txzxkf.com.			IN	A
+
+;; ANSWER SECTION:
+www.txzxkf.com.		300	IN	A	38.55.99.8
+
+;; Query time: 197 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:21 UTC 2026
+;; MSG SIZE  rcvd: 59
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 www.txzxkf.com AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22742
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;www.txzxkf.com.			IN	AAAA
+
+;; AUTHORITY SECTION:
+txzxkf.com.		300	IN	SOA	dns23.hichina.com. hostmaster.hichina.com. 2026120917 3600 1200 86400 600
+
+;; Query time: 315 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:21 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 www.txzxkf.com CNAME
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36629
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;www.txzxkf.com.			IN	CNAME
+
+;; AUTHORITY SECTION:
+txzxkf.com.		300	IN	SOA	dns23.hichina.com. hostmaster.hichina.com. 2026120917 3600 1200 86400 600
+
+;; Query time: 202 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:22 UTC 2026
+;; MSG SIZE  rcvd: 104
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=4 +tries=2 www.txzxkf.com NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48205
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 65494
+;; QUESTION SECTION:
+;www.txzxkf.com.			IN	NS
+
+;; AUTHORITY SECTION:
+txzxkf.com.		300	IN	SOA	dns23.hichina.com. hostmaster.hichina.com. 2026120917 3600 1200 86400 600
+
+;; Query time: 194 msec
+;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+;; WHEN: Thu Dec 17 07:47:22 UTC 2026
+;; MSG SIZE  rcvd: 104
+

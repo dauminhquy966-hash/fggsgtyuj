@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-17",
+ "final_checks": {
+  "kftzc_balance_restored": 1314451,
+  "isVip": null,
+  "conferencePackage": null,
+  "remark": "",
+  "note": "PUT /api/admin/users/7 后返回中 isVip/conferencePackage 未回显；与修改前列表一致（原字段缺省）",
+  "settings_huobi_telegram_cleared": true,
+  "domain_id_3_landing_file_restored": null,
+  "domain_probe_id_4_unbound": true,
+  "meeting_id_5_ended_and_config_overwritten_benign": true,
+  "recharge_orders": [
+   {
+    "id": 2,
+    "status": "failed"
+   },
+   {
+    "id": 3,
+    "status": "failed"
+   },
+   {
+    "id": 4,
+    "status": "success",
+    "note": "余额已回滚，订单记录保留"
+   }
+  ],
+  "meeting_app_config_record_residual": {
+   "meetingId": "3wiwicuqdwtp",
+   "status": "not_started"
+  }
+ }
+}

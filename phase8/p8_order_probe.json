@@ -1,0 +1,191 @@
+[
+ {
+  "tag": "verify_agent_sid_kf",
+  "method": "GET",
+  "path": "/api/chat/verify-agent?agentAccount=kftzc&sessionId=pz2026_wbxskft_kftzc",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": true,
+    "account": "kftzc",
+    "agentAccount": "kftzc",
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+    "role": "admin",
+    "canUseChat": true,
+    "isExpired": false,
+    "isOnline": false
+   }
+  }
+ },
+ {
+  "tag": "block_status_kf",
+  "method": "GET",
+  "path": "/api/chat/block/status?sessionKey=pz2026_wbxskft_kftzc",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "isBlocked": false
+   }
+  }
+ },
+ {
+  "tag": "verify_agent_sid_bogus",
+  "method": "GET",
+  "path": "/api/chat/verify-agent?agentAccount=kftzc&sessionId=wbprobe_no_such",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": true,
+    "account": "kftzc",
+    "agentAccount": "kftzc",
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+    "role": "admin",
+    "canUseChat": true,
+    "isExpired": false,
+    "isOnline": false
+   }
+  }
+ },
+ {
+  "tag": "order_create_anon_real",
+  "method": "POST",
+  "path": "/api/order/create",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "订单创建成功",
+   "data": {
+    "id": 713,
+    "agentAccount": "@xk5520",
+    "title": "WB_TEST_未授权下单痕迹_勿用",
+    "productName": "WB_TEST_未授权下单痕迹_勿用",
+    "productCode": null,
+    "productCodeFull": null,
+    "gameName": null,
+    "price": "0.01",
+    "imagePath": null,
+    "amount": "0.01",
+    "buyerName": null,
+    "sellerName": null,
+    "userName": null,
+    "kefuType": null,
+    "tradeIdentity": null,
+    "compensationType": null,
+    "contractStatus": null,
+    "status": null,
+    "stepProgress": null,
+    "yujiGroupLink": null,
+    "muted": false,
+    "autoSendOrder": false,
+    "createdAt": "2026-12-17 19:54:50",
+    "updatedAt": "2026-12-17 19:54:50"
+   }
+  }
+ },
+ {
+  "tag": "order_read_anon",
+  "method": "GET",
+  "path": "/api/order/713",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "id": 713,
+    "agentAccount": "@xk5520",
+    "title": "WB_TEST_未授权下单痕迹_勿用",
+    "productName": "WB_TEST_未授权下单痕迹_勿用",
+    "productCode": null,
+    "productCodeFull": null,
+    "gameName": null,
+    "price": "0.01",
+    "imagePath": null,
+    "amount": "0.01",
+    "buyerName": null,
+    "sellerName": null,
+    "userName": null,
+    "kefuType": null,
+    "tradeIdentity": null,
+    "compensationType": null,
+    "contractStatus": null,
+    "status": null,
+    "stepProgress": null,
+    "yujiGroupLink": null,
+    "muted": false,
+    "autoSendOrder": false,
+    "createdAt": "2026-12-17 19:54:50",
+    "updatedAt": "2026-12-17 19:54:50",
+    "images": []
+   }
+  }
+ },
+ {
+  "tag": "order_delete_tok",
+  "method": "DELETE",
+  "path": "/api/order/713",
+  "token": true,
+  "status": 404,
+  "body": {
+   "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /api/order/713</pre>\n</body>\n</html>\n"
+  }
+ },
+ {
+  "tag": "order_delete_tok2",
+  "method": "POST",
+  "path": "/api/order/delete/713",
+  "token": true,
+  "status": 404,
+  "body": {
+   "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/delete/713</pre>\n</body>\n</html>\n"
+  }
+ },
+ {
+  "tag": "order_read_after",
+  "method": "GET",
+  "path": "/api/order/713",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "id": 713,
+    "agentAccount": "@xk5520",
+    "title": "WB_TEST_未授权下单痕迹_勿用",
+    "productName": "WB_TEST_未授权下单痕迹_勿用",
+    "productCode": null,
+    "productCodeFull": null,
+    "gameName": null,
+    "price": "0.01",
+    "imagePath": null,
+    "amount": "0.01",
+    "buyerName": null,
+    "sellerName": null,
+    "userName": null,
+    "kefuType": null,
+    "tradeIdentity": null,
+    "compensationType": null,
+    "contractStatus": null,
+    "status": null,
+    "stepProgress": null,
+    "yujiGroupLink": null,
+    "muted": false,
+    "autoSendOrder": false,
+    "createdAt": "2026-12-17 19:54:50",
+    "updatedAt": "2026-12-17 19:54:50",
+    "images": []
+   }
+  }
+ }
+]

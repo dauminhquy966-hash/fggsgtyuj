@@ -1,0 +1,257 @@
+[
+ {
+  "tag": "meeting_create",
+  "method": "POST",
+  "path": "/api/meeting/create",
+  "status": 200,
+  "ms": 326,
+  "body": {
+   "code": 0,
+   "msg": "会议已创建",
+   "data": {
+    "id": 5,
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "title": "",
+    "password": "4826",
+    "status": "active",
+    "username": "kftzc",
+    "createdAt": "2026-12-17 23:00:25",
+    "endedAt": null
+   }
+  }
+ },
+ {
+  "tag": "app_cfg_benign",
+  "method": "POST",
+  "path": "/api/meeting-app/config",
+  "status": 200,
+  "ms": 310,
+  "body": {
+   "code": 0,
+   "msg": "配置已保存",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2benign",
+     "version": "1.0",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:26",
+    "appName": "q7k2benign",
+    "version": "1.0",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+   }
+  }
+ },
+ {
+  "tag": "app_gen_benign",
+  "method": "POST",
+  "path": "/api/meeting-app/generate",
+  "status": 200,
+  "ms": 366,
+  "body": {
+   "code": 1,
+   "msg": "打包环境未就绪，配置已保存",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2benign",
+     "version": "1.0",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:27",
+    "appName": "q7k2benign",
+    "version": "1.0",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+   }
+  }
+ },
+ {
+  "tag": "app_status_benign",
+  "method": "GET",
+  "path": "/api/meeting-app/status/3wiwicuqdwtp",
+  "status": 200,
+  "ms": 277,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2benign",
+     "version": "1.0",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:27",
+    "appName": "q7k2benign",
+    "version": "1.0",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com"
+   }
+  }
+ },
+ {
+  "tag": "app_cfg_inj",
+  "method": "POST",
+  "path": "/api/meeting-app/config",
+  "status": 200,
+  "ms": 307,
+  "body": {
+   "code": 0,
+   "msg": "配置已保存",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2;sleep 6;#",
+     "version": "1.0;sleep 6;#",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:29",
+    "appName": "q7k2;sleep 6;#",
+    "version": "1.0;sleep 6;#",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+   }
+  }
+ },
+ {
+  "tag": "app_gen_inj",
+  "method": "POST",
+  "path": "/api/meeting-app/generate",
+  "status": 200,
+  "ms": 311,
+  "body": {
+   "code": 1,
+   "msg": "打包环境未就绪，配置已保存",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2;sleep 6;#",
+     "version": "1.0;sleep 6;#",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:30",
+    "appName": "q7k2;sleep 6;#",
+    "version": "1.0;sleep 6;#",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+   }
+  }
+ },
+ {
+  "tag": "app_status_inj",
+  "method": "GET",
+  "path": "/api/meeting-app/status/3wiwicuqdwtp",
+  "status": 200,
+  "ms": 289,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "agentAccount": "kftzc",
+    "status": "not_started",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "3wiwicuqdwtp",
+     "appName": "q7k2;sleep 6;#",
+     "version": "1.0;sleep 6;#",
+     "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+    },
+    "createdAt": "2026-12-17 23:00:26",
+    "updatedAt": "2026-12-17 23:00:30",
+    "appName": "q7k2;sleep 6;#",
+    "version": "1.0;sleep 6;#",
+    "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+   }
+  }
+ },
+ {
+  "tag": "meeting_end",
+  "method": "POST",
+  "path": "/api/meeting/end",
+  "status": 200,
+  "ms": 298,
+  "body": {
+   "code": 0,
+   "msg": "会议已结束",
+   "data": {
+    "meetingId": "3wiwicuqdwtp",
+    "status": "ended"
+   }
+  }
+ },
+ {
+  "tag": "domain_bind_inj",
+  "method": "POST",
+  "path": "/api/domain/bind",
+  "status": 200,
+  "ms": 547,
+  "body": {
+   "code": 1,
+   "msg": "域名格式不正确",
+   "data": null
+  }
+ },
+ {
+  "tag": "domain_list_after",
+  "method": "GET",
+  "path": "/api/domain/list",
+  "status": 200,
+  "ms": 271,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "systemDomain": "yjkftzczczc.yjkft.bbroot.com",
+   "data": []
+  }
+ },
+ {
+  "tag": "domain_list_final",
+  "method": "GET",
+  "path": "/api/domain/list",
+  "status": 200,
+  "ms": 297,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "systemDomain": "yjkftzczczc.yjkft.bbroot.com",
+   "data": []
+  }
+ }
+]

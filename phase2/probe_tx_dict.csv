@@ -1,0 +1,39 @@
+﻿method,path,verdict,reason,noauth_status,noauth_len,badauth_status,badauth_len,ms
+GET,/api/docs,路由不存在,HTTP 404,404,53,404,53,124
+GET,/api/swagger,路由不存在,HTTP 404,404,53,404,53,114
+GET,/api/swagger.json,路由不存在,HTTP 404,404,53,404,53,121
+GET,/api/openapi.json,路由不存在,HTTP 404,404,53,404,53,112
+GET,/api/debug,路由不存在,HTTP 404,404,53,404,53,115
+GET,/api/test,路由不存在,HTTP 404,404,53,404,53,113
+GET,/api/admin,路由不存在,HTTP 404,404,53,404,53,115
+GET,/api/export,路由不存在,HTTP 404,404,53,404,53,113
+GET,/api/users,路由不存在,HTTP 404,404,53,404,53,110
+GET,/api/orders,路由不存在,HTTP 404,404,53,404,53,111
+GET,/api/config,路由不存在,HTTP 404,404,53,404,53,112
+GET,/api/version,路由不存在,HTTP 404,404,53,404,53,115
+GET,/api/status,路由不存在,HTTP 404,404,53,404,53,111
+GET,/api/healthz,路由不存在,HTTP 404,404,53,404,53,113
+GET,/api/actuator,路由不存在,HTTP 404,404,53,404,53,115
+GET,/actuator,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,149
+GET,/actuator/health,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,149
+GET,/druid/index.html,路由不存在,HTTP 404,404,146,404,146,108
+GET,/swagger-ui.html,路由不存在,HTTP 404,404,146,404,146,110
+GET,/v2/api-docs,前端回退页(误报),HTTP 200 返回 HTML 页面(非接口数据),200,33752,200,33752,155
+GET,/phpinfo.php,路由不存在,HTTP 404,404,146,404,146,112
+GET,/.env,路由不存在,HTTP 404,404,146,404,146,107
+GET,/.git/HEAD,路由不存在,HTTP 404,404,146,404,146,107
+GET,/api/backup,路由不存在,HTTP 404,404,53,404,53,111
+GET,/backup.zip,路由不存在,HTTP 404,404,146,404,146,107
+GET,/www.zip,路由不存在,HTTP 404,404,146,404,146,114
+GET,/api/console,路由不存在,HTTP 404,404,53,404,53,115
+GET,/api/rcs/debug,路由不存在,HTTP 404,404,53,404,53,108
+GET,/api/rcs/health,路由不存在,HTTP 404,404,53,404,53,112
+GET,/api/rcs/version,路由不存在,HTTP 404,404,53,404,53,116
+GET,/api/rcs/config,路由不存在,HTTP 404,404,53,404,53,112
+GET,/api/rcs/status,路由不存在,HTTP 404,404,53,404,53,111
+GET,/api/rcs/info,路由不存在,HTTP 404,404,53,404,53,109
+GET,/api/collections/tickets,有鉴权,HTTP 401,401,92,401,92,110
+GET,/api/collections/messages,有鉴权,HTTP 401,401,92,401,92,110
+GET,/api/collections/rcs_users,有鉴权,HTTP 401,401,92,401,92,108
+GET,/api/collections/tickets/records,有鉴权,HTTP 401,401,48,401,48,109
+GET,/api/files/rcs_uploads/,路由不存在,HTTP 404,404,53,404,53,110

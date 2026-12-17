@@ -1,0 +1,436 @@
+[
+ {
+  "name": "image_stats",
+  "method": "GET",
+  "path": "/api/chat/image-stats",
+  "status": 200,
+  "ms": 265,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "totalCount": 12,
+    "existCount": 12,
+    "lostCount": 0,
+    "totalSize": 903586,
+    "totalMB": 0.86
+   }
+  }
+ },
+ {
+  "name": "image_stats",
+  "method": "GET",
+  "path": "/api/chat/image-stats?agentAccount=%40xk5520",
+  "status": 200,
+  "ms": 302,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "totalCount": 12,
+    "existCount": 12,
+    "lostCount": 0,
+    "totalSize": 903586,
+    "totalMB": 0.86
+   }
+  }
+ },
+ {
+  "name": "image_stats",
+  "method": "GET",
+  "path": "/api/chat/image-stats?agentAccount=kftzc",
+  "status": 200,
+  "ms": 363,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "totalCount": 1,
+    "existCount": 1,
+    "lostCount": 0,
+    "totalSize": 38285,
+    "totalMB": 0.04
+   }
+  }
+ },
+ {
+  "name": "image_stats",
+  "method": "GET",
+  "path": "/api/chat/image-stats?agentAccount=%40kftzc",
+  "status": 200,
+  "ms": 467,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "totalCount": 0,
+    "existCount": 0,
+    "lostCount": 0,
+    "totalSize": 0,
+    "totalMB": 0
+   }
+  }
+ },
+ {
+  "name": "image_stats",
+  "method": "GET",
+  "path": "/api/chat/image-stats?agentAccount=zz_nouser_9x2k",
+  "status": 200,
+  "ms": 359,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "totalCount": 0,
+    "existCount": 0,
+    "lostCount": 0,
+    "totalSize": 0,
+    "totalMB": 0
+   }
+  }
+ },
+ {
+  "name": "image_stats_anon_kftzc",
+  "method": "GET",
+  "path": "/api/chat/image-stats?agentAccount=kftzc",
+  "status": 401,
+  "ms": 358,
+  "resp": {
+   "code": 401,
+   "msg": "未提供认证 token，请先登录",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/chat/phrases?agentAccount=kftzc",
+  "status": 200,
+  "ms": 275,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的话术",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/chat/cards?agentAccount=kftzc",
+  "status": 200,
+  "ms": 333,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的卡片",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/chat/pinned?agentAccount=kftzc",
+  "status": 200,
+  "ms": 414,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的置顶消息",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/order/list?agentAccount=KFTZC",
+  "status": 200,
+  "ms": 812,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的订单",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/order/list?agentAccount=%40Kftzc",
+  "status": 200,
+  "ms": 670,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的订单",
+   "data": null
+  }
+ },
+ {
+  "name": "agent_param_authz",
+  "method": "GET",
+  "path": "/api/chat/sessions?agentAccount=KFTZC",
+  "status": 200,
+  "ms": 592,
+  "resp": {
+   "code": 403,
+   "msg": "无权查看其他客服的会话",
+   "data": null
+  }
+ },
+ {
+  "name": "admin_login_user_403",
+  "method": "POST",
+  "path": "/api/auth/admin-login-user",
+  "status": 403,
+  "ms": 605,
+  "resp": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_loopback",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 600,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_nipio",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 575,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_decimal",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 644,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_hex",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 604,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_short",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 609,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_file",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 591,
+  "resp": {
+   "code": 1,
+   "msg": "仅支持 http/https 协议的图片地址",
+   "data": null
+  }
+ },
+ {
+  "name": "ssrf_gopher",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 200,
+  "ms": 600,
+  "resp": {
+   "code": 1,
+   "msg": "仅支持 http/https 协议的图片地址",
+   "data": null
+  }
+ },
+ {
+  "name": "remote_redirect_error",
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "status": 500,
+  "ms": 1343,
+  "resp": {
+   "code": 1,
+   "msg": "服务器内部错误: uri requested responds with a redirect, redirect mode is set to error: https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2Fp4.png",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_loopback",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 582,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_nipio",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 597,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_decimal",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 803,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_userinfo",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 282,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_localdomain",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 397,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问本机地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_redirect_local",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 793,
+  "resp": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "name": "caiji_external_example",
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "status": 200,
+  "ms": 351,
+  "resp": {
+   "code": 0,
+   "msg": "采集成功",
+   "data": {
+    "url": "https://example.com/",
+    "title": "Example Domain",
+    "price": "",
+    "image": "",
+    "description": "",
+    "sellerName": "",
+    "source": "unknown",
+    "finalUrl": "https://example.com/",
+    "collectedAt": "2026-12-17T09:40:50.084Z"
+   }
+  }
+ },
+ {
+  "name": "caiji_jiaoyiyou_404",
+  "method": "POST",
+  "path": "/api/caiji/jiaoyiyou",
+  "status": 404,
+  "ms": 320,
+  "resp": {
+   "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  }
+ },
+ {
+  "name": "chat_upload_html_reject",
+  "method": "POST",
+  "path": "/api/chat/upload-image",
+  "status": 200,
+  "ms": 603,
+  "resp": {
+   "code": 1,
+   "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片",
+   "data": null
+  }
+ },
+ {
+  "name": "order_upload_html_reject",
+  "method": "POST",
+  "path": "/api/order/upload-image",
+  "status": 200,
+  "ms": 286,
+  "resp": {
+   "code": 1,
+   "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片",
+   "data": null
+  }
+ },
+ {
+  "name": "chat_upload_svg_reject",
+  "method": "POST",
+  "path": "/api/chat/upload-image",
+  "status": 200,
+  "ms": 322,
+  "resp": {
+   "code": 1,
+   "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片",
+   "data": null
+  }
+ },
+ {
+  "name": "chat_upload_php_reject",
+  "method": "POST",
+  "path": "/api/chat/upload-image",
+  "status": 200,
+  "ms": 326,
+  "resp": {
+   "code": 1,
+   "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片",
+   "data": null
+  }
+ }
+]

@@ -1,0 +1,14 @@
+GET	/api/admin/monitoring/dashboard
+GET	/api/admin/users
+GET	/api/admin/users/my-permissions
+GET	/api/recharge/admin/list
+GET	/api/cardkey/list
+GET	/api/registerkey/list
+GET	/api/order/list
+GET	/api/chat/sessions
+GET	/api/auth/me
+GET	/api/auth/devices
+GET	/api/domain/list
+POST	/api/settings	{}
+GET	/api/payment/order/1
+GET	/api/meeting/my-active

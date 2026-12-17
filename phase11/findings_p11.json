@@ -1,0 +1,66 @@
+{
+ "phase": "phase11",
+ "date": "2026-12-17 (UTC 13:0x-13:2x)",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "Clash http://127.0.0.1:7897 -> 168.144.131.3 (no direct host IP)",
+ "account": "@xk5520 (role=user); 1 successful login device 108 (kicked), 1 empty-password code=2",
+ "findings": [
+  {
+   "id": "BBR-19",
+   "severity": "high",
+   "title": "Unauthenticated full order enumeration via GET /api/order/{id} -> all agents' product/order records and uploaded images readable anonymously",
+   "endpoints": [
+    "GET /api/order/{id} (anonymous, no Authorization/Cookie)",
+    "GET /uploads/<imagePath> (anonymous image download)"
+   ],
+   "observed": [
+    "Order ids are dense auto-increment; ids 1-715 are all readable anonymously: 1-60 tested 60/60 HTTP 200 with code 0; sparse sample 61,70,80,100,120,150,200,250,300,400,500,600,700,711,712 all 200; 713 is our phase8 test order; 714 (yuu, 学习机, 3400) and 715 (mi, 吉他, 1399) are real orders created during this phase window; 716 returns code=1 订单不存在 -> current max id 715 and growing live.",
+    "62 distinct order records actually retrieved; distinct agentAccount observed: @xk5520, @SoulmateYolo, @kftcb, sb250, tt11, mi, hz, xm2, xtbb989, yu, Luz, yuu (12 accounts).",
+    "Fields: id, agentAccount, title, productName, productCode, gameName, price, amount, imagePath, buyerName, sellerName, userName, kefuType, tradeIdentity, compensationType, contractStatus, status, stepProgress, yujiGroupLink, createdAt, updatedAt, images[].",
+    "Title/productName expose full seller listings incl. game account IDs/nicknames (e.g. order 29/30 CWXCT1443 苔坡, order 42 Huawei watch long description, orders 50/120/150/200/700).",
+    "imagePath e.g. /uploads/1796992992312-9200bee1.jpeg returns HTTP 200 image/jpeg (150212 bytes) anonymously.",
+    "Contrast: GET /api/order/list anonymous 401 and per-agent ownership enforced (phase9), so only the single-record route lacks auth entirely."
+   ],
+   "impact": "Scriptable 1..715 scrape of every agent's orders/product listings and images without credentials; unlisted/internal records exposed; combined with BBR-11 anonymous order/create enables table pollution and fake product/order cards on the official domain; combined with BBR-17 exposes seller details further.",
+   "remediation": "Require auth + ownership check on GET /api/order/:id (owner agent or admin only); expose a separate read-only public id / redacted fields for public listings; protect /uploads order images via auth or signed URLs.",
+   "evidence": ["phase11/evidence/p11_anon_ro.json", "phase11/evidence/p11_enum2.json", "phase11/evidence/p11_order_sparse.json", "phase11/evidence/p11_enum3.json"]
+  },
+  {
+   "id": "BBR-20",
+   "severity": "high",
+   "title": "Unauthenticated transaction detail enumeration via /api/pangxie/detail/{id} and /api/panzhi/detail/{id} -> productCode, buyer/seller names, custuuid group links, avatars",
+   "endpoints": [
+    "GET /api/pangxie/detail/{id} (anonymous)",
+    "GET /api/panzhi/detail/{id} (anonymous)"
+   ],
+   "observed": [
+    "pangxie/detail ids 1-30 probed: existing = 1,2,3,5 (4 records), others return 52-byte not-found envelope.",
+    "panzhi/detail ids 1-30 probed: existing = 1,2,3,4,5,6 (6 records), 7+ not found.",
+    "Fields returned anonymously: id, username, productName, productCode, productCodeFull, amount, buyerName, sellerName, kefuName, kefuType, tradeIdentity, compensationType, contractStatus, status, stepProgress, yujiGroupLink/yujiGrouplink (custuuid + productId), buyerAvatar, sellerAvatar, userAvatar, productImage, createdAt/updatedAt.",
+    "Leaked values include productCode/CDLNN5308 etc: P5CRBR, IME4DP (panzhi#1), CDLNN5308 (pangxie#2), XJCJ6T (pangxie#3), IPSE0O (panzhi#2), F8KMPK (panzhi#3), XKKGCN (panzhi#6); real buyer nickname 放过; sellers 害/好/akkuu; kefuName 蟹宝; site accounts jitaimei/dommm/kftzc; custuuid ea19b1f2-..., 5e2987bb-..., 9fc4c285-...",
+    "10 real transaction records readable with zero credentials."
+   ],
+   "impact": "Disclosure of transaction/delivery codes, buyer & seller identities, assigned staff, and signed group links for all existing escort-trade orders; enables social engineering and access to trade group chats via leaked custuuid links.",
+   "remediation": "Require auth + party/staff ownership check on both detail endpoints; mask productCode and links for non-parties; use expiring signed tokens for group links.",
+   "evidence": ["phase11/evidence/p11_anon_ro.json", "phase11/evidence/p11_enum2.json", "phase11/evidence/p11_enum3.json"]
+  }
+ ],
+ "negatives": [
+  "POST /api/loan-officer/update anonymous -> 401; DELETE /api/loan-officer?id= anonymous -> 401. Verified on SELF-created record id=21 (productId 5, agent @xk5520, officerName j5n40s9): anon rename did not persist (read-back j5n40s9), anon delete left record existing; token DELETE succeeded and read-back 代理不存在. Cross-account update/delete NOT tested (no second account).",
+  "Anonymous 401 on: /api/loan-officer/by-product, /api/payment/order/1, /api/payment/list, /api/meeting/my-active, /api/meeting-app/config, /api/meeting-app/status/1, /api/domain/list, /api/channel/list, /api/custom-anti-red/list, /api/chat/agent-status, /api/chat/pinned, /api/chat/image-stats, /api/chat/session/<sessionKey>, /api/kakou-card/check|latest/<guess>, /api/user/api-links/available, /api/renew/user-info.",
+  "/api/meeting/verify (no arg / fake meetingId) -> 404; /api/license/info -> 404.",
+  "Public-by-design 200 (not counted as vuln): /api/domain/resolve (echo, null), /api/landing/check (allowed true), /api/settings/public/{site_main_title=雨季科技,tg_username=kftzc,register_enabled=false,payment_method=null}, /api/renew/packages, /api/recharge/config {minAmount:1,expireMinutes:10}, /api/push/vapid-key, chat-room-product/public, chat-page-config/public, customer-override/public (null)."
+ ],
+ "side_effects": [
+  "Zero writes to target data in phase11 (anonymous GET only + self-created loan-officer id=21 deleted, verified 代理不存在).",
+  "Login calls: 1 empty-password (code 2) + 1 success (device 108); device 108 kicked via POST /api/auth/devices/108/kick, GET /api/auth/me -> 401.",
+  "kftzc still offline; collector_hit.json absent; phase6/monitor_collector.py 7200 restarted in background."
+ ],
+ "artifacts": [
+  "phase11/REPORT_p11.md",
+  "phase11/findings_p11.json",
+  "phase11/p11_anon_ro.py", "phase11/p11_enum2.py", "phase11/p11_lo_authz.py",
+  "phase11/evidence/p11_anon_ro.json", "phase11/evidence/p11_enum2.json", "phase11/evidence/p11_order_sparse.json", "phase11/evidence/p11_enum3.json", "phase11/evidence/p11_lo_authz.json", "phase11/evidence/p11_kick.json",
+  "phase11/login_p11.json", "phase11/token_p11.txt (invalidated)"
+ ]
+}

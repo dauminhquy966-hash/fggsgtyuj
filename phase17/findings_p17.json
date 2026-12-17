@@ -1,0 +1,58 @@
+{
+ "phase": 17,
+ "date": "2026-12-17",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc (role=admin, token via BBR-25); SSRF endpoints require any logged-in token (low-priv @xk5520 suffices)",
+ "findings": [
+  {
+   "id": "BBR-27",
+   "severity": "high",
+   "title": "DNS 重绑定绕过 SSRF 守卫（/api/caiji/xianyu 等）：盲 SSRF 内网并探测本机端口，直达内部 Express :3000 与被 nginx 屏蔽的 /api/license/*",
+   "endpoints": ["POST /api/caiji/xianyu", "POST /api/caiji/jiaoyiyou", "POST /api/order/upload-remote-image"],
+   "observed": [
+    "静态/编码 IP、localhost、IPv6、userinfo、nip.io 变体均被拦截；重定向到内网被二次校验返回 403；但 TTL=0 轮换 A 记录域名 68f89c4b.7f000001.rbndr.us（104.248.156.75 <-> 127.0.0.1）可绕过",
+    "校验阶段解析公网 IP 放行，fetch 阶段再解析命中 127.0.0.1；响应区分为 不允许访问内网地址 / network timeout / 内部服务状态码",
+    "本机开放端口：22(SSH banner Parse Error)、80(nginx 404)、443(HTTP 400)、3000(Express SPA title=官方客服)、3306(MySQL 二进制握手 Parse Error)；关闭：1/25/81/2375/2376/5001/5432/6379/8000/8080/9000/9200(部分) 等 ECONNREFUSED",
+    "内部 :3000 GET /api/license/info -> 401（外部经 nginx 为 404，说明该路由存在且被 nginx 屏蔽）；/api/auth/me -> 401；/api/settings/public/site_name -> 200；/api/q7k2nonexistent -> 404",
+    "限制：仅 GET、不能附带 Authorization 头（?token= 等无效）、caiji 仅回显 title/price/image/description，不能回读 JSON 响应体"
+   ],
+   "evidence": [
+    "phase17/evidence/p17_rebinding_probe2.json",
+    "phase17/evidence/p17_rebind_portscan.json",
+    "phase17/evidence/p17_rebind_portscan2.json",
+    "phase17/evidence/p17_rebind_internal_paths.json",
+    "phase17/evidence/p17_rebind_upload_remote_image.json"
+   ],
+   "remediation": "校验与连接绑定同一解析 IP（自定义 lookup/固定 IP + Host 头）；复核 socket.remoteAddress；拒绝 TTL=0/解析跳变域名；出站加私网黑名单与独立 egress；内部 Express 仅监听 127.0.0.1 且独立鉴权，不依赖 nginx 屏蔽。"
+  }
+ ],
+ "negatives": [
+  "SQLi：9 个列表/查询端点 × 7 类 payload（含 randomblob 时间盲测）无差异，阴性（p17_sqli_probe.json）",
+  "storage_type=oss + oss_endpoint=http://127.0.0.1:1 时 /api/admin/upload 仍本地落盘、不访问 endpoint（死配置）",
+  "nginx 静态 alias /uploads、/landing、/assets、/paypage 穿越变体全部 400/404",
+  "httpbingo/httpbin redirect-to 指向 127.0.0.1/169.254.169.254 被拦成 403（重定向目标二次校验有效）"
+ ],
+ "exposure_sizing": "低权登录用户即可经 DNS 重绑定盲打本机 22/80/443/3000/3306 并触达 nginx 外部屏蔽的 /api/license/*（401）；不能读响应体、不能 POST、未达 RCE",
+ "side_effects": [
+  "4 个上传测试文件残留 /uploads/common/（1797521848202-e8a963a12b194d67a781685cb5a30074.txt、1797521850583-5eee176dd49d44fa8d22be5c9165cf97.txt、1797521853323-50d323f7cfcd4f5db1371f406d0a4c56.txt、1797521863913-b214c9b5638d424e82cf20f15eb7d717.txt）",
+  "settings 新增 storage_type='local' 与 oss_*='' 共 6 个 key（原不存在，无删除接口，无害默认值）",
+  "VPS 104.248.156.75 临时 80 探针与 ufw 规则已清理（port80free / norule80）"
+ ],
+ "artifacts": [
+  "phase17/REPORT_p17.md",
+  "phase17/findings_p17.json",
+  "phase17/p17_rebind_scan.py",
+  "phase17/p17_rebind_ports2.py",
+  "phase17/p17_rebind_internal_paths.py",
+  "phase17/evidence/p17_consolidated.json",
+  "phase17/evidence/p17_sqli_probe.json",
+  "phase17/evidence/p17_oss_ssrf.json",
+  "phase17/evidence/p17_rebinding_probe.json",
+  "phase17/evidence/p17_rebinding_probe2.json",
+  "phase17/evidence/p17_rebind_portscan.json",
+  "phase17/evidence/p17_rebind_portscan2.json",
+  "phase17/evidence/p17_rebind_internal_paths.json",
+  "phase17/evidence/p17_rebind_upload_remote_image.json"
+ ]
+}

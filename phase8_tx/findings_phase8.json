@@ -1,0 +1,68 @@
+{
+  "phase": 8,
+  "name": "guide-route-continue-tx",
+  "date": "2026-12-17",
+  "guide": "pentest-stuck-qna Q07/Q09/Q14/Q19/Q21",
+  "target": "txzxkf.com -> 38.55.99.8",
+  "egress": "VPS 104.248.156.75 only",
+  "foothold": {
+    "read": ["all tickets via filter injection (TX-01, 7 items)", "upload files via /api/files (TX-05)", "messages only when filter references own ticket (empty)"],
+    "write": ["own ticket any field (TX-03)", "anonymous upload rcs_uploads (TX-05)", "PocketBase users signup (TX-04)"],
+    "exec": "none",
+    "outbound": "none",
+    "admin": "none (x-rcs-gate server-signed)"
+  },
+  "results": {
+    "tx01_recheck": {
+      "endpoint": "GET /api/collections/tickets/records?perPage=50&sort=-created&filter=user_id='<V1>' || 1=1",
+      "status": 200,
+      "totalItems": 7,
+      "real_tickets": 5,
+      "own_test_tickets": 2,
+      "new_real_tickets": 0,
+      "real_fields_unchanged": true,
+      "still_unpatched": true
+    },
+    "external_updates": [
+      {"id": "vnaed37xbly3hro", "updated_before": "2026-12-17 10:02:28.103Z", "updated_now": "2026-12-17 11:15:28.812Z"},
+      {"id": "93gfmexo7i1099s", "updated_before": "2026-12-17 10:06:00Z", "updated_now": "2026-12-17 11:16:43.546Z"}
+    ],
+    "messages_recheck": {
+      "totalItems": 0,
+      "empty": true,
+      "ownership_check": "filter referencing own ticket -> 200; referencing real/other ticket, ticket!=, or bare 1=1 -> 401 登录已失效，请重新登录",
+      "or_injection_unverifiable": "own ticket + '|| 1=1' returns 200 with 0 items (baseline also 0)"
+    },
+    "file_traversal": {
+      "result": "no arbitrary file read",
+      "detail": "..%2f variant returned 200 with body md5 a2f3cd05d688d413669d5375a434db8f == site index SPA fallback; %2e%2e%2f and ....// -> nginx 403; backslash/double-encoded/single-step -> 404; null byte/path with /api/files/.. -> 400"
+    },
+    "php_execution": {
+      "result": "not applicable / no PHP",
+      "probes": {"/index.php": 404, "/api/index.php": 404, "upload.png/.php": 404}
+    },
+    "privacy_key_without_gate": {"anon": 401, "visitor_no_gate": 401},
+    "pocketbase_cve": {
+      "cve": "CVE-2024-38351 (GHSA-m93w-4fxv-r35v), <0.22.14, requires OAuth2 + password auth both enabled",
+      "applicable": "not observed (password-only auth seen); version undisclosed -> per Q21 stop version-based attempts"
+    }
+  },
+  "findings": [],
+  "observations": [
+    "operator/admin-side update activity on two tickets at 11:15:28Z and 11:16:43Z (only `updated` timestamp changed; content unchanged)",
+    "messages collection has stricter gateway ownership check than tickets (non-owned ticket reference -> 401)",
+    "HTTP 200 on traversal URL was SPA fallback, not file read; verify by md5 against index"
+  ],
+  "negative_results": [
+    "no arbitrary file read via /api/files traversal",
+    "no PHP parsing/execution surface",
+    "privacy/key requires gate",
+    "no new real tickets; TX-01 still exposes 7 records"
+  ],
+  "cleanup": "zero writes; only GETs and 2 read-intent POSTs (/api/rcs/privacy/key); no login attempts (fails=6 untouched)",
+  "next_steps": [
+    "re-test messages filter injection once real messages exist (only own-ticket filter is accepted at gateway; test '|| 1=1' and OR variants then)",
+    "TX-01/TX-02/TX-03/TX-05 remediation list for operator",
+    "avoid writes while admin activity observed (Q19); login locked with fails=6 until operator resets"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+ "ts": "2026-12-17T13:40:06.706240+00:00",
+ "target": "38.55.99.8:443",
+ "sni": "txzxkf.com",
+ "path": "/assets/vendor-react-BsivsVOC.js",
+ "streams": 48,
+ "stream_window": 262144,
+ "conn_update_bytes": 4194304,
+ "script_sha256": "1a42c7813b5672759e503b1e235d6a4d1022f470030396bd262fde5815fd76a1",
+ "alpn": "h2",
+ "tls": "TLSv1.3",
+ "requests_sent": 48,
+ "data_bytes_read": 16384,
+ "frame_kind_counts": {
+  "SETTINGS": 2,
+  "WINDOW_UPDATE": 1,
+  "HEADERS": 1,
+  "DATA": 2
+ },
+ "goaway": [],
+ "closed": false,
+ "ping_ack_after_probe": false,
+ "tail": [
+  {
+   "kind": "SETTINGS",
+   "flags": 0,
+   "stream": 0,
+   "len": 18
+  },
+  {
+   "kind": "WINDOW_UPDATE",
+   "flags": 0,
+   "stream": 0,
+   "len": 4
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 1,
+   "len": 883
+  },
+  {
+   "kind": "DATA",
+   "flags": 0,
+   "stream": 1,
+   "len": 8192
+  },
+  {
+   "kind": "DATA",
+   "flags": 0,
+   "stream": 1,
+   "len": 8192
+  }
+ ],
+ "verdict": "INCONCLUSIVE"
+}

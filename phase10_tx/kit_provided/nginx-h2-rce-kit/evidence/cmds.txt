@@ -1,0 +1,4 @@
+id
+tty
+ls / | head -5
+exit

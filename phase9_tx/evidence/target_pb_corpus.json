@@ -1,0 +1,254 @@
+{
+ "base": "https://txzxkf.com",
+ "results": [
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "req_body": null,
+   "status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}}\n"
+  },
+  {
+   "method": "HEAD",
+   "path": "/api/health",
+   "req_body": null,
+   "status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": ""
+  },
+  {
+   "method": "OPTIONS",
+   "path": "/api/health",
+   "req_body": null,
+   "status": 204,
+   "content_type": null,
+   "allow": null,
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "path": "/api/",
+   "req_body": null,
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/does-not-exist-xyz",
+   "req_body": null,
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/auth-methods",
+   "req_body": null,
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"Missing or invalid auth collection context.\",\"status\":404}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/nonexistent/auth-methods",
+   "req_body": null,
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"Missing or invalid collection context.\",\"status\":404}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?perPage=1",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?perPage=abc",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?page=0",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?perPage=9999",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?perPage=-1",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?sort=zzz_nofield",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?filter=%28",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?filter=zzz_nofield%3D1",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records?filter=%7B%7D",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/records/zzzzzzzzzzzzzzz",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/nonexistent/records",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/nonexistent/records?perPage=1",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/realtime",
+   "req_body": null,
+   "error": "TimeoutError('The read operation timed out')"
+  },
+  {
+   "method": "GET",
+   "path": "/api/settings",
+   "req_body": null,
+   "status": 404,
+   "content_type": "text/html; charset=utf-8",
+   "allow": null,
+   "body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "method": "GET",
+   "path": "/api/logs",
+   "req_body": null,
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  {
+   "method": "POST",
+   "path": "/api/collections/rcs_users/auth-with-password",
+   "req_body": "{}",
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"Missing or invalid auth collection context.\",\"status\":404}\n"
+  },
+  {
+   "method": "POST",
+   "path": "/api/collections/rcs_users/auth-with-password",
+   "req_body": "not-json",
+   "status": 404,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"data\":{},\"message\":\"Missing or invalid auth collection context.\",\"status\":404}\n"
+  },
+  {
+   "method": "POST",
+   "path": "/api/collections/rcs_users/records",
+   "req_body": "{}",
+   "status": 409,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"code\":\"STALE_DATA_EPOCH\",\"epoch\":50,\"message\":\"数据已被清空，请刷新页面\"}\n"
+  },
+  {
+   "method": "POST",
+   "path": "/api/collections/rcs_users/records",
+   "req_body": "not-json",
+   "status": 409,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"code\":\"STALE_DATA_EPOCH\",\"epoch\":50,\"message\":\"数据已被清空，请刷新页面\"}\n"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/collections/rcs_users/records/zzzzzzzzzzzzzzz",
+   "req_body": "{}",
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "allow": null,
+   "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  }
+ ]
+}

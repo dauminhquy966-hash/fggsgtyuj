@@ -1,0 +1,882 @@
+[
+ {
+  "method": "GET",
+  "path": "/assets/index-CPFBfXs3.js.map",
+  "status": 404,
+  "ms": 2126,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/AdminChatPage-CS8MYa_0.js.map",
+  "status": 404,
+  "ms": 863,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/AdminLoginPage-Dguk3Udm.js.map",
+  "status": 404,
+  "ms": 845,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/AppDownloadPage-DZq35QDv.js.map",
+  "status": 404,
+  "ms": 1014,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/ChatPage-Csg2JIhg.js.map",
+  "status": 404,
+  "ms": 1278,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/HomePage-DzNwlmG6.js.map",
+  "status": 404,
+  "ms": 1054,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/MinorRefundPage-CRXQmJS1.js.map",
+  "status": 404,
+  "ms": 890,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/PolicyPage-N7rK6pi9.js.map",
+  "status": 404,
+  "ms": 2064,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/TencentServicePage-DCxLq8O8.js.map",
+  "status": 404,
+  "ms": 864,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/WeChatHelpDetailPage-DRufwusY.js.map",
+  "status": 404,
+  "ms": 845,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/WeChatHelpPage-Cya8PdD7.js.map",
+  "status": 404,
+  "ms": 1253,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/admin-shell-CMpDjB45.js.map",
+  "status": 404,
+  "ms": 1973,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/vendor-db-C2a2cwOk.js.map",
+  "status": 404,
+  "ms": 951,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/vendor-icons--S9LI9qA.js.map",
+  "status": 404,
+  "ms": 795,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/vendor-preload-B1P13AFO.js.map",
+  "status": 404,
+  "ms": 812,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/vendor-react-BsivsVOC.js.map",
+  "status": 404,
+  "ms": 838,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/",
+  "status": 403,
+  "ms": 1484,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>403 Forbidden</title></head>\r <body>\r <center><h1>403 Forbidden</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/assets/manifest.json",
+  "status": 404,
+  "ms": 886,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/manifest.json",
+  "status": 200,
+  "ms": 866,
+  "len": 1010,
+  "ct": "application/manifest+json; charset=utf-8",
+  "snippet": "{   \"id\": \"/\",   \"name\": \"腾讯客服\",   \"short_name\": \"腾讯客服\",   \"description\": \"在线咨询、退款申请与工单进度查询，客服实时回复。\",   \"lang\": \"zh-CN\",   \"dir\": \"ltr\",   \"start_url\": \"/\",   \"scope\": \"/\",   \"display\": \"standalone\",   \"display_override\"",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/manifest.webmanifest",
+  "status": 200,
+  "ms": 1649,
+  "len": 33752,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/vite.svg",
+  "status": 404,
+  "ms": 1704,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/favicon.ico",
+  "status": 404,
+  "ms": 889,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.git/HEAD",
+  "status": 404,
+  "ms": 1609,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.git/config",
+  "status": 404,
+  "ms": 864,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.env",
+  "status": 404,
+  "ms": 1306,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.env.production",
+  "status": 404,
+  "ms": 891,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/package.json",
+  "status": 404,
+  "ms": 1021,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/go.mod",
+  "status": 404,
+  "ms": 812,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/Dockerfile",
+  "status": 200,
+  "ms": 1346,
+  "len": 33752,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/docker-compose.yml",
+  "status": 404,
+  "ms": 788,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/nginx.conf",
+  "status": 404,
+  "ms": 3902,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/sitemap.xml",
+  "status": 404,
+  "ms": 1932,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.well-known/security.txt",
+  "status": 404,
+  "ms": 829,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/.DS_Store",
+  "status": 200,
+  "ms": 1409,
+  "len": 33752,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/backup.zip",
+  "status": 404,
+  "ms": 774,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/site.zip",
+  "status": 404,
+  "ms": 837,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/www.zip",
+  "status": 404,
+  "ms": 812,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/health",
+  "status": 404,
+  "ms": 949,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/version",
+  "status": 404,
+  "ms": 851,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/config",
+  "status": 404,
+  "ms": 849,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/info",
+  "status": 404,
+  "ms": 777,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/ping",
+  "status": 404,
+  "ms": 1129,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/debug",
+  "status": 404,
+  "ms": 2057,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/status",
+  "status": 404,
+  "ms": 1629,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/public",
+  "status": 404,
+  "ms": 1046,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/settings",
+  "status": 404,
+  "ms": 1319,
+  "len": 53,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+  "kind": "static"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/zzz_notexist_9k2x/records?perPage=1",
+  "status": 401,
+  "ms": 1131,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/admins/records?perPage=1",
+  "status": 401,
+  "ms": 1095,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins/records?perPage=1",
+  "status": 403,
+  "ms": 1360,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_agents/records?perPage=1",
+  "status": 401,
+  "ms": 1032,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_links/records?perPage=1",
+  "status": 401,
+  "ms": 1228,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_logs/records?perPage=1",
+  "status": 401,
+  "ms": 1063,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_devices/records?perPage=1",
+  "status": 401,
+  "ms": 1062,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_blocks/records?perPage=1",
+  "status": 401,
+  "ms": 1242,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_sessions/records?perPage=1",
+  "status": 401,
+  "ms": 985,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_accounts/records?perPage=1",
+  "status": 401,
+  "ms": 1173,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_config/records?perPage=1",
+  "status": 401,
+  "ms": 1044,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_kv/records?perPage=1",
+  "status": 401,
+  "ms": 837,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_stats/records?perPage=1",
+  "status": 401,
+  "ms": 1112,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_notifications/records?perPage=1",
+  "status": 401,
+  "ms": 4365,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_templates/records?perPage=1",
+  "status": 401,
+  "ms": 1029,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_quick_replies/records?perPage=1",
+  "status": 401,
+  "ms": 986,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_quick_reply/records?perPage=1",
+  "status": 401,
+  "ms": 783,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_faq/records?perPage=1",
+  "status": 401,
+  "ms": 1014,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_blacklist/records?perPage=1",
+  "status": 401,
+  "ms": 2029,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_blacklists/records?perPage=1",
+  "status": 401,
+  "ms": 1031,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_tickets/records?perPage=1",
+  "status": 401,
+  "ms": 862,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_visitors/records?perPage=1",
+  "status": 401,
+  "ms": 851,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_reads/records?perPage=1",
+  "status": 401,
+  "ms": 788,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_presence/records?perPage=1",
+  "status": 401,
+  "ms": 805,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_privacy/records?perPage=1",
+  "status": 401,
+  "ms": 933,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_ref/records?perPage=1",
+  "status": 401,
+  "ms": 1316,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_links_logs/records?perPage=1",
+  "status": 401,
+  "ms": 1077,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/superusers/records?perPage=1",
+  "status": 401,
+  "ms": 800,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/_superusers/records?perPage=1",
+  "status": 404,
+  "ms": 1307,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/users/records?perPage=1",
+  "status": 200,
+  "ms": 819,
+  "len": 64,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"items\":[],\"page\":1,\"perPage\":1,\"totalItems\":0,\"totalPages\":0}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records?perPage=1",
+  "status": 401,
+  "ms": 822,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_settings/records?perPage=1",
+  "status": 401,
+  "ms": 825,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_uploads/records?perPage=1",
+  "status": 401,
+  "ms": 1091,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_visits/records?perPage=1",
+  "status": 401,
+  "ms": 820,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_replies/records?perPage=1",
+  "status": 401,
+  "ms": 853,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_notes/records?perPage=1",
+  "status": 401,
+  "ms": 850,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=1",
+  "status": 401,
+  "ms": 839,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/messages/records?perPage=1",
+  "status": 401,
+  "ms": 837,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "kind": "collection"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/links/verify?code=xnvnnufu",
+  "status": 404,
+  "ms": 1218,
+  "len": 51,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"这条码没有挂到任何账号上\"}",
+  "kind": "public"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/ref/check?code=xnvnnufu",
+  "status": 200,
+  "ms": 1712,
+  "len": 26,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"ok\":true,\"valid\":false}",
+  "kind": "public"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/block-check",
+  "status": 200,
+  "ms": 964,
+  "len": 40,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"blocked\":false,\"ip\":\"123.88.240.169\"}",
+  "kind": "public"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/data/epoch",
+  "status": 200,
+  "ms": 1160,
+  "len": 13,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"epoch\":50}",
+  "kind": "public"
+ }
+]

@@ -1,0 +1,391 @@
+[
+ {
+  "port": 6379,
+  "events": [
+   {
+    "i": 0,
+    "ms": 482,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 314,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 686,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:6379/ failed, reason: connect ECONNREFUSED 127.0.0.1:6379"
+   }
+  ]
+ },
+ {
+  "port": 11211,
+  "events": [
+   {
+    "i": 0,
+    "ms": 483,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 325,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 15580,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:11211/"
+   },
+   {
+    "i": 3,
+    "ms": 15557,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:11211/"
+   },
+   {
+    "i": 4,
+    "ms": 15780,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:11211/"
+   },
+   {
+    "i": 5,
+    "ms": 757,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "port": 2375,
+  "events": [
+   {
+    "i": 0,
+    "ms": 693,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 15615,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:2375/"
+   },
+   {
+    "i": 2,
+    "ms": 737,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:2375/ failed, reason: connect ECONNREFUSED 127.0.0.1:2375"
+   }
+  ]
+ },
+ {
+  "port": 2376,
+  "events": [
+   {
+    "i": 0,
+    "ms": 595,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 497,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 1085,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 651,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 555,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 700,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "port": 9200,
+  "events": [
+   {
+    "i": 0,
+    "ms": 802,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 15725,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:9200/"
+   },
+   {
+    "i": 2,
+    "ms": 521,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 715,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:9200/ failed, reason: connect ECONNREFUSED 127.0.0.1:9200"
+   }
+  ]
+ },
+ {
+  "port": 3001,
+  "events": [
+   {
+    "i": 0,
+    "ms": 15514,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3001/"
+   },
+   {
+    "i": 1,
+    "ms": 15836,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3001/"
+   },
+   {
+    "i": 2,
+    "ms": 15797,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3001/"
+   },
+   {
+    "i": 3,
+    "ms": 510,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 1180,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 546,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "port": 443,
+  "events": [
+   {
+    "i": 0,
+    "ms": 15477,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:443/"
+   },
+   {
+    "i": 1,
+    "ms": 883,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 840,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 896,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 754,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 1168,
+    "cls": "http_status",
+    "msg": "采集失败，目标返回状态码 400"
+   }
+  ]
+ },
+ {
+  "port": 8000,
+  "events": [
+   {
+    "i": 0,
+    "ms": 824,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 772,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 897,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 15813,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:8000/"
+   },
+   {
+    "i": 4,
+    "ms": 833,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 909,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:8000/ failed, reason: connect ECONNREFUSED 127.0.0.1:8000"
+   }
+  ]
+ },
+ {
+  "port": 5432,
+  "events": [
+   {
+    "i": 0,
+    "ms": 784,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 1024,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:5432/ failed, reason: connect ECONNREFUSED 127.0.0.1:5432"
+   }
+  ]
+ },
+ {
+  "port": 3306,
+  "events": [
+   {
+    "i": 0,
+    "ms": 15774,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3306/"
+   },
+   {
+    "i": 1,
+    "ms": 808,
+    "cls": "non_http_open",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:3306/ failed, reason: Parse Error: Expected HTTP/, RTSP/ or ICE/"
+   }
+  ]
+ },
+ {
+  "port": 25,
+  "events": [
+   {
+    "i": 0,
+    "ms": 857,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:25/ failed, reason: connect ECONNREFUSED 127.0.0.1:25"
+   }
+  ]
+ },
+ {
+  "port": 3002,
+  "events": [
+   {
+    "i": 0,
+    "ms": 644,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 605,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 643,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 313,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 499,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 481,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "port": 5001,
+  "events": [
+   {
+    "i": 0,
+    "ms": 15768,
+    "cls": "timeout",
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:5001/"
+   },
+   {
+    "i": 1,
+    "ms": 625,
+    "cls": "blocked",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 523,
+    "cls": "closed",
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:5001/ failed, reason: connect ECONNREFUSED 127.0.0.1:5001"
+   }
+  ]
+ }
+]

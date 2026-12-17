@@ -1,0 +1,14 @@
+== marker
+101:101 644 0 /tmp/kit-proof
+-rw-r--r-- 1 nginx nginx 0 Dec 17 15:59 /tmp/kit-proof
+== worker log tail
+free(): double free detected in tcache 2
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 206 0 "-" "-"
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 206 0 "-" "-"
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 400 0 "-" "-"
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 400 0 "-" "-"
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 206 0 "-" "-"
+172.17.0.1 - - [17/Dec/2026:15:59:06 +0000] "GET /index.html HTTP/2.0" 400 0 "-" "-"
+2026/12/17 15:59:06 [alert] 1#1: worker process 8 exited on signal 6 (core dumped)
+== container state
+rapid7-nginx-h2-default Up 12 minutes

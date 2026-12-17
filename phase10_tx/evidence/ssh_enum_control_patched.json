@@ -1,0 +1,25 @@
+{
+ "ts": "2026-12-17T14:05:37.858064+00:00",
+ "host": "127.0.0.1",
+ "port": 22,
+ "cve": "CVE-2018-15473",
+ "script_sha256": "e9eadd63eaa4c5f1deb0e290ffb1327aed96580acd5574f89b19eaf3979480d4",
+ "paramiko": "5.1.0",
+ "results": [
+  {
+   "user": "root",
+   "outcome": "DISCONNECT_NO_FAILURE_MSG",
+   "error": "Authentication failed: transport shut down or saw EOF",
+   "elapsed_ms": 85,
+   "banner": null
+  },
+  {
+   "user": "nonexistent_probe_9f3a",
+   "outcome": "DISCONNECT_NO_FAILURE_MSG",
+   "error": "Authentication failed: transport shut down or saw EOF",
+   "elapsed_ms": 122,
+   "banner": null
+  }
+ ],
+ "verdict": "NO_ORACLE_PATCHED_OR_FILTERED"
+}

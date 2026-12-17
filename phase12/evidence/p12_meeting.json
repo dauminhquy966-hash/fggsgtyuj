@@ -1,0 +1,222 @@
+[
+ {
+  "tag": "meeting_create",
+  "method": "POST",
+  "path": "/api/meeting/create",
+  "auth": true,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "会议已创建",
+   "data": {
+    "id": 3,
+    "meetingId": "xc9swbvw7amg",
+    "agentAccount": "@xk5520",
+    "title": "",
+    "password": "4931",
+    "status": "active",
+    "username": "@xk5520",
+    "createdAt": "2026-12-17 21:32:33",
+    "endedAt": null
+   }
+  }
+ },
+ {
+  "tag": "meeting_my_active",
+  "method": "GET",
+  "path": "/api/meeting/my-active",
+  "auth": true,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 3,
+     "meetingId": "xc9swbvw7amg",
+     "agentAccount": "@xk5520",
+     "title": "",
+     "password": "4931",
+     "status": "active",
+     "username": "@xk5520",
+     "createdAt": "2026-12-17 21:32:33",
+     "endedAt": null
+    }
+   ]
+  }
+ },
+ {
+  "tag": "meeting_exists_anon",
+  "method": "GET",
+  "path": "/api/meeting/exists?meetingId=xc9swbvw7amg",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": true,
+    "meetingId": "xc9swbvw7amg",
+    "status": "active",
+    "ended": false,
+    "hasPassword": true,
+    "title": "",
+    "agentAccount": "@xk5520",
+    "createdAt": "2026-12-17 21:32:33"
+   }
+  }
+ },
+ {
+  "tag": "verify_wrong_1",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_2",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_3",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_4",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_5",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_6",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_7",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_wrong_8",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会议密码错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "verify_correct",
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "验证通过",
+   "data": {
+    "ok": true,
+    "meetingId": "xc9swbvw7amg",
+    "title": "",
+    "agentAccount": "@xk5520",
+    "requiresPassword": true
+   }
+  }
+ },
+ {
+  "tag": "meeting_end_token",
+  "method": "POST",
+  "path": "/api/meeting/end",
+  "auth": true,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "会议已结束",
+   "data": {
+    "meetingId": "xc9swbvw7amg",
+    "status": "ended"
+   }
+  }
+ },
+ {
+  "tag": "meeting_exists_after_end",
+  "method": "GET",
+  "path": "/api/meeting/exists?meetingId=xc9swbvw7amg",
+  "auth": false,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": true,
+    "meetingId": "xc9swbvw7amg",
+    "status": "ended",
+    "ended": true,
+    "hasPassword": true,
+    "title": "",
+    "agentAccount": "@xk5520",
+    "createdAt": "2026-12-17 21:32:33"
+   }
+  }
+ },
+ {
+  "meetingId": "xc9swbvw7amg"
+ }
+]

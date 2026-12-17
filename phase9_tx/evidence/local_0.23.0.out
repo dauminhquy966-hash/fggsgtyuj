@@ -1,0 +1,28 @@
+GET /api/health -> 200 | {"message": "API is healthy.", "code": 200, "data": {}}
+HEAD /api/health -> 200 | 
+OPTIONS /api/health -> 204 | 
+GET /api/ -> 404 | {"data": {}, "message": "File not found.", "status": 404}
+GET /api/does-not-exist-xyz -> 404 | {"data": {}, "message": "File not found.", "status": 404}
+GET /api/collections -> 401 | {"data": {}, "message": "The request requires valid record authorization token.", "status": 401}
+GET /api/collections/rcs_users/auth-methods -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+GET /api/collections/nonexistent/auth-methods -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+GET /api/collections/rcs_users/records?perPage=1 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?perPage=abc -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?page=0 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?perPage=9999 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?perPage=-1 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?sort=zzz_nofield -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?filter=%28 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?filter=zzz_nofield%3D1 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records?filter=%7B%7D -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/rcs_users/records/zzzzzzzzzzzzzzz -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/nonexistent/records -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/collections/nonexistent/records?perPage=1 -> 404 | {"data": {}, "message": "Missing collection context.", "status": 404}
+GET /api/realtime -> None | TimeoutError('timed out')
+GET /api/settings -> 401 | {"data": {}, "message": "The request requires valid record authorization token.", "status": 401}
+GET /api/logs -> 401 | {"data": {}, "message": "The request requires valid record authorization token.", "status": 401}
+POST /api/collections/rcs_users/auth-with-password -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+POST /api/collections/rcs_users/auth-with-password -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+POST /api/collections/rcs_users/records -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+POST /api/collections/rcs_users/records -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}
+PATCH /api/collections/rcs_users/records/zzzzzzzzzzzzzzz -> 404 | {"data": {}, "message": "Missing or invalid collection context.", "status": 404}

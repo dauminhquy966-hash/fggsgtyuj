@@ -1,0 +1,25 @@
+{
+ "status": 200,
+ "body": {
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "id": 2905,
+   "sessionKey": "pz2026_wbxskft_kftzc",
+   "agentAccount": "kftzc",
+   "customerName": "WB测试勿用",
+   "platform": "xy",
+   "xy": "xy",
+   "lastMessage": "[WB_SPOOF_TEST] anonymous speakerType=2 probe",
+   "lastMessageTime": "2026-12-17 19:52:44",
+   "isOnline": true,
+   "isBlocked": false,
+   "senderIp": "168.144.131.3",
+   "deviceInfo": null,
+   "note": null,
+   "createdAt": "2026-12-17 18:43:05",
+   "updatedAt": "2026-12-17 19:52:44",
+   "unreadCount": 3
+  }
+ }
+}

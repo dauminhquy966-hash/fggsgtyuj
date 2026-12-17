@@ -1,0 +1,177 @@
+[1/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/auth/check-second-password
+[2/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/auth/change-password
+[3/176] ext=200 int=200 tries=1  /api/announcement/active
+[4/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/auth/devices/history
+[5/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/auth/guest-permissions
+[6/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/auth/devices
+[7/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/auth/register
+[8/176] ext=401 int=401 tries=3 采集失败，目标返回状态码 401 /api/auth/me
+[9/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/auth/second-password-status
+[10/176] ext=404 int=404 tries=5 采集失败，目标返回状态码 404 /api/auth/login
+[11/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/auth/set-guest-password
+[12/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/auth/set-second-password
+[13/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/auth/verify-second-password
+[14/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/caiji/jiaoyiyou
+[15/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/cardkey
+[16/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/cardkey/batch-delete
+[17/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/cardkey/generate
+[18/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/caiji/xianyu
+[19/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/cardkey/list
+[20/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/cardkey/recharge
+[21/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/channel/admin/all
+[22/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/channel/list
+[23/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/channel/add
+[24/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/channel/toggle
+[25/176] ext=404 int=404 tries=4 采集失败，目标返回状态码 404 /api/channel/delete
+[26/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat-page-config/customer-override
+[27/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/chat-page-config
+[28/176] ext=200 int=200 tries=2  /api/chat-page-config/customer-override/public
+[29/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/chat-page-config/my
+[30/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/chat-page-config/customer-override/list
+[31/176] ext=200 int=200 tries=1  /api/chat-page-config/public
+[32/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/chat-room-product
+[33/176] ext=200 int=200 tries=1  /api/chat-room-product/public
+[34/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/block-session
+[35/176] ext=401 int=None tries=3  /api/chat-room-product/my
+[36/176] ext=401 int=None tries=3  /api/chat/agent-status
+[37/176] ext=200 int=None tries=1  /api/chat/block/status
+[38/176] ext=401 int=None tries=1  /api/chat/blocked-sessions
+[39/176] ext=404 int=None tries=1  /api/chat/clear-images
+[40/176] ext=401 int=401 tries=5 采集失败，目标返回状态码 401 /api/chat/cards
+[41/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/heartbeat
+[42/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/image
+[43/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/chat/mark-read
+[44/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/messages/batch-delete
+[45/176] ext=200 int=200 tries=2  /api/chat/messages
+[46/176] ext=401 int=401 tries=5 采集失败，目标返回状态码 401 /api/chat/image-stats
+[47/176] ext=200 int=200 tries=1  /api/chat/online-status
+[48/176] ext=200 int=200 tries=1  /api/chat/poll
+[49/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/chat/pinned
+[50/176] ext=401 int=401 tries=4 采集失败，目标返回状态码 401 /api/chat/phrases
+[51/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/send
+[52/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/chat/register-visit
+[53/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/chat/session
+[54/176] ext=200 int=None tries=4  /api/chat/read-position
+[55/176] ext=401 int=None tries=1  /api/chat/session/note
+[56/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/chat/sessions
+[57/176] ext=404 int=None tries=1  /api/chat/sessions/batch-delete
+[58/176] ext=404 int=None tries=1  /api/chat/sessions/batch-note
+[59/176] ext=200 int=None tries=1  /api/chat/track-visit
+[60/176] ext=404 int=None tries=1  /api/chat/upload-image
+[61/176] ext=404 int=None tries=1  /api/chat/unblock-session
+[62/176] ext=200 int=None tries=1  /api/chat/verify-agent
+[63/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/add
+[64/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/custom-anti-red/admin/all
+[65/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/admin/delete
+[66/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/apply
+[67/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/custom-anti-red
+[68/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/delete
+[69/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/cancel
+[70/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/custom-anti-red/list
+[71/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/domain
+[72/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/custom-anti-red/update
+[73/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/domain/bind
+[74/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/files
+[75/176] ext=200 int=200 tries=2  /api/domain/resolve
+[76/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/kakou-card/check
+[77/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/kakou-card/latest
+[78/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/kakou-card/reset
+[79/176] ext=401 int=401 tries=4 采集失败，目标返回状态码 401 /api/domain/list
+[80/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/kakou-card/submit
+[81/176] ext=200 int=200 tries=1  /api/landing/check
+[82/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/landing
+[83/176] ext=404 int=401 tries=2 采集失败，目标返回状态码 401 /api/license/info <== DIFF
+[84/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/loan-officer
+[85/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/loan-officer/by-product
+[86/176] ext=200 int=200 tries=1  /api/loan-officer/messages
+[87/176] ext=200 int=200 tries=2  /api/loan-officer/info
+[88/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/loan-officer/create
+[89/176] ext=200 int=200 tries=1  /api/loan-officer/public/by-product
+[90/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/loan-officer/send
+[91/176] ext=200 int=200 tries=1  /api/loan-officer/sessions
+[92/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/loan-officer/update
+[93/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/meeting-app/config
+[94/176] ext=200 int=200 tries=1  /api/meeting-app/download
+[95/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/meeting-app/status
+[96/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/meeting/create
+[97/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/meeting-app/generate
+[98/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/meeting/end
+[99/176] ext=200 int=200 tries=1  /api/meeting/exists
+[100/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/meeting/my-active
+[101/176] ext=200 int=200 tries=1  /api/meeting/turn-credentials
+[102/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/order
+[103/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/meeting/verify
+[104/176] ext=200 int=200 tries=1  /api/order/create
+[105/176] ext=200 int=200 tries=1  /api/order/upload-image
+[106/176] ext=200 int=200 tries=1  /api/order/upload-remote-image
+[107/176] ext=401 int=None tries=1  /api/order/list
+[108/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/pangxie/detail
+[109/176] ext=200 int=200 tries=5  /api/order/image
+[110/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/panzhi/detail
+[111/176] ext=404 int=404 tries=5 采集失败，目标返回状态码 404 /api/payment/create
+[112/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/payment/list
+[113/176] ext=404 int=404 tries=4 采集失败，目标返回状态码 404 /api/payment/delete
+[114/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/payment/update
+[115/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/payment/order
+[116/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/push/subscribe
+[117/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/push/unsubscribe
+[118/176] ext=200 int=200 tries=2  /api/phrases
+[119/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/recharge/admin/cancel
+[120/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/recharge/admin/list
+[121/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/recharge/admin/confirm
+[122/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/recharge/admin/verify-huobi
+[123/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/recharge/create
+[124/176] ext=200 int=200 tries=3  /api/recharge/config
+[125/176] ext=200 int=200 tries=7  /api/push/vapid-key
+[126/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/registerkey
+[127/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/recharge/status
+[128/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/registerkey/generate
+[129/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/registerkey/list
+[130/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/registerkey/batch-delete
+[131/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/renew/user-info
+[132/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/renew/purchase
+[133/176] ext=200 int=200 tries=1  /api/settings/public/custom_admin_path
+[134/176] ext=200 int=200 tries=1  /api/settings/public/payment_method
+[135/176] ext=401 int=401 tries=2 采集失败，目标返回状态码 401 /api/settings
+[136/176] ext=200 int=None tries=1  /api/renew/packages
+[137/176] ext=200 int=200 tries=2  /api/settings/public/site_main_title
+[138/176] ext=200 int=200 tries=1  /api/settings/public/tg_username
+[139/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/user/api-links
+[140/176] ext=200 int=200 tries=3  /api/settings/public/register_enabled
+[141/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/user/api-links/available
+[142/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/user/api-links/apply
+[143/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/user/api-links/paid-price
+[144/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/user/api-links/cancel
+[145/176] ext=401 int=401 tries=1 采集失败，目标返回状态码 401 /api/user/api-links/purchased
+[146/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/user/api-links/purchase
+[147/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/user/api-links/toggle
+[148/176] ext=200 int=200 tries=1  /api/zagent/avatar
+[149/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/license
+[150/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/license/verify
+[151/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/license/status
+[152/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/license/update
+[153/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/license/check
+[154/176] ext=404 int=404 tries=4 采集失败，目标返回状态码 404 /api/license/activate
+[155/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/license/key
+[156/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/license/renew
+[157/176] ext=404 int=404 tries=5 采集失败，目标返回状态码 404 /api/license/download
+[158/176] ext=404 int=404 tries=4 采集失败，目标返回状态码 404 /api/license/list
+[159/176] ext=404 int=404 tries=4 采集失败，目标返回状态码 404 /api/license/validate
+[160/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/status
+[161/176] ext=404 int=404 tries=3 采集失败，目标返回状态码 404 /api/health
+[162/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/debug
+[163/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/version
+[164/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/env
+[165/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/metrics
+[166/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/config
+[167/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/internal
+[168/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/internal/health
+[169/176] ext=404 int=404 tries=1 采集失败，目标返回状态码 404 /api/internal/status
+[170/176] ext=404 int=404 tries=2 采集失败，目标返回状态码 404 /api/system
+[171/176] ext=200 int=200 tries=2 官方客服 /metrics
+[172/176] ext=200 int=200 tries=1 官方客服 /health
+[173/176] ext=200 int=200 tries=2 官方客服 /status
+[174/176] ext=200 int=200 tries=2 官方客服 /env
+[175/176] ext=200 int=200 tries=1 官方客服 /version
+[176/176] ext=200 int=200 tries=3 官方客服 /debug
+saved C:\Users\austin\WorkBuddy\spaces\2026_12_15_22-01-34\recon_20261217\phase18\evidence\p18_internal_enum.json total 216

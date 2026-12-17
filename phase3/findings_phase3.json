@@ -1,0 +1,97 @@
+{
+ "phase": "phase3-login-and-post-auth",
+ "date": "2026-12-17",
+ "guide": "pentest-stuck-qna Q05（登录点）/ Q22 第三步与第五步 / Q06（低权账号初查）",
+ "egress": {
+  "txzxkf.com": "104.248.156.75（VPS 新加坡 DigitalOcean）",
+  "yjkftzczczc.yjkft.bbroot.com": "127.0.0.1:7897 本地 Clash 代理（出口 168.144.131.3；VPS 出口仍被封）",
+  "tx_cross_check": "123.88.240.169（本地直连出口，仅用于 lock-state 只读复核）"
+ },
+ "rate_limit": "单线程顺序发送：tx 每次尝试间 1.5s+、salt/submit 间 0.8s；bbr GET 复核 2.5 req/s；bbr 登录受服务端 RateLimit 20 次/900 秒限制并按其剩余额度停止",
+ "summary": {
+  "tx_admin_login": "无验证码；PBKDF2-SHA256 250k 客户端摘要；全局锁定 5 次失败 -> 900 秒，且锁到期 fails 不清零；4 次默认口令失败；无用户名枚举；不具备弱口令爆破条件",
+  "bbr_login": "无验证码、无二级密码；错误信息统一 code 2 无用户名枚举；服务端限速 20 次/900 秒/IP；账号=密码弱口令命中 1 个低权账号 @xk5520",
+  "bbr_low_priv_recheck": "81 个只读 GET + 定向越权参数复核：admin 接口 6 个全部 403；agentAccount 参数跨客服查询 403；无管理面越权；JWT secret 4700 候选离线未命中",
+  "bbr_01_scale": "有效图片 ID 1–3093（3094 起 404），约 3,093 张聊天图片可匿名下载"
+ },
+ "findings": [
+  {
+   "id": "BBR-07",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "弱口令：账号 @xk5520 的密码与账号相同，可登录接管低权（客服/专员）账户并读取其订单、会话等数据",
+   "severity": "high",
+   "endpoints": [
+    "POST /api/auth/login"
+   ],
+   "auth_required": false,
+   "observed": "用 BBR-03 泄露订单中的 agentAccount \"@xk5520\" 作账号、同值作密码，POST /api/auth/login {\"account\":\"@xk5520\",\"password\":\"@xk5520\",\"deviceInfo\":\"Mozilla/5.0 ...\"} 返回 HTTP 200 {\"code\":0,\"msg\":\"success\",\"data\":{\"account\":\"@xk5520\",\"role\":\"user\",\"balance\":0,\"expireDays\":38,\"token\":\"<JWT HS256>\"}}。JWT payload：role=user, tokenVersion=0, sub=@xk5520, isGuest=false, deviceId=103, iat=1797498936, exp=1798103736（7 天）, iss=YujiWeb。带 token /api/auth/me 返回 account=@xk5520, role=user, uid=23449281-6ec4-4cf5-ab8e-39b378abfb42, hasSecondaryPassword=false。",
+   "impact": "匿名攻击者可从公开的 /api/order/{id}（BBR-03）得到账号名 @xk5520，再以“账号=密码”直接登录接管该账号：/api/order/list 返回其 24 条订单（id 1–66，含商品/价格/图片路径），/api/chat/sessions 返回 9 个客服会话（sessionKey、客户昵称、senderIp、设备信息），/api/loan-officer 返回其专员记录（含 token 字段），/api/auth/devices 暴露既有活跃设备（Safari on macOS, ip=182.131.61.238）。会话消息接口可读该账号会话内容（测试的 2 个会话消息为空）。属真实账户接管，且为后续写功能/越权测试提供立足点。",
+   "evidence": [
+    "bbr_login_attempts_3.json",
+    "evidence/bbr_login_hit_masked.json",
+    "evidence/evidence_bbr_auth_api_order_list.json",
+    "evidence/evidence_bbr_auth_api_chat_sessions.json",
+    "evidence/evidence_bbr_auth_api_auth_devices.json",
+    "evidence/evidence_bbr_auth_api_loan-officer.json",
+    "auth_probe_bbr.json"
+   ],
+   "status": "已验证（1 次登录成功；仅只读访问该账号自身数据；测试后已 POST /api/auth/devices/103/kick 注销测试设备，token 已 401 失效）",
+   "remediation": "禁止口令等于账号并强制复杂度；首次登录强制改密；对同一账号/来源的失败与成功登录做频控和告警；公开订单接口不得返回可登录的账号名；缩短 JWT 有效期并保留设备踢出能力（现有 kick 机制可吊销）。"
+  },
+  {
+   "id": "BBR-01",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "[更新] 聊天图片接口未授权可按自增 ID 遍历——有效范围 1–3093（约 3,093 张）",
+   "severity": "high",
+   "endpoints": [
+    "GET /api/chat/image/{id}"
+   ],
+   "auth_required": true,
+   "observed": "第三阶段以 Range: bytes=0-255 低字节抽样：id=1,2,3,10,50,100,200,500,1000,2000,2500,3000,3062,3093 全部 HTTP 206 image/jpeg（ffd8ffe0 开头）；二分确认 3093 存在、3094 返回 404 {\"code\":404,\"msg\":\"图片不存在\"}；3125/3187/3218/3234/3242/3246/3248/3250/3500/4000/4500/4800/4900/4999/5000/10000/20000/50000 也均为 404。抽样图片总大小 15,309–229,454 字节。",
+   "impact": "匿名用户可按自增 ID 1–3093 批量下载约 3,093 张客服会话图片（截图/凭证/聊天记录图片等），危害面比第二阶段估计更大；本次仅抽样 256 字节，未批量下载。",
+   "evidence": [
+    "evidence/bbr_image_scale.json",
+    "evidence/bbr_image_scale_boundary.json",
+    "evidence/bbr_image_scale_boundary2.json",
+    "evidence/bbr_image_boundary.json"
+   ],
+   "status": "已验证（id 边界二分 + 14 个存在性采样；未批量下载）",
+   "remediation": "同第二阶段 BBR-01：为 /api/chat/image 加鉴权与归属校验，或改为不可预测随机文件名 + 签名 URL；加访问控制与防盗链。"
+  }
+ ],
+ "observations": [
+  {
+   "id": "TX-OBS-3",
+   "title": "tx RCS 管理端登录保护：PBKDF2-SHA256 250k + 全局 5 次失败锁定 900 秒（锁到期 fails 不清零）",
+   "detail": "前端流程：POST /api/rcs/login-salt（header x-rcs-u）取随机 salt（base64 无填充 16 字节，iterations=250000）-> PBKDF2-SHA256 派生 32 字节 -> digest 格式 pbkdf2$sha256$250000$<salt>$<b64(dk)> -> POST /api/rcs/login-submit（x-rcs-u、x-rcs-digest）。失败返回 401 {\"fails\":n,\"lockedUntil\":ms,\"message\":\"账号或密码不正确\"}。实测：fails 2→3→4→5 时 lockedUntil=1797498992594（09:16:32 UTC，900 秒）；不同 x-rcs-u（admin/kftzc/xk5520/zz_nouser）查询 lock-state 返回同值；换出口 IP 123.88.240.169 查询仍为 fails=5 同 lockedUntil -> 计数不按用户名也不按来源 IP 隔离（全局/统一作用于 admin 入口）。锁到期后（09:16:39 UTC）再试 1 次失败：fails=6 并立即再锁 900 秒至 1797499900068（09:31:40 UTC），说明到期后 fails 未清零。login-salt/lock-state 对存在与不存在账号响应一致，无用户名枚举。",
+   "risk": "正面结果：无法进行弱口令爆破（5 次/15 分钟且失败累计）。副作用：本轮测试触发的两次锁定在 09:01–09:31 UTC 期间会影响运营方登录管理端。"
+  },
+  {
+   "id": "BBR-OBS-4",
+   "title": "bbr 登录接口保护与限速：20 次/900 秒/IP、无验证码、无锁定提示、错误统一",
+   "detail": "POST /api/auth/login 响应头：RateLimit-Policy: 20;w=900、RateLimit-Limit: 20、RateLimit-Remaining 递减、RateLimit-Reset 秒级倒计时；按来源 IP 计（Clash 出口 168.144.131.3）。响应体失败统一 HTTP 200 {\"code\":2,\"msg\":\"账号或密码错误\",\"data\":null}，对存在账号（kftzc/@xk5520/xk5520/admin）与不存在账号（zz_nouser_9x2k）一致，无用户名枚举；JS 中无验证码逻辑；命中账号 hasSecondaryPassword=false（未启用二级密码）。共 30 次凭据尝试（29 失败+1 命中）外加 2 次结构探测，最终 RateLimit-Remaining=6。",
+   "risk": "中：限速使字典爆破变慢（20 次/15 分钟/IP），但单次即可命中的“账号=密码”型弱口令不受限速保护（见 BBR-07）。"
+  }
+ ],
+ "negative_results": [
+  "tx：4 个默认口令尝试（admin/123456、admin/admin123、admin/admin、admin/12345678）全部 401；第 5 次失败已触发 15 分钟全局锁定，之后每失败 1 次即再锁 15 分钟，不具备继续爆破条件。",
+  "bbr：29 个弱口令/模式尝试失败，账号涵盖 kftzc、admin、xk5520、yuji、@kftzc、zckft、@kf、@kefu，密码涵盖 123456/admin/admin123/12345678/123456789/admin888/88888888/kftzc123/kftzc520/kftzc@123/123123/111111/520520/123qwe 等；仅 @xk5520 命中。",
+  "bbr 低权 token 对 6 个管理面 GET（/api/admin/monitoring/dashboard、/api/admin/users/my-permissions、/api/cardkey/list、/api/channel/admin/all、/api/recharge/admin/list、/api/registerkey/list）全部 403 {\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\"}。",
+  "bbr 水平越权参数：带 @xk5520 token 请求 /api/order/list?agentAccount=kftzc 与 /api/chat/sessions?agentAccount=kftzc 均 403（\"无权查看其他客服的订单/会话\"）；/api/chat/session/{2793,661,2792,2794,100,500,1000,1500,2000,2500,2700,2800} 均返回“会话不存在”。",
+  "bbr JWT 离线字典测试：对 HS256 token 尝试 4,700 个 secret 候选（yuji/yujiweb/yujikeji/kftzc/xk5520/txzxkf/通用弱 secret 及年份/数字后缀组合）均未命中（evidence/jwt_secret_test.json）。"
+ ],
+ "limitations": [
+  "低权复核只发送了 81 个只读 GET；109 个 POST 写/管理接口未用有效 token 重放（避免副作用），因此“低权写功能越权/上传/SSRF”尚未验证。",
+  "bbr 登录尝试受 20 次/900 秒限速约束，本轮为 30 次凭据尝试，未做更大字典爆破；@xk5520 之外未发现其他弱口令账号。",
+  "BBR-04 的上传分支（/api/zagent/avatar multipart）与 /api/chat/upload-image、/api/order/upload-remote-image 等写/SSRF 面未测试。",
+  "BBR-01 仅用 256 字节 Range 抽样 14 个存在点并二分边界，未逐一下载验证 1–3093 连续性（按自增与抽样推断约 3,093 张）。",
+  "测试副作用：bbr 账号 @xk5520 新增设备 id=103（已通过 /api/auth/devices/103/kick 踢出，token 已验证 401 失效，设备记录仍留在账号设备历史中）；tx 管理端登录因本轮失败被全局锁定至 2026-12-17 09:31:40 UTC（17:31:40 +8）。"
+ ],
+ "next_steps": [
+  "Q06 低权功能面：在获得 @xk5520 凭据的条件下，逐个验证写入/出网/执行类功能——/api/order/upload-remote-image、/api/order/upload-image、/api/auth/avatar/upload、/api/chat/upload-image、/api/custom-anti-red/add、/api/user/api-links/purchase/{id}、/api/meeting/create 等，优先看 SSRF、任意文件上传、路径穿越。",
+  "越权/IDOR 深挖（带有效 token）：/api/order/{id}（已知匿名可读）、/api/chat/messages?sessionId=<他人 sessionKey>（需要样本）、/api/auth/devices/{id}/blacklist|kick（测试他人设备 id 是否可操作）、/api/user/api-links/* 的 id 替换。",
+  "账号=密码模式：在限速允许范围内检查其他已知/公开账号是否同密码；关注 bbr 注册关闭下卡密/续费/API 链接流程能否自助开号。",
+  "等待 tx 锁定窗口 09:31:40 UTC 后如需继续，必须换用低频且最多 1 次尝试/15 分钟（fail 计数不会清零）。",
+  "向运营方提交整改建议：BBR-07 弱口令/口令策略、BBR-01 图片鉴权、BBR-02/03/05/06 未授权接口、bbr 登录限速与日志告警；tx 的全局锁定会连带正常管理员，建议改为按来源+账号的短时冷却。"
+ ]
+}

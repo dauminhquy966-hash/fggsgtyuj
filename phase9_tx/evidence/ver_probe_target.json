@@ -1,0 +1,124 @@
+{
+ "ts": "2026-12-17T12:11:39.055370+00:00",
+ "tests": [
+  {
+   "name": "baseline",
+   "query": "perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+   "status": 200,
+   "body": {
+    "totalItems": 2,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "head": {
+     "id": "gupwc8nxd7y87t1",
+     "status": "rejected",
+     "user_id": "wvnj5nfobf3u6j2"
+    }
+   }
+  },
+  {
+   "name": "perPage_abc",
+   "query": "perPage=abc&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+   "status": 400,
+   "body": {
+    "data": {},
+    "message": "Something went wrong while processing your request.",
+    "status": 400
+   }
+  },
+  {
+   "name": "page_0",
+   "query": "page=0&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+   "status": 200,
+   "body": {
+    "totalItems": 2,
+    "page": 1,
+    "perPage": 30,
+    "n_items": 2,
+    "head": {
+     "id": "gupwc8nxd7y87t1",
+     "status": "rejected",
+     "user_id": "wvnj5nfobf3u6j2"
+    }
+   }
+  },
+  {
+   "name": "perPage_9999",
+   "query": "perPage=9999&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+   "status": 200,
+   "body": {
+    "totalItems": 2,
+    "page": 1,
+    "perPage": 1000,
+    "n_items": 2,
+    "head": {
+     "id": "gupwc8nxd7y87t1",
+     "status": "rejected",
+     "user_id": "wvnj5nfobf3u6j2"
+    }
+   }
+  },
+  {
+   "name": "bad_filter_paren",
+   "query": "perPage=1&filter=%28",
+   "status": 401,
+   "body": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "geodistance",
+   "query": "perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27+%7C%7C+geoDistance%280%2C0%2C1%2C1%29+%3E%3D+0",
+   "status": 200,
+   "body": {
+    "totalItems": 7,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "head": {
+     "id": "jui020wcpnlfa8y",
+     "status": "pending",
+     "user_id": ""
+    }
+   }
+  },
+  {
+   "name": "strftime",
+   "query": "perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27+%7C%7C+strftime%28%27%25Y%27%2C+created%29+%3D+%272026%27",
+   "status": 400,
+   "body": {
+    "data": {},
+    "message": "Something went wrong while processing your request.",
+    "status": 400
+   }
+  },
+  {
+   "name": "sort_bad",
+   "query": "perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27&sort=zzz_nofield",
+   "status": 400,
+   "body": {
+    "data": {},
+    "message": "Something went wrong while processing your request.",
+    "status": 400
+   }
+  },
+  {
+   "name": "fields_bad",
+   "query": "perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27&fields=zzz_nofield",
+   "status": 200,
+   "body": {
+    "totalItems": 2,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "head": {
+     "id": null,
+     "status": null,
+     "user_id": null
+    }
+   }
+  }
+ ],
+ "epoch": 50
+}

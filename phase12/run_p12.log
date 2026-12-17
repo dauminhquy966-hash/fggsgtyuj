@@ -1,0 +1,17 @@
+me -> 200 {"code": 0, "msg": "success", "data": {"account": "@xk5520", "role": "user", "balance": 0, "expireDays": 38, "token": null, "isExpired": false, "canUseChat": true, "isGuest": false, "hasGuestPassword": false, "visitCount": 0, "guestCanSpend": false, "guestCanRecharge": false, "uid": "23449281-6ec4-4cf5-ab8e-39b378abfb42", "hasSecondaryPassword": false, "secondaryPasswordEnabled": false}}
+devices -> 200 {"code": 0, "msg": "success", "data": [{"id": 110, "device_info": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "ip": "168.144.131.3", "last_active": "2026-12-17 21:30:18", "created_at": "2026-12-17 21:30:17"}, {"id": 25, "device_info": "Safari on macOS", "ip": "182.131.61.238", "last_active": "2026-12-11 11:03:58", "created_at": "2026-11-30 01:08:04"}]}
+devices_history -> 200 {"code": 0, "msg": "success", "data": [{"id": 110, "userId": 22, "user_id": 22, "deviceInfo": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "device_info": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "ip": "168.144.131.3", "lastActive": "2026-12-17 21:30:18", "last_active": "2026-12-17 21:30:18", "createdAt": "2026-12-17 21:30:17", "created_at": "2026-12-17 2
+payment_list_before -> 200 {"code": 0, "msg": "success", "data": {"list": [], "page": 1, "pageSize": 50, "total": 0, "totalPages": 0}}
+payment_create -> 200 {"code": 0, "msg": "支付记录创建成功", "data": {"id": 12, "agentAccount": "@xk5520", "orderNumber": "p12n9htvz", "amount": 0.01, "status": "pending", "createdAt": "2026-12-17 21:30:45"}}
+payment_list_mid -> 200 {"code": 0, "msg": "success", "data": {"list": [{"id": 12, "agentAccount": "@xk5520", "orderNumber": "p12n9htvz", "amount": 0.01, "status": "pending", "createdAt": "2026-12-17 21:30:45"}], "page": 1, "pageSize": 50, "total": 1, "totalPages": 1}}
+anon_payment_order -> 401 {"code": 401, "msg": "未提供认证 token，请先登录", "data": null}
+anon_payment_update -> 401 {"code": 401, "msg": "未提供认证 token，请先登录", "data": null}
+anon_payment_delete -> 401 {"code": 401, "msg": "未提供认证 token，请先登录", "data": null}
+payment_list_after_anon -> 200 {"code": 0, "msg": "success", "data": {"list": [{"id": 12, "agentAccount": "@xk5520", "orderNumber": "p12n9htvz", "amount": 0.01, "status": "pending", "createdAt": "2026-12-17 21:30:45"}], "page": 1, "pageSize": 50, "total": 1, "totalPages": 1}}
+cleanup_payment_delete -> 200 {"code": 0, "msg": "支付记录已删除", "data": null}
+payment_list_final -> 200 {"code": 0, "msg": "success", "data": {"list": [], "page": 1, "pageSize": 50, "total": 0, "totalPages": 0}}
+renew_user_info -> 200 {"code": 0, "msg": "success", "data": {"balance": 0, "expireDays": 38, "isExpired": false, "renewals": []}}
+meeting_my_active -> 200 {"code": 0, "msg": "success", "data": []}
+api_links_purchased -> 200 {"code": 0, "msg": "success", "data": []}
+order_list_own -> 200 {"code": 0, "msg": "success", "data": {"list": [{"id": 713, "agentAccount": "@xk5520", "title": "WB_TEST_未授权下单痕迹_勿用", "productName": "WB_TEST_未授权下单痕迹_勿用", "productCode": null, "productCodeFull": null, "gameName": null, "price": "0.01", "imagePath": null, "amount": "0.01", "buyerName": null, "sellerName": null, "userName": null, "kefuType": null, "tradeIdentity": null, "compensationType": null, "contractStatus": null, "status": null, "stepProgress": null, "yujiGroupLink": null, "muted": false, "a
+saved 16

@@ -1,0 +1,52 @@
+=== GET /api/health | verdict=公开配置 | 白名单接口 HTTP 200 len=51
+status=200 len=51
+body: {"message":"API is healthy.","code":200,"data":{}} 
+
+=== GET /api/oauth2-redirect | verdict=待人工 | HTTP 307 len=0
+status=307 len=0
+body: 
+
+=== POST /api/rcs/app/hit | verdict=待人工 | HTTP 200 len=12 非白名单接口返回数据
+status=200 len=12
+body: {"ok":true} 
+
+=== GET /api/rcs/app/webex | verdict=公开配置 | 白名单接口 HTTP 200 len=872
+status=200 len=872
+body: {"config":{"android_url":"https://play.google.com/store/apps/details?id=com.cisco.wx2.android","app_key":"webex","app_name":"Webex","desc":"Webex 会议 App：手机、电脑都能装，加入会议、共享屏幕、音视频通话都靠它。","enabled":true,"install_tip":"安卓请走 Google Play 或手机自带应用市场（华为 / 荣耀 / 小米 / 红米 / OPPO / vivo / 三星），认准�
+
+=== GET /api/rcs/block-check | verdict=公开配置 | 白名单接口 HTTP 200 len=40
+status=200 len=40
+body: {"blocked":false,"ip":"104.248.156.75"} 
+
+=== GET /api/rcs/data/epoch | verdict=公开配置 | 白名单接口 HTTP 200 len=13
+status=200 len=13
+body: {"epoch":50} 
+
+=== GET /api/rcs/links/verify?code=test | verdict=待人工 | HTTP 404 len=51
+status=404 len=51
+body: {"message":"这条码没有挂到任何账号上"} 
+
+=== POST /api/rcs/lock-state | verdict=待人工 | HTTP 200 len=43 非白名单接口返回数据
+status=200 len=43
+body: {"enabled":true,"fails":0,"lockedUntil":0} 
+
+=== POST /api/rcs/login-salt | verdict=待人工 | HTTP 200 len=80 非白名单接口返回数据
+status=200 len=80
+body: {"algo":"pbkdf2","iterations":250000,"ok":true,"salt":"XgBCoKS4Sb6KDPiyVb3HxP"} 
+
+=== POST /api/rcs/presence | verdict=待人工 | HTTP 404 len=74
+status=404 len=74
+body: {"data":{},"message":"The requested resource wasn't found.","status":404} 
+
+=== GET /api/rcs/ref/check?code=test | verdict=待人工 | HTTP 200 len=26 非白名单接口返回数据
+status=200 len=26
+body: {"ok":true,"valid":false} 
+
+=== POST /api/rcs/ref/claim | verdict=待人工 | HTTP 404 len=74
+status=404 len=74
+body: {"data":{},"message":"The requested resource wasn't found.","status":404} 
+
+=== POST /api/rcs/session | verdict=待人工 | HTTP 404 len=74
+status=404 len=74
+body: {"data":{},"message":"The requested resource wasn't found.","status":404} 
+

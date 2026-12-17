@@ -1,0 +1,181 @@
+[
+ {
+  "label": "ctrl_own_agent_global",
+  "query": "agentAccount=%40xk5520&token=<token>",
+  "events": [
+   {
+    "dir": "open"
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "ping"
+    }
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "global"
+    }
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "pz2026_wbtestx1_@xk5520"
+    }
+   },
+   {
+    "dir": "trigger",
+    "status": 200,
+    "msg": "发送成功"
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "pong"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "global"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "pz2026_wbtestx1_@xk5520"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "newMessage",
+     "sessionId": "pz2026_wbtestx1_@xk5520",
+     "sessionKey": "pz2026_wbtestx1_@xk5520",
+     "message": {
+      "id": 32468,
+      "messageId": 32468,
+      "sessionKey": "pz2026_wbtestx1_@xk5520",
+      "sessionId": "pz2026_wbtestx1_@xk5520",
+      "sender": "customer",
+      "speakerType": 1,
+      "content": "WS_CTRL_PING",
+      "messageType": "text",
+      "imagePath": null,
+      "isRead": false,
+      "createdAt": "2026-12-17 18:43:28"
+     },
+     "id": 32468,
+     "messageId": 32468,
+     "sender": "customer",
+     "speakerType": 1,
+     "content": "WS_CTRL_PING",
+     "messageType": "text",
+     "imagePath": null,
+     "isRead": false,
+     "createdAt": "2026-12-17 18:43:28"
+    }
+   }
+  ],
+  "opened": true
+ },
+ {
+  "label": "cross_agent_kftzc_with_user_token",
+  "query": "agentAccount=kftzc&token=<token>",
+  "events": [
+   {
+    "dir": "open"
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "ping"
+    }
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "global"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "pong"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "global"
+    }
+   }
+  ],
+  "opened": true
+ },
+ {
+  "label": "bogus_agent_with_user_token",
+  "query": "agentAccount=zz_nouser_9x2k&token=<token>",
+  "events": [
+   {
+    "dir": "open"
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "ping"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "pong"
+    }
+   }
+  ],
+  "opened": true
+ },
+ {
+  "label": "anon_subscribe_other_session",
+  "query": "sessionId=pz2026_wbxskft_kftzc",
+  "events": [
+   {
+    "dir": "open"
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "ping"
+    }
+   },
+   {
+    "dir": "sent",
+    "data": {
+     "action": "subscribe",
+     "sessionId": "pz2026_wbxskft_kftzc"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "pong"
+    }
+   },
+   {
+    "dir": "recv",
+    "data": {
+     "type": "subscribed",
+     "sessionId": "pz2026_wbxskft_kftzc"
+    }
+   }
+  ],
+  "opened": true
+ }
+]

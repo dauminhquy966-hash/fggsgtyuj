@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Thu Dec 17 07:59:07 2026 as: nmap -Pn -n -p- -&#45;max-rate 1000 -&#45;max-retries 3 -T4 -oA scan/nmap_bbr 206.187.201.175 -->
+<nmaprun scanner="nmap" args="nmap -Pn -n -p- -&#45;max-rate 1000 -&#45;max-retries 3 -T4 -oA scan/nmap_bbr 206.187.201.175" start="1797494347" startstr="Thu Dec 17 07:59:07 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>

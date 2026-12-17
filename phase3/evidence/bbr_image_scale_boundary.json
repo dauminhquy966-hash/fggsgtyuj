@@ -1,0 +1,50 @@
+[
+ {
+  "id": 2500,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/57705",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 3000,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/62785",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 3500,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 4000,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 4500,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 4800,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 4900,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 4999,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ }
+]

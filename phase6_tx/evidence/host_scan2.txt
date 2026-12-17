@@ -1,0 +1,43 @@
+# Host-level second scan - txzxkf.com / 38.55.99.8
+# Egress: VPS 104.248.156.75 (root@wb-src-pentest), no local IP used
+# Time: 2026-12-17 10:44-10:46 UTC
+# Read-only (SYN/connect + service banners only, no auth attempts)
+
+== masscan (full TCP 0-65535) ==
+cmd: masscan -p0-65535 38.55.99.8 --rate 2500 --wait 3 --retries 1 -oL /tmp/tx_masscan2.txt
+#masscan
+open tcp 22 38.55.99.8 1797504287
+open tcp 8443 38.55.99.8 1797504307
+open tcp 80 38.55.99.8 1797504308
+open tcp 2083 38.55.99.8 1797504320
+open tcp 443 38.55.99.8 1797504326
+# end
+found=5
+
+== nmap service verify ==
+cmd: nmap -sT -Pn -sV --version-light -p 22,80,443,2083,8443 38.55.99.8
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      OpenSSH 7.4 (protocol 2.0)
+80/tcp   open  http     nginx 1.20.1
+443/tcp  open  ssl/http nginx 1.20.1
+2083/tcp open  ssl/http nginx
+8443/tcp open  ssl/http nginx
+Host is up (0.034s latency)
+
+== Baota / panel common ports (TCP connect from VPS) ==
+80 open, 443 open, 2083 open, 8443 open
+8888 closed, 888 closed, 8889 closed, 2086 closed, 2087 closed, 2095 closed, 2096 closed, 8181 closed
+
+== 2083 / 8443 HTTP(S) headers (read-only) ==
+$ curl -skI https://38.55.99.8:8443/
+HTTP/2 200
+server: nginx
+content-type: text/html; charset=utf-8
+content-length: 33752
+etag: "6b216124-83d8"
+$ curl -skI https://38.55.99.8:2083/
+HTTP/2 200 (same headers, same ETag/content-length)
+=> both are nginx TLS frontends for the same site, not a panel.
+
+Note: nmap -sS -p- with --min-rate 1500 was started first but did not complete in ~8 min (likely filtered/timeout behavior);
+it was stopped on the VPS and replaced by masscan, which completed in ~27 s with 5 open ports.

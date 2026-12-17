@@ -1,0 +1,2824 @@
+[
+ {
+  "method": "POST",
+  "path": "/api/admin/api-links",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/api-links/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/api-links/batch",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/api-links/batch-delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/api-links/batch-refund",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/domains",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/domains/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/monitoring/dashboard",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/test-oss",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/users",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/users/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/users/my-permissions",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/announcement",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/announcement/active",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=386",
+  "noauth": {
+   "status": 200,
+   "len": 386,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":4,\"title\":\"【使用协议与合规声明】\",\"content\":\"本客服系统仅提供技术沟通工具，使用者应合法合规使用，严禁诈骗等违法活动。我方有权核查、封禁违规账号并留存证据，使用者自行承担自身行为对应的法律责任。\",\"isActive\":true,\"enabled\":true,\"createdAt\":\"2026-12-14 13:02:23\"}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 386
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/announcement/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/admin-login-user",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/avatar",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 155,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/avatar</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 155
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/avatar/upload",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/blocked-redirect",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/blocked-redirect",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/change-password",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/check-second-password",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/devices",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 156,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/devices</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 156
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/devices/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/devices/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 158,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/devices/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 158
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices/history",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/guest-permissions",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/guest-permissions",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/login",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=58 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 58,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":2,\"msg\":\"账号或密码不能为空\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 58
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/me",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/me",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/me</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 151
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/register",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=52 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 52,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"注册功能已关闭\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 52
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/second-password-status",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/second-password-status",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 171,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/second-password-status</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 171
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/set-guest-password",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/set-second-password",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/verify-second-password",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=46 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 46,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"参数不完整\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 46
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/caiji/jiaoyiyou",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 159,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 159
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/caiji/xianyu",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/cardkey/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 153,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/cardkey/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 153
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/cardkey/batch-delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/cardkey/generate",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/cardkey/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/cardkey/recharge",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/channel/add",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/channel/admin/all",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 161,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/channel/admin/all</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 161
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/channel/delete/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 160,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/channel/delete/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 160
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/channel/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/channel/toggle/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat-page-config",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat-page-config/customer-override",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/customer-override/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/customer-override/public",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=38",
+  "noauth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 38
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/my",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/public",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=38",
+  "noauth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 38
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat-room-product",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-room-product/my",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-room-product/public",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=36",
+  "noauth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 36
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/agent-status",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/block-session",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/block/status",
+  "verdict": "命中",
+  "reason": "HTTP 200 len=48 含敏感字段:session",
+  "noauth": {
+   "status": 200,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionKey\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/blocked-sessions",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/cards",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/clear-images",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/heartbeat",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=64 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 64,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"ok\",\"data\":{\"time\":\"2026-12-17T08:43:37.756Z\"}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 64
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/image-stats",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 160,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/image-stats</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 160
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/image/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 156,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/image/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 156
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/mark-read",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/chat/mark-read</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/messages",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/messages</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/messages/batch-delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/online-status",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=81 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 81,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"状态已更新\",\"data\":{\"userType\":\"customer\",\"isOnline\":true}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 81
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/phrases",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/pinned",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/poll",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 153,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/poll</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 153
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/read-position",
+  "verdict": "命中",
+  "reason": "HTTP 200 len=47 含敏感字段:session",
+  "noauth": {
+   "status": 200,
+   "len": 47,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionId\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 47
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/register-visit",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=53 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"访问已记录\",\"data\":{\"id\":8130}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 53
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/send",
+  "verdict": "命中",
+  "reason": "HTTP 200 len=62 含敏感字段:session",
+  "noauth": {
+   "status": 200,
+   "len": 62,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionKey 或 sessionId\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 62
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/session/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 158,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/session/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 158
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/session/note",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/sessions",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/sessions</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/sessions/batch-delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/sessions/batch-note",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/track-visit",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=51 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 51,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 linkId 参数\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 51
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/unblock-session",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/upload-image",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"未检测到上传文件\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/verify-agent",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 161,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/verify-agent</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 161
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/custom-anti-red/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 161,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/custom-anti-red/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 161
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/custom-anti-red/add",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/custom-anti-red/apply/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/custom-anti-red/cancel/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/custom-anti-red/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/domain/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 152,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/domain/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 152
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/domain/bind",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/domain/list",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 155,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/domain/list</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 155
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/domain/resolve",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=58 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 58,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"agentAccount\":null,\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 58
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/files/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/files/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 151
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/kakou-card/check/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/kakou-card/latest/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/kakou-card/submit",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/landing/1",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=63 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 63,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"domain\":\"1\",\"allowed\":true}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 63
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/landing/check",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=62",
+  "noauth": {
+   "status": 200,
+   "len": 62,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"allowed\":true,\"domain\":\"\"}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 62
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/license/info",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/loan-officer",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 156,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/loan-officer</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 156
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/by-product",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/loan-officer/create",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/info",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/messages",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/public/by-product",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=38",
+  "noauth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 38
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/loan-officer/send",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"消息内容不能为空\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/sessions",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/loan-officer/update",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/meeting-app/config",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting-app/download/1",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=58 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 58,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"尚未生成会议APP配置\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 58
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/meeting-app/generate",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting-app/status/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/meeting/create",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/meeting/end",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/exists",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=65 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 65,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"exists\":false,\"meetingId\":\"\"}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 65
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/my-active",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/turn-credentials",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=148 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 148,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"urls\":[\"stun:stun.l.google.com:19302\",\"stun:stun1.l.google.com:19302\"],\"username\":\"\",\"credential\":\"\",\"ttl\":3600}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 148
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/meeting/verify",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=46 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 46,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少会议号\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 46
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/order/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 151
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/order/create",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=59 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 59,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"缺少有效的 agentAccount\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 59
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/order/image/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/image/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/order/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/order/upload-image",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=55 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":1,\"msg\":\"未检测到上传文件\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 55
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/order/upload-remote-image",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/pangxie/detail/1",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=996 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 996,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"username\":\"jitaimei\",\"productName\":\"1\",\"productCode\":\"P5CRBR\",\"productCodeFull\":\"P5CRBR\",\"amount\":\"1\",\"buyerName\":\"放过\",\"sellerName\":null,\"kefuName\":\"蟹钳\",\"kefuType\":\"螃蟹交付专员\",\"tradeIdentity\":\"seller\",\"compensationType\":\"全额包赔\",\"contractStatus\":\"未签署\",\"status\":\"开启\",\"stepProgress\":\"{\\\"确认账号信息\\\":\\\"current\\\",\\\"买�"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 996
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/panzhi/detail/1",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=924 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 924,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"username\":\"jitaimei\",\"productName\":\"1\",\"productCode\":\"IME4DP\",\"productCodeFull\":\"IME4DP\",\"amount\":\"1\",\"buyerName\":null,\"sellerName\":null,\"kefuName\":null,\"kefuType\":\"商品交易专员\",\"tradeIdentity\":\"buyer\",\"compensationType\":\"全额包赔\",\"contractStatus\":null,\"status\":\"开启\",\"stepProgress\":\"{\\\"资料提交\\\":\\\"pending\\\",\\\"买家验号\\\":\\\"pending\\\","
+  },
+  "badauth": {
+   "status": 200,
+   "len": 924
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/payment/create",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/payment/order/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/phrases",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=69 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"preset\":[],\"custom\":[],\"list\":[]}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 69
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/subscribe",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/unsubscribe",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/vapid-key",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 158,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/push/vapid-key</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 158
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/recharge/admin/cancel/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/recharge/admin/confirm/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/recharge/admin/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/recharge/config",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 159,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/recharge/config</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 159
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/recharge/create",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/recharge/status/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/registerkey/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/registerkey/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 157
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/registerkey/batch-delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/registerkey/generate",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/registerkey/list",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/renew/packages",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=333",
+  "noauth": {
+   "status": 200,
+   "len": 333,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":\"half_month\",\"name\":\"半个月\",\"price\":45,\"originalPrice\":null,\"days\":15,\"recommended\":false},{\"id\":\"one_month\",\"name\":\"一个月\",\"price\":90,\"originalPrice\":null,\"days\":30,\"recommended\":true},{\"id\":\"one_year\",\"name\":\"一年\",\"price\":888,\"originalPrice\":1080,\"days\":365,\"recommended\":false}]}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 333
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/renew/purchase",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/renew/user-info",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/settings",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/custom_admin_path",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=38",
+  "noauth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 38
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/payment_method",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=38",
+  "noauth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 38
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/settings/public/register_enabled",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 176,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/settings/public/register_enabled</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 176
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/site_main_title",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=48",
+  "noauth": {
+   "status": 200,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":\"雨季科技\"}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/tg_username",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=41",
+  "noauth": {
+   "status": 200,
+   "len": 41,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":\"kftzc\"}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 41
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/api-links/1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 160,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/user/api-links/1</pre>\n</body>\n</html>\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 160
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/api-links/apply/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/available",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/api-links/cancel/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/paid-price",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/api-links/purchase/1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/purchased",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/api-links/toggle",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 75
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/zagent/avatar",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=72 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":0,\"msg\":\"已清除\",\"data\":{\"agentAccount\":\"kftzc\",\"avatar\":\"\"}}"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 72
+  }
+ }
+]

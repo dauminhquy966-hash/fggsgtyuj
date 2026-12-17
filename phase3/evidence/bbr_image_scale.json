@@ -1,0 +1,76 @@
+[
+ {
+  "id": 50,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/71245",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 100,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/107518",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 200,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/15309",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 500,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/229454",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 1000,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/60169",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 2000,
+  "status": 206,
+  "ct": "image/jpeg",
+  "cr": "bytes 0-255/26024",
+  "cl": "256",
+  "got": 256,
+  "magic": "ffd8ffe0"
+ },
+ {
+  "id": 5000,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 10000,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 20000,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ },
+ {
+  "id": 50000,
+  "status": 404,
+  "body": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+ }
+]

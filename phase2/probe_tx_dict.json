@@ -1,0 +1,648 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/docs",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/swagger",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/swagger.json",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/openapi.json",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/debug",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/test",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/export",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/users",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/orders",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/config",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/version",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/status",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/healthz",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/actuator",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/actuator",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/actuator/health",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/druid/index.html",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/swagger-ui.html",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/v2/api-docs",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/phpinfo.php",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/.env",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/.git/HEAD",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/backup",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/backup.zip",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/www.zip",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/console",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/debug",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/health",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/version",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/config",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/status",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/info",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/tickets",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/messages",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_users",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/tickets/records",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/files/rcs_uploads/",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "target": "206.187.201.175:22",
+ "proxy": "CONNECT 127.0.0.1:7897",
+ "poc": "CVE-2026-123158 / SSHole",
+ "steps": [
+  {
+   "step": "connect_tunnel",
+   "status": "HTTP/1.1 200 Connection established"
+  },
+  {
+   "step": "auth_none",
+   "accepted": false,
+   "allowed_types": [
+    "password"
+   ]
+  }
+ ],
+ "remote_banner": "SSH-2.0-OpenSSH_8.4p1 Debian-5+deb11u7",
+ "libc_inference": "Debian-5+deb11u7 build -> glibc (bug requires musl)",
+ "auth_none_root": {
+  "accepted": false,
+  "allowed_types": [
+   "password"
+  ]
+ },
+ "password_attempts": [
+  {
+   "tag": "primer_short",
+   "user": "root",
+   "pw_len": 8,
+   "accepted": false,
+   "error": "AuthenticationException: Authentication failed."
+  },
+  {
+   "tag": "overflow_300",
+   "user": "root",
+   "pw_len": 300,
+   "accepted": false,
+   "error": "AuthenticationException: Authentication failed."
+  }
+ ],
+ "verdict": "AUTH_REJECTED (expected on glibc/patched OpenSSH)"
+}

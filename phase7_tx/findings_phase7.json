@@ -1,0 +1,53 @@
+{
+  "phase": 7,
+  "name": "host-panel-recheck",
+  "date": "2026-12-17",
+  "target": "txzxkf.com -> 38.55.99.8 (AS42960 VH Global, HK)",
+  "egress": "VPS 104.248.156.75 only (no local IP)",
+  "method": {
+    "scan1": "naabu connect slow full-port (1-65535), -s connect -rate 250 -timeout 900 -retries 2",
+    "scan1_elapsed": "~6 min (11:10-11:16 UTC)",
+    "scan2": "nmap -sT -Pn -n segmented 6 ranges covering 1-65535, --min-rate 300 --max-retries 1 -T4 --open",
+    "scan2_elapsed": "11:24:47-11:27:39 UTC, all segments rc=0",
+    "union_ports": [22, 80, 443, 2083, 8443],
+    "agreement": "both connect-based scans identical; no extra or random panel port found"
+  },
+  "port_fingerprints": [
+    {"port": 22, "proto": "tcp", "service": "ssh", "version": "OpenSSH 7.4 (protocol 2.0)", "banner": "SSH-2.0-OpenSSH_7.4"},
+    {"port": 80, "proto": "tcp", "service": "http", "version": "nginx 1.20.1", "behavior": "301 -> https://txzxkf.com/"},
+    {"port": 443, "proto": "tcp", "service": "https", "version": "nginx 1.20.1 (h2)", "tls_cn": "txzxkf.com", "tls_san": ["txzxkf.com", "www.txzxkf.com"], "tls_issuer": "Let's Encrypt YR1", "tls_sha256": "29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80", "title": "在线客服中心", "body_len": 33752, "body_md5": "a2f3cd05d688d413669d5375a434db8f", "etag": "\"6b216124-83d8\""},
+    {"port": 2083, "proto": "tcp", "service": "ssl/http", "version": "nginx", "tls_sha256": "29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80", "title": "在线客服中心", "body_len": 33752, "body_md5": "a2f3cd05d688d413669d5375a434db8f", "note": "same site, same cert, same HTML as 443; not a panel"},
+    {"port": 8443, "proto": "tcp", "service": "ssl/http", "version": "nginx", "tls_sha256": "29:3C:44:98:E7:C1:B6:90:DE:04:4C:3D:E2:6F:A4:71:83:BB:CF:D0:F3:33:C3:E7:9C:CE:9D:95:5D:52:2D:80", "title": "在线客服中心", "body_len": 33752, "body_md5": "a2f3cd05d688d413669d5375a434db8f", "note": "same site, same cert, same HTML as 443; not a panel"}
+  ],
+  "baota_assessment": {
+    "evidence_for": [
+      "CentOS 7 family (OpenSSH 7.4 banner)",
+      "nginx 1.20.1 is a common version in Baota installs (also EPEL 7)"
+    ],
+    "evidence_against": [
+      "no panel port in 1-65535 across two independent connect scans",
+      "common Baota ports 8888/888/8889/2086/2087/2095/2096/8181 all closed",
+      "no BT-Panel/宝塔 strings or panel login page on any open HTTP port",
+      "2083/8443 serve the same site HTML and same LE cert as 443, not a panel",
+      "no self-signed or bt.cn cert",
+      "nginx 1.20.1 is also the stock EPEL7 nginx version, not Baota-specific"
+    ],
+    "verdict": "host is CentOS 7 family + nginx 1.20.1, but no reachable Baota panel port or fingerprint was found. A panel bound to 127.0.0.1 or IP-allowlisted cannot be detected remotely; currently there is no port to attack for the panel hypothesis."
+  },
+  "findings": [],
+  "observations": [
+    "naabu connect scan completed in ~6 min; nmap connect segmented scan ~3 min; both agree on 5 ports",
+    "previous masscan result (same 5 ports) was confirmed by connect scans; user's concern about masscan missing ports did not apply here",
+    "2083/8443 are additional HTTPS listeners of the same nginx site (possible blockade fallback ports)"
+  ],
+  "negative_results": [
+    "no random panel port on 1-65535",
+    "no Baota fingerprint on 80/443/2083/8443",
+    "no new host services beyond 5 ports"
+  ],
+  "cleanup": "read-only: TCP connects, TLS handshakes, 4 HTTP GET/HEAD to root only; no writes",
+  "next_steps": [
+    "host layer exhausted unless a new port appears; SSH password guessing not attempted",
+    "app layer paused; when messages collection gets new data, re-test filter injection once with visitor token wvnj5nfobf3u6j2"
+  ]
+}

@@ -1,0 +1,237 @@
+[
+ {
+  "tag": "ext_htm",
+  "filename": "jw8xwuk.htm",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_xhtml",
+  "filename": "r9tee2c.xhtml",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518828300-ce173aed090f402480694fc9fd453be7.xhtml",
+    "originalname": "r9tee2c.xhtml",
+    "path": "common/1797518828300-ce173aed090f402480694fc9fd453be7.xhtml",
+    "url": "/uploads/common/1797518828300-ce173aed090f402480694fc9fd453be7.xhtml",
+    "size": 66,
+    "mimetype": "application/xhtml+xml"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/xhtml+xml",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "<html xmlns='http://www.w3.org/1999/xhtml'><body>q7k</body><"
+  }
+ },
+ {
+  "tag": "ext_shtml",
+  "filename": "ilsxuya.shtml",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518831713-7dc4d57bb90343d3993b2b1037071238.shtml",
+    "originalname": "ilsxuya.shtml",
+    "path": "common/1797518831713-7dc4d57bb90343d3993b2b1037071238.shtml",
+    "url": "/uploads/common/1797518831713-7dc4d57bb90343d3993b2b1037071238.shtml",
+    "size": 23,
+    "mimetype": "text/html"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "<!--#echo var='p15' -->"
+  }
+ },
+ {
+  "tag": "ext_JS",
+  "filename": "39qmlyt.JS",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_Html",
+  "filename": "nlybc26.Html",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_SVG",
+  "filename": "qke1p4k.SVG",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_json",
+  "filename": "wr28rcp.json",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518839956-5882c83a5d1543ccae48b0e8f3c0bbdc.json",
+    "originalname": "wr28rcp.json",
+    "path": "common/1797518839956-5882c83a5d1543ccae48b0e8f3c0bbdc.json",
+    "url": "/uploads/common/1797518839956-5882c83a5d1543ccae48b0e8f3c0bbdc.json",
+    "size": 9,
+    "mimetype": "application/json"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/json; charset=UTF-8",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "{\"q7k\":1}"
+  }
+ },
+ {
+  "tag": "ext_xml",
+  "filename": "y31n4cb.xml",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518843560-8d35bb4c84a14fa2a34d551786c71a59.xml",
+    "originalname": "y31n4cb.xml",
+    "path": "common/1797518843560-8d35bb4c84a14fa2a34d551786c71a59.xml",
+    "url": "/uploads/common/1797518843560-8d35bb4c84a14fa2a34d551786c71a59.xml",
+    "size": 10,
+    "mimetype": "application/xml"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/xml",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "<r>q7k</r>"
+  }
+ },
+ {
+  "tag": "ext_ejs",
+  "filename": "nwi5gf0.ejs",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518846867-9537e0f84f9343a8a80613f4b682786c.ejs",
+    "originalname": "nwi5gf0.ejs",
+    "path": "common/1797518846867-9537e0f84f9343a8a80613f4b682786c.ejs",
+    "url": "/uploads/common/1797518846867-9537e0f84f9343a8a80613f4b682786c.ejs",
+    "size": 10,
+    "mimetype": "text/plain"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/octet-stream",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "<%= 7*7 %>"
+  }
+ },
+ {
+  "tag": "ext_pug",
+  "filename": "0zxuubw.pug",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518850123-62bde71030af48c984a79b0f95b3d763.pug",
+    "originalname": "0zxuubw.pug",
+    "path": "common/1797518850123-62bde71030af48c984a79b0f95b3d763.pug",
+    "url": "/uploads/common/1797518850123-62bde71030af48c984a79b0f95b3d763.pug",
+    "size": 5,
+    "mimetype": "text/plain"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "application/octet-stream",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "p q7k"
+  }
+ },
+ {
+  "tag": "ext_sh",
+  "filename": "shnur2i.sh",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_php",
+  "filename": "tmmqy7w.php",
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "ext_jpg",
+  "filename": "60grk4l.jpg",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518856347-9a13844c74e545c09e5204c755d5dab3.jpg",
+    "originalname": "60grk4l.jpg",
+    "path": "common/1797518856347-9a13844c74e545c09e5204c755d5dab3.jpg",
+    "url": "/uploads/common/1797518856347-9a13844c74e545c09e5204c755d5dab3.jpg",
+    "size": 29,
+    "mimetype": "image/jpeg"
+   }
+  },
+  "fetch": {
+   "status": 200,
+   "headers": {
+    "Content-Type": "image/jpeg",
+    "X-Content-Type-Options": "nosniff"
+   },
+   "preview": "<html><body>q7k</body></html>"
+  }
+ }
+]

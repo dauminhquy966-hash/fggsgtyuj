@@ -1,0 +1,159 @@
+{
+ "ts_utc": "2026-12-17T10:46:37Z",
+ "after_posts": [
+  {
+   "name": "me",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"account\": \"@xk5520\", \"role\": \"user\", \"balance\": 0, \"expireDays\": 38, \"token\": null, \"isExpired\": false, \"canUseChat\": true, \"isGuest\": false, \"hasGuestPassword\": false, \"visitCount\": 0, \"guestCanSpend\": false, \"guestCanRecharge\": false, \"uid\": \"23449281-6ec4-4cf5-ab8e-39b378abfb42\", \"hasSecondaryPassword\": false, \"secondaryPasswordEnabled\": false}}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_users",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_links",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_dashboard",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_login_user",
+   "status": 404,
+   "body": "{\"_raw\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>Error</title>\\n</head>\\n<body>\\n<pre>Cannot GET /api/auth/admin-login-user</pre>\\n</body>\\n</html>\\n\"}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "settings",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "cfg_my",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"agentAccount\": \"@xk5520\", \"pageType\": \"xy\", \"configJson\": \"\", \"updatedAt\": \"2026-12-17 18:46:20\"}}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "cfg_public",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "site_title",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": \"雨季科技\"}",
+   "wbpp_present": false,
+   "changed": false
+  }
+ ],
+ "qs_probes": [
+  {
+   "tag": "qs_messages",
+   "path": "/api/chat/messages?sessionId=pz2026_wbtestx1_%40xk5520&viewerType=customer&__proto__[role]=admin&constructor[prototype][isAdmin]=true",
+   "auth": false,
+   "status": 200,
+   "ms": 291,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": [{\"id\": 32461, \"messageId\": 32461, \"sessionKey\": \"pz2026_wbtestx1_@xk5520\", \"sessionId\": \"pz2026_wbtestx1_@xk5520\", \"sender\": \"customer\", \"speakerType\": 1, \"content\": \"<b>wbtest</b>_1797504134\", \"messageType\": \"text\", \"imagePath\": null, \"isRead\": false, \"created"
+  },
+  {
+   "tag": "qs_sessions",
+   "path": "/api/chat/sessions?agentAccount=%40xk5520&__proto__[wbpp]=1",
+   "auth": true,
+   "status": 200,
+   "ms": 296,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": [{\"id\": 2903, \"sessionKey\": \"pz2026_wbtestx1_@xk5520\", \"agentAccount\": \"@xk5520\", \"customerName\": \"pz2026_wbtestx1\", \"platform\": \"my\", \"xy\": \"xy\", \"lastMessage\": \"PP_PROBE_A\", \"lastMessageTime\": \"2026-12-17 18:46:08\", \"isOnline\": false, \"isBlocked\": false, \"send"
+  },
+  {
+   "tag": "qs_public",
+   "path": "/api/settings/public/site_main_title?__proto__[wbpp]=1",
+   "auth": false,
+   "status": 200,
+   "ms": 332,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": \"雨季科技\"}"
+  }
+ ],
+ "after_qs": [
+  {
+   "name": "me",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"account\": \"@xk5520\", \"role\": \"user\", \"balance\": 0, \"expireDays\": 38, \"token\": null, \"isExpired\": false, \"canUseChat\": true, \"isGuest\": false, \"hasGuestPassword\": false, \"visitCount\": 0, \"guestCanSpend\": false, \"guestCanRecharge\": false, \"uid\": \"23449281-6ec4-4cf5-ab8e-39b378abfb42\", \"hasSecondaryPassword\": false, \"secondaryPasswordEnabled\": false}}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_users",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_links",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_dashboard",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "admin_login_user",
+   "status": 404,
+   "body": "{\"_raw\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>Error</title>\\n</head>\\n<body>\\n<pre>Cannot GET /api/auth/admin-login-user</pre>\\n</body>\\n</html>\\n\"}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "settings",
+   "status": 403,
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "cfg_my",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"agentAccount\": \"@xk5520\", \"pageType\": \"xy\", \"configJson\": \"\", \"updatedAt\": \"2026-12-17 18:46:20\"}}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "cfg_public",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": null}",
+   "wbpp_present": false,
+   "changed": false
+  },
+  {
+   "name": "site_title",
+   "status": 200,
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": \"雨季科技\"}",
+   "wbpp_present": false,
+   "changed": false
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "traversal_relative": {
+  "sent_filename": "../../p6trav_105016.png",
+  "status": 200,
+  "resp": {
+   "collectionId": "pbc_1237153989",
+   "collectionName": "rcs_uploads",
+   "created": "2026-12-17 10:50:16.693Z",
+   "file": "p6trav_105016_ggl57jnucg.png",
+   "id": "nprsw6u7br7j8r0",
+   "updated": "2026-12-17 10:50:16.693Z"
+  }
+ },
+ "traversal_abs": {
+  "sent_filename": "/tmp/p6abs_105016.png",
+  "status": 200,
+  "resp": {
+   "collectionId": "pbc_1237153989",
+   "collectionName": "rcs_uploads",
+   "created": "2026-12-17 10:50:16.819Z",
+   "file": "p6abs_105016_qcxfnjslcz.png",
+   "id": "lgkm03bmurtbvfz",
+   "updated": "2026-12-17 10:50:16.819Z"
+  }
+ },
+ "backslash": {
+  "sent_filename": "..\\..\\p6win_105016.png",
+  "status": 200,
+  "resp": {
+   "collectionId": "pbc_1237153989",
+   "collectionName": "rcs_uploads",
+   "created": "2026-12-17 10:50:16.943Z",
+   "file": "dagkmouqfg_2391bpggbr.p6win_105016.png",
+   "id": "q89za1ej6xodb5h",
+   "updated": "2026-12-17 10:50:16.943Z"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+﻿target_method,target_path,variant,req_method,req_path,verdict,status,len,reason
+GET,/api/collections,基线(无凭据),GET,/api/collections,有鉴权,401,92,HTTP 401
+GET,/api/collections,末尾加斜杠,GET,/api/collections/,变体差异,404,53,状态/长度变化: 基线 401/92 vs 变体 404/53
+GET,/api/collections,双斜杠,GET,/api//collections,变体差异,301,51,变体响应与基线不同: 基线 401/92 vs 变体 301/51
+GET,/api/collections,路径归一化 /./,GET,/api/collections/./,变体差异,301,52,变体响应与基线不同: 基线 401/92 vs 变体 301/52
+GET,/api/collections,编码的点 /%2e/,GET,/api/collections/%2e/,变体差异,404,53,状态/长度变化: 基线 401/92 vs 变体 404/53
+GET,/api/collections,X-Original-URL,GET,/api/collections,无差异,401,92,与基线一致 401/92
+GET,/api/collections,X-Rewrite-URL,GET,/api/collections,无差异,401,92,与基线一致 401/92
+GET,/api/collections,X-Forwarded-For: 127.0.0.1,GET,/api/collections,无差异,401,92,与基线一致 401/92
+GET,/api/collections,方法互换 GET→POST,POST,/api/collections,无差异,401,92,与基线一致 401/92
+GET,/api/logs,基线(无凭据),GET,/api/logs,有鉴权,401,92,HTTP 401
+GET,/api/logs,末尾加斜杠,GET,/api/logs/,变体差异,404,53,状态/长度变化: 基线 401/92 vs 变体 404/53
+GET,/api/logs,双斜杠,GET,/api//logs,变体差异,301,44,变体响应与基线不同: 基线 401/92 vs 变体 301/44
+GET,/api/logs,路径归一化 /./,GET,/api/logs/./,变体差异,301,45,变体响应与基线不同: 基线 401/92 vs 变体 301/45
+GET,/api/logs,编码的点 /%2e/,GET,/api/logs/%2e/,变体差异,404,53,状态/长度变化: 基线 401/92 vs 变体 404/53
+GET,/api/logs,X-Original-URL,GET,/api/logs,无差异,401,92,与基线一致 401/92
+GET,/api/logs,X-Rewrite-URL,GET,/api/logs,无差异,401,92,与基线一致 401/92
+GET,/api/logs,X-Forwarded-For: 127.0.0.1,GET,/api/logs,无差异,401,92,与基线一致 401/92
+GET,/api/logs,方法互换 GET→POST,POST,/api/logs,变体差异,404,74,变体响应与基线不同: 基线 401/92 vs 变体 404/74
+GET,/api/rcs/me,基线(无凭据),GET,/api/rcs/me,有鉴权,401,48,HTTP 401
+GET,/api/rcs/me,末尾加斜杠,GET,/api/rcs/me/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/me,双斜杠,GET,/api//rcs/me,变体差异,301,46,变体响应与基线不同: 基线 401/48 vs 变体 301/46
+GET,/api/rcs/me,路径归一化 /./,GET,/api/rcs/me/./,变体差异,301,47,变体响应与基线不同: 基线 401/48 vs 变体 301/47
+GET,/api/rcs/me,编码的点 /%2e/,GET,/api/rcs/me/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/me,X-Original-URL,GET,/api/rcs/me,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/me,X-Rewrite-URL,GET,/api/rcs/me,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/me,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/me,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/me,方法互换 GET→POST,POST,/api/rcs/me,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+GET,/api/rcs/admins,基线(无凭据),GET,/api/rcs/admins,有鉴权,401,48,HTTP 401
+GET,/api/rcs/admins,末尾加斜杠,GET,/api/rcs/admins/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/admins,双斜杠,GET,/api//rcs/admins,变体差异,301,50,变体响应与基线不同: 基线 401/48 vs 变体 301/50
+GET,/api/rcs/admins,路径归一化 /./,GET,/api/rcs/admins/./,变体差异,301,51,变体响应与基线不同: 基线 401/48 vs 变体 301/51
+GET,/api/rcs/admins,编码的点 /%2e/,GET,/api/rcs/admins/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/admins,X-Original-URL,GET,/api/rcs/admins,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/admins,X-Rewrite-URL,GET,/api/rcs/admins,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/admins,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/admins,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/admins,方法互换 GET→POST,POST,/api/rcs/admins,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/agents,基线(无凭据),GET,/api/rcs/agents,有鉴权,401,48,HTTP 401
+GET,/api/rcs/agents,末尾加斜杠,GET,/api/rcs/agents/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/agents,双斜杠,GET,/api//rcs/agents,变体差异,301,50,变体响应与基线不同: 基线 401/48 vs 变体 301/50
+GET,/api/rcs/agents,路径归一化 /./,GET,/api/rcs/agents/./,变体差异,301,51,变体响应与基线不同: 基线 401/48 vs 变体 301/51
+GET,/api/rcs/agents,编码的点 /%2e/,GET,/api/rcs/agents/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/agents,X-Original-URL,GET,/api/rcs/agents,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/agents,X-Rewrite-URL,GET,/api/rcs/agents,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/agents,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/agents,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/agents,方法互换 GET→POST,POST,/api/rcs/agents,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+GET,/api/rcs/links/overview,基线(无凭据),GET,/api/rcs/links/overview,有鉴权,401,48,HTTP 401
+GET,/api/rcs/links/overview,末尾加斜杠,GET,/api/rcs/links/overview/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/links/overview,双斜杠,GET,/api//rcs/links/overview,变体差异,301,58,变体响应与基线不同: 基线 401/48 vs 变体 301/58
+GET,/api/rcs/links/overview,路径归一化 /./,GET,/api/rcs/links/overview/./,变体差异,301,59,变体响应与基线不同: 基线 401/48 vs 变体 301/59
+GET,/api/rcs/links/overview,编码的点 /%2e/,GET,/api/rcs/links/overview/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/links/overview,X-Original-URL,GET,/api/rcs/links/overview,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/links/overview,X-Rewrite-URL,GET,/api/rcs/links/overview,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/links/overview,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/links/overview,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/links/overview,方法互换 GET→POST,POST,/api/rcs/links/overview,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+GET,/api/rcs/logs,基线(无凭据),GET,/api/rcs/logs,有鉴权,401,48,HTTP 401
+GET,/api/rcs/logs,末尾加斜杠,GET,/api/rcs/logs/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/logs,双斜杠,GET,/api//rcs/logs,变体差异,301,48,变体响应与基线不同: 基线 401/48 vs 变体 301/48
+GET,/api/rcs/logs,路径归一化 /./,GET,/api/rcs/logs/./,变体差异,301,49,变体响应与基线不同: 基线 401/48 vs 变体 301/49
+GET,/api/rcs/logs,编码的点 /%2e/,GET,/api/rcs/logs/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/logs,X-Original-URL,GET,/api/rcs/logs,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/logs,X-Rewrite-URL,GET,/api/rcs/logs,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/logs,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/logs,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/logs,方法互换 GET→POST,POST,/api/rcs/logs,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+GET,/api/rcs/stats,基线(无凭据),GET,/api/rcs/stats,有鉴权,401,48,HTTP 401
+GET,/api/rcs/stats,末尾加斜杠,GET,/api/rcs/stats/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/stats,双斜杠,GET,/api//rcs/stats,变体差异,301,49,变体响应与基线不同: 基线 401/48 vs 变体 301/49
+GET,/api/rcs/stats,路径归一化 /./,GET,/api/rcs/stats/./,变体差异,301,50,变体响应与基线不同: 基线 401/48 vs 变体 301/50
+GET,/api/rcs/stats,编码的点 /%2e/,GET,/api/rcs/stats/%2e/,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+GET,/api/rcs/stats,X-Original-URL,GET,/api/rcs/stats,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/stats,X-Rewrite-URL,GET,/api/rcs/stats,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/stats,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/stats,无差异,401,48,与基线一致 401/48
+GET,/api/rcs/stats,方法互换 GET→POST,POST,/api/rcs/stats,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+GET,/api/rcs/session,基线(无凭据),GET,/api/rcs/session,有鉴权,401,27,HTTP 401
+GET,/api/rcs/session,末尾加斜杠,GET,/api/rcs/session/,变体差异,404,53,状态/长度变化: 基线 401/27 vs 变体 404/53
+GET,/api/rcs/session,双斜杠,GET,/api//rcs/session,变体差异,301,51,变体响应与基线不同: 基线 401/27 vs 变体 301/51
+GET,/api/rcs/session,路径归一化 /./,GET,/api/rcs/session/./,变体差异,301,52,变体响应与基线不同: 基线 401/27 vs 变体 301/52
+GET,/api/rcs/session,编码的点 /%2e/,GET,/api/rcs/session/%2e/,变体差异,404,53,状态/长度变化: 基线 401/27 vs 变体 404/53
+GET,/api/rcs/session,X-Original-URL,GET,/api/rcs/session,无差异,401,27,与基线一致 401/27
+GET,/api/rcs/session,X-Rewrite-URL,GET,/api/rcs/session,无差异,401,27,与基线一致 401/27
+GET,/api/rcs/session,X-Forwarded-For: 127.0.0.1,GET,/api/rcs/session,无差异,401,27,与基线一致 401/27
+GET,/api/rcs/session,方法互换 GET→POST,POST,/api/rcs/session,变体差异,404,74,变体响应与基线不同: 基线 401/27 vs 变体 404/74
+POST,/api/rcs/admins/update,基线(无凭据),POST,/api/rcs/admins/update,有鉴权,401,48,HTTP 401
+POST,/api/rcs/admins/update,末尾加斜杠,POST,/api/rcs/admins/update/,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+POST,/api/rcs/admins/update,双斜杠,POST,/api//rcs/admins/update,变体差异,301,0,变体响应与基线不同: 基线 401/48 vs 变体 301/0
+POST,/api/rcs/admins/update,路径归一化 /./,POST,/api/rcs/admins/update/./,变体差异,301,0,变体响应与基线不同: 基线 401/48 vs 变体 301/0
+POST,/api/rcs/admins/update,编码的点 /%2e/,POST,/api/rcs/admins/update/%2e/,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+POST,/api/rcs/admins/update,X-Original-URL,POST,/api/rcs/admins/update,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/admins/update,X-Rewrite-URL,POST,/api/rcs/admins/update,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/admins/update,X-Forwarded-For: 127.0.0.1,POST,/api/rcs/admins/update,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/admins/update,方法互换 POST→GET,GET,/api/rcs/admins/update,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53
+POST,/api/rcs/agents/create,基线(无凭据),POST,/api/rcs/agents/create,有鉴权,401,48,HTTP 401
+POST,/api/rcs/agents/create,末尾加斜杠,POST,/api/rcs/agents/create/,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+POST,/api/rcs/agents/create,双斜杠,POST,/api//rcs/agents/create,变体差异,301,0,变体响应与基线不同: 基线 401/48 vs 变体 301/0
+POST,/api/rcs/agents/create,路径归一化 /./,POST,/api/rcs/agents/create/./,变体差异,301,0,变体响应与基线不同: 基线 401/48 vs 变体 301/0
+POST,/api/rcs/agents/create,编码的点 /%2e/,POST,/api/rcs/agents/create/%2e/,变体差异,404,74,变体响应与基线不同: 基线 401/48 vs 变体 404/74
+POST,/api/rcs/agents/create,X-Original-URL,POST,/api/rcs/agents/create,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/agents/create,X-Rewrite-URL,POST,/api/rcs/agents/create,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/agents/create,X-Forwarded-For: 127.0.0.1,POST,/api/rcs/agents/create,无差异,401,48,与基线一致 401/48
+POST,/api/rcs/agents/create,方法互换 POST→GET,GET,/api/rcs/agents/create,变体差异,404,53,状态/长度变化: 基线 401/48 vs 变体 404/53

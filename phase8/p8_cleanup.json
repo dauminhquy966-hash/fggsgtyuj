@@ -1,0 +1,20 @@
+[
+ {
+  "tag": "kick105",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "设备已踢出，该设备需要重新登录",
+   "data": null
+  }
+ },
+ {
+  "tag": "me_after",
+  "status": 401,
+  "body": {
+   "code": 401,
+   "msg": "用户不存在或 token 已失效，请重新登录",
+   "data": null
+  }
+ }
+]

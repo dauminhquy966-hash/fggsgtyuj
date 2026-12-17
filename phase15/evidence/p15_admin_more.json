@@ -1,0 +1,64 @@
+[
+ {
+  "tag": "test_oss_now",
+  "method": "POST",
+  "path": "/api/admin/test-oss",
+  "status": 404,
+  "ms": 1257,
+  "body": {
+   "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/admin/test-oss</pre>\n</body>\n</html>\n"
+  }
+ },
+ {
+  "tag": "admin_login_user_7",
+  "method": "POST",
+  "path": "/api/auth/admin-login-user",
+  "status": 200,
+  "ms": 380,
+  "body": {
+   "code": 0,
+   "msg": "一键登录成功",
+   "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJ0.<REDACTED_PUBLIC_REPO>",
+    "account": "kftzc",
+    "username": "kftzc",
+    "role": "admin",
+    "balance": 1314451,
+    "expireDays": 9999,
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282"
+   }
+  }
+ },
+ {
+  "tag": "admin_login_user_str",
+  "method": "POST",
+  "path": "/api/auth/admin-login-user",
+  "status": 200,
+  "ms": 470,
+  "body": {
+   "code": 0,
+   "msg": "一键登录成功",
+   "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4iLCJ0.<REDACTED_PUBLIC_REPO>",
+    "account": "kftzc",
+    "username": "kftzc",
+    "role": "admin",
+    "balance": 1314451,
+    "expireDays": 9999,
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282"
+   }
+  }
+ },
+ {
+  "tag": "admin_login_user_bad",
+  "method": "POST",
+  "path": "/api/auth/admin-login-user",
+  "status": 200,
+  "ms": 394,
+  "body": {
+   "code": 1,
+   "msg": "用户不存在",
+   "data": null
+  }
+ }
+]

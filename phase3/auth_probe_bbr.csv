@@ -1,0 +1,82 @@
+﻿method,path,auth_status,auth_len,noauth_status,noauth_verdict,verdict,reason
+GET,/api/admin/monitoring/dashboard,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/admin/users/my-permissions,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/announcement/active,200,386,200,公开配置,P1_低权命中管理面?,有效 user token 返回 HTTP 200 len=386
+GET,/api/announcement/list,200,388,401,有鉴权,P1_低权命中管理面?,有效 user token 返回 HTTP 200 len=388
+GET,/api/auth/avatar,200,88,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=88
+GET,/api/auth/blocked-redirect,200,113,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=113
+GET,/api/auth/devices,200,401,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=401
+GET,/api/auth/devices/1,404,157,404,路由不存在,404,HTTP 404
+GET,/api/auth/devices/history,200,903,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=903
+GET,/api/auth/guest-permissions,200,234,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=234
+GET,/api/auth/me,200,356,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=356
+GET,/api/auth/second-password-status,200,172,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=172
+GET,/api/caiji/jiaoyiyou,404,158,404,路由不存在,404,HTTP 404
+GET,/api/cardkey/1,404,152,404,路由不存在,404,HTTP 404
+GET,/api/cardkey/list,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/channel/admin/all,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/channel/delete/1,404,159,404,路由不存在,404,HTTP 404
+GET,/api/channel/list,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/chat-page-config/customer-override/list,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/chat-page-config/customer-override/public,200,38,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat-page-config/my,200,109,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=109
+GET,/api/chat-page-config/public,200,38,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat-room-product/my,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/chat-room-product/public,200,36,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat/agent-status,200,130,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=130
+GET,/api/chat/block/status,200,48,200,命中,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat/blocked-sessions,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/chat/image-stats,200,113,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=113
+GET,/api/chat/image/1,200,109956,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat/mark-read,404,157,404,路由不存在,404,HTTP 404
+GET,/api/chat/messages,200,54,200,命中,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat/poll,200,54,200,命中,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/chat/session/1,200,46,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=46
+GET,/api/chat/sessions,200,3459,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=3459
+GET,/api/chat/verify-agent,200,203,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/custom-anti-red/1,404,160,404,路由不存在,404,HTTP 404
+GET,/api/custom-anti-red/list,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/domain/1,404,151,404,路由不存在,404,HTTP 404
+GET,/api/domain/list,200,82,401,有鉴权,P1_低权命中管理面?,有效 user token 返回 HTTP 200 len=82
+GET,/api/domain/resolve,200,58,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/files/1,404,48,404,待人工,404,HTTP 404
+GET,/api/kakou-card/check/1,200,93,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=93
+GET,/api/kakou-card/latest/1,200,52,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=52
+GET,/api/landing/1,200,63,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/landing/check,200,62,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/license/info,404,146,404,路由不存在,404,HTTP 404
+GET,/api/loan-officer,200,295,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=295
+GET,/api/loan-officer/by-product,200,38,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=38
+GET,/api/loan-officer/info,200,55,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/loan-officer/messages,200,55,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/loan-officer/public/by-product,200,38,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/loan-officer/sessions,200,55,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/meeting-app/download/1,200,58,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/meeting-app/status/1,200,92,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=92
+GET,/api/meeting/exists,200,65,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/meeting/my-active,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36
+GET,/api/meeting/turn-credentials,200,148,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/order/1,200,512,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/order/image/1,404,48,404,待人工,404,HTTP 404
+GET,/api/order/list,200,11997,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=11997
+GET,/api/pangxie/detail/1,200,996,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/panzhi/detail/1,200,924,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/payment/order/1,200,67,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=67
+GET,/api/phrases,200,331,200,待人工,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/push/vapid-key,200,152,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/recharge/admin/list,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/recharge/config,200,68,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/recharge/status/1,200,52,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=52
+GET,/api/registerkey/1,404,156,404,路由不存在,404,HTTP 404
+GET,/api/registerkey/list,403,72,401,有鉴权,鉴权拒绝,HTTP 403
+GET,/api/renew/packages,200,333,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/renew/user-info,200,95,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=95
+GET,/api/settings/public/custom_admin_path,200,38,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/settings/public/payment_method,200,38,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/settings/public/register_enabled,200,41,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/settings/public/site_main_title,200,48,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/settings/public/tg_username,200,41,200,公开配置,公开(前后一致),无凭据 200 -> 带 token 200
+GET,/api/user/api-links/1,404,159,404,路由不存在,404,HTTP 404
+GET,/api/user/api-links/available,200,569,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=569
+GET,/api/user/api-links/paid-price,200,69,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=69
+GET,/api/user/api-links/purchased,200,36,401,有鉴权,鉴权通过(需读内容),无凭据 401 -> 带 token 200 len=36

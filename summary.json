@@ -1,0 +1,64 @@
+{
+  "scan_round": "2026-12-17",
+  "egress": {
+    "vps_ip": "104.248.156.75",
+    "vps_host": "wb-src-pentest",
+    "vps_geo": "Singapore (DigitalOcean)",
+    "local_fallback_proxies": ["127.0.0.1:7897 (Clash)", "127.0.0.1:16178 (workbuddy proxy)"]
+  },
+  "inputs": {
+    "url_1": "https://yumem.myddns.me/?yushao=aHR0cHM6Ly95amtmdHpjemN6Yy55amtmdC5iYnJvb3QuY29tLz94PWM3ZGNhYmY2LTE1ZTQtNDU3Mi1hOWRjLWJmMTQxYTgzMTY0MjA0NTAwJmI9MSZhcmlkPTM2NyZhcnR5cGU9cHVyY2hhc2Vk",
+    "url_1_decoded_target": "https://yjkftzczczc.yjkft.bbroot.com/?x=c7dcabf6-15e4-4572-a9dc-bf141a83164204500&b=1&arid=367&artype=purchased",
+    "url_2": "https://txzxkf.com/kf/xnvnnufu"
+  },
+  "dns": {
+    "yumem.myddns.me": {"A": [], "AAAA": [], "CNAME": [], "status": "NOERROR/NODATA (SOA myddns.me nf1.no-ip.com)"},
+    "myddns.me": {"A": ["8.23.224.108"], "NS": ["nf1.no-ip.com", "nf2.no-ip.com", "nf3.no-ip.com", "nf4.no-ip.com", "nf5.no-ip.com"]},
+    "yjkftzczczc.yjkft.bbroot.com": {"A": ["206.187.201.175"], "AAAA": [], "CNAME": []},
+    "txzxkf.com": {"A": ["38.55.99.8"], "NS": ["dns23.hichina.com", "dns24.hichina.com"]},
+    "www.txzxkf.com": {"A": ["38.55.99.8"]},
+    "subdomains_passive": ["www.txzxkf.com"],
+    "crt_sh": "429 Too Many Requests (not collected)"
+  },
+  "hosts": [
+    {
+      "domain": "txzxkf.com / www.txzxkf.com",
+      "ip": "38.55.99.8",
+      "geo_asn": "Hong Kong, AS42960 VH Global Limited (Tung Chung)",
+      "open_ports_pass_naabu": [22, 80, 443, 2083, 8443],
+      "open_ports_pass_nmap": [22, 80, 443, 2083, 8443],
+      "open_ports_pass_proxy": [22, 80, 443, 2083, 8443],
+      "control_set": {"22": "open", "80": "open", "443": "open", "8080": "closed", "8443": "open", "8888": "closed"},
+      "union_open_ports": [22, 80, 443, 2083, 8443],
+      "services": {
+        "22": "OpenSSH 7.4 (protocol 2.0)",
+        "80": "nginx/1.20.1 -> 301 https://txzxkf.com/",
+        "443": "nginx/1.20.1 TLS (h2, http/1.1); cert CN=txzxkf.com, SAN txzxkf.com+www, Let's Encrypt YR1, 2026-12-09..2027-03-09",
+        "2083": "nginx/1.20.1 TLS, same cert/site (在线客服中心), robots.txt exposed",
+        "8443": "nginx/1.20.1 TLS, same cert/site (在线客服中心), robots.txt exposed"
+      },
+      "stack": "nginx static + reverse proxy -> PocketBase (Go) at /api; frontend React 19.3.1 + Rolldown-Vite SPA"
+    },
+    {
+      "domain": "yjkftzczczc.yjkft.bbroot.com (yumem.myddns.me landing)",
+      "ip": "206.187.201.175",
+      "geo_asn": "Hong Kong, AS401701 cognetcloud INC",
+      "open_ports_pass_naabu": [22, 80, 443],
+      "open_ports_pass_proxy": [22, 80, 443],
+      "control_set": {"22": "open", "80": "open", "443": "open", "8080": "filtered", "8443": "filtered", "8888": "filtered"},
+      "union_open_ports": [22, 80, 443],
+      "services": {
+        "22": "OpenSSH 8.4p1 Debian-5+deb11u7",
+        "80": "nginx -> 301 https://yjkftzczczc.yjkft.bbroot.com/",
+        "443": "nginx TLS; Express (Node.js) backend behind it; cert CN=yjkftzczczc.yjkft.bbroot.com, Let's Encrypt YR1"
+      },
+      "stack": "nginx reverse proxy -> Node.js Express (Vue 3.5.39 + Vite SPA; API {code,msg,data})"
+    }
+  ],
+  "anomalies": [
+    "pysweep (600 threads, connect_ex) on 206.187.201.175 returned 82 suspicious 'open' ports in 186-285 during the sweep; immediately afterwards the VPS IP was fully blocked by the target (SYN timeouts on 22/80/443). All 82 are treated as false positives (IPS/anti-scan artifact); none verified.",
+    "nmap full-port pass on 206.187.201.175 stalled 17m13s with no output and was killed; replaced by threaded connect sweep + proxy cross-check.",
+    "8443 on 206.187.201.175 returned one transient connect_ex=0 in the first control set, but 5/5 retries timed out and both proxies report filtered -> not open.",
+    "After heavy multi-thread probing, 206.187.201.175 also stopped answering from the 16178 proxy egress while still answering from the Clash egress -> indicates per-source-IP rate limiting / banning."
+  ]
+}

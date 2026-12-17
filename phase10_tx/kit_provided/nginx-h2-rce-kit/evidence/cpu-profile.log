@@ -1,0 +1,13 @@
+[*] nginx worker pid=147104
+--- 采样 10 次（间隔 2s）：进程 CPU% ---
+   2s  客户端=18%   目标worker=51%
+   4s  客户端=16%   目标worker=55%
+   6s  客户端=15%   目标worker=58%
+   8s  客户端=14%   目标worker=61%
+  10s  客户端=13%   目标worker=63%
+  12s  客户端=12%   目标worker=65%
+  14s  客户端=11%   目标worker=67%
+  16s  客户端=11%   目标worker=69%
+  18s  客户端=10%   目标worker=70%
+  20s  客户端=10%   目标worker=72%
+--- exploit 关键耗时行 ---

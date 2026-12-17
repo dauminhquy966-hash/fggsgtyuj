@@ -1,0 +1,131 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/collections/users",
+  "status": 401,
+  "ms": 1139,
+  "len": 92,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/users/records",
+  "status": 200,
+  "ms": 781,
+  "len": 65,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"items\":[],\"page\":1,\"perPage\":30,\"totalItems\":0,\"totalPages\":0}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/collections/users/records",
+  "status": 200,
+  "ms": 838,
+  "len": 0,
+  "ct": "",
+  "snippet": "",
+  "resp_headers": {
+   "Server": "nginx"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins",
+  "status": 401,
+  "ms": 2103,
+  "len": 92,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins/records",
+  "status": 403,
+  "ms": 1045,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/collections/rcs_admins/records",
+  "status": 403,
+  "ms": 823,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins/records?perPage=1&fields=id",
+  "status": 403,
+  "ms": 881,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins/records/",
+  "status": 403,
+  "ms": 872,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records",
+  "status": 401,
+  "ms": 861,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/_superusers",
+  "status": 404,
+  "ms": 818,
+  "len": 548,
+  "ct": "text/html; charset=utf-8",
+  "snippet": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</center>\r </body>\r </html>\r <!-- a padding to disable MSIE and Chrome friendly error page -->\r <!-- a",
+  "resp_headers": {
+   "Server": "nginx",
+   "Content-Type": "text/html; charset=utf-8"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+# Nmap 7.94SVN scan initiated Thu Dec 17 07:59:05 2026 as: nmap -Pn -n -p- --max-rate 1000 --max-retries 3 -T4 -oA scan/nmap_txzxkf 38.55.99.8
+Nmap scan report for 38.55.99.8
+Host is up (0.032s latency).
+Not shown: 65394 filtered tcp ports (no-response), 136 filtered tcp ports (host-prohibited)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+2083/tcp open  radsec
+8443/tcp open  https-alt
+
+# Nmap done at Thu Dec 17 08:01:19 2026 -- 1 IP address (1 host up) scanned in 133.57 seconds

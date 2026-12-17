@@ -1,0 +1,1379 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/admin/monitoring/dashboard",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/users/my-permissions",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/announcement/active",
+  "auth": {
+   "status": 200,
+   "len": 386,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":4,\"title\":\"【使用协议与合规声明】\",\"content\":\"本客服系统仅提供技术沟通工具，使用者应合法合规使用，严禁诈骗等违法活动。我方有权核查、封禁违规账号并留存证据，使用者自行承担自身行为对应的法律责任。\",\"isActive\":true,\"enabled\":true,\"createdAt\":\"2026-12-14 13:02:23\"}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 386,
+   "verdict": "公开配置"
+  },
+  "verdict": "P1_低权命中管理面?",
+  "reason": "有效 user token 返回 HTTP 200 len=386"
+ },
+ {
+  "method": "GET",
+  "path": "/api/announcement/list",
+  "auth": {
+   "status": 200,
+   "len": 388,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":4,\"title\":\"【使用协议与合规声明】\",\"content\":\"本客服系统仅提供技术沟通工具，使用者应合法合规使用，严禁诈骗等违法活动。我方有权核查、封禁违规账号并留存证据，使用者自行承担自身行为对应的法律责任。\",\"isActive\":true,\"enabled\":true,\"createdAt\":\"2026-12-14 13:02:23\"}]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "P1_低权命中管理面?",
+  "reason": "有效 user token 返回 HTTP 200 len=388"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/avatar",
+  "auth": {
+   "status": 200,
+   "len": 88,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"avatar\":\"\",\"username\":\"@xk5520\",\"account\":\"@xk5520\"}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=88"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/blocked-redirect",
+  "auth": {
+   "status": 200,
+   "len": 113,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"blockedRedirectEnabled\":true,\"blockedRedirectUrl\":\"\",\"enabled\":true,\"url\":\"\"}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=113"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices",
+  "auth": {
+   "status": 200,
+   "len": 401,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":103,\"device_info\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"ip\":\"168.144.131.3\",\"last_active\":\"2026-12-17 17:15:36\",\"created_at\":\"2026-12-17 17:15:36\"},{\"id\":25,\"device_info\":\"Safari on macOS\",\"ip\":\"182.131.61.238\",\"last_active\":\"2026-12-11 11:03:58\",\"created_at\":\"2026-11-30 01:08:04\"}]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=401"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices/1",
+  "auth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/devices/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 157,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/devices/history",
+  "auth": {
+   "status": 200,
+   "len": 903,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":103,\"userId\":22,\"user_id\":22,\"deviceInfo\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"device_info\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"ip\":\"168.144.131.3\",\"lastActive\":\"2026-12-17 17:15:36\",\"last_active\":\"2026-12-17 17:15:36\",\"createdAt\":\"2026-12-17 17:15:36\",\"created_at\":\"2026-12-17 17:15:36\",\"isBlacklisted\""
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=903"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/guest-permissions",
+  "auth": {
+   "status": 200,
+   "len": 234,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"hasGuestPassword\":false,\"has_guest_password\":0,\"guestCanSpend\":false,\"guest_can_spend\":0,\"guestCanRecharge\":false,\"guest_can_recharge\":0,\"canUseChat\":true,\"can_use_chat\":1,\"guestShowWatermark\":true}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=234"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/me",
+  "auth": {
+   "status": 200,
+   "len": 356,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"account\":\"@xk5520\",\"role\":\"user\",\"balance\":0,\"expireDays\":38,\"token\":null,\"isExpired\":false,\"canUseChat\":true,\"isGuest\":false,\"hasGuestPassword\":false,\"visitCount\":0,\"guestCanSpend\":false,\"guestCanRecharge\":false,\"uid\":\"23449281-6ec4-4cf5-ab8e-39b378abfb42\",\"hasSecondaryPassword\":false,\"secondaryPasswordEnabled\":false}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=356"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/second-password-status",
+  "auth": {
+   "status": 200,
+   "len": 172,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"hasSecondPassword\":false,\"has_secondary_password\":false,\"enabled\":false,\"secondaryPasswordEnabled\":false,\"secondary_password_enabled\":0}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=172"
+ },
+ {
+  "method": "GET",
+  "path": "/api/caiji/jiaoyiyou",
+  "auth": {
+   "status": 404,
+   "len": 158,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 158,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cardkey/1",
+  "auth": {
+   "status": 404,
+   "len": 152,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/cardkey/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 152,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cardkey/list",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/channel/admin/all",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/channel/delete/1",
+  "auth": {
+   "status": 404,
+   "len": 159,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/channel/delete/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 159,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/channel/list",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/customer-override/list",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/customer-override/public",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 38,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/my",
+  "auth": {
+   "status": 200,
+   "len": 109,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"agentAccount\":\"@xk5520\",\"pageType\":\"xy\",\"configJson\":\"\",\"updatedAt\":null}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=109"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-page-config/public",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 38,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-room-product/my",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat-room-product/public",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 36,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/agent-status",
+  "auth": {
+   "status": 200,
+   "len": 130,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"agentAccount\":\"@xk5520\",\"status\":\"online\",\"lastActive\":\"2026-12-16 23:23:55\",\"isOnline\":false}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=130"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/block/status",
+  "auth": {
+   "status": 200,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionKey\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 48,
+   "verdict": "命中"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/blocked-sessions",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/image-stats",
+  "auth": {
+   "status": 200,
+   "len": 113,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"totalCount\":7,\"existCount\":7,\"lostCount\":0,\"totalSize\":903161,\"totalMB\":0.86}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=113"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/image/1",
+  "auth": {
+   "status": 200,
+   "len": 109956,
+   "ct": "image/jpeg",
+   "snippet": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000�\u0000�\u0000\u0000��\u0001\u0002Exif\u0000\u0000MM\u0000*\u0000\u0000\u0000\b\u0000\u0007\u0001\u000e\u0000\u0002\u0000\u0000\u0000\u000b\u0000\u0000\u0000b\u0001\u0012\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0001\u0000\u0000\u0001\u001a\u0000\u0005\u0000\u0000\u0000\u0001\u0000\u0000\u0000n\u0001\u001b\u0000\u0005\u0000\u0000\u0000\u0001\u0000\u0000\u0000v\u0001(\u0000\u0003\u0000\u0000\u0000\u0001\u0000\u0002\u0000\u0000\u00012\u0000\u0002\u0000\u0000\u0000\u0014\u0000\u0000\u0000~�i\u0000\u0004\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\u0000Screenshot\u0000\u0000\u0000\u0000\u0000�\u0000\u0000\u0000\u0001\u0000\u0000\u0000�\u0000\u0000\u0000\u00012026:11:16 22:26:14\u0000\u0000\u0005�\u0003\u0000\u0002\u0000\u0000\u0000\u0014\u0000\u0000\u0000Ԓ�\u0000\u0007\u0000\u0000\u0000\u0012\u0000\u0000\u0000�\u0001\u0000\u0003\u0000\u0000\u0000\u0001��\u0000\u0000�\u0002\u0000\u0004\u0000\u0000\u0000\u0001\u0000\u0000\u0004��\u0003\u0000\u0004\u0000\u0000\u0000\u0001\u0000\u0000\u0004�\u0000\u0000\u0000\u00002026:11:16 22:26:14\u0000ASCII\u0000\u0000\u0000Screenshot��\u0000nPhotoshop 3.0\u00008BIM\u0004\u0004\u0000\u0000\u0000\u0000\u00006\u001c\u0001Z\u0000\u0003\u001b%G\u001c\u0002\u0000\u0000\u0002\u0000\u0002\u001c\u0002x\u0000\nScreenshot\u001c\u0002<\u0000\u0006222614\u001c\u00027\u0000\b202611168BIM\u0004%\u0000\u0000\u0000\u0000\u0000\u0010WE]�;}D,2RA�5֌���\u0002(ICC_PROFILE\u0000\u0001\u0001\u0000\u0000\u0002\u0018appl\u0004\u0000\u0000\u0000mntrRGB XYZ \u0007�\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000acspAPPL\u0000\u0000\u0000\u0000APPL\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000��\u0000\u0001\u0000\u0000\u0000\u0000�-appl\u0000\u0000\u0000\u0000\u0000\u0000"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 109956,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/mark-read",
+  "auth": {
+   "status": 404,
+   "len": 157,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/chat/mark-read</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 157,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/messages",
+  "auth": {
+   "status": 200,
+   "len": 54,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionId 参数\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 54,
+   "verdict": "命中"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/poll",
+  "auth": {
+   "status": 200,
+   "len": 54,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"缺少 sessionId 参数\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 54,
+   "verdict": "命中"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/session/1",
+  "auth": {
+   "status": 200,
+   "len": 46,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"会话不存在\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=46"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/sessions",
+  "auth": {
+   "status": 200,
+   "len": 3459,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":2793,\"sessionKey\":\"pzgroup_pzgroup_edfhmtaa_@xk5520_2QN7F5\",\"agentAccount\":\"@xk5520\",\"customerName\":\"pzgroup_edfhmtaa\",\"platform\":\"pzgroup\",\"xy\":\"pzgroup\",\"lastMessage\":\"\",\"lastMessageTime\":\"2026-12-16 23:23:53\",\"isOnline\":false,\"isBlocked\":false,\"senderIp\":\"222.215.25.63\",\"deviceInfo\":\"Safari · iOS\",\"note\":null,\"createdAt\":\"2026-12-16 23:23:53\",\"updatedAt\":\"2026-12-16 23:23:57\"},{\"id\":661,\"sessionKey\":\"pz2026_yeqea4sw_@xk5520\",\"agentAccount\":\"@xk5520\",\"c"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=3459"
+ },
+ {
+  "method": "GET",
+  "path": "/api/chat/verify-agent",
+  "auth": {
+   "status": 200,
+   "len": 203,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"exists\":true,\"account\":\"kftzc\",\"agentAccount\":\"kftzc\",\"uid\":\"95c9bae6-c5c6-9efc-e2df-3d2d69b81282\",\"role\":\"admin\",\"canUseChat\":true,\"isExpired\":false,\"isOnline\":false}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 203,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/custom-anti-red/1",
+  "auth": {
+   "status": 404,
+   "len": 160,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/custom-anti-red/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 160,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/custom-anti-red/list",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/domain/1",
+  "auth": {
+   "status": 404,
+   "len": 151,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/domain/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 151,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/domain/list",
+  "auth": {
+   "status": 200,
+   "len": 82,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"systemDomain\":\"yjkftzczczc.yjkft.bbroot.com\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "P1_低权命中管理面?",
+  "reason": "有效 user token 返回 HTTP 200 len=82"
+ },
+ {
+  "method": "GET",
+  "path": "/api/domain/resolve",
+  "auth": {
+   "status": 200,
+   "len": 58,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"agentAccount\":null,\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 58,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/files/1",
+  "auth": {
+   "status": 404,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":404,\"msg\":\"文件不存在\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 48,
+   "verdict": "待人工"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/kakou-card/check/1",
+  "auth": {
+   "status": 200,
+   "len": 93,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"exists\":false,\"code\":\"1\",\"status\":null,\"available\":false}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=93"
+ },
+ {
+  "method": "GET",
+  "path": "/api/kakou-card/latest/1",
+  "auth": {
+   "status": 200,
+   "len": 52,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"卡扣卡片不存在\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=52"
+ },
+ {
+  "method": "GET",
+  "path": "/api/landing/1",
+  "auth": {
+   "status": 200,
+   "len": 63,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"domain\":\"1\",\"allowed\":true}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 63,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/landing/check",
+  "auth": {
+   "status": 200,
+   "len": 62,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"allowed\":true,\"domain\":\"\"}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 62,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/license/info",
+  "auth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 146,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer",
+  "auth": {
+   "status": 200,
+   "len": 295,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":1,\"agentAccount\":\"@xk5520\",\"productId\":9,\"officerName\":\"螃蟹\",\"officerAvatar\":\"\",\"token\":\"pdE5CUeOopW97YuLBIABFgRB\",\"expiresAt\":\"2026-12-01T12:36:34\",\"status\":\"active\",\"createdAt\":\"2026-11-30 12:36:45\",\"updatedAt\":\"2026-11-30 12:36:45\",\"product\":null}]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=295"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/by-product",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=38"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/info",
+  "auth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 55,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/messages",
+  "auth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 55,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/public/by-product",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 38,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/loan-officer/sessions",
+  "auth": {
+   "status": 200,
+   "len": 55,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"链接无效或已过期\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 55,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting-app/download/1",
+  "auth": {
+   "status": 200,
+   "len": 58,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"尚未生成会议APP配置\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 58,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting-app/status/1",
+  "auth": {
+   "status": 200,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"meetingId\":\"1\",\"status\":\"not_started\",\"apkExists\":false}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=92"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/exists",
+  "auth": {
+   "status": 200,
+   "len": 65,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"exists\":false,\"meetingId\":\"\"}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 65,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/my-active",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meeting/turn-credentials",
+  "auth": {
+   "status": 200,
+   "len": 148,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"urls\":[\"stun:stun.l.google.com:19302\",\"stun:stun1.l.google.com:19302\"],\"username\":\"\",\"credential\":\"\",\"ttl\":3600}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 148,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/order/1",
+  "auth": {
+   "status": 200,
+   "len": 512,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"agentAccount\":\"@xk5520\",\"title\":\"ceuu\",\"productName\":\"ceuu\",\"productCode\":null,\"productCodeFull\":null,\"gameName\":null,\"price\":\"120\",\"imagePath\":null,\"amount\":\"120\",\"buyerName\":null,\"sellerName\":null,\"userName\":null,\"kefuType\":null,\"tradeIdentity\":null,\"compensationType\":null,\"contractStatus\":null,\"status\":null,\"stepProgress\":null,\"yujiGroupLink\":null,\"muted\":false,\"autoSendOrder\":false,\"createdAt\":\"2026-11-30 01:09:28\",\"updatedAt\":\"2026-11-30 01:09:28\",\""
+  },
+  "baseline": {
+   "status": 200,
+   "len": 512,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/order/image/1",
+  "auth": {
+   "status": 404,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":404,\"msg\":\"图片不存在\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 48,
+   "verdict": "待人工"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/order/list",
+  "auth": {
+   "status": 200,
+   "len": 11997,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"list\":[{\"id\":66,\"agentAccount\":\"@xk5520\",\"title\":\"1\",\"productName\":\"1\",\"productCode\":null,\"productCodeFull\":null,\"gameName\":null,\"price\":\"100\",\"imagePath\":\"/uploads/1797037866463-21667cde.webp\",\"amount\":\"100\",\"buyerName\":null,\"sellerName\":null,\"userName\":null,\"kefuType\":null,\"tradeIdentity\":null,\"compensationType\":null,\"contractStatus\":null,\"status\":null,\"stepProgress\":null,\"yujiGroupLink\":null,\"muted\":false,\"autoSendOrder\":false,\"createdAt\":\"2026-12-12 09:11:0"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=11997"
+ },
+ {
+  "method": "GET",
+  "path": "/api/pangxie/detail/1",
+  "auth": {
+   "status": 200,
+   "len": 996,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"username\":\"jitaimei\",\"productName\":\"1\",\"productCode\":\"P5CRBR\",\"productCodeFull\":\"P5CRBR\",\"amount\":\"1\",\"buyerName\":\"放过\",\"sellerName\":null,\"kefuName\":\"蟹钳\",\"kefuType\":\"螃蟹交付专员\",\"tradeIdentity\":\"seller\",\"compensationType\":\"全额包赔\",\"contractStatus\":\"未签署\",\"status\":\"开启\",\"stepProgress\":\"{\\\"确认账号信息\\\":\\\"current\\\",\\\"买家上号验号\\\":\\\"pending\\\",\\\"双方换绑账号\\\":\\\"pending\\\"}\",\"yujiGroupLink\":\"http://kft.yjkf.cc"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 996,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/panzhi/detail/1",
+  "auth": {
+   "status": 200,
+   "len": 924,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"username\":\"jitaimei\",\"productName\":\"1\",\"productCode\":\"IME4DP\",\"productCodeFull\":\"IME4DP\",\"amount\":\"1\",\"buyerName\":null,\"sellerName\":null,\"kefuName\":null,\"kefuType\":\"商品交易专员\",\"tradeIdentity\":\"buyer\",\"compensationType\":\"全额包赔\",\"contractStatus\":null,\"status\":\"开启\",\"stepProgress\":\"{\\\"资料提交\\\":\\\"pending\\\",\\\"买家验号\\\":\\\"pending\\\",\\\"手动换绑\\\":\\\"pending\\\",\\\"交易完成\\\":\\\"pending\\\"}\",\"yujiGroupLink\":\"http://kft.yjkf.cc.cd/p"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 924,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payment/order/1",
+  "auth": {
+   "status": 200,
+   "len": 67,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"未找到该订单号的支付记录\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=67"
+ },
+ {
+  "method": "GET",
+  "path": "/api/phrases",
+  "auth": {
+   "status": 200,
+   "len": 331,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"preset\":[],\"custom\":[{\"id\":3,\"agentAccount\":\"@xk5520\",\"category\":\"custom\",\"content\":\"你好 有什么可以帮到您\",\"createdAt\":\"2026-11-30 12:40:10\"}],\"list\":[{\"id\":3,\"agentAccount\":\"@xk5520\",\"category\":\"custom\",\"content\":\"你好 有什么可以帮到您\",\"createdAt\":\"2026-11-30 12:40:10\"}]}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 69,
+   "verdict": "待人工"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/push/vapid-key",
+  "auth": {
+   "status": 200,
+   "len": 152,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"publicKey\":\"BFtUIjRQvXLSU26QCae66k6i80QVtULmBwYubQBra4IPvDYPL9dSenFZnDlwuiDshSCbWaNEMX8p9E2RGaO5K5I\",\"enabled\":true}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 152,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/recharge/admin/list",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/recharge/config",
+  "auth": {
+   "status": 200,
+   "len": 68,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"minAmount\":1,\"expireMinutes\":10}}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 68,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/recharge/status/1",
+  "auth": {
+   "status": 200,
+   "len": 52,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":1,\"msg\":\"充值订单不存在\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=52"
+ },
+ {
+  "method": "GET",
+  "path": "/api/registerkey/1",
+  "auth": {
+   "status": 404,
+   "len": 156,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/registerkey/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 156,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/registerkey/list",
+  "auth": {
+   "status": 403,
+   "len": 72,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权拒绝",
+  "reason": "HTTP 403"
+ },
+ {
+  "method": "GET",
+  "path": "/api/renew/packages",
+  "auth": {
+   "status": 200,
+   "len": 333,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":\"half_month\",\"name\":\"半个月\",\"price\":45,\"originalPrice\":null,\"days\":15,\"recommended\":false},{\"id\":\"one_month\",\"name\":\"一个月\",\"price\":90,\"originalPrice\":null,\"days\":30,\"recommended\":true},{\"id\":\"one_year\",\"name\":\"一年\",\"price\":888,\"originalPrice\":1080,\"days\":365,\"recommended\":false}]}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 333,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/renew/user-info",
+  "auth": {
+   "status": 200,
+   "len": 95,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"balance\":0,\"expireDays\":38,\"isExpired\":false,\"renewals\":[]}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=95"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/custom_admin_path",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 38,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/payment_method",
+  "auth": {
+   "status": 200,
+   "len": 38,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":null}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 38,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/register_enabled",
+  "auth": {
+   "status": 200,
+   "len": 41,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":\"false\"}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 41,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/site_main_title",
+  "auth": {
+   "status": 200,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":\"雨季科技\"}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 48,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/public/tg_username",
+  "auth": {
+   "status": 200,
+   "len": 41,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":\"kftzc\"}"
+  },
+  "baseline": {
+   "status": 200,
+   "len": 41,
+   "verdict": "公开配置"
+  },
+  "verdict": "公开(前后一致)",
+  "reason": "无凭据 200 -> 带 token 200"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/1",
+  "auth": {
+   "status": 404,
+   "len": 159,
+   "ct": "text/html; charset=utf-8",
+   "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/user/api-links/1</pre>\n</body>\n</html>\n"
+  },
+  "baseline": {
+   "status": 404,
+   "len": 159,
+   "verdict": "路由不存在"
+  },
+  "verdict": "404",
+  "reason": "HTTP 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/available",
+  "auth": {
+   "status": 200,
+   "len": 569,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":1826,\"name\":\"未命名接口1\",\"url\":\"https://ci.xiaohongshu.com/capa_ai/1040g030328n8rt9q2c005qod48ch8l04bge7cuo?share_id=79487baf41a9c1e2cbe4966e112ecbcd&track_code=aN8ku8sLEW&fh=\",\"apiUrl\":\"https://ci.xiaohongshu.com/capa_ai/1040g030328n8rt9q2c005qod48ch8l04bge7cuo?share_id=79487baf41a9c1e2cbe4966e112ecbcd&track_code=aN8ku8sLEW&fh=\",\"description\":null,\"price\":20,\"isFree\":false,\"isActive\":true,\"maxPurchases\":0,\"maxPurchasesText\":\"不限\",\"createdAt\":\"202"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=569"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/paid-price",
+  "auth": {
+   "status": 200,
+   "len": 69,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":{\"paidPrice\":0,\"price\":0,\"count\":0}}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=69"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/api-links/purchased",
+  "auth": {
+   "status": 200,
+   "len": 36,
+   "ct": "application/json; charset=utf-8",
+   "snippet": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
+  },
+  "baseline": {
+   "status": 401,
+   "len": 69,
+   "verdict": "有鉴权"
+  },
+  "verdict": "鉴权通过(需读内容)",
+  "reason": "无凭据 401 -> 带 token 200 len=36"
+ }
+]

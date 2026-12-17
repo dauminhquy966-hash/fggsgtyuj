@@ -1,0 +1,8 @@
+# naabu connect slow full-port scan (VPS 104.248.156.75 -> 38.55.99.8)
+# cmd: /root/tools/pscan/naabu -host 38.55.99.8 -p - -s connect -rate 250 -timeout 900 -retries 2 -silent -no-color
+# 2026-12-17 11:10-11:16 UTC
+38.55.99.8:22
+38.55.99.8:80
+38.55.99.8:443
+38.55.99.8:2083
+38.55.99.8:8443

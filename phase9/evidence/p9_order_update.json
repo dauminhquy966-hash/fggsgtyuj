@@ -1,0 +1,44 @@
+[
+ {
+  "tag": "put_order_id",
+  "method": "PUT",
+  "path": "/api/order/713",
+  "status": 404,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot PUT /api/order/713</pre>\n</body>\n</html>\n"
+ },
+ {
+  "tag": "post_order_id",
+  "method": "POST",
+  "path": "/api/order/713",
+  "status": 404,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/713</pre>\n</body>\n</html>\n"
+ },
+ {
+  "tag": "post_order_update",
+  "method": "POST",
+  "path": "/api/order/update",
+  "status": 404,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/update</pre>\n</body>\n</html>\n"
+ },
+ {
+  "tag": "post_order_edit",
+  "method": "POST",
+  "path": "/api/order/edit",
+  "status": 404,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/edit</pre>\n</body>\n</html>\n"
+ },
+ {
+  "tag": "post_order_update_id",
+  "method": "POST",
+  "path": "/api/order/update/713",
+  "status": 404,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/update/713</pre>\n</body>\n</html>\n"
+ },
+ {
+  "tag": "get_order_713_after",
+  "method": "GET",
+  "path": "/api/order/713",
+  "status": 200,
+  "raw": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":713,\"agentAccount\":\"@xk5520\",\"title\":\"WB_TEST_未授权下单痕迹_勿用\",\"productName\":\"WB_TEST_未授权下单痕迹_勿用\",\"productCode\":null,\"productCodeF"
+ }
+]

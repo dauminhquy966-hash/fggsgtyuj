@@ -1,0 +1,62 @@
+[
+ {
+  "user": "admin",
+  "ok": false,
+  "submit_status": 401,
+  "resp": {
+   "fails": 3,
+   "lockedUntil": 0,
+   "message": "账号或密码不正确"
+  },
+  "lock_state": {
+   "enabled": true,
+   "fails": 3,
+   "lockedUntil": 0
+  },
+  "salt_meta": {
+   "algo": "pbkdf2",
+   "iterations": 250000
+  },
+  "password_tried": "123456"
+ },
+ {
+  "user": "admin",
+  "ok": false,
+  "submit_status": 401,
+  "resp": {
+   "fails": 4,
+   "lockedUntil": 0,
+   "message": "账号或密码不正确"
+  },
+  "lock_state": {
+   "enabled": true,
+   "fails": 4,
+   "lockedUntil": 0
+  },
+  "salt_meta": {
+   "algo": "pbkdf2",
+   "iterations": 250000
+  },
+  "password_tried": "admin123"
+ },
+ {
+  "user": "admin",
+  "ok": false,
+  "submit_status": 401,
+  "resp": {
+   "fails": 5,
+   "lockedUntil": 1797498992594,
+   "message": "账号或密码不正确"
+  },
+  "lock_state": {
+   "enabled": true,
+   "fails": 5,
+   "lockedUntil": 1797498992594
+  },
+  "salt_meta": {
+   "algo": "pbkdf2",
+   "iterations": 250000
+  },
+  "password_tried": "admin"
+ }
+]

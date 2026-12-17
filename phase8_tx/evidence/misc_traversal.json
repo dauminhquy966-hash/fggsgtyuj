@@ -1,0 +1,92 @@
+[
+ {
+  "tag": "index_baseline",
+  "path": "/",
+  "status": 200,
+  "len": 33752,
+  "md5": "a2f3cd05d688d413669d5375a434db8f",
+  "ct": "text/html; charset=utf-8",
+  "cd": null,
+  "snip": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script"
+ },
+ {
+  "tag": "file_trav_enc1",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/..%2f..%2f..%2f..%2fetc%2fpasswd",
+  "status": 200,
+  "len": 33752,
+  "md5": "a2f3cd05d688d413669d5375a434db8f",
+  "ct": "text/html; charset=utf-8",
+  "cd": null,
+  "snip": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script"
+ },
+ {
+  "tag": "file_trav_bs",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/..%5c..%5c..%5c..%5cetc%5cpasswd",
+  "status": 404,
+  "len": 74,
+  "md5": "85fc4775347205ffc722b61e50ba5091",
+  "ct": "application/json; charset=utf-8",
+  "cd": null,
+  "snip": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404} "
+ },
+ {
+  "tag": "file_trav_dbl",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/%252e%252e%252f%252e%252e%252fetc%252fpasswd",
+  "status": 404,
+  "len": 74,
+  "md5": "85fc4775347205ffc722b61e50ba5091",
+  "ct": "application/json; charset=utf-8",
+  "cd": null,
+  "snip": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404} "
+ },
+ {
+  "tag": "file_trav_dotslash",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/....//....//etc/passwd",
+  "status": 403,
+  "len": 548,
+  "md5": "4b074b0b59693fa9f94fb71b175fb187",
+  "ct": "text/html; charset=utf-8",
+  "cd": null,
+  "snip": "<html>\r <head><title>403 Forbidden</title></head>\r <body>\r <center><h1>403 Forbi"
+ },
+ {
+  "tag": "file_trav_one",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/..%2f9orxnuquh9klv5q%2fp6_104928_zub7htu71f.png",
+  "status": 404,
+  "len": 74,
+  "md5": "85fc4775347205ffc722b61e50ba5091",
+  "ct": "application/json; charset=utf-8",
+  "cd": null,
+  "snip": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404} "
+ },
+ {
+  "tag": "pathinfo_png",
+  "path": "/api/files/rcs_uploads/9orxnuquh9klv5q/p6_104928_zub7htu71f.png/.php",
+  "status": 404,
+  "len": 53,
+  "md5": "42bc1a3b3f97b6fc36e8a77b3e14d12b",
+  "ct": "application/json; charset=utf-8",
+  "cd": null,
+  "snip": "{\"data\":{},\"message\":\"File not found.\",\"status\":404} "
+ },
+ {
+  "tag": "index_php",
+  "path": "/index.php",
+  "status": 404,
+  "len": 548,
+  "md5": "370e16c3b7dba286cff055f93b9a94d8",
+  "ct": "text/html; charset=utf-8",
+  "cd": null,
+  "snip": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not F"
+ },
+ {
+  "tag": "api_index_php",
+  "path": "/api/index.php",
+  "status": 404,
+  "len": 53,
+  "md5": "42bc1a3b3f97b6fc36e8a77b3e14d12b",
+  "ct": "application/json; charset=utf-8",
+  "cd": null,
+  "snip": "{\"data\":{},\"message\":\"File not found.\",\"status\":404} "
+ }
+]

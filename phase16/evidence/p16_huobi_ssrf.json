@@ -1,0 +1,642 @@
+[
+ {
+  "tag": "verify_huobi_baseline_nokeys",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 859,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "set_huobi_api_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_key",
+   "value": "q7k2fakekey0000000000"
+  },
+  "status": 200,
+  "ms": 2065,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_key",
+      "value": "q7k2fakekey0000000000",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_huobi_secret_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_secret_key",
+   "value": "q7k2fakesecret0000000000000000"
+  },
+  "status": 200,
+  "ms": 474,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_secret_key",
+      "value": "q7k2fakesecret0000000000000000",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "sethost_empty",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 323,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_empty",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 320,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_local_1",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://127.0.0.1:1"
+  },
+  "status": 200,
+  "ms": 343,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://127.0.0.1:1",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_local_1",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 635,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_local_80",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://127.0.0.1:80"
+  },
+  "status": 200,
+  "ms": 598,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://127.0.0.1:80",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_local_80",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 558,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_local_3000",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://127.0.0.1:3000"
+  },
+  "status": 200,
+  "ms": 610,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://127.0.0.1:3000",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_local_3000",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 675,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_local_6379",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://127.0.0.1:6379"
+  },
+  "status": 200,
+  "ms": 717,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://127.0.0.1:6379",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_local_6379",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 621,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_meta",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://169.254.169.254"
+  },
+  "status": 200,
+  "ms": 1211,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://169.254.169.254",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_meta",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 558,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_example",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "http://example.com"
+  },
+  "status": 200,
+  "ms": 622,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "http://example.com",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_example",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 858,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_file",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "file:///etc/passwd"
+  },
+  "status": 200,
+  "ms": 591,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "file:///etc/passwd",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_file",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 823,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "sethost_gopher",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": "gopher://127.0.0.1:6379/_PING"
+  },
+  "status": 200,
+  "ms": 640,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "gopher://127.0.0.1:6379/_PING",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "verify_huobi_gopher",
+  "method": "POST",
+  "path": "/api/recharge/admin/verify-huobi",
+  "req": null,
+  "status": 200,
+  "ms": 866,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  }
+ },
+ {
+  "tag": "set_huobi_api_host",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_host",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 586,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_host",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_huobi_api_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_api_key",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 738,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_api_key",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_huobi_secret_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "huobi_secret_key",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 868,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "huobi_secret_key",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "settings_after_restore",
+  "method": "GET",
+  "path": "/api/settings",
+  "req": null,
+  "status": 200,
+  "ms": 1062,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "site_name": "雨季",
+    "recharge_min_amount": "1",
+    "recharge_expire_minutes": "10",
+    "default_platform": "xy",
+    "enable_registration": "0",
+    "enable_guest": "0",
+    "announcement_text": "",
+    "contact_info": "",
+    "ai_provider": "",
+    "ai_api_key": "",
+    "ai_model": "qwen-turbo",
+    "tg_title": "客服台正常",
+    "tg_desc": "",
+    "tg_title_color": "#f59e0b",
+    "tg_username": "kftzc",
+    "vapid_public_key": "BFtUIjRQvXLSU26QCae66k6i80QVtULmBwYubQBra4IPvDYPL9dSenFZnDlwuiDshSCbWaNEMX8p9E2RGaO5K5I",
+    "vapid_private_key": "YpQsmRc78ISxjlvTydzQGBK2xzXv0kTpEgmsxlVRvXY",
+    "vapid_subject": "mailto:admin@yujiweb.com",
+    "register_enabled": "false",
+    "blocked_redirect": "{\"blockedRedirectEnabled\":true,\"blockedRedirectUrl\":\"\"}",
+    "site_main_title": "雨季科技",
+    "guest_permissions:@xk5520": "{\"guestShowWatermark\":true}",
+    "guest_permissions:@SoulmateYolo": "{\"guestShowWatermark\":true}",
+    "guest_permissions:qwezxc620": "{\"guestShowWatermark\":false}",
+    "guest_permissions:yu": "{\"guestShowWatermark\":false}",
+    "guest_permissions:knqaq": "{\"guestShowWatermark\":false}",
+    "telegram_bot_token": "",
+    "telegram_proxy_host": "",
+    "telegram_proxy_port": "",
+    "huobi_api_key": "",
+    "huobi_secret_key": "",
+    "huobi_api_host": "",
+    "_meta": {
+     "site_name": {
+      "isPublic": true
+     },
+     "recharge_min_amount": {
+      "isPublic": true
+     },
+     "recharge_expire_minutes": {
+      "isPublic": true
+     },
+     "default_platform": {
+      "isPublic": true
+     },
+     "enable_registration": {
+      "isPublic": true
+     },
+     "enable_guest": {
+      "isPublic": true
+     },
+     "announcement_text": {
+      "isPublic": true
+     },
+     "contact_info": {
+      "isPublic": true
+     },
+     "ai_provider": {
+      "isPublic": false
+     },
+     "ai_api_key": {
+      "isPublic": false
+     },
+     "ai_model": {
+      "isPublic": false
+     },
+     "tg_title": {
+      "isPublic": false
+     },
+     "tg_desc": {
+      "isPublic": false
+     },
+     "tg_title_color": {
+      "isPublic": false
+     },
+     "tg_username": {
+      "isPublic": true
+     },
+     "vapid_public_key": {
+      "isPublic": true
+     },
+     "vapid_private_key": {
+      "isPublic": false
+     },
+     "vapid_subject": {
+      "isPublic": false
+     },
+     "register_enabled": {
+      "isPublic": true
+     },
+     "blocked_redirect": {
+      "isPublic": false
+     },
+     "site_main_title": {
+      "isPublic": true
+     },
+     "guest_permissions:@xk5520": {
+      "isPublic": false
+     },
+     "guest_permissions:@SoulmateYolo": {
+      "isPublic": false
+     },
+     "guest_permissions:qwezxc620": {
+      "isPublic": false
+     },
+     "guest_permissions:yu": {
+      "isPublic": false
+     },
+     "guest_permissions:knqaq": {
+      "isPublic": false
+     },
+     "telegram_bot_token": {
+      "isPublic": false
+     },
+     "telegram_proxy_host": {
+      "isPublic": false
+     },
+     "telegram_proxy_port": {
+      "isPublic": false
+     },
+     "huobi_api_key": {
+      "isPublic": false
+     },
+     "huobi_secret_key": {
+      "isPublic": false
+     },
+     "huobi_api_host": {
+      "isPublic": false
+     }
+    }
+   }
+  }
+ }
+]

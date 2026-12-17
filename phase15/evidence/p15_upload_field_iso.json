@@ -1,0 +1,121 @@
+[
+ {
+  "tag": "field_folder",
+  "form": {
+   "folder": "q7k9m2"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518914753-babbd93018c7430b8bdb89ad01c38eff.txt",
+    "originalname": "00gmkw3.txt",
+    "path": "common/1797518914753-babbd93018c7430b8bdb89ad01c38eff.txt",
+    "url": "/uploads/common/1797518914753-babbd93018c7430b8bdb89ad01c38eff.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "field_dir",
+  "form": {
+   "dir": "q7k9m2"
+  },
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ },
+ {
+  "tag": "field_subdir",
+  "form": {
+   "subdir": "q7k9m2"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518917855-c53f6a1ff993483bb07950b8b31dcac5.txt",
+    "originalname": "o6yzqp8.txt",
+    "path": "common/1797518917855-c53f6a1ff993483bb07950b8b31dcac5.txt",
+    "url": "/uploads/common/1797518917855-c53f6a1ff993483bb07950b8b31dcac5.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "field_path",
+  "form": {
+   "path": "q7k9m2"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518919351-7def042d0cd5471cb84454ca9953c53a.txt",
+    "originalname": "9zlc8xs.txt",
+    "path": "common/1797518919351-7def042d0cd5471cb84454ca9953c53a.txt",
+    "url": "/uploads/common/1797518919351-7def042d0cd5471cb84454ca9953c53a.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "field_uploadDir",
+  "form": {
+   "uploadDir": "q7k9m2"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518921855-5077fceba4734ee5a08aeba156d4854e.txt",
+    "originalname": "u9m3drt.txt",
+    "path": "common/1797518921855-5077fceba4734ee5a08aeba156d4854e.txt",
+    "url": "/uploads/common/1797518921855-5077fceba4734ee5a08aeba156d4854e.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "folder_trav",
+  "form": {
+   "folder": "../q7k9m2"
+  },
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797518923699-7beaef5bfd97414888edfcf0f13c2a5d.txt",
+    "originalname": "792xgf1.txt",
+    "path": "common/1797518923699-7beaef5bfd97414888edfcf0f13c2a5d.txt",
+    "url": "/uploads/common/1797518923699-7beaef5bfd97414888edfcf0f13c2a5d.txt",
+    "size": 4,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "dir_abs",
+  "form": {
+   "dir": "/tmp"
+  },
+  "status": 500,
+  "body": {
+   "code": 1,
+   "msg": "服务器内部错误",
+   "data": null
+  }
+ }
+]

@@ -1,0 +1,31 @@
+GET	/api/auth/avatar	
+GET	/api/auth/devices	
+POST	/api/auth/devices/1	{}
+GET	/api/auth/devices/1	
+GET	/api/auth/me	
+GET	/api/auth/second-password-status	
+GET	/api/caiji/jiaoyiyou	
+GET	/api/cardkey/1	
+GET	/api/channel/admin/all	
+GET	/api/channel/delete/1	
+GET	/api/chat/image-stats	
+GET	/api/chat/image/1	
+POST	/api/chat/mark-read	{}
+GET	/api/chat/messages	
+GET	/api/chat/poll	
+GET	/api/chat/session/1	
+GET	/api/chat/sessions	
+GET	/api/chat/verify-agent	
+GET	/api/custom-anti-red/1	
+GET	/api/domain/1	
+GET	/api/domain/list	
+GET	/api/files/1	
+POST	/api/license/info	{}
+GET	/api/loan-officer	
+GET	/api/order/1	
+GET	/api/order/image/1	
+GET	/api/push/vapid-key	
+GET	/api/recharge/config	
+GET	/api/registerkey/1	
+GET	/api/settings/public/register_enabled	
+GET	/api/user/api-links/1	

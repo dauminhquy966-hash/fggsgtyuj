@@ -1,0 +1,114 @@
+{
+ "steps": [
+  {
+   "tag": "order_list_xk5520",
+   "method": "GET",
+   "path": "/api/order/list?agentAccount=%40xk5520",
+   "token": false,
+   "status": 401,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "tag": "order_list_kftzc",
+   "method": "GET",
+   "path": "/api/order/list?agentAccount=kftzc",
+   "token": false,
+   "status": 401,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "tag": "own_init",
+   "method": "POST",
+   "path": "/api/chat/send",
+   "token": false,
+   "status": 200,
+   "body": {
+    "code": 0,
+    "msg": "发送成功",
+    "data": {
+     "id": 32735,
+     "messageId": 32735,
+     "sessionKey": "pz2026_p9x4k2m7_@xk5520",
+     "sessionId": "pz2026_p9x4k2m7_@xk5520",
+     "sender": "customer",
+     "speakerType": 1,
+     "content": "q7m2x9",
+     "messageType": "text",
+     "imagePath": null,
+     "isRead": false,
+     "createdAt": "2026-12-17 20:06:02"
+    }
+   }
+  },
+  {
+   "tag": "own_card_send",
+   "method": "POST",
+   "path": "/api/chat/send",
+   "token": true,
+   "status": 200,
+   "body": {
+    "code": 0,
+    "msg": "发送成功",
+    "data": {
+     "id": 32738,
+     "messageId": 32738,
+     "sessionKey": "pz2026_p9x4k2m7_@xk5520",
+     "sessionId": "pz2026_p9x4k2m7_@xk5520",
+     "sender": "agent",
+     "speakerType": 2,
+     "content": "[卡片:身份验证:点我去验证:kakou://verify?pageCode=kakou_pz2026_p9x4k2m7_@xk5520]",
+     "messageType": "text",
+     "imagePath": null,
+     "isRead": false,
+     "createdAt": "2026-12-17 20:06:04"
+    }
+   }
+  },
+  {
+   "tag": "own_check",
+   "method": "GET",
+   "path": "/api/kakou-card/check/kakou_pz2026_p9x4k2m7_@xk5520",
+   "token": false,
+   "status": 401,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "tag": "kf_card_send",
+   "method": "POST",
+   "path": "/api/chat/send",
+   "token": true,
+   "status": 200,
+   "body": {
+    "code": 403,
+    "msg": "无权操作该会话",
+    "data": null
+   }
+  },
+  {
+   "tag": "kf_check",
+   "method": "GET",
+   "path": "/api/kakou-card/check/kakou_pz2026_wbxskft_kftzc",
+   "token": false,
+   "status": 401,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  }
+ ],
+ "own_exists": false,
+ "kf_exists": false
+}

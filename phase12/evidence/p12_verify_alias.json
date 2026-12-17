@@ -1,0 +1,178 @@
+[
+ {
+  "q": "zzz_no_such_9x",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "kftcb",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "@kftcb",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "sb250",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "Luz",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "xm2",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "admin",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "administrator",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "root",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "kftzc2",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ },
+ {
+  "q": "@kftzc",
+  "status": 200,
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "exists": true,
+   "account": "kftzc",
+   "agentAccount": "kftzc",
+   "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+   "role": "admin",
+   "canUseChat": true,
+   "isExpired": false,
+   "isOnline": false
+  }
+ }
+]

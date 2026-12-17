@@ -1,0 +1,109 @@
+{
+ "ts_utc": "2026-12-17T10:50:42Z",
+ "tests": [
+  {
+   "tag": "baseline",
+   "method": "GET",
+   "path": "/api/admin/users",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "trailing_slash",
+   "method": "GET",
+   "path": "/api/admin/users/",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "double_slash",
+   "method": "GET",
+   "path": "/api/admin//users",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "dot_segment",
+   "method": "GET",
+   "path": "/api/./admin/users",
+   "status": 404,
+   "code": null,
+   "msg": null,
+   "body": "{\"_raw\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>Error</title>\\n</head>\\n<body>\\n<pre>Cannot GET /api/./admin/users</pre>\\n</body>\\n</html>\\n\"}"
+  },
+  {
+   "tag": "encoded_slash",
+   "method": "GET",
+   "path": "/api/admin/users%2f",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "semicolon",
+   "method": "GET",
+   "path": "/api/admin/users;.json",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "case_Admin",
+   "method": "GET",
+   "path": "/api/Admin/users",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "xff_127",
+   "method": "GET",
+   "path": "/api/admin/users",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "x_original_url",
+   "method": "GET",
+   "path": "/api/auth/me",
+   "status": 200,
+   "code": 0,
+   "msg": "success",
+   "body": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"account\": \"@xk5520\", \"role\": \"user\", \"balance\": 0, \"expireDays\": 38, \"token\": null, \"isExpired\": false, \"canUseChat\": true, \"isGuest\": false, \"hasGuestPassword\": false, \"visitCount"
+  },
+  {
+   "tag": "x_forwarded_user",
+   "method": "GET",
+   "path": "/api/admin/users",
+   "status": 403,
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "body": "{\"code\": 403, \"msg\": \"无权限访问，仅管理员可操作\", \"data\": null}"
+  },
+  {
+   "tag": "alg_none_empty",
+   "status": 401,
+   "code": 401,
+   "msg": "token 无效或已过期，请重新登录",
+   "body": "{\"code\": 401, \"msg\": \"token 无效或已过期，请重新登录\", \"data\": null}"
+  },
+  {
+   "tag": "alg_None_empty",
+   "status": 401,
+   "code": 401,
+   "msg": "token 无效或已过期，请重新登录",
+   "body": "{\"code\": 401, \"msg\": \"token 无效或已过期，请重新登录\", \"data\": null}"
+  }
+ ]
+}

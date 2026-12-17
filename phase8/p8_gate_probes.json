@@ -1,0 +1,188 @@
+[
+ {
+  "tag": "order_create_anon_empty",
+  "method": "POST",
+  "path": "/api/order/create",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "缺少有效的 agentAccount",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_create_tok_empty",
+  "method": "POST",
+  "path": "/api/order/create",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "productName/productCode 或 title/goodsId 至少需要一个",
+   "data": null
+  }
+ },
+ {
+  "tag": "payment_create_tok_empty",
+  "method": "POST",
+  "path": "/api/payment/create",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "缺少 orderNumber",
+   "data": null
+  }
+ },
+ {
+  "tag": "channel_add_tok_empty",
+  "method": "POST",
+  "path": "/api/channel/add",
+  "token": true,
+  "status": 403,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "cardkey_gen_tok_empty",
+  "method": "POST",
+  "path": "/api/cardkey/generate",
+  "token": true,
+  "status": 403,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "regkey_gen_tok_empty",
+  "method": "POST",
+  "path": "/api/registerkey/generate",
+  "token": true,
+  "status": 403,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "domain_bind_tok_empty",
+  "method": "POST",
+  "path": "/api/domain/bind",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "请输入域名",
+   "data": null
+  }
+ },
+ {
+  "tag": "announcement_tok_empty",
+  "method": "POST",
+  "path": "/api/announcement",
+  "token": true,
+  "status": 403,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "antired_add_tok_empty",
+  "method": "POST",
+  "path": "/api/custom-anti-red/add",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "防红名称不能为空",
+   "data": null
+  }
+ },
+ {
+  "tag": "auth_register_anon_empty",
+  "method": "POST",
+  "path": "/api/auth/register",
+  "token": false,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "注册功能已关闭",
+   "data": null
+  }
+ },
+ {
+  "tag": "chat_sessions_batchdel_empty",
+  "method": "POST",
+  "path": "/api/chat/sessions/batch-delete",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "请先选择会话",
+   "data": null
+  }
+ },
+ {
+  "tag": "chat_msgs_batchdel_empty",
+  "method": "POST",
+  "path": "/api/chat/messages/batch-delete",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "请先选择聊天记录",
+   "data": null
+  }
+ },
+ {
+  "tag": "kakou_reset_tok_bogus",
+  "method": "POST",
+  "path": "/api/kakou-card/reset/kakou_wbprobe_none",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "卡扣卡片不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "admin_upload_tok",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "token": true,
+  "status": 403,
+  "body": {
+   "code": 403,
+   "msg": "无权限访问，仅管理员可操作",
+   "data": null
+  }
+ },
+ {
+  "tag": "payment_list_tok",
+  "method": "GET",
+  "path": "/api/payment/list",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "list": [],
+    "page": 1,
+    "pageSize": 50,
+    "total": 0,
+    "totalPages": 0
+   }
+  }
+ }
+]

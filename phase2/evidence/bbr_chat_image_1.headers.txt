@@ -1,0 +1,27 @@
+### GET https://yjkftzczczc.yjkft.bbroot.com/api/chat/image/1 (no auth, via Clash 7897)
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 17 Dec 2026 08:52:58 GMT
+Content-Type: image/jpeg
+Content-Length: 109956
+Connection: keep-alive
+Vary: Accept-Encoding
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-XSS-Protection: 1; mode=block
+Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Accept-Ranges: bytes
+Cache-Control: public, max-age=0
+Last-Modified: Tue, 17 Nov 2026 04:46:31 GMT
+ETag: W/"1ad84-1a1e7d3f858"
+
+
+### Range checks (bytes=0-255)
+id=2   HTTP 206 image/jpeg 256 bytes
+id=3   HTTP 206 image/jpeg 256 bytes
+id=10  HTTP 206 image/jpeg 256 bytes
+id=100 HTTP 206 image/jpeg 256 bytes

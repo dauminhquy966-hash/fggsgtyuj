@@ -1,0 +1,36 @@
+{
+ "phase": "phase6-offline-js",
+ "requests_sent_for_this_part": 0,
+ "files": [
+  "recon_20261217/phase2/js/tx_index-CPFBfXs3.js",
+  "recon_20261217/phase2/js/tx_admin-shell-CMpDjB45.js",
+  "recon_20261217/phase2/js/tx_AdminLoginPage-Dguk3Udm.js",
+  "recon_20261217/phase2/js/tx_AdminChatPage-CS8MYa_0.js",
+  "recon_20261217/phase2/js/tx_PolicyPage-N7rK6pi9.js"
+ ],
+ "x_rcs_gate": {
+  "source": "服务端签发",
+  "issued_by": "POST /api/rcs/login-submit 的 200 响应字段 gate + exp（与 admin 对象同响应）",
+  "evidence_snippets": {
+   "login_call": "Bt(username,password) -> zt() POST /login-salt -> Lt() PBKDF2-SHA256 250000 -> POST /login-submit (x-rcs-u, x-rcs-digest)；成功后返回 {ok, gate:String(n.gate||''), exp:Number(n.exp||0), admin:{id,username,role}}",
+   "persist": "var Ct=`rcs_admin_gate_v1`, wt=`rcs_admin_gate`, Tt=30; Nt(e,t){let n=JSON.stringify({gate:e,exp:t}); Dt(Ct,n), At(wt,n,Tt)}；登录成功后 Nt(n.gate, n.exp || Date.now()+2592e6)",
+   "read": "Mt(){let e=Et(Ct)||kt(wt); ... let n=JSON.parse(e); return n.gate ? (n.exp>0 && Date.now()>n.exp ? (Pt(),'') : n.gate) : ''}",
+   "send": "D() / Ht() 将 {Accept:'application/json','x-rcs-gate':Mt()} 或 {'x-rcs-gate':Mt()} 发给 /api/rcs/*",
+   "admin_shell": "admin-shell 从 index chunk 以别名导入：import{..., X as ne, ...} from './index-CPFBfXs3.js'；index 导出表中 Mt as X。admin-shell Ie() 调用 ne()，即同一个 Mt()"
+  },
+  "derivation": "客户端没有对密码/用户名做任何哈希来生成 gate；只做 PBKDF2 生成 x-rcs-digest 用于登录。gate 原样来自 login-submit 响应，随机性/签名在服务端。",
+  "forgeable": false,
+  "why_8_values_failed": "8 个伪造值（1/true/null/undefined/admin/0/Bearer null/空）都不是登录态服务端会话/令牌，401 符合预期。",
+  "structure": "JS 未解析 gate 内部结构，仅当作不透明字符串；exp 为毫秒时间戳（与 Date.now() 比较），cookie max-age=30 天，localStorage 持久化。",
+  "attack_implication": "除非取得有效管理员登录会话的 gate 或发现服务端签发的校验/绑定缺陷（如 gate 可跨设备复用、固定过期、可枚举），无法离线伪造。需从服务端签发侧或登录面突破，不建议在 fails=6 的锁定状态下继续猜口令。"
+ },
+ "e1_phone_ciphertext": {
+  "prefix": "e1:",
+  "algorithm_in_js": "e1: 后为 base64（atob），格式为 12 字节 IV + AES-GCM ciphertext；密钥为 >=32 字符的字符串，经 crypto.subtle.importKey('raw', TextEncoder().encode(key), 'AES-GCM') 导入；解密失败返回原字符串或固定提示。",
+  "key_in_frontend": false,
+  "key_source": "运行时从服务端获取：Sn() -> POST /api/rcs/privacy/key (headers: Content-Type: application/json + Ht() 即 x-rcs-gate:Mt(), body:{})。返回 JSON {key}，要求 typeof key==='string' && key.length>=32；401/403 时设标志 yn=true 并返回 null。",
+  "fallback": "若取不到 key（401/403），Tn() 对 tickets 的 contact_phone/minor_profile 调 wn(): POST /api/rcs/privacy/ticket?id=<ticket_id> (headers: pn() = x-rcs-visitor + x-rcs-client:web + 可选 x-rcs-ref, body:{})，用响应里的明文 contact_phone/minor_profile 覆盖显示。该 fallback 正是 phase5 TX-02 的利用链。",
+  "hardcoded_key_search": "在 tx_*.js 中未发现硬编码密钥：_n=null（缓存变量），无任何 32+ 字符常量作为 AES key 传入 Sn；只有 kdf/PBKDF2 常量、文本提示与随机字符表。",
+  "conclusion": "e1: 手机号密文密钥不在前端；离线无法解密。管理员侧需有效 gate 才能调用 /api/rcs/privacy/key；访客侧则无需密钥——调用 /api/rcs/privacy/ticket 即可对已绑定/可接管的工单拿到明文。"
+ }
+}

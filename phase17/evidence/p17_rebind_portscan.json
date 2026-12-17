@@ -1,0 +1,486 @@
+[
+ {
+  "port": 1,
+  "events": [
+   {
+    "port": 1,
+    "i": 0,
+    "ms": 1819,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:1/ failed, reason: connect ECONNREFUSED 127.0.0.1:1",
+    "cls": "internal_err"
+   },
+   {
+    "port": 1,
+    "i": 1,
+    "ms": 779,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 1,
+    "i": 2,
+    "ms": 1040,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:1/ failed, reason: connect ECONNREFUSED 127.0.0.1:1",
+    "cls": "internal_err"
+   }
+  ]
+ },
+ {
+  "port": 81,
+  "events": [
+   {
+    "port": 81,
+    "i": 0,
+    "ms": 1166,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:81/ failed, reason: connect ECONNREFUSED 127.0.0.1:81",
+    "cls": "internal_err"
+   },
+   {
+    "port": 81,
+    "i": 1,
+    "ms": 15920,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:81/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 81,
+    "i": 2,
+    "ms": 15508,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:81/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 81,
+    "i": 3,
+    "ms": 593,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 80,
+  "events": [
+   {
+    "port": 80,
+    "i": 0,
+    "ms": 623,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 80,
+    "i": 1,
+    "ms": 909,
+    "msg": "采集失败，目标返回状态码 404",
+    "cls": "internal_http"
+   }
+  ]
+ },
+ {
+  "port": 3000,
+  "events": [
+   {
+    "port": 3000,
+    "i": 0,
+    "ms": 15735,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3000/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 3000,
+    "i": 1,
+    "ms": 800,
+    "msg": "采集成功",
+    "cls": "internal_http"
+   }
+  ]
+ },
+ {
+  "port": 3001,
+  "events": [
+   {
+    "port": 3001,
+    "i": 0,
+    "ms": 679,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 3001,
+    "i": 1,
+    "ms": 15531,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3001/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 3001,
+    "i": 2,
+    "ms": 508,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 3001,
+    "i": 3,
+    "ms": 616,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 8080,
+  "events": [
+   {
+    "port": 8080,
+    "i": 0,
+    "ms": 810,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:8080/ failed, reason: connect ECONNREFUSED 127.0.0.1:8080",
+    "cls": "internal_err"
+   },
+   {
+    "port": 8080,
+    "i": 1,
+    "ms": 15504,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:8080/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 8080,
+    "i": 2,
+    "ms": 729,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 8080,
+    "i": 3,
+    "ms": 533,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 8000,
+  "events": [
+   {
+    "port": 8000,
+    "i": 0,
+    "ms": 15513,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:8000/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 8000,
+    "i": 1,
+    "ms": 517,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 8000,
+    "i": 2,
+    "ms": 741,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 8000,
+    "i": 3,
+    "ms": 533,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 5000,
+  "events": [
+   {
+    "port": 5000,
+    "i": 0,
+    "ms": 622,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 5000,
+    "i": 1,
+    "ms": 952,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:5000/ failed, reason: connect ECONNREFUSED 127.0.0.1:5000",
+    "cls": "internal_err"
+   }
+  ]
+ },
+ {
+  "port": 9000,
+  "events": [
+   {
+    "port": 9000,
+    "i": 0,
+    "ms": 15504,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:9000/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 9000,
+    "i": 1,
+    "ms": 904,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:9000/ failed, reason: connect ECONNREFUSED 127.0.0.1:9000",
+    "cls": "internal_err"
+   }
+  ]
+ },
+ {
+  "port": 22,
+  "events": [
+   {
+    "port": 22,
+    "i": 0,
+    "ms": 761,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:22/ failed, reason: Parse Error: Expected HTTP/, RTSP/ or ICE/",
+    "cls": "other:request to http://68f89c4b.7f000001.rbnd"
+   },
+   {
+    "port": 22,
+    "i": 1,
+    "ms": 955,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:22/ failed, reason: Parse Error: Expected HTTP/, RTSP/ or ICE/",
+    "cls": "other:request to http://68f89c4b.7f000001.rbnd"
+   },
+   {
+    "port": 22,
+    "i": 2,
+    "ms": 15589,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:22/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 22,
+    "i": 3,
+    "ms": 805,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 443,
+  "events": [
+   {
+    "port": 443,
+    "i": 0,
+    "ms": 816,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 443,
+    "i": 1,
+    "ms": 15797,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:443/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 443,
+    "i": 2,
+    "ms": 798,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 443,
+    "i": 3,
+    "ms": 15863,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:443/",
+    "cls": "fetch_timeout_vps"
+   }
+  ]
+ },
+ {
+  "port": 3306,
+  "events": [
+   {
+    "port": 3306,
+    "i": 0,
+    "ms": 1780,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 3306,
+    "i": 1,
+    "ms": 1315,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:3306/ failed, reason: Parse Error: Expected HTTP/, RTSP/ or ICE/",
+    "cls": "other:request to http://68f89c4b.7f000001.rbnd"
+   },
+   {
+    "port": 3306,
+    "i": 2,
+    "ms": 15664,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:3306/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 3306,
+    "i": 3,
+    "ms": 1671,
+    "msg": "域名解析失败",
+    "cls": "other:域名解析失败"
+   }
+  ]
+ },
+ {
+  "port": 6379,
+  "events": [
+   {
+    "port": 6379,
+    "i": 0,
+    "ms": 754,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 6379,
+    "i": 1,
+    "ms": 671,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 6379,
+    "i": 2,
+    "ms": 426,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 6379,
+    "i": 3,
+    "ms": 577,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 27017,
+  "events": [
+   {
+    "port": 27017,
+    "i": 0,
+    "ms": 15545,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:27017/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 27017,
+    "i": 1,
+    "ms": 1312,
+    "msg": "request to http://68f89c4b.7f000001.rbndr.us:27017/ failed, reason: connect ECONNREFUSED 127.0.0.1:27017",
+    "cls": "internal_err"
+   }
+  ]
+ },
+ {
+  "port": 11211,
+  "events": [
+   {
+    "port": 11211,
+    "i": 0,
+    "ms": 567,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 11211,
+    "i": 1,
+    "ms": 564,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 11211,
+    "i": 2,
+    "ms": 15784,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:11211/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 11211,
+    "i": 3,
+    "ms": 770,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 2375,
+  "events": [
+   {
+    "port": 2375,
+    "i": 0,
+    "ms": 1010,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 2375,
+    "i": 1,
+    "ms": 588,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   },
+   {
+    "port": 2375,
+    "i": 2,
+    "ms": 15731,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:2375/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 2375,
+    "i": 3,
+    "ms": 2279,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ },
+ {
+  "port": 9200,
+  "events": [
+   {
+    "port": 9200,
+    "i": 0,
+    "ms": 15774,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:9200/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 9200,
+    "i": 1,
+    "ms": 15533,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:9200/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 9200,
+    "i": 2,
+    "ms": 15573,
+    "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us:9200/",
+    "cls": "fetch_timeout_vps"
+   },
+   {
+    "port": 9200,
+    "i": 3,
+    "ms": 543,
+    "msg": "不允许访问内网地址",
+    "cls": "guard_blocked"
+   }
+  ]
+ }
+]

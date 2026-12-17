@@ -1,0 +1,386 @@
+{
+ "ts": "2026-12-17T13:58:45.650216+00:00",
+ "target": "127.0.0.1:19443",
+ "sni": "localhost",
+ "path": "/vendor.js",
+ "streams": 96,
+ "stream_window": 262144,
+ "conn_update": 8388608,
+ "script_sha256": "a691c46eff1335b1fea7c4bee0ebcfea64522ba973372a66361f5511381d8c53",
+ "alpn": "h2",
+ "tls": "TLSv1.2",
+ "data_bytes_read": 5845340,
+ "frame_counts": {
+  "SETTINGS": 2,
+  "WINDOW_UPDATE": 1,
+  "HEADERS": 96,
+  "DATA": 715,
+  "PING": 1
+ },
+ "goaway": [],
+ "closed": false,
+ "ping_ack": true,
+ "non_data_frames": [
+  {
+   "kind": "SETTINGS",
+   "flags": 0,
+   "stream": 0,
+   "len": 18
+  },
+  {
+   "kind": "WINDOW_UPDATE",
+   "flags": 0,
+   "stream": 0,
+   "len": 4
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 1,
+   "len": 122
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 3,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 5,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 7,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 9,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 11,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 13,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 15,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 17,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 19,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 21,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 23,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 25,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 27,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 29,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 31,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 33,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 35,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 37,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 39,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 41,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 43,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 45,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 47,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 49,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 51,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 53,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 55,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 57,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 59,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 61,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 63,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 65,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 67,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 69,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 71,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 73,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 75,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 77,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 79,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 81,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 83,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 85,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 87,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 89,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 91,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 93,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 95,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 97,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 99,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 101,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 103,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 105,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 107,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 109,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 111,
+   "len": 121
+  },
+  {
+   "kind": "HEADERS",
+   "flags": 4,
+   "stream": 113,
+   "len": 121
+  }
+ ],
+ "verdict": "WINDOW_UPDATE_ACCEPTED_OVER_QUEUED"
+}

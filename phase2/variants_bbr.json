@@ -1,0 +1,1612 @@
+[
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//admin/monitoring/dashboard",
+  "headers": {},
+  "status": 404,
+  "len": 170,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/170",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//admin/monitoring/dashboard</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard/./",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard/%2e/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard",
+  "headers": {
+   "X-Original-URL": "/api/admin/monitoring/dashboard"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard",
+  "headers": {
+   "X-Rewrite-URL": "/api/admin/monitoring/dashboard"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/admin/monitoring/dashboard",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/monitoring/dashboard",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/admin/monitoring/dashboard",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/admin/users",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//admin/users",
+  "headers": {},
+  "status": 404,
+  "len": 155,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/155",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//admin/users</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/./",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/%2e/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/users",
+  "headers": {
+   "X-Original-URL": "/api/admin/users"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/users",
+  "headers": {
+   "X-Rewrite-URL": "/api/admin/users"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/admin/users",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/admin/users",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//admin/users/my-permissions",
+  "headers": {},
+  "status": 404,
+  "len": 170,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/170",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//admin/users/my-permissions</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions/./",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions/%2e/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions",
+  "headers": {
+   "X-Original-URL": "/api/admin/users/my-permissions"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions",
+  "headers": {
+   "X-Rewrite-URL": "/api/admin/users/my-permissions"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/admin/users/my-permissions",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/admin/users/my-permissions",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/admin/users/my-permissions",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//recharge/admin/list",
+  "headers": {},
+  "status": 404,
+  "len": 163,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/163",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//recharge/admin/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list/./",
+  "headers": {},
+  "status": 404,
+  "len": 165,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/165",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/recharge/admin/list/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 167,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/167",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/recharge/admin/list/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list",
+  "headers": {
+   "X-Original-URL": "/api/recharge/admin/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list",
+  "headers": {
+   "X-Rewrite-URL": "/api/recharge/admin/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/recharge/admin/list",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/recharge/admin/list",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/recharge/admin/list",
+  "headers": {},
+  "status": 404,
+  "len": 163,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/163",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/recharge/admin/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//cardkey/list",
+  "headers": {},
+  "status": 404,
+  "len": 156,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/156",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//cardkey/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list/./",
+  "headers": {},
+  "status": 404,
+  "len": 158,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/158",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/cardkey/list/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 160,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/160",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/cardkey/list/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list",
+  "headers": {
+   "X-Original-URL": "/api/cardkey/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list",
+  "headers": {
+   "X-Rewrite-URL": "/api/cardkey/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/cardkey/list",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/cardkey/list",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/cardkey/list",
+  "headers": {},
+  "status": 404,
+  "len": 156,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/156",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/cardkey/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//registerkey/list",
+  "headers": {},
+  "status": 404,
+  "len": 160,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/160",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//registerkey/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list/./",
+  "headers": {},
+  "status": 404,
+  "len": 162,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/162",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/registerkey/list/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 164,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/164",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/registerkey/list/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list",
+  "headers": {
+   "X-Original-URL": "/api/registerkey/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list",
+  "headers": {
+   "X-Rewrite-URL": "/api/registerkey/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/registerkey/list",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/registerkey/list",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/registerkey/list",
+  "headers": {},
+  "status": 404,
+  "len": 160,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/160",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/registerkey/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/order/list",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/order/list/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//order/list",
+  "headers": {},
+  "status": 404,
+  "len": 154,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/154",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//order/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/order/list/./",
+  "headers": {},
+  "status": 404,
+  "len": 156,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/156",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/order/list/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/order/list/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 158,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/158",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/order/list/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/order/list",
+  "headers": {
+   "X-Original-URL": "/api/order/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/order/list",
+  "headers": {
+   "X-Rewrite-URL": "/api/order/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/order/list",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/order/list",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/order/list",
+  "headers": {},
+  "status": 404,
+  "len": 154,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/154",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/order/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//chat/sessions",
+  "headers": {},
+  "status": 404,
+  "len": 157,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/157",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//chat/sessions</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions/./",
+  "headers": {},
+  "status": 404,
+  "len": 159,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/159",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/chat/sessions/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 161,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/161",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/chat/sessions/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions",
+  "headers": {
+   "X-Original-URL": "/api/chat/sessions"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions",
+  "headers": {
+   "X-Rewrite-URL": "/api/chat/sessions"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/chat/sessions",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/chat/sessions",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/chat/sessions",
+  "headers": {},
+  "status": 404,
+  "len": 157,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/157",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/chat/sessions</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/auth/me",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/auth/me/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//auth/me",
+  "headers": {},
+  "status": 404,
+  "len": 151,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/151",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//auth/me</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/auth/me/./",
+  "headers": {},
+  "status": 404,
+  "len": 153,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/153",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/me/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/auth/me/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 155,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/155",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/me/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/auth/me",
+  "headers": {
+   "X-Original-URL": "/api/auth/me"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/auth/me",
+  "headers": {
+   "X-Rewrite-URL": "/api/auth/me"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/auth/me",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/me",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/auth/me",
+  "headers": {},
+  "status": 404,
+  "len": 151,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/151",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/me</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//auth/devices",
+  "headers": {},
+  "status": 404,
+  "len": 156,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/156",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//auth/devices</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices/./",
+  "headers": {},
+  "status": 404,
+  "len": 158,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/158",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/devices/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 160,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/160",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/auth/devices/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices",
+  "headers": {
+   "X-Original-URL": "/api/auth/devices"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices",
+  "headers": {
+   "X-Rewrite-URL": "/api/auth/devices"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/auth/devices",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/auth/devices",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/auth/devices",
+  "headers": {},
+  "status": 404,
+  "len": 156,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/156",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/auth/devices</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/domain/list",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/domain/list/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//domain/list",
+  "headers": {},
+  "status": 404,
+  "len": 155,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/155",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//domain/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/domain/list/./",
+  "headers": {},
+  "status": 404,
+  "len": 157,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/157",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/domain/list/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/domain/list/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 159,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/159",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/domain/list/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/domain/list",
+  "headers": {
+   "X-Original-URL": "/api/domain/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/domain/list",
+  "headers": {
+   "X-Rewrite-URL": "/api/domain/list"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/domain/list",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/domain/list",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/domain/list",
+  "headers": {},
+  "status": 404,
+  "len": 155,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/155",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/domain/list</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "基线(无凭据)",
+  "req_method": "POST",
+  "req_path": "/api/settings",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "末尾加斜杠",
+  "req_method": "POST",
+  "req_path": "/api/settings/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "双斜杠",
+  "req_method": "POST",
+  "req_path": "/api//settings",
+  "headers": {},
+  "status": 404,
+  "len": 153,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/153",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api//settings</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "路径归一化 /./",
+  "req_method": "POST",
+  "req_path": "/api/settings/./",
+  "headers": {},
+  "status": 404,
+  "len": 155,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/155",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/settings/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "编码的点 /%2e/",
+  "req_method": "POST",
+  "req_path": "/api/settings/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 157,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/157",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/settings/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "X-Original-URL",
+  "req_method": "POST",
+  "req_path": "/api/settings",
+  "headers": {
+   "X-Original-URL": "/api/settings"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "X-Rewrite-URL",
+  "req_method": "POST",
+  "req_path": "/api/settings",
+  "headers": {
+   "X-Rewrite-URL": "/api/settings"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "POST",
+  "req_path": "/api/settings",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "POST /api/settings",
+  "variant": "方法互换 POST→GET",
+  "req_method": "GET",
+  "req_path": "/api/settings",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//payment/order/1",
+  "headers": {},
+  "status": 404,
+  "len": 159,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/159",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//payment/order/1</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1/./",
+  "headers": {},
+  "status": 404,
+  "len": 161,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/161",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/payment/order/1/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 163,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/163",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/payment/order/1/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1",
+  "headers": {
+   "X-Original-URL": "/api/payment/order/1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1",
+  "headers": {
+   "X-Rewrite-URL": "/api/payment/order/1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/payment/order/1",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/payment/order/1",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/payment/order/1",
+  "headers": {},
+  "status": 404,
+  "len": 159,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/159",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/payment/order/1</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "基线(无凭据)",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "末尾加斜杠",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active/",
+  "headers": {},
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "双斜杠",
+  "req_method": "GET",
+  "req_path": "/api//meeting/my-active",
+  "headers": {},
+  "status": 404,
+  "len": 161,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/161",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api//meeting/my-active</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "路径归一化 /./",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active/./",
+  "headers": {},
+  "status": 404,
+  "len": 163,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/163",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/meeting/my-active/./</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "编码的点 /%2e/",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active/%2e/",
+  "headers": {},
+  "status": 404,
+  "len": 165,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/165",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/meeting/my-active/%2e/</pre>\n</body>\n</html>\n"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "X-Original-URL",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active",
+  "headers": {
+   "X-Original-URL": "/api/meeting/my-active"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "X-Rewrite-URL",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active",
+  "headers": {
+   "X-Rewrite-URL": "/api/meeting/my-active"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "X-Forwarded-For: 127.0.0.1",
+  "req_method": "GET",
+  "req_path": "/api/meeting/my-active",
+  "headers": {
+   "X-Forwarded-For": "127.0.0.1",
+   "X-Real-IP": "127.0.0.1"
+  },
+  "status": 401,
+  "len": 69,
+  "verdict": "无差异",
+  "reason": "与基线一致 401/69",
+  "snippet": "{\"code\":401,\"msg\":\"未提供认证 token，请先登录\",\"data\":null}"
+ },
+ {
+  "target": "GET /api/meeting/my-active",
+  "variant": "方法互换 GET→POST",
+  "req_method": "POST",
+  "req_path": "/api/meeting/my-active",
+  "headers": {},
+  "status": 404,
+  "len": 161,
+  "verdict": "变体差异",
+  "reason": "状态/长度变化: 基线 401/69 vs 变体 404/161",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/meeting/my-active</pre>\n</body>\n</html>\n"
+ }
+]

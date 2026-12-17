@@ -1,0 +1,191 @@
+[
+ {
+  "tag": "files_double",
+  "method": "GET",
+  "path": "/api/files/..%252f..%252fpackage.json",
+  "status": 404,
+  "len": 48,
+  "body": {
+   "code": 404,
+   "msg": "文件不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "files_double2",
+  "method": "GET",
+  "path": "/api/files/%252e%252e%252fpackage.json",
+  "status": 404,
+  "len": 48,
+  "body": {
+   "code": 404,
+   "msg": "文件不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "files_backslash",
+  "method": "GET",
+  "path": "/api/files/..%5c..%5cpackage.json",
+  "status": 404,
+  "len": 48,
+  "body": {
+   "code": 404,
+   "msg": "文件不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "order_image_double",
+  "method": "GET",
+  "path": "/api/order/image/..%252f..%252fpackage.json",
+  "status": 404,
+  "len": 48,
+  "body": {
+   "code": 404,
+   "msg": "图片不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "resolve_127",
+  "method": "GET",
+  "path": "/api/domain/resolve?host=127.0.0.1",
+  "status": 200,
+  "len": 58,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "agentAccount": null,
+   "data": null
+  }
+ },
+ {
+  "tag": "resolve_localhost",
+  "method": "GET",
+  "path": "/api/domain/resolve?host=localhost",
+  "status": 200,
+  "len": 141,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "agentAccount": null,
+   "data": {
+    "id": 1,
+    "domain": "localhost",
+    "remark": "本地开发",
+    "blocked": false,
+    "isLanding": false
+   }
+  }
+ },
+ {
+  "tag": "resolve_meta",
+  "method": "GET",
+  "path": "/api/domain/resolve?host=169.254.169.254",
+  "status": 200,
+  "len": 58,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "agentAccount": null,
+   "data": null
+  }
+ },
+ {
+  "tag": "resolve_trav",
+  "method": "GET",
+  "path": "/api/domain/resolve?host=..%2f..%2fetc%2fpasswd",
+  "status": 200,
+  "len": 58,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "agentAccount": null,
+   "data": null
+  }
+ },
+ {
+  "tag": "landing_check_127",
+  "method": "GET",
+  "path": "/api/landing/check?domain=127.0.0.1",
+  "status": 200,
+  "len": 87,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "allowed": true,
+    "domain": "127.0.0.1",
+    "blocked": false
+   }
+  }
+ },
+ {
+  "tag": "landing_check_localhost",
+  "method": "GET",
+  "path": "/api/landing/check?domain=localhost",
+  "status": 200,
+  "len": 87,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "allowed": true,
+    "domain": "localhost",
+    "blocked": false
+   }
+  }
+ },
+ {
+  "tag": "landing_check_trav",
+  "method": "GET",
+  "path": "/api/landing/check?domain=..%2f..%2fetc%2fpasswd",
+  "status": 200,
+  "len": 94,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "allowed": true,
+    "domain": "../../etc/passwd",
+    "blocked": false
+   }
+  }
+ },
+ {
+  "tag": "admin_users_q",
+  "method": "GET",
+  "path": "/api/admin/users?search=%27",
+  "status": 200,
+  "len": 16399,
+  "body": "{'code': 0, 'msg': 'success', 'data': [{'id': 81, 'account': 'lengfeng', 'username': 'lengfeng', 'role': 'user', 'balance': 7774, 'expireDays': 31, 'expireAt': '2027-01-15T12:14:35.000Z', 'isExpired': False, 'expired': False, 'canUseChat': True, 'isGuest': False, 'uid': '3fd5cce0-b7ea-4263-8ab0-8dc0058e2d4e', 'hasSecondaryPassword': False, 'secondaryPasswordEnabled': False, 'hasGuestPassword': False, 'guestCanSpend': False, 'guestCanRecharge': False, 'permissions': '', 'createdBy': 'kftzc', 'createdAt': '2026-12-15 20:14:35', 'updatedAt': '2026-12-15 20:19:22'}, {'id': 76, 'account': 'qwe123', 'username': 'qwe123', 'role': 'user', 'balance': 18, 'expireDays': 31, 'expireAt': '2027-01-15T07:10:54.000Z', 'isExpired': False, 'expired': False, 'canUseChat': True, 'isGuest': False, 'uid': '0e2d5630-bc1f-40e1-adc8-16a32c74de08', 'hasSecondaryPassword': False, 'secondaryPasswordEnabled': False, 'hasGuestPassword': False, 'guestCanSpend': False, 'guestCanRecharge': False, 'permissions': '', 'c"
+ },
+ {
+  "tag": "admin_links_q",
+  "method": "GET",
+  "path": "/api/admin/api-links?search=%27",
+  "status": 200,
+  "len": 539,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 1826,
+     "name": "未命名接口1",
+     "url": "https://ci.xiaohongshu.com/capa_ai/1040g030328n8rt9q2c005qod48ch8l04bge7cuo?share_id=79487baf41a9c1e2cbe4966e112ecbcd&track_code=aN8ku8sLEW&fh=",
+     "apiUrl": "https://ci.xiaohongshu.com/capa_ai/1040g030328n8rt9q2c005qod48ch8l04bge7cuo?share_id=79487baf41a9c1e2cbe4966e112ecbcd&track_code=aN8ku8sLEW&fh=",
+     "description": null,
+     "price": 20,
+     "isFree": false,
+     "isActive": true,
+     "maxPurchases": 0,
+     "maxPurchasesText": "不限",
+     "createdAt": "2026-12-16 19:24:34",
+     "purchasedCount": 9
+    }
+   ]
+  }
+ }
+]

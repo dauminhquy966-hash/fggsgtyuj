@@ -1,0 +1,79 @@
+{
+  "phase": "phase8_bbr_new_surfaces",
+  "target": "yjkftzczczc.yjkft.bbroot.com",
+  "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+  "ts_utc": "2026-12-17T12:00:00Z",
+  "findings": [
+    {
+      "id": "BBR-11",
+      "severity": "medium",
+      "title": "Unauthenticated order creation via POST /api/order/create",
+      "request": "POST /api/order/create {\"agentAccount\":\"@xk5520\",\"title\":\"WB_TEST_未授权下单痕迹_勿用\",\"price\":\"0.01\",\"imagePath\":\"\",\"tradeRole\":\"seller\"} (no Authorization header)",
+      "evidence": "HTTP 200 code=0 \"订单创建成功\" id=713; anonymous GET /api/order/713 returns the record; order list total 24->25",
+      "impact": "Anonymous write into orders table for arbitrary agentAccount; fake order/product records with attacker-controlled title/price/imagePath served on official domain; combined with anonymous GET /api/order/{id} and anonymous upload (BBR-08) enables hosted fake product/order cards; unlimited storage pollution",
+      "cleanup": "no delete route found (DELETE /api/order/713 404, POST /api/order/delete/713 404); record id=713 left for operator cleanup",
+      "fix": "require auth + owner==token account; rate limit/quota; content validation"
+    },
+    {
+      "id": "BBR-12",
+      "severity": "low",
+      "title": "Unauthenticated agent presence tampering (online-status / heartbeat)",
+      "evidence": "POST /api/chat/online-status {\"username\":\"wbprobe_no_such\",\"userType\":\"agent\",\"isOnline\":false} -> 200 状态已更新; POST /api/chat/heartbeat {\"username\":\"wbprobe_no_such\"} -> 200 ok",
+      "impact": "anyone can toggle any agent's online status / keep heartbeat (not tested against real kftzc to avoid interfering)",
+      "fix": "authenticate and bind username to token account"
+    },
+    {
+      "id": "BBR-13",
+      "severity": "low",
+      "title": "Unauthenticated read-position read/write for arbitrary sessionId",
+      "evidence": "GET /api/chat/read-position?sessionId=pz2026_wbxscol_%40xk5520&userType=customer -> 200 lastReadMessageId=0; POST same session lastReadMessageId=32465 -> 200 阅读位置已更新; re-GET shows 32465",
+      "impact": "read-receipt/cursor tampering and minor metadata read for sessions whose sessionKey is known",
+      "fix": "require session ownership/token; ignore client-supplied userType"
+    },
+    {
+      "id": "BBR-14",
+      "severity": "low",
+      "title": "Unauthenticated track-visit for arbitrary linkId/linkType with visitCount disclosure",
+      "evidence": "POST /api/chat/track-visit?linkId=999999&linkType=wbprobe (no body) -> 200 {\"visitCount\":1}",
+      "impact": "visit-count inflation for any linkId and counter disclosure; same family as BBR-06 register-visit",
+      "fix": "rate limit + link existence check + dedup by session"
+    },
+    {
+      "id": "BBR-15",
+      "severity": "unverified-lead",
+      "title": "kakou-card PII records likely lack ownership check on check/latest/reset",
+      "evidence": "With @xk5520 token (role=user): GET /api/kakou-card/check/<any> -> 200 exists:false; GET /api/kakou-card/latest/<any> -> 200 code=1 卡扣卡片不存在 (never 403); POST /api/kakou-card/reset/<any> -> 200 code=1 卡扣卡片不存在; pageCode = 'kakou_'+sessionKey; card record created only by real agent-side card message",
+      "impact": "if confirmed with an existing card: any authenticated account could read/reset another agent's identity-verification card (realName/idCard/bankCard/phone) => high PII exposure",
+      "note": "not proven; no real customer PII accessed",
+      "next": "verify with two synthetic agent accounts each creating a test card"
+    }
+  ],
+  "negatives": [
+    "admin write/read endpoints (channel/add, cardkey/generate, registerkey/generate, announcement POST, admin/upload, admin/*, custom-anti-red/admin/all, recharge/admin/list) -> 401 anon / 403 low-priv",
+    "CORS: no Access-Control-Allow-Origin for evil.example or null origin",
+    "path traversal on /api/files, /api/chat/image, /uploads -> 404/400 normalized by nginx",
+    "chat/send speakerType:2 forced to speakerType:1 sender=customer (no agent impersonation)",
+    "meeting/turn-credentials public returns STUN urls only, empty username/credential",
+    "auth/register -> 注册功能已关闭",
+    "phrases anonymous returns empty; chat/session/note, mark-read, block-session, batch-delete on sessions/messages -> 401 anon",
+    "kakou-card/submit anonymous -> 401"
+  ],
+  "observations": [
+    "low-priv role=user can reach business validation of payment/create, domain/bind, custom-anti-red/add, payment/list (likely intended agent features; payment/create has apiLink/external payment page semantics worth review)"
+  ],
+  "side_effects": [
+    "order id=713 created under @xk5520 (no delete API; left for operator cleanup)",
+    "messages id=32713 (card marker text) and 32715 (WB_SPOOF_TEST) added to synthetic session pz2026_wbxskft_kftzc; prior XSS payload id=32466 still present",
+    "read-position set to 32465 on collector session pz2026_wbxscol_@xk5520",
+    "track-visit record for linkId=999999/linkType=wbprobe (visitCount 1)",
+    "login: 2 requests (one empty-password code 2 + one success), device 105 created then kicked; /api/auth/me -> 401 after kick"
+  ],
+  "artifacts": [
+    "REPORT_p8.md",
+    "p8_sweep.py", "p8_anon_sweep.json",
+    "p8_post.py", "p8_post_sweep.json",
+    "p8_auth.py", "p8_auth_kakou.json", "p8_auth_kakou2.json", "p8_kakou_create.json",
+    "p8_order_probe.json", "p8_gate_probes.json", "p8_misc_writes.json", "p8_cleanup.json", "p8_cleanup1.json",
+    "token_p8.txt (invalidated)", "login_p8.json"
+  ]
+}

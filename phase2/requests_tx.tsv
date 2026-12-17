@@ -1,0 +1,78 @@
+GET	/a/xnvnnufu	
+GET	/admin/	
+GET	/api/backups	
+GET	/api/batch	
+GET	/api/collections	
+GET	/api/collections/messages/records?perPage=1	
+GET	/api/collections/rcs_notes/records?perPage=1	
+GET	/api/collections/rcs_replies/records?perPage=1	
+GET	/api/collections/rcs_settings/records?perPage=1	
+GET	/api/collections/rcs_uploads/records?perPage=1	
+GET	/api/collections/rcs_users/records?perPage=1	
+GET	/api/collections/rcs_visits/records?perPage=1	
+GET	/api/collections/tickets/records?perPage=1	
+GET	/api/crons	
+GET	/api/files/token	
+GET	/api/health	
+GET	/api/logs	
+GET	/api/oauth2-redirect	
+GET	/api/rcs/admins	
+POST	/api/rcs/admins	{}
+POST	/api/rcs/admins/update	{}
+GET	/api/rcs/agents	
+POST	/api/rcs/agents/create	{}
+POST	/api/rcs/agents/delete	{}
+POST	/api/rcs/agents/notify	{}
+GET	/api/rcs/agents/notify-status	
+POST	/api/rcs/agents/update	{}
+POST	/api/rcs/app/hit	{}
+GET	/api/rcs/app/stats	
+GET	/api/rcs/app/webex	
+POST	/api/rcs/app/webex	{}
+GET	/api/rcs/assign/options?ticket_id=1	
+GET	/api/rcs/block-check	
+GET	/api/rcs/blocks	
+POST	/api/rcs/blocks/add	{}
+POST	/api/rcs/blocks/remove	{}
+POST	/api/rcs/customers/delete	{}
+GET	/api/rcs/data/epoch	
+POST	/api/rcs/device/read	{}
+GET	/api/rcs/device/reads	
+POST	/api/rcs/links/generate	{}
+GET	/api/rcs/links/mine	
+GET	/api/rcs/links/overview	
+POST	/api/rcs/links/request	{}
+GET	/api/rcs/links/requests	
+POST	/api/rcs/links/requests/decide	{}
+GET	/api/rcs/links/verify?code=test	
+POST	/api/rcs/lock-state	{}
+POST	/api/rcs/login-salt	{}
+POST	/api/rcs/login-submit	{}
+GET	/api/rcs/logs	
+GET	/api/rcs/me	
+GET	/api/rcs/notify/policy	
+POST	/api/rcs/notify/report	{}
+POST	/api/rcs/presence	{}
+POST	/api/rcs/presence/bye	{}
+POST	/api/rcs/privacy/key	{}
+GET	/api/rcs/privacy/ticket?id=1	
+GET	/api/rcs/ref/check?code=test	
+POST	/api/rcs/ref/claim	{}
+GET	/api/rcs/session	
+POST	/api/rcs/session	{}
+GET	/api/rcs/stats	
+POST	/api/rcs/tickets/transfer	{}
+GET	/api/realtime	
+GET	/api/settings	
+GET	/api/sql	
+GET	/apply	
+GET	/auth/	
+GET	/chat/	
+GET	/kf/xnvnnufu	
+GET	/login	
+GET	/mgr-k7v3q9x2tn8w	
+GET	/minor-refund	
+GET	/privacy	
+GET	/refund	
+GET	/robots.txt	
+GET	/wechat-help	

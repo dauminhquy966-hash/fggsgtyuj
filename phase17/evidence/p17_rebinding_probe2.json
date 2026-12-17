@@ -1,0 +1,112 @@
+[
+ {
+  "tag": "direct_vps",
+  "url": "http://104.248.156.75/",
+  "ms": 15366,
+  "body": {
+   "code": 1,
+   "msg": "network timeout at: http://104.248.156.75/",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_0",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 15520,
+  "body": {
+   "code": 1,
+   "msg": "network timeout at: http://68f89c4b.7f000001.rbndr.us/",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_1",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 695,
+  "body": {
+   "code": 1,
+   "msg": "采集失败，目标返回状态码 404",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_2",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 566,
+  "body": {
+   "code": 1,
+   "msg": "采集失败，目标返回状态码 404",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_3",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 549,
+  "body": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_4",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 726,
+  "body": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_5",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 644,
+  "body": {
+   "code": 1,
+   "msg": "采集失败，目标返回状态码 404",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_6",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 841,
+  "body": {
+   "code": 1,
+   "msg": "采集失败，目标返回状态码 404",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_7",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 1151,
+  "body": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_8",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 556,
+  "body": {
+   "code": 1,
+   "msg": "不允许访问内网地址",
+   "data": null
+  }
+ },
+ {
+  "tag": "rebind_9",
+  "url": "http://68f89c4b.7f000001.rbndr.us/",
+  "ms": 533,
+  "body": {
+   "code": 1,
+   "msg": "采集失败，目标返回状态码 404",
+   "data": null
+  }
+ }
+]

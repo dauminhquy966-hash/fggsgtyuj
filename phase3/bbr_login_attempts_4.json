@@ -1,0 +1,70 @@
+[
+ {
+  "user": "@kftzc",
+  "password_tried": "@kftzc",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "9",
+   "RateLimit-Reset": "601"
+  },
+  "ok": false
+ },
+ {
+  "user": "zckft",
+  "password_tried": "zckft",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "8",
+   "RateLimit-Reset": "599"
+  },
+  "ok": false
+ },
+ {
+  "user": "@kf",
+  "password_tried": "@kf",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "7",
+   "RateLimit-Reset": "596"
+  },
+  "ok": false
+ },
+ {
+  "user": "@kefu",
+  "password_tried": "@kefu",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "6",
+   "RateLimit-Reset": "594"
+  },
+  "ok": false
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "tag": "del_readable_msg",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "已删除 0 条聊天记录",
+   "data": {
+    "deletedCount": 0,
+    "deleted": 0
+   }
+  }
+ },
+ {
+  "tag": "kf_msgs_after",
+  "status": 200,
+  "ids": [
+   32466,
+   32713,
+   32715
+  ]
+ }
+]

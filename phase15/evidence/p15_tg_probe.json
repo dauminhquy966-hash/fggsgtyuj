@@ -1,0 +1,122 @@
+[
+ {
+  "tag": "bot_token_fake",
+  "key": "telegram_bot_token",
+  "value_len": 36,
+  "status": 200,
+  "ms": 314,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_bot_token",
+      "value": "123456:AAFakeToken0123456789abcdefgh",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "bot_proxy_host_benign",
+  "key": "telegram_proxy_host",
+  "value_len": 9,
+  "status": 200,
+  "ms": 308,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_proxy_host",
+      "value": "127.0.0.1",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "bot_proxy_port_benign",
+  "key": "telegram_proxy_port",
+  "value_len": 4,
+  "status": 200,
+  "ms": 381,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_proxy_port",
+      "value": "7897",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "bot_cleanup_token",
+  "key": "telegram_bot_token",
+  "value_len": 0,
+  "status": 200,
+  "ms": 305,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_bot_token",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "bot_cleanup_host",
+  "key": "telegram_proxy_host",
+  "value_len": 0,
+  "status": 200,
+  "ms": 441,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_proxy_host",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "bot_cleanup_port",
+  "key": "telegram_proxy_port",
+  "value_len": 0,
+  "status": 200,
+  "ms": 448,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "telegram_proxy_port",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ }
+]

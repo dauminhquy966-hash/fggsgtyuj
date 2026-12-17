@@ -1,0 +1,60 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-17 08:21 UTC
+Nmap scan report for 38.55.99.8
+Host is up (0.039s latency).
+
+PORT     STATE SERVICE  VERSION
+22/tcp   open  ssh      OpenSSH 7.4 (protocol 2.0)
+| ssh-hostkey: 
+|   2048 4d:79:45:05:9c:a3:6d:dc:30:b5:b5:f0:59:c8:32:01 (RSA)
+|   256 4f:6b:d1:0a:b3:03:58:99:36:f1:ee:58:5b:83:b3:88 (ECDSA)
+|_  256 a0:5a:4a:60:8f:e1:6f:7d:ad:ac:c6:94:7c:58:ef:50 (ED25519)
+80/tcp   open  http     nginx 1.20.1
+443/tcp  open  ssl/http nginx 1.20.1
+|_ssl-date: TLS randomness does not represent time
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Not valid before: 2026-12-09T10:50:07
+|_Not valid after:  2027-03-09T10:50:06
+| tls-nextprotoneg: 
+|   h2
+|_  http/1.1
+|_http-title: 400 The plain HTTP request was sent to HTTPS port
+| tls-alpn: 
+|   h2
+|_  http/1.1
+|_http-server-header: nginx/1.20.1
+2083/tcp open  ssl/http nginx
+| http-robots.txt: 9 disallowed entries 
+| /admin /admin/ /auth/ /chat/ /login /minor-refund 
+|_/refund /apply /api/
+|_ssl-date: TLS randomness does not represent time
+|_http-title: \xE5\x9C\xA8\xE7\xBA\xBF\xE5\xAE\xA2\xE6\x9C\x8D\xE4\xB8\xAD\xE5\xBF\x83
+| tls-alpn: 
+|   h2
+|_  http/1.1
+| tls-nextprotoneg: 
+|   h2
+|_  http/1.1
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Not valid before: 2026-12-09T10:50:07
+|_Not valid after:  2027-03-09T10:50:06
+8443/tcp open  ssl/http nginx
+| tls-alpn: 
+|   h2
+|_  http/1.1
+|_http-title: \xE5\x9C\xA8\xE7\xBA\xBF\xE5\xAE\xA2\xE6\x9C\x8D\xE4\xB8\xAD\xE5\xBF\x83
+| http-robots.txt: 9 disallowed entries 
+| /admin /admin/ /auth/ /chat/ /login /minor-refund 
+|_/refund /apply /api/
+| tls-nextprotoneg: 
+|   h2
+|_  http/1.1
+| ssl-cert: Subject: commonName=txzxkf.com
+| Subject Alternative Name: DNS:txzxkf.com, DNS:www.txzxkf.com
+| Not valid before: 2026-12-09T10:50:07
+|_Not valid after:  2027-03-09T10:50:06
+|_ssl-date: TLS randomness does not represent time
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 24.12 seconds

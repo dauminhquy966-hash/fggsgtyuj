@@ -1,0 +1,20 @@
+{
+ "ts": "2026-12-17T13:29:36.744414+00:00",
+ "target": "38.55.99.8:443",
+ "sni": "txzxkf.com",
+ "path": "/index.html",
+ "body_size": 896,
+ "python": "3.12.3",
+ "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+ "poc_basis": "Rapid7 simple-trigger-poc.py ebff45f1b52e70f135fcdb70e3eb334095680fd3 (stop before crash amplifier)",
+ "script_sha256": "0d66c59e49b09b0e719b8734cf0303195d871974b99a8edd30549602272f10a8",
+ "alpn": "h2",
+ "tls_version": "TLSv1.3",
+ "reset_errors": {},
+ "public_body_len": 896,
+ "release_body_len": 0,
+ "release_matches_first10": false,
+ "release_data_frames": 0,
+ "verdict": "INCONCLUSIVE_OR_NOT_VULNERABLE",
+ "detail": "server did not reset both over-credited streams / release expected range bytes"
+}

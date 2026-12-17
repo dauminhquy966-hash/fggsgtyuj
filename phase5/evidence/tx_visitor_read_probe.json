@@ -1,0 +1,119 @@
+[
+ {
+  "tag": "own_record",
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records/wvnj5nfobf3u6j2",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 200,
+  "len": 276,
+  "body": "{\"avatar\":\"\",\"collectionId\":\"pbc_4041907293\",\"collectionName\":\"rcs_users\",\"created\":\"2026-12-17 10:02:50.880Z\",\"id\":\"wvnj5nfobf3u6j2\",\"login_type\":\"qq\",\"nickname\":\"zz_probe_lhvu\",\"owner\":\"\",\"owner_code\":\"\",\"session_id\":\"n86amda7mdlqvsmd\",\"updated\":\"2026-12-17 10:02:50.880Z\"}\n"
+ },
+ {
+  "tag": "other_visitor_record",
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records/7dhzvvyjownn8lw",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_rcs_users",
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_tickets",
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_messages",
+  "method": "GET",
+  "path": "/api/collections/messages/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_replies",
+  "method": "GET",
+  "path": "/api/collections/rcs_replies/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_notes",
+  "method": "GET",
+  "path": "/api/collections/rcs_notes/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_settings",
+  "method": "GET",
+  "path": "/api/collections/rcs_settings/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_uploads",
+  "method": "GET",
+  "path": "/api/collections/rcs_uploads/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_visits",
+  "method": "GET",
+  "path": "/api/collections/rcs_visits/records?perPage=3",
+  "visitor": "wvnj5nfobf3u6j2",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "list_visits_v2",
+  "method": "GET",
+  "path": "/api/collections/rcs_visits/records?perPage=3",
+  "visitor": "7dhzvvyjownn8lw",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "no_visitor_list_tickets",
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=3",
+  "visitor": null,
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "tag": "bogus_visitor_list_tickets",
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=3",
+  "visitor": "zzzzzzzzzzzzzzz",
+  "status": 401,
+  "len": 48,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ }
+]

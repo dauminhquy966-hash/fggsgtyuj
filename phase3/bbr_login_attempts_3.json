@@ -1,0 +1,168 @@
+[
+ {
+  "user": "kftzc",
+  "password_tried": "123123",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "19",
+   "RateLimit-Reset": "900"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "kftzc520",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "18",
+   "RateLimit-Reset": "898"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "kftzc@123",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "17",
+   "RateLimit-Reset": "896"
+  },
+  "ok": false
+ },
+ {
+  "user": "kftzc",
+  "password_tried": "111111",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "16",
+   "RateLimit-Reset": "894"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "1234567",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "15",
+   "RateLimit-Reset": "892"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "admin@123",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "14",
+   "RateLimit-Reset": "890"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "123qwe",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "13",
+   "RateLimit-Reset": "888"
+  },
+  "ok": false
+ },
+ {
+  "user": "admin",
+  "password_tried": "520520",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "12",
+   "RateLimit-Reset": "887"
+  },
+  "ok": false
+ },
+ {
+  "user": "@xk5520",
+  "password_tried": "123456",
+  "status": 200,
+  "resp": {
+   "code": 2,
+   "msg": "账号或密码错误",
+   "data": null
+  },
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "11",
+   "RateLimit-Reset": "885"
+  },
+  "ok": false
+ },
+ {
+  "user": "@xk5520",
+  "password_tried": "@xk5520",
+  "status": 200,
+  "ratelimit": {
+   "RateLimit-Policy": "20;w=900",
+   "RateLimit-Limit": "20",
+   "RateLimit-Remaining": "10",
+   "RateLimit-Reset": "883"
+  },
+  "ok": true,
+  "resp_preview": "{\"code\": 0, \"msg\": \"success\", \"data\": {\"account\": \"@xk5520\", \"role\": \"user\", \"balance\": 0, \"expireDays\": 38, \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoidXNlciIsInRv.<REDACTED_PUBLIC_REPO>\", \"isExpired\": false, \"canU"
+ }
+]

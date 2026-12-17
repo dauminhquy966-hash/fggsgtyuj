@@ -1,0 +1,68 @@
+{
+ "ts": "2026-12-17T10:42:14Z",
+ "mark": "<b>wbtest</b>_1797504134",
+ "steps": [
+  {
+   "n": 1,
+   "req": "anon POST /api/chat/send",
+   "status": 200,
+   "ms": 370,
+   "body": {
+    "code": 0,
+    "msg": "发送成功",
+    "data": {
+     "id": 32461,
+     "messageId": 32461,
+     "sessionKey": "pz2026_wbtestx1_@xk5520",
+     "sessionId": "pz2026_wbtestx1_@xk5520",
+     "sender": "customer",
+     "speakerType": 1,
+     "content": "<b>wbtest</b>_1797504134",
+     "messageType": "text",
+     "imagePath": null,
+     "isRead": false,
+     "createdAt": "2026-12-17 18:42:15"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "req": "auth GET /api/chat/sessions",
+   "status": 200,
+   "count": 10,
+   "found": true,
+   "hit": {
+    "id": 2903,
+    "sessionKey": "pz2026_wbtestx1_@xk5520",
+    "agentAccount": "@xk5520",
+    "customerName": "pz2026_wbtestx1",
+    "lastMessage": "<b>wbtest</b>_1797504134",
+    "lastMessageTime": "2026-12-17 18:42:15"
+   }
+  },
+  {
+   "n": 3,
+   "req": "anon GET /api/chat/messages",
+   "status": 200,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": [
+     {
+      "id": 32461,
+      "messageId": 32461,
+      "sessionKey": "pz2026_wbtestx1_@xk5520",
+      "sessionId": "pz2026_wbtestx1_@xk5520",
+      "sender": "customer",
+      "speakerType": 1,
+      "content": "<b>wbtest</b>_1797504134",
+      "messageType": "text",
+      "imagePath": null,
+      "isRead": false,
+      "createdAt": "2026-12-17 18:42:15"
+     }
+    ]
+   }
+  }
+ ]
+}

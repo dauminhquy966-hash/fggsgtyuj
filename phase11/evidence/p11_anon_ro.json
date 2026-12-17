@@ -1,0 +1,1741 @@
+{
+ "meta": {
+  "target": "https://yjkftzczczc.yjkft.bbroot.com",
+  "proxy": "http://127.0.0.1:7897",
+  "auth": "none",
+  "mode": "read-only"
+ },
+ "orders": [
+  {
+   "id": 1,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 716,
+   "len": 512,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 1,
+     "agentAccount": "@xk5520",
+     "title": "ceuu",
+     "productName": "ceuu",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "120",
+     "imagePath": null,
+     "amount": "120",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 01:09:28",
+     "updatedAt": "2026-11-30 01:09:28",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 2,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 427,
+   "len": 556,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 2,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": "/uploads/1795973332796-4f3c8f74.webp",
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 01:28:53",
+     "updatedAt": "2026-11-30 01:28:53",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 3,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 299,
+   "len": 556,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 3,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "199",
+     "imagePath": "/uploads/1795973621342-7e765ca9.webp",
+     "amount": "199",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 01:33:41",
+     "updatedAt": "2026-11-30 01:33:41",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 4,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 1349,
+   "len": 556,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 4,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "199",
+     "imagePath": "/uploads/1795973621342-7e765ca9.webp",
+     "amount": "199",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 01:33:45",
+     "updatedAt": "2026-11-30 01:33:45",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 5,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 1329,
+   "len": 556,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 5,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": "/uploads/1796012258762-b02df054.jpeg",
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 12:17:39",
+     "updatedAt": "2026-11-30 12:17:39",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 6,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 1851,
+   "len": 562,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 6,
+     "agentAccount": "@xk5520",
+     "title": "超自然200",
+     "productName": "超自然200",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": "/uploads/1796013247777-94ba7d2f.jpeg",
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 12:34:08",
+     "updatedAt": "2026-11-30 12:34:08",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 7,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 391,
+   "len": 498,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 7,
+     "agentAccount": "Luz",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 21:25:48",
+     "updatedAt": "2026-11-30 21:25:48",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 8,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 363,
+   "len": 498,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 8,
+     "agentAccount": "Luz",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 21:25:53",
+     "updatedAt": "2026-11-30 21:25:53",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 9,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 427,
+   "len": 522,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 9,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": null,
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-11-30 23:47:14",
+     "updatedAt": "2026-11-30 23:47:14",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 10,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 296,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 10,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-01 11:19:31",
+     "updatedAt": "2026-12-01 11:19:31",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 11,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 305,
+   "len": 523,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 11,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "100",
+     "imagePath": null,
+     "amount": "100",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-01 18:03:49",
+     "updatedAt": "2026-12-01 18:03:49",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 12,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 315,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 12,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-01 18:05:38",
+     "updatedAt": "2026-12-01 18:05:38",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 13,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 326,
+   "len": 523,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 13,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "100",
+     "imagePath": null,
+     "amount": "100",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-01 18:36:32",
+     "updatedAt": "2026-12-01 18:36:32",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 14,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 288,
+   "len": 523,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 14,
+     "agentAccount": "@xk5520",
+     "title": "超自然",
+     "productName": "超自然",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": null,
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-01 18:40:29",
+     "updatedAt": "2026-12-01 18:40:29",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 15,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 935,
+   "len": 523,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 15,
+     "agentAccount": "@SoulmateYolo",
+     "title": "闲鱼",
+     "productName": "闲鱼",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "600",
+     "imagePath": null,
+     "amount": "600",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 13:39:04",
+     "updatedAt": "2026-12-02 13:39:04",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 16,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 320,
+   "len": 523,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 16,
+     "agentAccount": "@SoulmateYolo",
+     "title": "闲鱼",
+     "productName": "闲鱼",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "600",
+     "imagePath": null,
+     "amount": "600",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 13:43:41",
+     "updatedAt": "2026-12-02 13:43:41",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 17,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 622,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 17,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 13:58:22",
+     "updatedAt": "2026-12-02 13:58:22",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 18,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 332,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 18,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 14:02:12",
+     "updatedAt": "2026-12-02 14:02:12",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 19,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 345,
+   "len": 562,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 19,
+     "agentAccount": "@SoulmateYolo",
+     "title": "苹果14",
+     "productName": "苹果14",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1780",
+     "imagePath": "/uploads/1796191678011-85024310.jpg",
+     "amount": "1780",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 14:07:58",
+     "updatedAt": "2026-12-02 14:07:58",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 20,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 337,
+   "len": 562,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 20,
+     "agentAccount": "@SoulmateYolo",
+     "title": "苹果14",
+     "productName": "苹果14",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1780",
+     "imagePath": "/uploads/1796191884301-639e3417.png",
+     "amount": "1780",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 14:11:24",
+     "updatedAt": "2026-12-02 14:11:24",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 21,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 304,
+   "len": 562,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 21,
+     "agentAccount": "@SoulmateYolo",
+     "title": "苹果14",
+     "productName": "苹果14",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1780",
+     "imagePath": "/uploads/1796191884301-639e3417.png",
+     "amount": "1780",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 14:11:27",
+     "updatedAt": "2026-12-02 14:11:27",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 22,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 611,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 22,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-02 14:19:02",
+     "updatedAt": "2026-12-02 14:19:02",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 23,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 883,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 23,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-03 20:06:24",
+     "updatedAt": "2026-12-03 20:06:24",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 24,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 321,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 24,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-03 20:06:31",
+     "updatedAt": "2026-12-03 20:06:31",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 25,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 421,
+   "len": 503,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 25,
+     "agentAccount": "@xk5520",
+     "title": "1",
+     "productName": "1",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "1",
+     "imagePath": null,
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-03 20:07:22",
+     "updatedAt": "2026-12-03 20:07:22",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 26,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 392,
+   "len": 511,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 26,
+     "agentAccount": "@xk5520",
+     "title": "200",
+     "productName": "200",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": null,
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-03 20:11:37",
+     "updatedAt": "2026-12-03 20:11:37",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 27,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 329,
+   "len": 545,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 27,
+     "agentAccount": "@xk5520",
+     "title": "200",
+     "productName": "200",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "200",
+     "imagePath": "/uploads/1796299918995-41774fde.webp",
+     "amount": "200",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-03 20:11:59",
+     "updatedAt": "2026-12-03 20:11:59",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 28,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 394,
+   "len": 522,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 28,
+     "agentAccount": "@kftcb",
+     "title": "没毛病",
+     "productName": "没毛病",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "999",
+     "imagePath": null,
+     "amount": "999",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-04 16:28:44",
+     "updatedAt": "2026-12-04 16:28:44",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 29,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 828,
+   "len": 735,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 29,
+     "agentAccount": "@xk5520",
+     "title": "【CWXCT1443】ID昵称：苔坡 ID字数：二字 （信息源于卖家发布）【自主截图】",
+     "productName": "【CWXCT1443】ID昵称：苔坡 ID字数：二字 （信息源于卖家发布）【自主截图】",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "50",
+     "imagePath": "/uploads/1796546605622-cdc0821e.webp",
+     "amount": "50",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-06 16:43:25",
+     "updatedAt": "2026-12-06 16:43:25",
+     "images": []
+    }
+   }
+  },
+  {
+   "id": 30,
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 350,
+   "len": 735,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 30,
+     "agentAccount": "@xk5520",
+     "title": "【CWXCT1443】ID昵称：苔坡 ID字数：二字 （信息源于卖家发布）【自主截图】",
+     "productName": "【CWXCT1443】ID昵称：苔坡 ID字数：二字 （信息源于卖家发布）【自主截图】",
+     "productCode": null,
+     "productCodeFull": null,
+     "gameName": null,
+     "price": "50",
+     "imagePath": "/uploads/1796546673295-d4c01358.webp",
+     "amount": "50",
+     "buyerName": null,
+     "sellerName": null,
+     "userName": null,
+     "kefuType": null,
+     "tradeIdentity": null,
+     "compensationType": null,
+     "contractStatus": null,
+     "status": null,
+     "stepProgress": null,
+     "yujiGroupLink": null,
+     "muted": false,
+     "autoSendOrder": false,
+     "createdAt": "2026-12-06 16:44:33",
+     "updatedAt": "2026-12-06 16:44:33",
+     "images": []
+    }
+   }
+  }
+ ],
+ "probes": [
+  {
+   "name": "loan_by_product_auth_variant",
+   "method": "GET",
+   "path": "/api/loan-officer/by-product?productId=114",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 306,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "payment_order_1",
+   "method": "GET",
+   "path": "/api/payment/order/1",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 349,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "payment_list_anon",
+   "method": "GET",
+   "path": "/api/payment/list",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 699,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "meeting_verify_noarg",
+   "method": "GET",
+   "path": "/api/meeting/verify",
+   "status": 404,
+   "ct": "text/html; charset=utf-8",
+   "ms": 539,
+   "len": 157,
+   "body": {
+    "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/meeting/verify</pre>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "name": "meeting_verify_fake",
+   "method": "GET",
+   "path": "/api/meeting/verify?meetingId=abcdef123456",
+   "status": 404,
+   "ct": "text/html; charset=utf-8",
+   "ms": 740,
+   "len": 157,
+   "body": {
+    "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/meeting/verify</pre>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "name": "meeting_my_active",
+   "method": "GET",
+   "path": "/api/meeting/my-active",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 645,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "meeting_app_config",
+   "method": "GET",
+   "path": "/api/meeting-app/config",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 578,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "meeting_app_status_1",
+   "method": "GET",
+   "path": "/api/meeting-app/status/1",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 597,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "domain_resolve_example",
+   "method": "GET",
+   "path": "/api/domain/resolve?domain=example.com",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 613,
+   "len": 58,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "agentAccount": null,
+    "data": null
+   }
+  },
+  {
+   "name": "domain_list_anon",
+   "method": "GET",
+   "path": "/api/domain/list",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 590,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "landing_check",
+   "method": "GET",
+   "path": "/api/landing/check?domain=example.com",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 705,
+   "len": 89,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "allowed": true,
+     "domain": "example.com",
+     "blocked": false
+    }
+   }
+  },
+  {
+   "name": "channel_list_anon",
+   "method": "GET",
+   "path": "/api/channel/list",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 639,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "antired_list_anon",
+   "method": "GET",
+   "path": "/api/custom-anti-red/list",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 574,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "agent_status_kftzc",
+   "method": "GET",
+   "path": "/api/chat/agent-status?agentAccount=kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 674,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "chat_pinned_kftzc",
+   "method": "GET",
+   "path": "/api/chat/pinned?agentAccount=kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 911,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "image_stats_kftzc",
+   "method": "GET",
+   "path": "/api/chat/image-stats?agentAccount=kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 624,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "image_stats_default",
+   "method": "GET",
+   "path": "/api/chat/image-stats",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 646,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "renew_packages",
+   "method": "GET",
+   "path": "/api/renew/packages",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 628,
+   "len": 333,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": [
+     {
+      "id": "half_month",
+      "name": "半个月",
+      "price": 45,
+      "originalPrice": null,
+      "days": 15,
+      "recommended": false
+     },
+     {
+      "id": "one_month",
+      "name": "一个月",
+      "price": 90,
+      "originalPrice": null,
+      "days": 30,
+      "recommended": true
+     },
+     {
+      "id": "one_year",
+      "name": "一年",
+      "price": 888,
+      "originalPrice": 1080,
+      "days": 365,
+      "recommended": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "recharge_config",
+   "method": "GET",
+   "path": "/api/recharge/config",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 323,
+   "len": 68,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "minAmount": 1,
+     "expireMinutes": 10
+    }
+   }
+  },
+  {
+   "name": "license_info",
+   "method": "GET",
+   "path": "/api/license/info",
+   "status": 404,
+   "ct": "text/html",
+   "ms": 598,
+   "len": 548,
+   "body": {
+    "_raw": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n<!-- a padding to disable MSIE and Chrome friendly error page -->\r\n"
+   }
+  },
+  {
+   "name": "pangxie_detail_1",
+   "method": "GET",
+   "path": "/api/pangxie/detail/1",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 424,
+   "len": 996,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 1,
+     "username": "jitaimei",
+     "productName": "1",
+     "productCode": "P5CRBR",
+     "productCodeFull": "P5CRBR",
+     "amount": "1",
+     "buyerName": "放过",
+     "sellerName": null,
+     "kefuName": "蟹钳",
+     "kefuType": "螃蟹交付专员",
+     "tradeIdentity": "seller",
+     "compensationType": "全额包赔",
+     "contractStatus": "未签署",
+     "status": "开启",
+     "stepProgress": "{\"确认账号信息\":\"current\",\"买家上号验号\":\"pending\",\"双方换绑账号\":\"pending\"}",
+     "yujiGroupLink": "http://kft.yjkf.cc.cd/pxb7-group?custuuid=ea19b1f2-ab74-4ce7-b849-85d6b1a666d3&productId=P5CRBR",
+     "yujiGrouplink": "http://kft.yjkf.cc.cd/pxb7-group?custuuid=ea19b1f2-ab74-4ce7-b849-85d6b1a666d3&productId=P5CRBR",
+     "muted": false,
+     "buyerAvatar": "/uploads/pangxie/1794707786681-b0319deb.jpeg",
+     "sellerAvatar": "",
+     "userAvatar": "/assets/img/px_default.png",
+     "productImage": "/uploads/pangxie/1794707738645-baf79c49.webp",
+     "gameName": "超自然",
+     "subtitle": "",
+     "createdAt": "2026-11-15 09:56:27",
+     "updatedAt": "2026-11-15 09:57:50"
+    }
+   }
+  },
+  {
+   "name": "panzhi_detail_1",
+   "method": "GET",
+   "path": "/api/panzhi/detail/1",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 493,
+   "len": 924,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "id": 1,
+     "username": "jitaimei",
+     "productName": "1",
+     "productCode": "IME4DP",
+     "productCodeFull": "IME4DP",
+     "amount": "1",
+     "buyerName": null,
+     "sellerName": null,
+     "kefuName": null,
+     "kefuType": "商品交易专员",
+     "tradeIdentity": "buyer",
+     "compensationType": "全额包赔",
+     "contractStatus": null,
+     "status": "开启",
+     "stepProgress": "{\"资料提交\":\"pending\",\"买家验号\":\"pending\",\"手动换绑\":\"pending\",\"交易完成\":\"pending\"}",
+     "yujiGroupLink": "http://kft.yjkf.cc.cd/pzds-group?custuuid=ea19b1f2-ab74-4ce7-b849-85d6b1a666d3&productId=IME4DP",
+     "yujiGrouplink": "http://kft.yjkf.cc.cd/pzds-group?custuuid=ea19b1f2-ab74-4ce7-b849-85d6b1a666d3&productId=IME4DP",
+     "muted": false,
+     "autoSendOrder": "开启",
+     "buyerAvatar": null,
+     "sellerAvatar": null,
+     "userAvatar": "/assets/img/pz-yh.png",
+     "productImage": null,
+     "gameName": null,
+     "subtitle": null,
+     "createdAt": "2026-11-15 09:14:10",
+     "updatedAt": "2026-11-15 09:14:11"
+    }
+   }
+  },
+  {
+   "name": "chat_session_anon_kftzc",
+   "method": "GET",
+   "path": "/api/chat/session/pz2026_wbxskft_kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 384,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "chat_session_anon_col",
+   "method": "GET",
+   "path": "/api/chat/session/pz2026_wbxscol_%40xk5520",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 273,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "kakou_check_guess",
+   "method": "GET",
+   "path": "/api/kakou-card/check/kakou_pz2026_wbxskft_kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 553,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "kakou_latest_guess",
+   "method": "GET",
+   "path": "/api/kakou-card/latest/kakou_pz2026_wbxskft_kftzc",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 310,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "push_vapid",
+   "method": "GET",
+   "path": "/api/push/vapid-key",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 379,
+   "len": 152,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "publicKey": "BFtUIjRQvXLSU26QCae66k6i80QVtULmBwYubQBra4IPvDYPL9dSenFZnDlwuiDshSCbWaNEMX8p9E2RGaO5K5I",
+     "enabled": true
+    }
+   }
+  },
+  {
+   "name": "settings_payment_method",
+   "method": "GET",
+   "path": "/api/settings/public/payment_method",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 283,
+   "len": 38,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": null
+   }
+  },
+  {
+   "name": "settings_register_enabled",
+   "method": "GET",
+   "path": "/api/settings/public/register_enabled",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 855,
+   "len": 41,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": "false"
+   }
+  },
+  {
+   "name": "settings_site_title",
+   "method": "GET",
+   "path": "/api/settings/public/site_main_title",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 411,
+   "len": 48,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": "雨季科技"
+   }
+  },
+  {
+   "name": "settings_tg",
+   "method": "GET",
+   "path": "/api/settings/public/tg_username",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 378,
+   "len": 41,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": "kftzc"
+   }
+  },
+  {
+   "name": "chat_room_product_public",
+   "method": "GET",
+   "path": "/api/chat-room-product/public",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 336,
+   "len": 36,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": []
+   }
+  },
+  {
+   "name": "chat_page_config_public",
+   "method": "GET",
+   "path": "/api/chat-page-config/public",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 289,
+   "len": 38,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": null
+   }
+  },
+  {
+   "name": "chat_override_public",
+   "method": "GET",
+   "path": "/api/chat-page-config/customer-override/public",
+   "status": 200,
+   "ct": "application/json; charset=utf-8",
+   "ms": 542,
+   "len": 38,
+   "body": {
+    "code": 0,
+    "msg": "success",
+    "data": null
+   }
+  },
+  {
+   "name": "api_links_available_anon",
+   "method": "GET",
+   "path": "/api/user/api-links/available",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 602,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  },
+  {
+   "name": "renew_user_info_anon",
+   "method": "GET",
+   "path": "/api/renew/user-info",
+   "status": 401,
+   "ct": "application/json; charset=utf-8",
+   "ms": 313,
+   "len": 69,
+   "body": {
+    "code": 401,
+    "msg": "未提供认证 token，请先登录",
+    "data": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "me_before_kick": {
+  "status": 200,
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "account": "@xk5520",
+    "role": "user",
+    "balance": 0,
+    "expireDays": 38,
+    "token": null,
+    "isExpired": false,
+    "canUseChat": true,
+    "isGuest": false,
+    "hasGuestPassword": false,
+    "visitCount": 0,
+    "guestCanSpend": false,
+    "guestCanRecharge": false,
+    "uid": "23449281-6ec4-4cf5-ab8e-39b378abfb42",
+    "hasSecondaryPassword": false,
+    "secondaryPasswordEnabled": false
+   }
+  }
+ },
+ "kick_device_104": {
+  "status": 200,
+  "resp": {
+   "code": 0,
+   "msg": "设备已踢出，该设备需要重新登录",
+   "data": null
+  }
+ },
+ "me_after_kick": {
+  "status": 401,
+  "resp": {
+   "code": 401,
+   "msg": "用户不存在或 token 已失效，请重新登录",
+   "data": null
+  }
+ },
+ "token_sha256_16_after_kick": "2ced43abad2ee478"
+}

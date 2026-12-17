@@ -1,0 +1,418 @@
+[
+ {
+  "tag": "set_storage_type",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "storage_type",
+   "value": "oss"
+  },
+  "status": 200,
+  "ms": 579,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "storage_type",
+      "value": "oss",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_oss_endpoint",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_endpoint",
+   "value": "http://127.0.0.1:1"
+  },
+  "status": 200,
+  "ms": 890,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_endpoint",
+      "value": "http://127.0.0.1:1",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_oss_access_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_access_key",
+   "value": "q7k2ak"
+  },
+  "status": 200,
+  "ms": 582,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_access_key",
+      "value": "q7k2ak",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_oss_secret_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_secret_key",
+   "value": "q7k2sk"
+  },
+  "status": 200,
+  "ms": 615,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_secret_key",
+      "value": "q7k2sk",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_oss_bucket_name",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_bucket_name",
+   "value": "q7k2bucket"
+  },
+  "status": 200,
+  "ms": 578,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_bucket_name",
+      "value": "q7k2bucket",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "set_oss_region",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_region",
+   "value": "q7k2region"
+  },
+  "status": 200,
+  "ms": 589,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_region",
+      "value": "q7k2region",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "upload_under_oss_1271",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "req": null,
+  "status": 200,
+  "ms": 619,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797521848202-e8a963a12b194d67a781685cb5a30074.txt",
+    "originalname": "q7k2o.txt",
+    "path": "common/1797521848202-e8a963a12b194d67a781685cb5a30074.txt",
+    "url": "/uploads/common/1797521848202-e8a963a12b194d67a781685cb5a30074.txt",
+    "size": 15,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "set_endpoint_80",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_endpoint",
+   "value": "http://127.0.0.1:80"
+  },
+  "status": 200,
+  "ms": 576,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_endpoint",
+      "value": "http://127.0.0.1:80",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "upload_under_oss_80",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "req": null,
+  "status": 200,
+  "ms": 609,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797521850583-5eee176dd49d44fa8d22be5c9165cf97.txt",
+    "originalname": "q7k2p.txt",
+    "path": "common/1797521850583-5eee176dd49d44fa8d22be5c9165cf97.txt",
+    "url": "/uploads/common/1797521850583-5eee176dd49d44fa8d22be5c9165cf97.txt",
+    "size": 16,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "set_endpoint_example",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_endpoint",
+   "value": "https://example.com"
+  },
+  "status": 200,
+  "ms": 969,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_endpoint",
+      "value": "https://example.com",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "upload_under_oss_example",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "req": null,
+  "status": 200,
+  "ms": 561,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797521853323-50d323f7cfcd4f5db1371f406d0a4c56.txt",
+    "originalname": "q7k2q.txt",
+    "path": "common/1797521853323-50d323f7cfcd4f5db1371f406d0a4c56.txt",
+    "url": "/uploads/common/1797521853323-50d323f7cfcd4f5db1371f406d0a4c56.txt",
+    "size": 16,
+    "mimetype": "text/plain"
+   }
+  }
+ },
+ {
+  "tag": "clear_oss_endpoint",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_endpoint",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 602,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_endpoint",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "clear_oss_access_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_access_key",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 881,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_access_key",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "clear_oss_secret_key",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_secret_key",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 1957,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_secret_key",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "clear_oss_bucket_name",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_bucket_name",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 648,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_bucket_name",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "clear_oss_region",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "oss_region",
+   "value": ""
+  },
+  "status": 200,
+  "ms": 300,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "oss_region",
+      "value": "",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "restore_storage_local",
+  "method": "POST",
+  "path": "/api/settings",
+  "req": {
+   "key": "storage_type",
+   "value": "local"
+  },
+  "status": 200,
+  "ms": 1214,
+  "body": {
+   "code": 0,
+   "msg": "设置保存成功",
+   "data": {
+    "saved": [
+     {
+      "key": "storage_type",
+      "value": "local",
+      "isPublic": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "tag": "upload_after_restore",
+  "method": "POST",
+  "path": "/api/admin/upload",
+  "req": null,
+  "status": 200,
+  "ms": 773,
+  "body": {
+   "code": 0,
+   "msg": "上传成功",
+   "data": {
+    "filename": "1797521863913-b214c9b5638d424e82cf20f15eb7d717.txt",
+    "originalname": "q7k2r.txt",
+    "path": "common/1797521863913-b214c9b5638d424e82cf20f15eb7d717.txt",
+    "url": "/uploads/common/1797521863913-b214c9b5638d424e82cf20f15eb7d717.txt",
+    "size": 19,
+    "mimetype": "text/plain"
+   }
+  }
+ }
+]

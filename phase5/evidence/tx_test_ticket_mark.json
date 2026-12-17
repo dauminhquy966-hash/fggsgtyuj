@@ -1,0 +1,12 @@
+[
+ {
+  "ticket": "gupwc8nxd7y87t1",
+  "status": 200,
+  "body": "{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B\",\"created\":\"2026-12-17 10:03:42.059Z\",\"handled\":true,\"id\":\"gupwc8nxd7y87t1\",\"last_message_at\":\"2026-12-17 10:03:40.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"zz_probe 测试工单（可忽略）\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"rejected\",\"ticket_no\":\"TK20261217891653\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:07:56.894Z\",\"user_id\":\"wvnj"
+ },
+ {
+  "ticket": "93gfmexo7i1099s",
+  "status": 200,
+  "body": "{\"admin_note\":\"\",\"approved_amount\":0,\"collectionId\":\"pbc_3306545694\",\"collectionName\":\"tickets\",\"contact_phone\":\"e1:qe6Vhg3iMMJUdnV5qvsb6w/6iS1xVIm51ksFqRLKVaYs/CjK+g9X\",\"created\":\"2026-12-17 10:06:01.652Z\",\"handled\":true,\"id\":\"93gfmexo7i1099s\",\"last_message_at\":\"2026-12-17 10:06:00.000Z\",\"minor_profile\":\"\",\"owner\":\"\",\"owner_code\":\"\",\"owner_name\":\"\",\"phone_tail\":\"0000\",\"reason\":\"zz_probe 测试工单（可忽略）\",\"recharge_amount\":0,\"refund_amount\":0,\"screenshot_url\":\"\",\"status\":\"rejected\",\"ticket_no\":\"TK20261217027412\",\"unread_agent\":0,\"unread_customer\":0,\"updated\":\"2026-12-17 10:07:58.047Z\",\"user_id\":\"wvnj"
+ }
+]

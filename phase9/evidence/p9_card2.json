@@ -1,0 +1,19 @@
+[
+ {
+  "tag": "own_check_tok",
+  "method": "GET",
+  "path": "/api/kakou-card/check/kakou_pz2026_p9x4k2m7_@xk5520",
+  "token": true,
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": false,
+    "code": "kakou_pz2026_p9x4k2m7_@xk5520",
+    "status": null,
+    "available": false
+   }
+  }
+ }
+]

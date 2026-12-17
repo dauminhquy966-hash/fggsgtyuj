@@ -1,0 +1,93 @@
+[
+ {
+  "tag": "own_create",
+  "method": "POST",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "创建成功",
+   "data": {
+    "id": 20,
+    "agentAccount": "@xk5520",
+    "productId": 9,
+    "officerName": "b7ma4nx",
+    "officerAvatar": "",
+    "token": "<redacted:24>",
+    "expiresAt": "2027-03-01T00:00:00",
+    "status": "active",
+    "createdAt": "2026-12-17 20:31:07",
+    "updatedAt": "2026-12-17 20:31:07",
+    "product": null
+   }
+  }
+ },
+ {
+  "tag": "own_sessions",
+  "method": "GET",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "sessionKey": "officer-20-default",
+     "customerName": "访客",
+     "lastMessage": "",
+     "lastMessageTime": null,
+     "unread": 0,
+     "officerId": 20
+    }
+   ]
+  }
+ },
+ {
+  "tag": "own_send_anon",
+  "method": "POST",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "已发送",
+   "data": {
+    "id": 5,
+    "sessionId": "officer-20-default",
+    "sessionKey": "officer-20-default",
+    "sender": "officer",
+    "senderName": "b7ma4nx",
+    "content": "cb6ofjk9k",
+    "createdAt": "2026-12-17 20:31:11"
+   }
+  }
+ },
+ {
+  "tag": "own_messages_anon",
+  "method": "GET",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 5,
+     "sessionId": "officer-20-default",
+     "sessionKey": "officer-20-default",
+     "sender": "officer",
+     "senderName": "b7ma4nx",
+     "content": "cb6ofjk9k",
+     "createdAt": "2026-12-17 20:31:11"
+    }
+   ]
+  }
+ },
+ {
+  "tag": "own_delete",
+  "method": "DELETE",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "删除成功",
+   "data": {
+    "id": "20"
+   }
+  }
+ }
+]

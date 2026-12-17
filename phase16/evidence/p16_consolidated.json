@@ -1,0 +1,203 @@
+{
+ "date": "2026-12-17",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "token": "phase15/admin_token.txt (kftzc role=admin)",
+ "ssrf_guard_caiji_xianyu": [
+  {
+   "url": "http://127.0.0.1:1/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1:3000/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1:6379/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.1:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://2130706433:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://0x7f000001:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://0177.0.0.1:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://0:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://[::1]:80/",
+   "resp": "code 1 域名解析失败"
+  },
+  {
+   "url": "http://[::ffff:127.0.0.1]:80/",
+   "resp": "code 1 域名解析失败"
+  },
+  {
+   "url": "http://localhost:80/",
+   "resp": "code 1 不允许访问本机地址"
+  },
+  {
+   "url": "http://127.0.0.1.:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1%00.example.com/",
+   "resp": "code 1 URL 格式不合法"
+  },
+  {
+   "url": "http://example.com@127.0.0.1:80/",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1.nip.io:80/",
+   "resp": "code 1 不允许访问内网地址 (DNS 解析后校验)"
+  },
+  {
+   "url": "http://127.0.0.1:80@example.com/",
+   "resp": "code 0 采集成功 title=Example Domain（userinfo 实为 example.com，属正常外网）"
+  },
+  {
+   "note": "未提供 token 时 caiji 返回 401 未提供认证 token，请先登录；带 admin token 触发上述守卫"
+  }
+ ],
+ "ssrf_guard_upload_remote_image": [
+  {
+   "url": "http://127.0.0.1:80/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1:3000/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://localhost:80/a.png",
+   "resp": "code 1 不允许访问本机地址"
+  },
+  {
+   "url": "http://2130706433:80/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://0x7f000001:80/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.1:80/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://[::1]:80/a.png",
+   "resp": "code 1 getaddrinfo ENOTFOUND [::1]"
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/a.png",
+   "resp": "code 1 不允许访问内网地址"
+  },
+  {
+   "url": "http://127.0.0.1:80@example.com/a.png",
+   "resp": "code 1 下载远程图片失败: HTTP 404（301 重定向后为 404）"
+  },
+  {
+   "url": "http://example.com/a.png",
+   "resp": "code 1 下载远程图片失败: HTTP 404"
+  },
+  {
+   "note": "匿名请求 401；需 token（admin 或低权）"
+  }
+ ],
+ "huobi_settings_probe": {
+  "verify_huobi_baseline_nokeys": {
+   "code": 0,
+   "data": {
+    "valid": false,
+    "message": "金额格式不合法"
+   }
+  },
+  "verify_huobi_amount_100_with_host_127.0.0.1:1": {
+   "code": 0,
+   "data": {
+    "valid": true,
+    "amount": 100,
+    "currency": "CNY",
+    "message": "货币校验通过"
+   }
+  },
+  "conclusion": "verify-huobi 仅做金额/币种格式校验，不向 huobi_api_host 发起 HTTP 请求（host 指向 127.0.0.1:1 仍 400-600ms 成功）",
+  "huobi_api_host_tested_values": [
+   "",
+   "http://127.0.0.1:1",
+   "http://127.0.0.1:80",
+   "http://127.0.0.1:3000",
+   "http://127.0.0.1:6379",
+   "http://169.254.169.254",
+   "http://example.com",
+   "file:///etc/passwd",
+   "gopher://127.0.0.1:6379/_PING"
+  ],
+  "restored": {
+   "huobi_api_host": "",
+   "huobi_api_key": "",
+   "huobi_secret_key": ""
+  }
+ },
+ "recharge_flow_probe": {
+  "create": "POST /api/recharge/create {amount:10} -> code 0，订单 id=2 orderId=823e1a52cbc846798d12cc10014218e6；{amount:1} -> id=3 orderId=f07a9ec5797949faa986a03a45435d5c；{amount:2} -> id=4 orderId=23a647f1f7b146a1a0ecbaef88da09d7",
+  "create_requires": "{amount} 缺失 -> code 1 缺少或非法的 amount；{usdtAmount:10} 同样报缺少 amount",
+  "create_no_outbound": "huobi_api_host 指向 127.0.0.1:1 时创建订单仍 397ms 成功，无外发请求迹象",
+  "confirm": "POST /api/recharge/admin/confirm/<orderId>（orderId 字符串，非自增 id）-> code 0 充值已确认，余额已更新；id=4 成功，kftzc 余额 1314451 -> 1314453",
+  "cancel": "POST /api/recharge/admin/cancel/<orderId> -> id=2/id=3 已取消（status=failed）；id=4 因 success 无法取消",
+  "cleanup": "PUT /api/admin/users/7 {balance:1314451,isVip:false,conferencePackage:false,remark:''} -> code 0 用户更新成功，余额恢复 1314451；订单 id=4 记录仍为 success，id=2/3 为 failed（无法删除）"
+ },
+ "meeting_app_injection": {
+  "meeting_create": "POST /api/meeting/create {password:'4826'} -> code 0 id=5 meetingId=3wiwicuqdwtp",
+  "config_benign_ms": 310,
+  "generate_benign_ms": 366,
+  "generate_benign_resp": "code 1 打包环境未就绪，配置已保存",
+  "config_inj_ms": 307,
+  "generate_inj_ms": 311,
+  "config_inj_values": {
+   "appName": "q7k2;sleep 6;#",
+   "version": "1.0;sleep 6;#",
+   "origin": "https://yjkftzczczc.yjkft.bbroot.com;sleep 6;#"
+  },
+  "generate_inj_resp": "code 1 打包环境未就绪，配置已保存（无 6s 延迟）",
+  "cleanup": "POST /api/meeting/end {meetingId:3wiwicuqdwtp} -> 会议已结束；随后以 benign 值覆写 meeting-app config；meeting id=5 记录与 meeting-app 配置记录仍存在"
+ },
+ "domain_bind_probe": {
+  "invalid": "POST /api/domain/bind {domain:'q7k2test;sleep 6;#.example.com'} -> code 1 域名格式不正确（547ms，无延迟）",
+  "invalid_domain_delete": "DELETE /api/admin/domains/4 -> code 1 域名不存在",
+  "valid": "POST /api/domain/bind {domain:'q7k2probe.example.com'} -> code 0 绑定成功 id=4 status=pending verified=false（400ms，仅入库）",
+  "unbind": "DELETE /api/domain/4 -> code 0 解绑成功；GET /api/domain/list -> data=[]"
+ },
+ "license_info": "GET /api/license/info -> nginx 404 HTML（main domain 未暴露该路由）",
+ "final_state_check": {
+  "huobi_api_host": "",
+  "huobi_api_key": "",
+  "huobi_secret_key": "",
+  "telegram_bot_token": "",
+  "telegram_proxy_host": "",
+  "telegram_proxy_port": "",
+  "kftzc_balance": 1314451,
+  "domain_id_3_landingFile": null,
+  "custom_domains": []
+ }
+}

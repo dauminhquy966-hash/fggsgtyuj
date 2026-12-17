@@ -1,0 +1,49 @@
+{
+ "ts_utc": "2026-12-17T10:39:20Z",
+ "attempts": [
+  {
+   "account": "jitaimei",
+   "password_tried": "<same-as-account>",
+   "status": 200,
+   "code": 2,
+   "msg": "账号或密码错误",
+   "ratelimit": {
+    "RateLimit-Policy": "20;w=900",
+    "RateLimit-Limit": "20",
+    "RateLimit-Remaining": "19",
+    "RateLimit-Reset": "900"
+   },
+   "ms": 446,
+   "ok": false
+  },
+  {
+   "account": "@xk5520",
+   "password_tried": "<known>",
+   "status": 200,
+   "code": 0,
+   "msg": "success",
+   "ratelimit": {
+    "RateLimit-Policy": "20;w=900",
+    "RateLimit-Limit": "20",
+    "RateLimit-Remaining": "18",
+    "RateLimit-Reset": "899"
+   },
+   "ms": 425,
+   "ok": true,
+   "role": "user",
+   "expireDays": 38,
+   "token_len": 253,
+   "token_sha256_16": "a06d57e63e2caeed",
+   "jwt_payload": {
+    "role": "user",
+    "tokenVersion": 0,
+    "sub": "@xk5520",
+    "isGuest": false,
+    "deviceId": 105,
+    "iat": 1797503963,
+    "exp": 1798108763,
+    "iss": "YujiWeb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/collections/users/records",
+  "status": 200,
+  "ms": 2161,
+  "len": 324,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"items\":[{\"avatar\":\"\",\"collectionId\":\"_pb_users_auth_\",\"collectionName\":\"users\",\"created\":\"2026-12-17 10:00:46.313Z\",\"email\":\"zz_probe_9k2x@example.invalid\",\"emailVisibility\":false,\"id\":\"4ldog5ws0jvuu09\",\"name\":\"\",\"upda",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/users/records?filter=id%21%3D%22%22",
+  "status": 200,
+  "ms": 1806,
+  "len": 324,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"items\":[{\"avatar\":\"\",\"collectionId\":\"_pb_users_auth_\",\"collectionName\":\"users\",\"created\":\"2026-12-17 10:00:46.313Z\",\"email\":\"zz_probe_9k2x@example.invalid\",\"emailVisibility\":false,\"id\":\"4ldog5ws0jvuu09\",\"name\":\"\",\"upda",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=1",
+  "status": 401,
+  "ms": 2600,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records?perPage=1",
+  "status": 401,
+  "ms": 981,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_admins/records?perPage=1",
+  "status": 403,
+  "ms": 1167,
+  "len": 24,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"forbidden\"}",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections",
+  "status": 403,
+  "ms": 1962,
+  "len": 98,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"data\":{},\"message\":\"The authorized record is not allowed to perform this action.\",\"status\":403}",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/me",
+  "status": 401,
+  "ms": 1054,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "gate"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/admins",
+  "status": 401,
+  "ms": 889,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "gate"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/me",
+  "status": 401,
+  "ms": 1172,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "auth"
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/admins",
+  "status": 401,
+  "ms": 818,
+  "len": 48,
+  "ct": "application/json; charset=utf-8",
+  "snippet": "{\"message\":\"登录已失效，请重新登录\"}",
+  "header_kind": "auth"
+ }
+]

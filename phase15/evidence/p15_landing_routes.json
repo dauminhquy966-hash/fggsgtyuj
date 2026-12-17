@@ -1,0 +1,56 @@
+[
+ {
+  "tag": "landing_notfound",
+  "method": "GET",
+  "path": "/landing/notfound.html",
+  "status": 404,
+  "len": 9,
+  "ctype": "text/plain; charset=utf-8",
+  "preview": "Not Found"
+ },
+ {
+  "tag": "api_landing_localhost",
+  "method": "GET",
+  "path": "/api/landing/localhost",
+  "status": 200,
+  "len": 183,
+  "ctype": "application/json; charset=utf-8",
+  "preview": "{\"code\":0,\"msg\":\"success\",\"data\":{\"id\":1,\"domain\":\"localhost\",\"is_blocked\":0,\"remark\":\"本地开发\",\"is_landing\":0,\"landing_file\":\"notfound.html\",\"created_at\":\"2026-11-15 01:18:32\"}}"
+ },
+ {
+  "tag": "api_landing_trav1",
+  "method": "GET",
+  "path": "/api/landing/..%2f..%2fetc%2fpasswd",
+  "status": 200,
+  "len": 78,
+  "ctype": "application/json; charset=utf-8",
+  "preview": "{\"code\":0,\"msg\":\"success\",\"data\":{\"domain\":\"../../etc/passwd\",\"allowed\":true}}"
+ },
+ {
+  "tag": "landing_trav1",
+  "method": "GET",
+  "path": "/landing/..%2f..%2fetc%2fpasswd",
+  "status": 400,
+  "len": 150,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "landing_trav2",
+  "method": "GET",
+  "path": "/landing/%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+  "status": 400,
+  "len": 150,
+  "ctype": "text/html",
+  "preview": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+ },
+ {
+  "tag": "admin_unknown",
+  "method": "GET",
+  "path": "/api/admin/zz_nonexistent_9x",
+  "status": 404,
+  "len": 166,
+  "ctype": "text/html; charset=utf-8",
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/admin/zz_nonexistent_9x</pre>\n</body>\n</html>\n"
+ }
+]

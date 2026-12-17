@@ -1,0 +1,4 @@
+# Nmap 7.94SVN scan initiated Thu Dec 17 08:21:26 2026 as: nmap -Pn -n -sV -sC --version-intensity 7 -p 22,80,443,2083,8443 -oA scan/sv_txzxkf 38.55.99.8
+Host: 38.55.99.8 ()	Status: Up
+Host: 38.55.99.8 ()	Ports: 22/open/tcp//ssh//OpenSSH 7.4 (protocol 2.0)/, 80/open/tcp//http//nginx 1.20.1/, 443/open/tcp//ssl|http//nginx 1.20.1/, 2083/open/tcp//ssl|http//nginx/, 8443/open/tcp//ssl|http//nginx/
+# Nmap done at Thu Dec 17 08:21:50 2026 -- 1 IP address (1 host up) scanned in 24.12 seconds

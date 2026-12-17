@@ -1,0 +1,54 @@
+Unable to find image 'nginx:1.31.8' locally
+1.31.8: Pulling from library/nginx
+6d2e43921e9e: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+512ac5e7ce8e: Pulling fs layer
+1724c05f72c6: Pulling fs layer
+bbb080c71d50: Pulling fs layer
+1962e1ff75b4: Pulling fs layer
+7cb4701ce7cd: Pulling fs layer
+7cb4701ce7cd: Download complete
+6d2e43921e9e: Download complete
+bbb080c71d50: Download complete
+1962e1ff75b4: Download complete
+1724c05f72c6: Download complete
+512ac5e7ce8e: Download complete
+37fb86c2a767: Download complete
+4582dace95e2: Download complete
+d2c7e31f04a3: Download complete
+37fb86c2a767: Pull complete
+1724c05f72c6: Pull complete
+512ac5e7ce8e: Pull complete
+bbb080c71d50: Pull complete
+1962e1ff75b4: Pull complete
+7cb4701ce7cd: Pull complete
+6d2e43921e9e: Pull complete
+Digest: sha256:165ddde8751e75a1c907d24ef10d9f6deb08b57e0fe56caf67512486aff76d82
+Status: Downloaded newer image for nginx:1.31.8
+Unable to find image 'nginx:1.31.9' locally
+1.31.9: Pulling from library/nginx
+f8657d7700a3: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+549c8ab03b9c: Pulling fs layer
+8181439971c0: Pulling fs layer
+ac0e64fcba3e: Pulling fs layer
+006c1be17f45: Pulling fs layer
+fcd4d7f2711b: Pulling fs layer
+37fb86c2a767: Already exists
+8181439971c0: Download complete
+fcd4d7f2711b: Download complete
+006c1be17f45: Download complete
+ac0e64fcba3e: Download complete
+f8657d7700a3: Download complete
+549c8ab03b9c: Download complete
+a9af5cc5f9f8: Download complete
+d08dd4aaa324: Download complete
+ac0e64fcba3e: Pull complete
+549c8ab03b9c: Pull complete
+8181439971c0: Pull complete
+fcd4d7f2711b: Pull complete
+006c1be17f45: Pull complete
+f8657d7700a3: Pull complete
+Digest: sha256:84f7876d21d154885f99554d7ae325d8c2213f9169726ea7ab60642f2573a787
+Status: Downloaded newer image for nginx:1.31.9
+PASS: vulnerable h2c accepted over-credit; patched control rejected it

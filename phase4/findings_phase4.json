@@ -1,0 +1,98 @@
+{
+ "phase": "phase4-q06-low-priv-functional",
+ "date": "2026-12-17",
+ "guide": "pentest-stuck-qna Q06（低权账号：写/出网/执行功能 + 越权）+ Q08（SSRF）+ Q09（上传）",
+ "egress": {
+  "yjkftzczczc.yjkft.bbroot.com": "127.0.0.1:7897 本地 Clash 代理（出口 168.144.131.3）；VPS 出口仍被该主机封禁",
+  "txzxkf.com": "未发送（无新增账号，且管理端登录锁定刚结束，不再触碰登录点）"
+ },
+ "rate_limit": "单线程顺序，除登录外每次请求间隔 ≥1.3s（约 0.77 req/s）；登录仅 1 次（09:30:39 UTC，RateLimit-Remaining 19/20）",
+ "account": "@xk5520（role=user；口令不落盘；测试设备 104 已踢出，token 已失效）",
+ "summary": {
+  "login": "设备 103 被踢后旧 token 失效；重新登录 1 次成功，新设备 104，token 253 字符 HS256，7 天有效；测试完成后已 kick 104 并复查 401。",
+  "upload_surface": "POST /api/chat/upload-image 与 POST /api/order/upload-image 无需登录即可上传；avatar 上传需登录。三个入口都只校验原始文件名的扩展名（jpeg/jpg/png/gif/webp），不校验文件内容/魔数：HTML 内容命名为 .png 被接受并保存为 /uploads/...png，但以 image/png + X-Content-Type-Options:nosniff 返回，未形成直接存储型 XSS。文件名为服务端随机生成（../ 穿越文件名被忽略），/uploads/ 无目录列举。",
+  "outbound_surface": "POST /api/order/upload-remote-image（需登录）与 POST /api/caiji/xianyu（需登录）都会由服务端发起出网请求。对环回/私网/DNS 解析到私网域名（nip.io、localtest.me、sslip.io）、十进制/十六进制/短 IP、userinfo@、八进制、0、file/gopher 协议、重定向到内网等绕过尝试全部被拦截；1u.ms / rbndr.us DNS 重绑定尝试未命中回环；upload-remote-image 的 fetch 设置为 redirect:error 并因未捕获异常返回 HTTP 500 回显底层错误。caiji/xianyu 接受任意外部 URL（example.com 可采集），返回 title/price/image/description/finalUrl，属通用抓取代理能力。",
+  "authz_and_logic": "POST /api/auth/admin-login-user 对低权 token 返回 403；/api/user/api-links/purchase/1826 返回余额不足；/api/chat/phrases|cards|pinned 跨客服 403；/api/order/list、/api/chat/sessions 大小写变体仍 403；普通用户可 POST /api/meeting/create 创建会议（已结束清理）。发现 GET /api/chat/image-stats?agentAccount= 未校验归属，可跨客服读取图片数量/占用（低危信息泄露）。",
+  "new_findings": ["BBR-08（中）匿名图片上传 + 仅校验扩展名不校验内容", "BBR-09（低）image-stats 跨客服统计信息泄露"],
+  "cleanup": "avatar 测试后已 DELETE 清除；测试会议 id=2 已 POST /api/meeting/end 结束；设备 104 已 kick，token 复查 401。测试上传文件 11 个（≤8KB/个）仍留存在 /uploads/ 与 /uploads/avatars/，清单见 REPORT.md §7。"
+ },
+ "findings": [
+  {
+   "id": "BBR-08",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "聊天/订单图片上传匿名可写且仅按文件名后缀判断类型（不校验内容），可匿名在站点 /uploads/ 下写入任意内容",
+   "severity": "medium",
+   "endpoints": ["POST /api/chat/upload-image", "POST /api/order/upload-image", "POST /api/auth/avatar/upload"],
+   "auth_required": false,
+   "observed": "1) 匿名（无 Cookie/Token）上传 70B PNG 到 /api/chat/upload-image 与 /api/order/upload-image 均返回 code=0，文件保存为 /uploads/1797499897463-15d6e9b9.png、/uploads/1797499895158-55db371b.png；/api/order/upload-image 前端调用本身就不带 Authorization。2) 把 95B 的 HTML（<script>alert(document.domain)</script>）命名为 p4.png（Content-Type 分别为 image/png 与 text/html）→ 均上传成功，保存为 /uploads/1797499935110-333e1298.png、/uploads/1797499935928-80400da3.png；p4.html.png 双后缀同样接受。3) 原文件名 ../../p4_trav.png 被忽略，服务端生成随机文件名，未发生路径穿越；p4.php\\0.png 报 Malformed part header。4) 以 .html/.svg/.php 为后缀的上传被拒绝（仅支持 jpeg/jpg/png/gif/webp 格式图片）。5) 带 token 的 /api/auth/avatar/upload 同样接受 HTML 内容（文件名 p4.png）并保存至 /uploads/avatars/av-*.png。6) GET 上述 HTML 内容文件返回 HTTP 200、Content-Type: image/png、X-Content-Type-Options: nosniff、Cache-Control: public → 浏览器不会按 HTML 解析，未观察到直接存储型 XSS。7) GET /uploads/ 返回 SPA index.html（3043B，无目录列举）；/uploads/../package.json 为 nginx 404。8) 匿名上传未见验证码/频控，响应 <1.5s。",
+   "evidence": ["q06_stateful_results.json#uploads_accepted", "q06_stateful_results.json#uploads_rejected_or_errors", "q06_stateful_results.json#static_serving", "q06_readonly_results.json"],
+   "impact": "未授权用户可在业务域名 /uploads/ 下无限写入文件（存储滥用/磁盘耗尽），并托管任意字节内容（强制改为白名单图片扩展名、Content-Type image/*、nosniff，因此直接 XSS/代码执行未成立）；若后续有图片重编码/解析组件或管理端以原始文件名/内容展示，存在二次风险。头像接口重复篡改也已由 BBR-04 记录（匿名清除 + 匿名上传同源）。",
+   "recommendations": [
+    "为 /api/chat/upload-image、/api/order/upload-image 加登录与归属校验（或短期一次性上传 token + 严格频控/大小限制/配额）。",
+    "按魔数（file-type）校验内容并重新编码图片（sharp 等），丢弃原始字节与元数据；拒绝多后缀、超长文件名与异常 Content-Type。",
+    "上传对象改用独立 bucket/域名并强制 Content-Disposition: attachment 或签名 URL；网关层对 /uploads/ 限制单 IP 写速与总容量告警。"
+   ]
+  },
+  {
+   "id": "BBR-09",
+   "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+   "title": "GET /api/chat/image-stats 的 agentAccount 参数未做归属校验：低权用户可跨客服读取图片数量与占用空间",
+   "severity": "low",
+   "endpoints": ["GET /api/chat/image-stats?agentAccount=kftzc"],
+   "auth_required": true,
+   "observed": "带 @xk5520 的 user token：/api/chat/image-stats 无参数与 ?agentAccount=@xk5520 均返回 totalCount=12/existCount=12/totalSize=903586；?agentAccount=kftzc 返回 {\"code\":0,\"data\":{\"totalCount\":1,\"existCount\":1,\"lostCount\":0,\"totalSize\":38285,\"totalMB\":0.04}}；?agentAccount=@kftzc 与不存在账号 zz_nouser_9x2k 返回 0。不带 token 请求 ?agentAccount=kftzc 返回 401。对照：/api/chat/phrases|cards|pinned?agentAccount=kftzc、/api/order/list?agentAccount=KFTZC、/api/chat/sessions?agentAccount=KFTZC 均返回 403 无权限；仅 image-stats 未拦截。",
+   "evidence": ["q06_readonly_results.json#image_stats", "q06_readonly_results.json#image_stats_anon_kftzc", "q06_stateful_results.json#business_logic_and_authz"],
+   "impact": "低权账号可读取其他客服（如主管理员 kftzc）的图片数量、存在数量与占用空间统计，泄露运营数据量级与活跃度；泄露字段有限（计数/大小），未见文件名或图片内容。",
+   "recommendations": [
+    "对 user 角色忽略/拒绝 agentAccount 查询参数，一律用 token 中的账号（管理员才允许显式指定）。",
+    "统一封装客服数据归属检查并在 phrases/cards/pinned/order/sessions/image-stats 所有接口复用。"
+   ]
+  }
+ ],
+ "observations": [
+  {
+   "id": "BBR-OBS-5",
+   "title": "/api/order/upload-remote-image 重定向时返回 HTTP 500 并回显底层 fetch 错误（redirect mode is set to error）",
+   "detail": "带 token POST {\"url\":\"https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2Fp4.png\"} 返回 HTTP 500，body: {\"code\":1,\"msg\":\"服务器内部错误: uri requested responds with a redirect, redirect mode is set to error: https://postman-echo.com/...\"}。泄露 Node fetch(undici) 实现与内部 URL；同时也说明该接口不会跟随重定向（从设计上规避重定向 SSRF）。另 http://[::1]/api/chat/image/1 返回 \"getaddrinfo ENOTFOUND [::1]\"，说明主机名解析对 IPv6 方括号处理有 bug（非绕过）。"
+  },
+  {
+   "id": "BBR-OBS-6",
+   "title": "POST /api/caiji/xianyu 实为通用外网 URL 抓取/元数据提取接口（并非仅闲鱼）",
+   "detail": "带 token 提交 https://example.com/ 返回 code=0 采集成功，data.title=\"Example Domain\"、source=\"unknown\"、finalUrl、collectedAt；提交闲鱼假商品链接返回闲鱼首页标题。服务端对 URL 先做 DNS 解析+私网拦截（含重定向后二次校验），对 nip.io/localtest.me/sslip.io/十进制/十六进制/短 IP/八进制/0/userinfo@/localhost.localdomain/file/gopher/重定向全部拦截；1u.ms 与 rbndr.us 重绑定尝试未命中回环。由于对任意外网 URL 可用，仍可被用作带标题/描述提取的外网抓取代理（频控/配额未知）；/api/caiji/jiaoyiyou 路由不存在（POST 404）。"
+  },
+  {
+   "id": "BBR-OBS-7",
+   "title": "普通用户可在 /api/meeting/create 创建会议（POST /api/meeting/create {} 成功，已清理）",
+   "detail": "带 @xk5520 token 返回 code=0：{id:2, meetingId:\"vqdef2ttjw5c\", agentAccount:\"@xk5520\", status:\"active\", createdAt:\"2026-12-17 17:38:17\"}；POST /api/meeting/end {meetingId} 返回会议已结束，GET /api/meeting/my-active 回到 []。未见配额/频率提示，可能被用于批量创建会议占用资源（业务权限设计，低）。"
+  },
+  {
+   "id": "BBR-OBS-8",
+   "title": "上传文件存储与响应头特征",
+   "detail": "普通上传：/uploads/<13位时间戳>-<8位hex>.<ext>；头像：/uploads/avatars/av-<时间戳>-<32位hex>.png；均由 nginx 以对应扩展名 Content-Type + X-Content-Type-Options: nosniff + Cache-Control: public, max-age=0 匿名提供；/uploads/ 与 /uploads 回退 SPA HTML（3043B），无目录列举；/uploads/../package.json 404。"
+  }
+ ],
+ "negative_results": [
+  "SSRF（upload-remote-image）：匿名 401；内网/环回/DNS 解析到 127.0.0.1 的域名/十进制 2130706433/0x7f000001/127.1/nip.io/localtest.me/file:///gopher:// 全部被拒；redirect:error 不跟随重定向；IPv6 方括号主机名报 ENOTFOUND（不可用）。",
+  "SSRF（caiji/xianyu）：127.0.0.1、0、IP 变体、userinfo@、nip.io、localtest.me、sslip.io、localhost.localdomain、八进制、IPv6、localhost.、file、postman-echo 重定向全部被拒；1u.ms 4 次均连 8.8.8.8 超时、rbndr.us 3 次被拦截 1 次连 8.8.8.8 超时，均未命中回环。",
+  "越权：POST /api/auth/admin-login-user {userId:22} 低权 token → 403 无权限访问，仅管理员可操作。",
+  "越权：/api/chat/phrases?agentAccount=kftzc、/api/chat/cards?agentAccount=kftzc、/api/chat/pinned?agentAccount=kftzc → 403；/api/order/list?agentAccount=KFTZC 与 @Kftzc → 403；/api/chat/sessions?agentAccount=KFTZC → 403。",
+  "业务：POST /api/user/api-links/purchase/1826（price=20、balance=0）→ code=1 余额不足，请先充值，未产生购买/未扣款。",
+  "上传：.html/.svg/.php 扩展名均被拒绝；.. 穿越与 \\0 文件名未生效（随机文件名 / Malformed part header）；伪装 PNG 内容按 image/png + nosniff 返回，未触发 HTML 解析。",
+  "路由：POST /api/caiji/jiaoyiyou 404 Cannot POST；GET /uploads/ 无目录列举。"
+ ],
+ "limitations": [
+  "为控制副作用，未用低权 token 重放破坏性写接口（chat/send、block-session、batch-delete、devices/{id}/kick 他人设备、zagent/avatar 上传等）；未测他人设备 id（避免踢掉机主真实设备 25）。",
+  "未获取到其他客服的有效 sessionKey，未测 /api/chat/messages?sessionId=<他人> 的跨账号 IDOR；未做更大规模的账号/口令猜测。",
+  "上传文件未做图片解码层测试（未传超大文件/畸形图片探测崩溃或重编码绕过）；未测试图片处理组件是否在别处解析这些文件。",
+  "DNS 重绑定只做了 1u.ms/rbndr.us 各 4 次尝试，未做长时轮询；不排除极小时间窗内双次解析不一致的可能。",
+  "txzxkf.com 未做本轮测试：无可用低权账号，且管理端登录锁定 09:31:40 UTC 刚解除，避免再次触发 15 分钟全局锁。",
+  "本轮重新登录产生了设备记录 104（已踢出，记录留存在账号设备历史中）；测试上传的 11 个小文件仍留在 /uploads/。"
+ ],
+ "next_steps": [
+  "若运营方授权继续：带低权 token 定向验证 /api/chat/send|block-session 的会话归属校验、/api/chat/messages 的会话归属校验（需先合法取得一个测试会话 sessionKey）、/api/auth/devices/{id}/kick 的跨账号校验（用两个测试账号，避免动真实设备）。",
+  "复测 BBR-08：确认匿名上传是否无大小/配额限制（需先与运营确认允许的测试量）；验证图片重编码/下载流程是否对伪装文件有二次影响。",
+  "复测 BBR-09 的同类参数接口：在 JS 中检索全部 ?agentAccount= 的调用点并逐个做带 token 的 A/B（当前已测 9 个，仅 image-stats 命中）。",
+  "输出整改清单：BBR-07（弱口令/口令策略）、BBR-01/02/03（未授权数据接口鉴权+不可预测 ID）、BBR-04/08（匿名写/上传内容校验）、BBR-06/09（匿名埋点频控、统计归属校验）、BBR-05（verify-agent 最小化字段）、BBR-OBS-5（错误处理不回显底层异常）。",
+  "txzxkf.com 若需继续：先确认管理端锁定解除且有人值守，再仅在明确授权下测试；Q06 无低权账号暂无可执行项。"
+ ]
+}

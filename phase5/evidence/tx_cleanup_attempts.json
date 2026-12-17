@@ -1,0 +1,32 @@
+[
+ {
+  "act": "delete_pb_user",
+  "status": 204,
+  "body": ""
+ },
+ {
+  "act": "auth_deleted_pb_user",
+  "status": 400,
+  "body": "{\"data\":{},\"message\":\"Failed to authenticate.\",\"status\":400}\n"
+ },
+ {
+  "act": "delete_ticket_93gfmexo7i1099s",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "act": "delete_ticket_gupwc8nxd7y87t1",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "act": "delete_rcsuser_wvnj5nfobf3u6j2",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ },
+ {
+  "act": "delete_rcsuser_7dhzvvyjownn8lw",
+  "status": 401,
+  "body": "{\"message\":\"登录已失效，请重新登录\"}\n"
+ }
+]

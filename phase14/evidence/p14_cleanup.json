@@ -1,0 +1,28 @@
+{
+ "avatar_delete": {
+  "code": 0,
+  "msg": "头像已移除",
+  "data": {
+   "avatar": ""
+  }
+ },
+ "avatar_after": {
+  "code": 0,
+  "msg": "success",
+  "data": {
+   "avatar": "",
+   "username": "@xk5520",
+   "account": "@xk5520"
+  }
+ },
+ "kick": {
+  "code": 0,
+  "msg": "设备已踢出，该设备需要重新登录",
+  "data": null
+ },
+ "me_after": {
+  "code": 401,
+  "msg": "用户不存在或 token 已失效，请重新登录",
+  "data": null
+ }
+}

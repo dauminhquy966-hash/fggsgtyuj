@@ -1,0 +1,206 @@
+DELETE	/api/admin/api-links	
+POST	/api/admin/api-links	{}
+DELETE	/api/admin/api-links/1	
+POST	/api/admin/api-links/1	{}
+POST	/api/admin/api-links/batch	{}
+POST	/api/admin/api-links/batch-delete	{}
+POST	/api/admin/api-links/batch-refund	{}
+POST	/api/admin/domains	{}
+PUT	/api/admin/domains	{}
+POST	/api/admin/domains/1	{}
+PUT	/api/admin/domains/1	{}
+GET	/api/admin/monitoring/dashboard	
+POST	/api/admin/test-oss	{}
+POST	/api/admin/upload	{}
+POST	/api/admin/users	{}
+PUT	/api/admin/users	{}
+POST	/api/admin/users/1	{}
+PUT	/api/admin/users/1	{}
+GET	/api/admin/users/my-permissions	
+POST	/api/announcement	{}
+PUT	/api/announcement	{}
+DELETE	/api/announcement/1	
+PUT	/api/announcement/1	{}
+GET	/api/announcement/active	
+GET	/api/announcement/list	
+POST	/api/auth/admin-login-user	{}
+DELETE	/api/auth/avatar	
+POST	/api/auth/avatar	{}
+POST	/api/auth/avatar/upload	{}
+GET	/api/auth/blocked-redirect	
+POST	/api/auth/blocked-redirect	{}
+POST	/api/auth/change-password	{}
+POST	/api/auth/check-second-password	{}
+GET	/api/auth/devices	
+POST	/api/auth/devices	{}
+GET	/api/auth/devices/1	
+POST	/api/auth/devices/1	{}
+GET	/api/auth/devices/history	
+GET	/api/auth/guest-permissions	
+POST	/api/auth/guest-permissions	{}
+POST	/api/auth/login	{}
+GET	/api/auth/me	
+POST	/api/auth/me	{}
+POST	/api/auth/register	{}
+GET	/api/auth/second-password-status	
+POST	/api/auth/second-password-status	{}
+POST	/api/auth/set-guest-password	{}
+POST	/api/auth/set-second-password	{}
+POST	/api/auth/verify-second-password	{}
+POST	/api/caiji/jiaoyiyou	{}
+POST	/api/caiji/xianyu	{}
+DELETE	/api/cardkey/1	
+POST	/api/cardkey/1	{}
+DELETE	/api/cardkey/batch-delete	
+POST	/api/cardkey/batch-delete	{}
+POST	/api/cardkey/generate	{}
+GET	/api/cardkey/list	
+POST	/api/cardkey/recharge	{}
+POST	/api/channel/add	{}
+POST	/api/channel/admin/all	{}
+DELETE	/api/channel/delete/1	
+POST	/api/channel/delete/1	{}
+GET	/api/channel/list	
+POST	/api/channel/toggle/1	{}
+DELETE	/api/chat-page-config	
+POST	/api/chat-page-config	{}
+DELETE	/api/chat-page-config/customer-override	
+POST	/api/chat-page-config/customer-override	{}
+GET	/api/chat-page-config/customer-override/list	
+GET	/api/chat-page-config/customer-override/public	
+GET	/api/chat-page-config/my	
+GET	/api/chat-page-config/public	
+DELETE	/api/chat-room-product	
+POST	/api/chat-room-product	{}
+GET	/api/chat-room-product/my	
+GET	/api/chat-room-product/public	
+GET	/api/chat/agent-status	
+POST	/api/chat/block-session	{}
+GET	/api/chat/block/status	
+GET	/api/chat/blocked-sessions	
+DELETE	/api/chat/cards	
+POST	/api/chat/cards	{}
+DELETE	/api/chat/cards/1	
+DELETE	/api/chat/clear-images	
+POST	/api/chat/clear-images	{}
+POST	/api/chat/heartbeat	{}
+DELETE	/api/chat/image-stats	
+POST	/api/chat/image-stats	{}
+POST	/api/chat/image/1	{}
+GET	/api/chat/mark-read	
+POST	/api/chat/messages	{}
+POST	/api/chat/messages/batch-delete	{}
+POST	/api/chat/online-status	{}
+DELETE	/api/chat/phrases	
+POST	/api/chat/phrases	{}
+DELETE	/api/chat/phrases/1	
+PUT	/api/chat/phrases/1	{}
+DELETE	/api/chat/pinned	
+POST	/api/chat/pinned	{}
+POST	/api/chat/poll	{}
+POST	/api/chat/read-position	{}
+POST	/api/chat/register-visit	{}
+POST	/api/chat/send	{}
+POST	/api/chat/session/1	{}
+POST	/api/chat/session/note	{}
+POST	/api/chat/sessions	{}
+POST	/api/chat/sessions/batch-delete	{}
+POST	/api/chat/sessions/batch-note	{}
+POST	/api/chat/track-visit	{}
+POST	/api/chat/unblock-session	{}
+POST	/api/chat/upload-image	{}
+POST	/api/chat/verify-agent	{}
+DELETE	/api/custom-anti-red/1	
+POST	/api/custom-anti-red/1	{}
+POST	/api/custom-anti-red/add	{}
+PUT	/api/custom-anti-red/add	{}
+DELETE	/api/custom-anti-red/admin/all	
+DELETE	/api/custom-anti-red/admin/delete/1	
+DELETE	/api/custom-anti-red/apply/1	
+POST	/api/custom-anti-red/apply/1	{}
+POST	/api/custom-anti-red/cancel/1	{}
+DELETE	/api/custom-anti-red/delete/1	
+GET	/api/custom-anti-red/list	
+PUT	/api/custom-anti-red/update/1	{}
+DELETE	/api/domain/1	
+POST	/api/domain/1	{}
+POST	/api/domain/bind	{}
+POST	/api/domain/list	{}
+GET	/api/domain/resolve	
+POST	/api/files/1	{}
+GET	/api/kakou-card/check/1	
+GET	/api/kakou-card/latest/1	
+DELETE	/api/kakou-card/reset/1	
+POST	/api/kakou-card/submit	{}
+GET	/api/landing/1	
+GET	/api/landing/check	
+GET	/api/license/info	
+DELETE	/api/loan-officer	
+POST	/api/loan-officer	{}
+GET	/api/loan-officer/by-product	
+POST	/api/loan-officer/create	{}
+GET	/api/loan-officer/info	
+GET	/api/loan-officer/messages	
+GET	/api/loan-officer/public/by-product	
+POST	/api/loan-officer/send	{}
+GET	/api/loan-officer/sessions	
+POST	/api/loan-officer/update	{}
+POST	/api/meeting-app/config	{}
+GET	/api/meeting-app/download/1	
+POST	/api/meeting-app/generate	{}
+GET	/api/meeting-app/status/1	
+POST	/api/meeting/create	{}
+POST	/api/meeting/end	{}
+GET	/api/meeting/exists	
+GET	/api/meeting/my-active	
+GET	/api/meeting/turn-credentials	
+POST	/api/meeting/verify	{}
+POST	/api/order/1	{}
+POST	/api/order/create	{}
+POST	/api/order/image/1	{}
+GET	/api/order/list	
+POST	/api/order/upload-image	{}
+POST	/api/order/upload-remote-image	{}
+GET	/api/pangxie/detail/1	
+GET	/api/panzhi/detail/1	
+POST	/api/payment/create	{}
+PUT	/api/payment/create	{}
+DELETE	/api/payment/delete/1	
+DELETE	/api/payment/list	
+GET	/api/payment/order/1	
+PUT	/api/payment/update/1	{}
+GET	/api/phrases	
+POST	/api/push/subscribe	{}
+POST	/api/push/unsubscribe	{}
+POST	/api/push/vapid-key	{}
+POST	/api/recharge/admin/cancel/1	{}
+POST	/api/recharge/admin/confirm/1	{}
+GET	/api/recharge/admin/list	
+POST	/api/recharge/admin/verify-huobi	{}
+POST	/api/recharge/config	{}
+POST	/api/recharge/create	{}
+GET	/api/recharge/status/1	
+DELETE	/api/registerkey/1	
+POST	/api/registerkey/1	{}
+DELETE	/api/registerkey/batch-delete	
+POST	/api/registerkey/batch-delete	{}
+POST	/api/registerkey/generate	{}
+GET	/api/registerkey/list	
+GET	/api/renew/packages	
+POST	/api/renew/purchase	{}
+GET	/api/renew/user-info	
+POST	/api/settings	{}
+GET	/api/settings/public/custom_admin_path	
+GET	/api/settings/public/payment_method	
+POST	/api/settings/public/register_enabled	{}
+GET	/api/settings/public/site_main_title	
+GET	/api/settings/public/tg_username	
+POST	/api/user/api-links/1	{}
+POST	/api/user/api-links/apply/1	{}
+GET	/api/user/api-links/available	
+POST	/api/user/api-links/cancel/1	{}
+GET	/api/user/api-links/paid-price	
+POST	/api/user/api-links/purchase/1	{}
+GET	/api/user/api-links/purchased	
+POST	/api/user/api-links/toggle	{}
+POST	/api/zagent/avatar	{}

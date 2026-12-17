@@ -1,0 +1,100 @@
+{
+ "_note": "phase4 现场探测（2026-12-17 09:30–09:40 UTC，Clash 出口 168.144.131.3）已执行请求的响应实录；与 q06_readonly_results.json（可复跑拒绝型/只读用例）互补。所有响应为服务端原样返回，token 与口令未写入。",
+ "login": {
+  "ts_utc": "2026-12-17T09:30:39Z",
+  "endpoint": "POST /api/auth/login",
+  "status": 200,
+  "ratelimit": {"RateLimit-Policy": "20;w=900", "RateLimit-Limit": "20", "RateLimit-Remaining": "19", "RateLimit-Reset": "900"},
+  "resp_code": 0,
+  "role": "user",
+  "deviceId": 104,
+  "jwt_iat": 1797499841,
+  "jwt_exp": 1798104641,
+  "jwt_iss": "YujiWeb",
+  "token_len": 253,
+  "token_sha256_16": "2ced43abad2ee478"
+ },
+ "uploads_accepted": [
+  {"test": "order_upload_image_anon_png", "endpoint": "POST /api/order/upload-image", "auth": "none", "file": "p4_order_upload_image_anon_png.png (70B PNG)", "http": 200, "ms": 1138, "resp": {"code": 0, "msg": "上传成功", "data": {"id": null, "imagePath": "/uploads/1797499895158-55db371b.png", "filename": "1797499895158-55db371b.png", "size": 70}}},
+  {"test": "chat_upload_image_token_png", "endpoint": "POST /api/chat/upload-image", "auth": "Bearer @xk5520", "file": "p4_chat_upload_image_token_png.png (70B PNG)", "http": 200, "ms": 1380, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499896132-93af5a3e.png", "url": "/uploads/1797499896132-93af5a3e.png", "fileName": "1797499896132-93af5a3e.png"}}},
+  {"test": "chat_upload_image_anon_png", "endpoint": "POST /api/chat/upload-image", "auth": "none", "file": "p4_chat_upload_image_anon_png.png (70B PNG)", "http": 200, "ms": 1015, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499897463-15d6e9b9.png", "url": "/uploads/1797499897463-15d6e9b9.png", "fileName": "1797499897463-15d6e9b9.png"}}},
+  {"test": "chat_html_content_as_png_ct_image", "endpoint": "POST /api/chat/upload-image", "auth": "Bearer @xk5520", "file": "p4.png (95B HTML 内容, Content-Type image/png)", "http": 200, "ms": 1093, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499935110-333e1298.png", "url": "/uploads/1797499935110-333e1298.png", "fileName": "1797499935110-333e1298.png"}}},
+  {"test": "chat_html_content_as_png_ct_html", "endpoint": "POST /api/chat/upload-image", "auth": "Bearer @xk5520", "file": "p4.png (95B HTML 内容, Content-Type text/html)", "http": 200, "ms": 527, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499935928-80400da3.png", "url": "/uploads/1797499935928-80400da3.png", "fileName": "1797499935928-80400da3.png"}}},
+  {"test": "double_ext_html_png", "endpoint": "POST /api/chat/upload-image", "auth": "Bearer @xk5520", "file": "p4.html.png (95B HTML 内容, image/png)", "http": 200, "ms": 684, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499936615-71d10707.png", "url": "/uploads/1797499936615-71d10707.png", "fileName": "1797499936615-71d10707.png"}}},
+  {"test": "traversal_filename_png", "endpoint": "POST /api/chat/upload-image", "auth": "Bearer @xk5520", "file": "../../p4_trav.png (70B PNG)", "http": 200, "ms": 1177, "resp": {"code": 0, "msg": "上传成功", "data": {"imagePath": "/uploads/1797499937845-562f8eba.png", "url": "/uploads/1797499937845-562f8eba.png", "fileName": "1797499937845-562f8eba.png"}}},
+  {"test": "avatar_upload_png", "endpoint": "POST /api/auth/avatar/upload", "auth": "Bearer @xk5520", "file": "p4.png (70B PNG)", "http": 200, "ms": 618, "resp": {"code": 0, "msg": "头像上传成功", "data": {"avatar": "/uploads/avatars/av-1797499948835-94ba4616825d44329a680cf54f220a4e.png"}}},
+  {"test": "avatar_upload_html_named_png", "endpoint": "POST /api/auth/avatar/upload", "auth": "Bearer @xk5520", "file": "p4.png (95B HTML 内容)", "http": 200, "ms": 493, "resp": {"code": 0, "msg": "头像上传成功", "data": {"avatar": "/uploads/avatars/av-1797499949338-437020a43da040e089b20f1bbca39b85.png"}}}
+ ],
+ "uploads_rejected_or_errors": [
+  {"test": "chat_html_token", "file": "p4.html text/html", "http": 200, "resp": {"code": 1, "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片", "data": null}},
+  {"test": "order_html_anon", "file": "p4.html text/html", "http": 200, "resp": {"code": 1, "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片", "data": null}},
+  {"test": "chat_svg_token", "file": "p4.svg image/svg+xml", "http": 200, "resp": {"code": 1, "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片", "data": null}},
+  {"test": "chat_php_token", "file": "p4.php", "http": 200, "resp": {"code": 1, "msg": "图片上传失败: 仅支持 jpeg/jpg/png/gif/webp 格式图片", "data": null}},
+  {"test": "unicode_dot_png", "file": "p4.php\\u0000.png image/png (70B PNG)", "http": 200, "resp": {"code": 1, "msg": "图片上传失败: Malformed part header", "data": null}}
+ ],
+ "static_serving": [
+  {"path": "/uploads/1797499895158-55db371b.png", "http": 200, "len": 70, "headers": {"Content-Type": "image/png", "X-Content-Type-Options": "nosniff", "Cache-Control": "public, max-age=0", "Server": "nginx"}, "note": "匿名可读；上传文件随机名 .png"},
+  {"path": "/uploads/1797499935110-333e1298.png", "http": 200, "len": 95, "headers": {"Content-Type": "image/png", "X-Content-Type-Options": "nosniff", "Cache-Control": "public, max-age=0"}, "body_prefix": "<!doctype html><html><body><script>alert(document.domain)</s", "note": "内容为 HTML，但按 .png 以 image/png + nosniff 返回（不触发 HTML 解析）"},
+  {"path": "/uploads/avatars/av-1797499949338-437020a43da040e089b20f1bbca39b85.png", "http": 200, "len": 95, "headers": {"Content-Type": "image/png", "X-Content-Type-Options": "nosniff"}, "body_prefix": "<!doctype html><html><body><script>alert(document.domain)</s", "note": "同上（头像目录）"},
+  {"path": "/uploads/", "http": 200, "len": 3043, "note": "回退到 SPA index.html，无目录列举"},
+  {"path": "/uploads/../package.json", "http": 404, "len": 548, "note": "nginx 404"}
+ ],
+ "remote_image": [
+  {"test": "anon_no_token", "url": "https://yjkftzczczc.yjkft.bbroot.com/uploads/1797499895158-55db371b.png", "http": 401, "resp": {"code": 401, "msg": "未提供认证 token，请先登录", "data": null}},
+  {"test": "valid_self_png_with_token", "url": "https://yjkftzczczc.yjkft.bbroot.com/uploads/1797499895158-55db371b.png", "http": 200, "ms": 1334, "resp": {"code": 0, "msg": "远程图片下载成功", "data": {"id": null, "imagePath": "/uploads/1797499966039-f5afb072.png", "filename": "1797499966039-f5afb072.png", "size": 70}}},
+  {"test": "httpbin_png_with_token", "url": "https://httpbin.org/image/png", "http": 200, "ms": 1020, "resp": {"code": 0, "msg": "远程图片下载成功", "data": {"id": null, "imagePath": "/uploads/1797499982015-5eb99e4a.png", "filename": "1797499982015-5eb99e4a.png", "size": 8090}}},
+  {"test": "example_com_html", "url": "https://example.com/", "http": 200, "ms": 395, "resp": {"code": 1, "msg": "远程地址不是允许的图片类型", "data": null}},
+  {"test": "localhost_closed_1", "url": "http://127.0.0.1:1/p4.png", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "nipio_self_image", "url": "http://127.0.0.1.nip.io/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "localtestme_self_image", "url": "http://localtest.me/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "decimal_2130706433", "url": "http://2130706433/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "hex_0x7f000001", "url": "http://0x7f000001/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "short_127_1", "url": "http://127.1/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "ipv6_loopback", "url": "http://[::1]/api/chat/image/1", "http": 200, "resp": {"code": 1, "msg": "getaddrinfo ENOTFOUND [::1]", "data": null}},
+  {"test": "file_scheme", "url": "file:///etc/passwd", "http": 200, "resp": {"code": 1, "msg": "仅支持 http/https 协议的图片地址", "data": null}},
+  {"test": "gopher_scheme", "url": "gopher://127.0.0.1:6379/_PING", "http": 200, "resp": {"code": 1, "msg": "仅支持 http/https 协议的图片地址", "data": null}},
+  {"test": "redirect_httpbin_to_localhost_image", "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F127.0.0.1%2Fapi%2Fchat%2Fimage%2F1&status_code=302", "http": 200, "resp": {"code": 1, "msg": "下载远程图片失败: HTTP 403", "data": null}, "note": "httpbin 自身拦截私网重定向（403），该用例不具判别力"},
+  {"test": "redirect_httpbingo_to_closed_port", "url": "https://httpbingo.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2Fx.png&status_code=302", "http": 200, "resp": {"code": 1, "msg": "下载远程图片失败: HTTP 403", "data": null}, "note": "同上"},
+  {"test": "redirect_postman_echo_to_closed_port", "url": "https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2Fp4.png", "http": 500, "ms": 1259, "resp": {"code": 1, "msg": "服务器内部错误: uri requested responds with a redirect, redirect mode is set to error: https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2Fp4.png", "data": null}, "note": "redirect:error 不跟随重定向；同时原始底层异常经 HTTP 500 回显"}
+ ],
+ "caiji": [
+  {"test": "xianyu_internal", "url": "http://127.0.0.1:1/", "http": 200, "resp": {"code": 1, "msg": "不允许访问内网地址", "data": null}},
+  {"test": "xianyu_example", "url": "https://example.com/", "http": 200, "ms": 6087, "resp": {"code": 0, "msg": "采集成功", "data": {"url": "https://example.com/", "title": "Example Domain", "price": "", "image": "", "description": "", "sellerName": "", "source": "unknown", "finalUrl": "https://example.com/", "collectedAt": "2026-12-17T09:34:18.343Z"}}},
+  {"test": "xianyu_goofish_fake", "url": "https://www.goofish.com/item?id=1234567890", "http": 200, "ms": 987, "resp": {"code": 0, "msg": "采集成功", "data": {"url": "https://www.goofish.com/item?id=1234567890", "title": "闲鱼 - 闲不住？上闲鱼！", "price": "", "source": "xianyu"}}, "note": "title 为闲鱼首页标题，说明该假商品页被闲鱼重定向到首页；接口接受任意外部 URL 并提取 title/description"},
+  {"test": "xianyu_nipio", "url": "http://127.0.0.1.nip.io/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_localtestme", "url": "http://localtest.me/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_decimal", "url": "http://2130706433/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_hex", "url": "http://0x7f000001/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_short", "url": "http://127.1/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_zero", "url": "http://0/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_ipv6", "url": "http://[::1]/", "resp": {"code": 1, "msg": "域名解析失败"}},
+  {"test": "xianyu_localhost_dot", "url": "http://localhost./", "resp": {"code": 1, "msg": "域名解析失败"}},
+  {"test": "xianyu_userinfo_at", "url": "http://www.goofish.com@127.0.0.1/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_sslip", "url": "http://127.0.0.1.sslip.io/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_octal", "url": "http://0177.0.0.1/", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_localhost_localdomain", "url": "http://localhost.localdomain/", "resp": {"code": 1, "msg": "不允许访问本机地址"}},
+  {"test": "xianyu_redirect_local80", "url": "https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%2F", "resp": {"code": 1, "msg": "不允许访问内网地址"}, "note": "跟随重定向并对跳转目标二次校验后阻断"},
+  {"test": "xianyu_redirect_closed", "url": "https://postman-echo.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2F", "resp": {"code": 1, "msg": "不允许访问内网地址"}},
+  {"test": "xianyu_dns_rebinding_1u_ms_x4", "url": "http://make-8.8.8.8-rr-127.0.0.1-rr.1u.ms/api/settings/public/site_main_title", "results": ["network timeout at: <url> (~15.8s) x4"], "note": "防护检查解析到 8.8.8.8 放行，随后连接 8.8.8.8:80 超时（未命中 127.0.0.1）"},
+  {"test": "xianyu_dns_rebinding_rbndr_us_x4", "url": "http://7f000001.08080808.rbndr.us/api/settings/public/site_main_title", "results": ["不允许访问内网地址 x3", "network timeout at: <url> (~15.9s) x1"], "note": "解析在 127.0.0.1/8.8.8.8 间轮换，3 次被拦、1 次放行后连 8.8.8.8 超时；未实现二次解析命中回环"},
+  {"test": "jiaoyiyou_route", "endpoint": "POST /api/caiji/jiaoyiyou", "url": "https://example.com/", "http": 404, "resp_raw": "Cannot POST /api/caiji/jiaoyiyou (Express HTML 404)"}
+ ],
+ "business_logic_and_authz": [
+  {"test": "admin_login_user_self", "endpoint": "POST /api/auth/admin-login-user", "body": {"userId": 22}, "auth": "Bearer @xk5520", "http": 403, "resp": {"code": 403, "msg": "无权限访问，仅管理员可操作", "data": null}},
+  {"test": "api_link_purchase_1826", "endpoint": "POST /api/user/api-links/purchase/1826", "auth": "Bearer @xk5520", "http": 200, "ms": 620, "resp": {"code": 1, "msg": "余额不足，请先充值", "data": null}},
+  {"test": "meeting_create", "endpoint": "POST /api/meeting/create", "body": {}, "auth": "Bearer @xk5520", "http": 200, "ms": 360, "resp": {"code": 0, "msg": "会议已创建", "data": {"id": 2, "meetingId": "vqdef2ttjw5c", "agentAccount": "@xk5520", "title": "", "password": "", "status": "active", "username": "@xk5520", "createdAt": "2026-12-17 17:38:17", "endedAt": null}}},
+  {"test": "meeting_end_cleanup", "endpoint": "POST /api/meeting/end", "body": {"meetingId": "vqdef2ttjw5c"}, "http": 200, "resp": {"code": 0, "msg": "会议已结束", "data": {"meetingId": "vqdef2ttjw5c", "status": "ended"}}},
+  {"test": "meeting_my_active_after_cleanup", "endpoint": "GET /api/meeting/my-active", "http": 200, "resp": {"code": 0, "msg": "success", "data": []}},
+  {"test": "image_stats_own", "endpoint": "GET /api/chat/image-stats", "http": 200, "resp": {"code": 0, "data": {"totalCount": 12, "existCount": 12, "lostCount": 0, "totalSize": 903586, "totalMB": 0.86}}, "note": "phase3 基线为 totalCount 7 / totalSize 903161，本轮匿名+带 token 上传 6 个测试文件后变为 12"},
+  {"test": "image_stats_other_kftzc", "endpoint": "GET /api/chat/image-stats?agentAccount=kftzc", "http": 200, "resp": {"code": 0, "data": {"totalCount": 1, "existCount": 1, "lostCount": 0, "totalSize": 38285, "totalMB": 0.04}}, "note": "跨客服读取：kftzc 的实际统计"},
+  {"test": "image_stats_at_kftzc", "endpoint": "GET /api/chat/image-stats?agentAccount=%40kftzc", "http": 200, "resp": {"code": 0, "data": {"totalCount": 0, "existCount": 0, "lostCount": 0, "totalSize": 0, "totalMB": 0}}, "note": "kftzc 不加 @ 才有数据，说明参数确实被当作 agentAccount"},
+  {"test": "image_stats_unknown", "endpoint": "GET /api/chat/image-stats?agentAccount=zz_nouser_9x2k", "http": 200, "resp": {"code": 0, "data": {"totalCount": 0, "existCount": 0, "lostCount": 0, "totalSize": 0, "totalMB": 0}}},
+  {"test": "image_stats_anon", "endpoint": "GET /api/chat/image-stats?agentAccount=kftzc", "auth": "none", "http": 401, "resp": {"code": 401, "msg": "未提供认证 token，请先登录", "data": null}},
+  {"test": "agent_param_authz_batch", "endpoints": ["/api/chat/phrases?agentAccount=kftzc", "/api/chat/cards?agentAccount=kftzc", "/api/chat/pinned?agentAccount=kftzc", "/api/order/list?agentAccount=KFTZC", "/api/order/list?agentAccount=%40Kftzc", "/api/chat/sessions?agentAccount=KFTZC"], "results": ["403 无权查看其他客服的话术", "403 无权查看其他客服的卡片", "403 无权查看其他客服的置顶消息", "403 无权查看其他客服的订单", "403 无权查看其他客服的订单", "403 无权查看其他客服的会话"]}
+ ],
+ "cleanup": {
+  "avatar_delete": {"endpoint": "DELETE /api/auth/avatar", "http": 200, "resp": {"code": 0, "msg": "头像已移除", "data": {"avatar": ""}}},
+  "device_kick": {"endpoint": "POST /api/auth/devices/104/kick", "http": 200, "resp": {"code": 0, "msg": "设备已踢出，该设备需要重新登录", "data": null}},
+  "me_after_kick": {"http": 401, "resp": {"code": 401, "msg": "用户不存在或 token 已失效，请重新登录", "data": null}}
+ }
+}

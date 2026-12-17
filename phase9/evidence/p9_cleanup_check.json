@@ -1,0 +1,73 @@
+[
+ {
+  "tag": "del_test_session",
+  "method": "POST",
+  "path": "/api/chat/sessions/batch-delete",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "已删除 1 个会话",
+   "data": {
+    "deleted": 1,
+    "deletedSessions": 1,
+    "deletedMessages": 2
+   }
+  }
+ },
+ {
+  "tag": "test_session_msgs",
+  "method": "GET",
+  "path": "/api/chat/messages?sessionId=pz2026_p9x4k2m7_%40xk5520&viewerType=customer",
+  "status": 200,
+  "body": {
+   "code": 1,
+   "msg": "会话不存在",
+   "data": null
+  }
+ },
+ {
+  "tag": "kf_presence",
+  "method": "GET",
+  "path": "/api/chat/verify-agent?agentAccount=kftzc",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "exists": true,
+    "account": "kftzc",
+    "agentAccount": "kftzc",
+    "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+    "role": "admin",
+    "canUseChat": true,
+    "isExpired": false,
+    "isOnline": false
+   }
+  }
+ },
+ {
+  "tag": "collector_poll",
+  "method": "GET",
+  "path": "/api/chat/messages?sessionId=pz2026_wbxscol_%40xk5520&viewerType=customer",
+  "status": 200,
+  "body": {
+   "code": 0,
+   "msg": "success",
+   "data": [
+    {
+     "id": 32465,
+     "messageId": 32465,
+     "sessionKey": "pz2026_wbxscol_@xk5520",
+     "sessionId": "pz2026_wbxscol_@xk5520",
+     "sender": "customer",
+     "speakerType": 1,
+     "content": "COL_INIT",
+     "messageType": "text",
+     "imagePath": null,
+     "isRead": false,
+     "createdAt": "2026-12-17 18:43:03"
+    }
+   ]
+  }
+ }
+]

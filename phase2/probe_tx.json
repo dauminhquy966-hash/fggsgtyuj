@@ -1,0 +1,1328 @@
+[
+ {
+  "method": "GET",
+  "path": "/a/xnvnnufu",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/admin/",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/backups",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/batch",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/messages/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_notes/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_replies/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_settings/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_uploads/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_users/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/rcs_visits/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/collections/tickets/records?perPage=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/crons",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/files/token",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/health",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=51",
+  "noauth": {
+   "status": 200,
+   "len": 51,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 51
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/logs",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 92,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 92
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/oauth2-redirect",
+  "verdict": "待人工",
+  "reason": "HTTP 307 len=0",
+  "noauth": {
+   "status": 307,
+   "len": 0,
+   "ct": "",
+   "server": "nginx",
+   "snippet": ""
+  },
+  "badauth": {
+   "status": 307,
+   "len": 0
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/admins",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/admins",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/admins/update",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/agents",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/agents/create",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/agents/delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/agents/notify",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/agents/notify-status",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/agents/update",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/app/hit",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=12 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 12,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"ok\":true}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 12
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/app/stats",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/app/webex",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=872",
+  "noauth": {
+   "status": 200,
+   "len": 872,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"config\":{\"android_url\":\"https://play.google.com/store/apps/details?id=com.cisco.wx2.android\",\"app_key\":\"webex\",\"app_name\":\"Webex\",\"desc\":\"Webex 会议 App：手机、电脑都能装，加入会议、共享屏幕、音视频通话都靠它。\",\"enabled\":true,\"install_tip\":\"安卓请走 Google Play 或手机自带应用市场（华为 / 荣耀 / 小米 / 红米 / OPPO / vivo / 三星），认准�"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 872
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/app/webex",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/assign/options?ticket_id=1",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/block-check",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=40",
+  "noauth": {
+   "status": 200,
+   "len": 40,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"blocked\":false,\"ip\":\"104.248.156.75\"}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 40
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/blocks",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 35,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"message\":\"未登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 35
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/blocks/add",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 35,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"message\":\"未登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 35
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/blocks/remove",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 35,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"code\":401,\"message\":\"未登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 35
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/customers/delete",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/data/epoch",
+  "verdict": "公开配置",
+  "reason": "白名单接口 HTTP 200 len=13",
+  "noauth": {
+   "status": 200,
+   "len": 13,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"epoch\":50}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 13
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/device/read",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/device/reads",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/links/generate",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/links/mine",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/links/overview",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/links/request",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/links/requests",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/links/requests/decide",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/links/verify?code=test",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=51",
+  "noauth": {
+   "status": 404,
+   "len": 51,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"这条码没有挂到任何账号上\"}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 51
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/lock-state",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=43 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 43,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"enabled\":true,\"fails\":0,\"lockedUntil\":0}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 43
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/login-salt",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=80 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 80,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"algo\":\"pbkdf2\",\"iterations\":250000,\"ok\":true,\"salt\":\"XgBCoKS4Sb6KDPiyVb3HxP\"}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 80
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/login-submit",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 65,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"fails\":1,\"lockedUntil\":0,\"message\":\"账号或密码不正确\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 65
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/logs",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/me",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/notify/policy",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/notify/report",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/presence",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=74",
+  "noauth": {
+   "status": 404,
+   "len": 74,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 74
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/presence/bye",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 30,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 30
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/privacy/key",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 27,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"请先登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 27
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/privacy/ticket?id=1",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/ref/check?code=test",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=26 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 26,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"ok\":true,\"valid\":false}\n"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 26
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/ref/claim",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=74",
+  "noauth": {
+   "status": 404,
+   "len": 74,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 74
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/session",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 27,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"尚未登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 27
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/session",
+  "verdict": "待人工",
+  "reason": "HTTP 404 len=74",
+  "noauth": {
+   "status": 404,
+   "len": 74,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"The requested resource wasn't found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 74
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/rcs/stats",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/rcs/tickets/transfer",
+  "verdict": "有鉴权",
+  "reason": "HTTP 401",
+  "noauth": {
+   "status": 401,
+   "len": 48,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  "badauth": {
+   "status": 401,
+   "len": 48
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/realtime",
+  "verdict": "错误",
+  "reason": "请求异常:TimeoutError('The read operation timed out')",
+  "noauth": {
+   "status": -1,
+   "len": 0,
+   "ct": "",
+   "server": "",
+   "snippet": "TimeoutError('The read operation timed out')"
+  },
+  "badauth": {
+   "status": -1,
+   "len": 0
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 146,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 146
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/sql",
+  "verdict": "路由不存在",
+  "reason": "HTTP 404",
+  "noauth": {
+   "status": 404,
+   "len": 53,
+   "ct": "application/json; charset=utf-8",
+   "server": "nginx",
+   "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  "badauth": {
+   "status": 404,
+   "len": 53
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/apply",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/auth/",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/chat/",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/kf/xnvnnufu",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 897,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>这条链接已失效</title><style>html,body{margin:0;height:100%;background:#F2F5FA}body{display:flex;align-items:center;justify-content:center;padding:24px;font:16px/1.6 -apple-system,BlinkMacSys"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 897
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/login",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/mgr-k7v3q9x2tn8w",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/minor-refund",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/privacy",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/refund",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/robots.txt",
+  "verdict": "待人工",
+  "reason": "HTTP 200 len=481 非白名单接口返回数据",
+  "noauth": {
+   "status": 200,
+   "len": 481,
+   "ct": "text/plain; charset=utf-8",
+   "server": "nginx",
+   "snippet": "User-agent: *\nDisallow: /admin\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /chat/\nDisallow: /login\nDisallow: /minor-refund\nDisallow: /refund\nDisallow: /apply\nDisallow: /api/\n\n# 后台页面不收录、不索引\nUser-agent: Baiduspider\nDisallow: /admin\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /chat/\nDisallow: /minor-refund\nDisallow: /refund\n\nUser-agent: Googlebot\nDisallow: /admin\nDisallow: /ad"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 481
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/wechat-help",
+  "verdict": "前端回退页(误报)",
+  "reason": "HTTP 200 返回 HTML 页面(非接口数据)",
+  "noauth": {
+   "status": 200,
+   "len": 33752,
+   "ct": "text/html; charset=utf-8",
+   "server": "nginx",
+   "snippet": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminChatPage-CS8MYa_0.js\"]],[\"/mgr-k7v3q9x2tn8w\",[\"/assets/admin-shell-CMpDjB45.js\",\"/assets/AdminLoginPage-Dguk3Udm.js\"]],[\"/chat/\",[\"/assets/ChatPage-Csg2JIhg.js\"]],[\"/wechat-help/\",[\"/assets/WeChatHelpDetailPage-DRufwusY.js\"]]"
+  },
+  "badauth": {
+   "status": 200,
+   "len": 33752
+  }
+ }
+]

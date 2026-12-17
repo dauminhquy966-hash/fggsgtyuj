@@ -1,0 +1,77 @@
+{
+ "target": "txzxkf.com / 38.55.99.8",
+ "collected_utc": "2026-12-17T10:45:00Z",
+ "egress": "VPS 104.248.156.75 (public OSINT queries and target fetches)",
+ "dns": {
+  "A": ["38.55.99.8"],
+  "AAAA": [],
+  "NS": ["dns24.hichina.com.", "dns23.hichina.com."],
+  "MX": [],
+  "TXT": [],
+  "CAA": [],
+  "PTR": null
+ },
+ "rdap": {
+  "verisign": {
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "registration": "2026-12-09T09:47:10Z",
+   "expiration": "2027-12-09T09:47:10Z",
+   "last_changed": "2026-12-09T10:56:02Z",
+   "status": ["active"],
+   "nameservers": ["DNS23.HICHINA.COM", "DNS24.HICHINA.COM"],
+   "dnssec": false
+  },
+  "aliyun": {
+   "registrant_fn": "",
+   "registrant_adr": {"cc": "CN", "province": "河北省"},
+   "registrant_contact": "https://whois.aliyun.com/whois/whoisForm",
+   "note": "registrant name/email redacted; only province-level address and CN are exposed."
+  }
+ },
+ "certificate_transparency": {
+  "certspotter": [
+   {
+    "id": "18913707417",
+    "dns_names": ["txzxkf.com", "www.txzxkf.com"],
+    "not_before": "2026-12-09T10:50:07Z",
+    "not_after": "2027-03-09T10:50:06Z",
+    "cert_sha256": "293c4498e7c1b690de044c3de26fa47183bbcfd0f333c3e79cce9d955d522d80",
+    "revoked": false
+   }
+  ],
+  "crt_sh": "q=txzxkf.com -> []; q=%.txzxkf.com -> 429 then []; no extra subdomains or historical certs returned",
+  "derived_subdomains": ["txzxkf.com", "www.txzxkf.com"]
+ },
+ "same_ip": {
+  "shodan_internetdb": {
+   "hostnames": ["www.txzxkf.com", "txzxkf.com"],
+   "ports": [80, 443, 8443],
+   "cpes": ["cpe:/a:f5:nginx", "cpe:/a:f5:nginx:1.20.1"],
+   "tags": ["eol-product"],
+   "vulns": ["CVE-2023-44487", "CVE-2021-3618", "CVE-2025-23419"]
+  },
+  "reverse_dns": null,
+  "hackertarget_reverseiplookup": "No DNS A records found",
+  "rapiddns_sameip": "no result rows",
+  "webscan_cc": "error code 1033",
+  "viewdns_dnslytics_websiteinformer": "no usable records (blocked / empty)",
+  "conclusion": "No other hostnames found on 38.55.99.8 beyond txzxkf.com and www.txzxkf.com. Passive sources are consistent with a single-site host/container."
+ },
+ "icp_and_entity": {
+  "site_source": "No ICP number or company name in saved HTML/JS; /privacy policy text has no operator legal name; root page is a clone of Tencent kf.qq.com with Tencent copyright, not a real filing.",
+  "third_party_icp_apis": {
+   "chinaz_tool": "404 page",
+   "beianx": "unrelated page (no record)",
+   "icplishi": "404",
+   "vvhan": "returned 'c' / unavailable",
+   "dujin": "404",
+   "oioweb": "TLS self-signed / unavailable",
+   "uomg_66mz8_pearktrue": "DNS resolution failed from VPS"
+  },
+  "conclusion": "No public ICP filing / company name found. Domain was registered 2026-12-09 via Alibaba Cloud (HiChina), registrant address CN-Hebei, hosted in Hong Kong (AS42960 VH Global). Web search for the domain/brand returned no indexed entity."
+ },
+ "related_sites": {
+  "web_search": "No indexed results for txzxkf.com / 38.55.99.8; unique JS markers (x-rcs-gate, rcs_admin_gate_v1) not indexed publicly.",
+  "note": "The only relationship observed previously is the same customer-service template path (/kf/xnvnnufu, /a/xnvnnufu) as yjkftzczczc.yjkft.bbroot.com, but hosts/ASNs/stacks differ (not same machine)."
+ }
+}

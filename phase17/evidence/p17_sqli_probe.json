@@ -1,0 +1,562 @@
+[
+ {
+  "ep": "users_search",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 983,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "'",
+  "status": 200,
+  "ms": 742,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 722,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 598,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 636,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 365,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "users_search",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 623,
+  "summ": "list len=34",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 394,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "'",
+  "status": 200,
+  "ms": 309,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 321,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 310,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 321,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 395,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "order_list",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 737,
+  "summ": "dict keys=['list']",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 640,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "'",
+  "status": 200,
+  "ms": 471,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 438,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 408,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 441,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 385,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "chat_sessions",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 455,
+  "summ": "list len=188",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 261,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "'",
+  "status": 200,
+  "ms": 307,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 276,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 295,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 270,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 301,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "cardkey_status",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 269,
+  "summ": "list len=0",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 751,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "'",
+  "status": 200,
+  "ms": 265,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 313,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 272,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 311,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 266,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "recharge_status",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 278,
+  "summ": "dict keys=['list', 'page', 'pageSize', 'total', 'totalPages']",
+  "code": 0
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 301,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "'",
+  "status": 200,
+  "ms": 275,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 287,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 292,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 291,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 336,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_sid",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 430,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 843,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "'",
+  "status": 200,
+  "ms": 265,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 259,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 428,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 341,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 285,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "chat_msgs_vt",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 266,
+  "summ": "{\"code\": 1, \"msg\": \"会话不存在\", \"data\": null}",
+  "code": 1
+ },
+ {
+  "ep": "online_status",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 287,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "'",
+  "status": 200,
+  "ms": 310,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 241,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 267,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 263,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 299,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "online_status",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 270,
+  "summ": "dict keys=['onlineAgents', 'count']",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 265,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "'",
+  "status": 200,
+  "ms": 702,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 265,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 288,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 305,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 297,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "domain_resolve",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 296,
+  "summ": "{\"code\": 0, \"msg\": \"success\", \"agentAccount\": null, \"data\": null}",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "q7k2base",
+  "status": 200,
+  "ms": 290,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "'",
+  "status": 200,
+  "ms": 300,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "' AND 1=1--",
+  "status": 200,
+  "ms": 292,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "' AND 1=2--",
+  "status": 200,
+  "ms": 259,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "' OR 1=1--",
+  "status": 200,
+  "ms": 284,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "' UNION SELECT 1--",
+  "status": 200,
+  "ms": 336,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ },
+ {
+  "ep": "landing_check",
+  "payload": "' AND randomblob(50000000)--",
+  "status": 200,
+  "ms": 258,
+  "summ": "dict keys=['allowed', 'domain', 'blocked']",
+  "code": 0
+ }
+]

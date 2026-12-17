@@ -1,0 +1,5 @@
+22/tcp   open  ssh
+80/tcp   open  http
+443/tcp  open  https
+2083/tcp open  radsec
+8443/tcp open  https-alt

@@ -1,0 +1,127 @@
+﻿target_method,target_path,variant,req_method,req_path,verdict,status,len,reason
+GET,/api/admin/monitoring/dashboard,基线(无凭据),GET,/api/admin/monitoring/dashboard,有鉴权,401,69,HTTP 401
+GET,/api/admin/monitoring/dashboard,末尾加斜杠,GET,/api/admin/monitoring/dashboard/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,双斜杠,GET,/api//admin/monitoring/dashboard,变体差异,404,170,状态/长度变化: 基线 401/69 vs 变体 404/170
+GET,/api/admin/monitoring/dashboard,路径归一化 /./,GET,/api/admin/monitoring/dashboard/./,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,编码的点 /%2e/,GET,/api/admin/monitoring/dashboard/%2e/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,X-Original-URL,GET,/api/admin/monitoring/dashboard,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,X-Rewrite-URL,GET,/api/admin/monitoring/dashboard,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,X-Forwarded-For: 127.0.0.1,GET,/api/admin/monitoring/dashboard,无差异,401,69,与基线一致 401/69
+GET,/api/admin/monitoring/dashboard,方法互换 GET→POST,POST,/api/admin/monitoring/dashboard,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,基线(无凭据),GET,/api/admin/users,有鉴权,401,69,HTTP 401
+GET,/api/admin/users,末尾加斜杠,GET,/api/admin/users/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,双斜杠,GET,/api//admin/users,变体差异,404,155,状态/长度变化: 基线 401/69 vs 变体 404/155
+GET,/api/admin/users,路径归一化 /./,GET,/api/admin/users/./,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,编码的点 /%2e/,GET,/api/admin/users/%2e/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,X-Original-URL,GET,/api/admin/users,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,X-Rewrite-URL,GET,/api/admin/users,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,X-Forwarded-For: 127.0.0.1,GET,/api/admin/users,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users,方法互换 GET→POST,POST,/api/admin/users,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,基线(无凭据),GET,/api/admin/users/my-permissions,有鉴权,401,69,HTTP 401
+GET,/api/admin/users/my-permissions,末尾加斜杠,GET,/api/admin/users/my-permissions/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,双斜杠,GET,/api//admin/users/my-permissions,变体差异,404,170,状态/长度变化: 基线 401/69 vs 变体 404/170
+GET,/api/admin/users/my-permissions,路径归一化 /./,GET,/api/admin/users/my-permissions/./,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,编码的点 /%2e/,GET,/api/admin/users/my-permissions/%2e/,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,X-Original-URL,GET,/api/admin/users/my-permissions,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,X-Rewrite-URL,GET,/api/admin/users/my-permissions,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,X-Forwarded-For: 127.0.0.1,GET,/api/admin/users/my-permissions,无差异,401,69,与基线一致 401/69
+GET,/api/admin/users/my-permissions,方法互换 GET→POST,POST,/api/admin/users/my-permissions,无差异,401,69,与基线一致 401/69
+GET,/api/recharge/admin/list,基线(无凭据),GET,/api/recharge/admin/list,有鉴权,401,69,HTTP 401
+GET,/api/recharge/admin/list,末尾加斜杠,GET,/api/recharge/admin/list/,无差异,401,69,与基线一致 401/69
+GET,/api/recharge/admin/list,双斜杠,GET,/api//recharge/admin/list,变体差异,404,163,状态/长度变化: 基线 401/69 vs 变体 404/163
+GET,/api/recharge/admin/list,路径归一化 /./,GET,/api/recharge/admin/list/./,变体差异,404,165,状态/长度变化: 基线 401/69 vs 变体 404/165
+GET,/api/recharge/admin/list,编码的点 /%2e/,GET,/api/recharge/admin/list/%2e/,变体差异,404,167,状态/长度变化: 基线 401/69 vs 变体 404/167
+GET,/api/recharge/admin/list,X-Original-URL,GET,/api/recharge/admin/list,无差异,401,69,与基线一致 401/69
+GET,/api/recharge/admin/list,X-Rewrite-URL,GET,/api/recharge/admin/list,无差异,401,69,与基线一致 401/69
+GET,/api/recharge/admin/list,X-Forwarded-For: 127.0.0.1,GET,/api/recharge/admin/list,无差异,401,69,与基线一致 401/69
+GET,/api/recharge/admin/list,方法互换 GET→POST,POST,/api/recharge/admin/list,变体差异,404,163,状态/长度变化: 基线 401/69 vs 变体 404/163
+GET,/api/cardkey/list,基线(无凭据),GET,/api/cardkey/list,有鉴权,401,69,HTTP 401
+GET,/api/cardkey/list,末尾加斜杠,GET,/api/cardkey/list/,无差异,401,69,与基线一致 401/69
+GET,/api/cardkey/list,双斜杠,GET,/api//cardkey/list,变体差异,404,156,状态/长度变化: 基线 401/69 vs 变体 404/156
+GET,/api/cardkey/list,路径归一化 /./,GET,/api/cardkey/list/./,变体差异,404,158,状态/长度变化: 基线 401/69 vs 变体 404/158
+GET,/api/cardkey/list,编码的点 /%2e/,GET,/api/cardkey/list/%2e/,变体差异,404,160,状态/长度变化: 基线 401/69 vs 变体 404/160
+GET,/api/cardkey/list,X-Original-URL,GET,/api/cardkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/cardkey/list,X-Rewrite-URL,GET,/api/cardkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/cardkey/list,X-Forwarded-For: 127.0.0.1,GET,/api/cardkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/cardkey/list,方法互换 GET→POST,POST,/api/cardkey/list,变体差异,404,156,状态/长度变化: 基线 401/69 vs 变体 404/156
+GET,/api/registerkey/list,基线(无凭据),GET,/api/registerkey/list,有鉴权,401,69,HTTP 401
+GET,/api/registerkey/list,末尾加斜杠,GET,/api/registerkey/list/,无差异,401,69,与基线一致 401/69
+GET,/api/registerkey/list,双斜杠,GET,/api//registerkey/list,变体差异,404,160,状态/长度变化: 基线 401/69 vs 变体 404/160
+GET,/api/registerkey/list,路径归一化 /./,GET,/api/registerkey/list/./,变体差异,404,162,状态/长度变化: 基线 401/69 vs 变体 404/162
+GET,/api/registerkey/list,编码的点 /%2e/,GET,/api/registerkey/list/%2e/,变体差异,404,164,状态/长度变化: 基线 401/69 vs 变体 404/164
+GET,/api/registerkey/list,X-Original-URL,GET,/api/registerkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/registerkey/list,X-Rewrite-URL,GET,/api/registerkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/registerkey/list,X-Forwarded-For: 127.0.0.1,GET,/api/registerkey/list,无差异,401,69,与基线一致 401/69
+GET,/api/registerkey/list,方法互换 GET→POST,POST,/api/registerkey/list,变体差异,404,160,状态/长度变化: 基线 401/69 vs 变体 404/160
+GET,/api/order/list,基线(无凭据),GET,/api/order/list,有鉴权,401,69,HTTP 401
+GET,/api/order/list,末尾加斜杠,GET,/api/order/list/,无差异,401,69,与基线一致 401/69
+GET,/api/order/list,双斜杠,GET,/api//order/list,变体差异,404,154,状态/长度变化: 基线 401/69 vs 变体 404/154
+GET,/api/order/list,路径归一化 /./,GET,/api/order/list/./,变体差异,404,156,状态/长度变化: 基线 401/69 vs 变体 404/156
+GET,/api/order/list,编码的点 /%2e/,GET,/api/order/list/%2e/,变体差异,404,158,状态/长度变化: 基线 401/69 vs 变体 404/158
+GET,/api/order/list,X-Original-URL,GET,/api/order/list,无差异,401,69,与基线一致 401/69
+GET,/api/order/list,X-Rewrite-URL,GET,/api/order/list,无差异,401,69,与基线一致 401/69
+GET,/api/order/list,X-Forwarded-For: 127.0.0.1,GET,/api/order/list,无差异,401,69,与基线一致 401/69
+GET,/api/order/list,方法互换 GET→POST,POST,/api/order/list,变体差异,404,154,状态/长度变化: 基线 401/69 vs 变体 404/154
+GET,/api/chat/sessions,基线(无凭据),GET,/api/chat/sessions,有鉴权,401,69,HTTP 401
+GET,/api/chat/sessions,末尾加斜杠,GET,/api/chat/sessions/,无差异,401,69,与基线一致 401/69
+GET,/api/chat/sessions,双斜杠,GET,/api//chat/sessions,变体差异,404,157,状态/长度变化: 基线 401/69 vs 变体 404/157
+GET,/api/chat/sessions,路径归一化 /./,GET,/api/chat/sessions/./,变体差异,404,159,状态/长度变化: 基线 401/69 vs 变体 404/159
+GET,/api/chat/sessions,编码的点 /%2e/,GET,/api/chat/sessions/%2e/,变体差异,404,161,状态/长度变化: 基线 401/69 vs 变体 404/161
+GET,/api/chat/sessions,X-Original-URL,GET,/api/chat/sessions,无差异,401,69,与基线一致 401/69
+GET,/api/chat/sessions,X-Rewrite-URL,GET,/api/chat/sessions,无差异,401,69,与基线一致 401/69
+GET,/api/chat/sessions,X-Forwarded-For: 127.0.0.1,GET,/api/chat/sessions,无差异,401,69,与基线一致 401/69
+GET,/api/chat/sessions,方法互换 GET→POST,POST,/api/chat/sessions,变体差异,404,157,状态/长度变化: 基线 401/69 vs 变体 404/157
+GET,/api/auth/me,基线(无凭据),GET,/api/auth/me,有鉴权,401,69,HTTP 401
+GET,/api/auth/me,末尾加斜杠,GET,/api/auth/me/,无差异,401,69,与基线一致 401/69
+GET,/api/auth/me,双斜杠,GET,/api//auth/me,变体差异,404,151,状态/长度变化: 基线 401/69 vs 变体 404/151
+GET,/api/auth/me,路径归一化 /./,GET,/api/auth/me/./,变体差异,404,153,状态/长度变化: 基线 401/69 vs 变体 404/153
+GET,/api/auth/me,编码的点 /%2e/,GET,/api/auth/me/%2e/,变体差异,404,155,状态/长度变化: 基线 401/69 vs 变体 404/155
+GET,/api/auth/me,X-Original-URL,GET,/api/auth/me,无差异,401,69,与基线一致 401/69
+GET,/api/auth/me,X-Rewrite-URL,GET,/api/auth/me,无差异,401,69,与基线一致 401/69
+GET,/api/auth/me,X-Forwarded-For: 127.0.0.1,GET,/api/auth/me,无差异,401,69,与基线一致 401/69
+GET,/api/auth/me,方法互换 GET→POST,POST,/api/auth/me,变体差异,404,151,状态/长度变化: 基线 401/69 vs 变体 404/151
+GET,/api/auth/devices,基线(无凭据),GET,/api/auth/devices,有鉴权,401,69,HTTP 401
+GET,/api/auth/devices,末尾加斜杠,GET,/api/auth/devices/,无差异,401,69,与基线一致 401/69
+GET,/api/auth/devices,双斜杠,GET,/api//auth/devices,变体差异,404,156,状态/长度变化: 基线 401/69 vs 变体 404/156
+GET,/api/auth/devices,路径归一化 /./,GET,/api/auth/devices/./,变体差异,404,158,状态/长度变化: 基线 401/69 vs 变体 404/158
+GET,/api/auth/devices,编码的点 /%2e/,GET,/api/auth/devices/%2e/,变体差异,404,160,状态/长度变化: 基线 401/69 vs 变体 404/160
+GET,/api/auth/devices,X-Original-URL,GET,/api/auth/devices,无差异,401,69,与基线一致 401/69
+GET,/api/auth/devices,X-Rewrite-URL,GET,/api/auth/devices,无差异,401,69,与基线一致 401/69
+GET,/api/auth/devices,X-Forwarded-For: 127.0.0.1,GET,/api/auth/devices,无差异,401,69,与基线一致 401/69
+GET,/api/auth/devices,方法互换 GET→POST,POST,/api/auth/devices,变体差异,404,156,状态/长度变化: 基线 401/69 vs 变体 404/156
+GET,/api/domain/list,基线(无凭据),GET,/api/domain/list,有鉴权,401,69,HTTP 401
+GET,/api/domain/list,末尾加斜杠,GET,/api/domain/list/,无差异,401,69,与基线一致 401/69
+GET,/api/domain/list,双斜杠,GET,/api//domain/list,变体差异,404,155,状态/长度变化: 基线 401/69 vs 变体 404/155
+GET,/api/domain/list,路径归一化 /./,GET,/api/domain/list/./,变体差异,404,157,状态/长度变化: 基线 401/69 vs 变体 404/157
+GET,/api/domain/list,编码的点 /%2e/,GET,/api/domain/list/%2e/,变体差异,404,159,状态/长度变化: 基线 401/69 vs 变体 404/159
+GET,/api/domain/list,X-Original-URL,GET,/api/domain/list,无差异,401,69,与基线一致 401/69
+GET,/api/domain/list,X-Rewrite-URL,GET,/api/domain/list,无差异,401,69,与基线一致 401/69
+GET,/api/domain/list,X-Forwarded-For: 127.0.0.1,GET,/api/domain/list,无差异,401,69,与基线一致 401/69
+GET,/api/domain/list,方法互换 GET→POST,POST,/api/domain/list,变体差异,404,155,状态/长度变化: 基线 401/69 vs 变体 404/155
+POST,/api/settings,基线(无凭据),POST,/api/settings,有鉴权,401,69,HTTP 401
+POST,/api/settings,末尾加斜杠,POST,/api/settings/,无差异,401,69,与基线一致 401/69
+POST,/api/settings,双斜杠,POST,/api//settings,变体差异,404,153,状态/长度变化: 基线 401/69 vs 变体 404/153
+POST,/api/settings,路径归一化 /./,POST,/api/settings/./,变体差异,404,155,状态/长度变化: 基线 401/69 vs 变体 404/155
+POST,/api/settings,编码的点 /%2e/,POST,/api/settings/%2e/,变体差异,404,157,状态/长度变化: 基线 401/69 vs 变体 404/157
+POST,/api/settings,X-Original-URL,POST,/api/settings,无差异,401,69,与基线一致 401/69
+POST,/api/settings,X-Rewrite-URL,POST,/api/settings,无差异,401,69,与基线一致 401/69
+POST,/api/settings,X-Forwarded-For: 127.0.0.1,POST,/api/settings,无差异,401,69,与基线一致 401/69
+POST,/api/settings,方法互换 POST→GET,GET,/api/settings,无差异,401,69,与基线一致 401/69
+GET,/api/payment/order/1,基线(无凭据),GET,/api/payment/order/1,有鉴权,401,69,HTTP 401
+GET,/api/payment/order/1,末尾加斜杠,GET,/api/payment/order/1/,无差异,401,69,与基线一致 401/69
+GET,/api/payment/order/1,双斜杠,GET,/api//payment/order/1,变体差异,404,159,状态/长度变化: 基线 401/69 vs 变体 404/159
+GET,/api/payment/order/1,路径归一化 /./,GET,/api/payment/order/1/./,变体差异,404,161,状态/长度变化: 基线 401/69 vs 变体 404/161
+GET,/api/payment/order/1,编码的点 /%2e/,GET,/api/payment/order/1/%2e/,变体差异,404,163,状态/长度变化: 基线 401/69 vs 变体 404/163
+GET,/api/payment/order/1,X-Original-URL,GET,/api/payment/order/1,无差异,401,69,与基线一致 401/69
+GET,/api/payment/order/1,X-Rewrite-URL,GET,/api/payment/order/1,无差异,401,69,与基线一致 401/69
+GET,/api/payment/order/1,X-Forwarded-For: 127.0.0.1,GET,/api/payment/order/1,无差异,401,69,与基线一致 401/69
+GET,/api/payment/order/1,方法互换 GET→POST,POST,/api/payment/order/1,变体差异,404,159,状态/长度变化: 基线 401/69 vs 变体 404/159
+GET,/api/meeting/my-active,基线(无凭据),GET,/api/meeting/my-active,有鉴权,401,69,HTTP 401
+GET,/api/meeting/my-active,末尾加斜杠,GET,/api/meeting/my-active/,无差异,401,69,与基线一致 401/69
+GET,/api/meeting/my-active,双斜杠,GET,/api//meeting/my-active,变体差异,404,161,状态/长度变化: 基线 401/69 vs 变体 404/161
+GET,/api/meeting/my-active,路径归一化 /./,GET,/api/meeting/my-active/./,变体差异,404,163,状态/长度变化: 基线 401/69 vs 变体 404/163
+GET,/api/meeting/my-active,编码的点 /%2e/,GET,/api/meeting/my-active/%2e/,变体差异,404,165,状态/长度变化: 基线 401/69 vs 变体 404/165
+GET,/api/meeting/my-active,X-Original-URL,GET,/api/meeting/my-active,无差异,401,69,与基线一致 401/69
+GET,/api/meeting/my-active,X-Rewrite-URL,GET,/api/meeting/my-active,无差异,401,69,与基线一致 401/69
+GET,/api/meeting/my-active,X-Forwarded-For: 127.0.0.1,GET,/api/meeting/my-active,无差异,401,69,与基线一致 401/69
+GET,/api/meeting/my-active,方法互换 GET→POST,POST,/api/meeting/my-active,变体差异,404,161,状态/长度变化: 基线 401/69 vs 变体 404/161
