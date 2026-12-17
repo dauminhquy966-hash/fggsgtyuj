@@ -71,6 +71,9 @@
   "phase23/p23_offline_audit.py",
   "phase23/evidence/p23_offline_audit.json",
   "phase23/REMEDIATION_BBR.md",
+  "phase23/p23a_push_ssrf.py",
+  "phase23/p23b_remote_image.py",
+  "phase23/p23c_subtree_enum.py",
   "phase23/REPORT_p23.md",
   "phase23/findings_p23.json"
  ]

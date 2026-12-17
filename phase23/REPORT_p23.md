@@ -137,3 +137,7 @@ phase18 的 GET 矩阵 = 171 个已知端点 + 45 个顶层隐藏词；phase19 �
 - `phase23/REMEDIATION_BBR.md`
 - `phase23/findings_p23.json`
 - `phase23/REPORT_p23.md`（本文件）
+- 待批准动作脚本（已就绪，**未执行**；`py_compile` 通过，P-256 密钥生成离线自测 65B 0x04 点通过，`p23c --dry-run` = 28 前缀 × 106 词 = 2,968 组合）：
+  - `phase23/p23a_push_ssrf.py`（`--mode subscribe|trigger|unsubscribe`，P-256 由 `openssl` 生成，p256dh=base64url(65B 未压缩点)、auth=16B）
+  - `phase23/p23b_remote_image.py`（`--url <URL>`，打印上传响应 + `GET /api/order/image/<imagePath>` 的类型/长度/头部）
+  - `phase23/p23c_subtree_enum.py`（单线程、0.7s 间隔、可续跑 JSONL、命中即记 `p23c_subtree_hits.jsonl`；`--dry-run` 只算数量）
