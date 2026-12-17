@@ -1,0 +1,86 @@
+[
+ {
+  "ip": "10.0.0.1",
+  "port": 80,
+  "events": [
+   {
+    "i": 0,
+    "ms": 1406,
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 17260,
+    "msg": "network timeout at: http://0a000001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 2,
+    "ms": 2390,
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "10.0.0.1",
+  "port": 3000,
+  "events": [
+   {
+    "i": 0,
+    "ms": 1838,
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 16562,
+    "msg": "network timeout at: http://0a000001.68f89c4b.rbndr.us:3000/"
+   },
+   {
+    "i": 2,
+    "ms": 1148,
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "192.168.1.1",
+  "port": 80,
+  "events": [
+   {
+    "i": 0,
+    "ms": 762,
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 15703,
+    "msg": "network timeout at: http://c0a80101.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 2,
+    "ms": 16095,
+    "msg": "network timeout at: http://c0a80101.68f89c4b.rbndr.us/"
+   }
+  ]
+ },
+ {
+  "ip": "192.168.1.1",
+  "port": 3000,
+  "events": [
+   {
+    "i": 0,
+    "ms": 1688,
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 825,
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 15797,
+    "msg": "network timeout at: http://c0a80101.68f89c4b.rbndr.us:3000/"
+   }
+  ]
+ }
+]

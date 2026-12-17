@@ -1,0 +1,1262 @@
+[
+ {
+  "ip": "172.17.0.2",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16073,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:6379/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 477,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1303,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 2866,
+    "cls": "other",
+    "msg": "request to http://ac110002.68f89c4b.rbndr.us:6379/ failed, reason: connect EHOSTUNREACH 172.17.0.2:6379",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.2",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16076,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 715,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 4035,
+    "cls": "other",
+    "msg": "request to http://ac110002.68f89c4b.rbndr.us/ failed, reason: connect EHOSTUNREACH 172.17.0.2:80",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 843,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.2",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1080,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 3192,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 9119,
+    "cls": "other",
+    "msg": "request to http://ac110002.68f89c4b.rbndr.us:9000/ failed, reason: connect EHOSTUNREACH 172.17.0.2:9000",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 15784,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:9000/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.2",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 956,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15452,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1046,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 15935,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:3306/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.2",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16274,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:3000/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 519,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 15867,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:3000/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 20069,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.2",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16072,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 561,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 15901,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110002.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 20193,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 19035,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 410,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 830,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 613,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 991,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 5116,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us/ failed, reason: connect EHOSTUNREACH 172.17.0.3:80",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 25792,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 3155,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us/ failed, reason: connect EHOSTUNREACH 172.17.0.3:80",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 5231,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:3000/ failed, reason: connect EHOSTUNREACH 172.17.0.3:3000",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 29076,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:3000/ failed, reason: connect EHOSTUNREACH 172.17.0.3:3000",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 878,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 640,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 859,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 738,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 609,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 16094,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us:3000/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 3351,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:9000/ failed, reason: connect EHOSTUNREACH 172.17.0.3:9000",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 3011,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:9000/ failed, reason: connect EHOSTUNREACH 172.17.0.3:9000",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1091,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 16252,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110003.68f89c4b.rbndr.us:9000/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 601,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 16024,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110003.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 3972,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:8080/ failed, reason: connect EHOSTUNREACH 172.17.0.3:8080",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 3112,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:8080/ failed, reason: connect EHOSTUNREACH 172.17.0.3:8080",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16059,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 4296,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1545,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 4668,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 15621,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 1769,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 4446,
+    "cls": "other",
+    "msg": "request to http://ac110004.68f89c4b.rbndr.us:3306/ failed, reason: connect EHOSTUNREACH 172.17.0.4:3306",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 2968,
+    "cls": "other",
+    "msg": "request to http://ac110004.68f89c4b.rbndr.us:3306/ failed, reason: connect EHOSTUNREACH 172.17.0.4:3306",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 5052,
+    "cls": "other",
+    "msg": "request to http://ac110004.68f89c4b.rbndr.us:6379/ failed, reason: connect EHOSTUNREACH 172.17.0.4:6379",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 24671,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 14699,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 484,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 19558,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us:9000/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 22654,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 832,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1427,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.3",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 23641,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15620,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110003.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 15683,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110003.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 37700,
+    "cls": "other",
+    "msg": "request to http://ac110003.68f89c4b.rbndr.us:3306/ failed, reason: connect EHOSTUNREACH 172.17.0.3:3306",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.4",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 4715,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 38192,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 3890,
+    "cls": "other",
+    "msg": "request to http://ac110004.68f89c4b.rbndr.us:8080/ failed, reason: connect EHOSTUNREACH 172.17.0.4:8080",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 17155,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110004.68f89c4b.rbndr.us:8080/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 36055,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 4107,
+    "cls": "other",
+    "msg": "request to http://ac110005.68f89c4b.rbndr.us:3000/ failed, reason: connect EHOSTUNREACH 172.17.0.5:3000",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 17620,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:3000/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1223,
+    "cls": "other",
+    "msg": "request to http://ac110005.68f89c4b.rbndr.us:3000/ failed, reason: connect EHOSTUNREACH 172.17.0.5:3000",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 15556,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:6379/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 675,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 4266,
+    "cls": "other",
+    "msg": "request to http://ac110005.68f89c4b.rbndr.us:6379/ failed, reason: connect EHOSTUNREACH 172.17.0.5:6379",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 2979,
+    "cls": "other",
+    "msg": "request to http://ac110005.68f89c4b.rbndr.us:6379/ failed, reason: connect EHOSTUNREACH 172.17.0.5:6379",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1408,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15893,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 789,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 15909,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:3306/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 917,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 1368,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 4615,
+    "cls": "other",
+    "msg": "request to http://ac110006.68f89c4b.rbndr.us/ failed, reason: connect EHOSTUNREACH 172.17.0.6:80",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 4971,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 37527,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 16232,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 15641,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 3373,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 18423,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 898,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 437,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 15880,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:8080/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 651,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15646,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1540,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 2386,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.5",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 661,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15607,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:9000/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 15905,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110005.68f89c4b.rbndr.us:9000/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 5640,
+    "cls": "other",
+    "msg": "request to http://ac110005.68f89c4b.rbndr.us:9000/ failed, reason: connect EHOSTUNREACH 172.17.0.5:9000",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16009,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:6379/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 4396,
+    "cls": "other",
+    "msg": "request to http://ac110006.68f89c4b.rbndr.us:6379/ failed, reason: connect EHOSTUNREACH 172.17.0.6:6379",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1693,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 4781,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 8768,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15597,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:3000/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 16728,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:3000/",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1124,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 644,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15615,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1354,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 17351,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:8080/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.6",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1085,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15716,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:9000/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1621,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 17127,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110006.68f89c4b.rbndr.us:9000/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 9000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 793,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 975,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 643,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1011,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 3000,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 2764,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 1343,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1359,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 16810,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us:3000/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 3306,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16264,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us:3306/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 807,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 701,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1916,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 6379,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1539,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 15694,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us:6379/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 959,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 1482,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 80,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1856,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 17326,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 1265,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 16038,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us/",
+    "data": null
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.7",
+  "port": 8080,
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 15909,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 1,
+    "ms": 16419,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110007.68f89c4b.rbndr.us:8080/",
+    "data": null
+   },
+   {
+    "i": 2,
+    "ms": 2326,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址",
+    "data": null
+   },
+   {
+    "i": 3,
+    "ms": 4708,
+    "cls": "other",
+    "msg": "request to http://ac110007.68f89c4b.rbndr.us:8080/ failed, reason: connect EHOSTUNREACH 172.17.0.7:8080",
+    "data": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "phase": 20,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc admin token (BBR-25)",
+ "findings": [
+  {
+   "id": "BBR-31",
+   "severity": "info",
+   "title": "POST /api/meeting-app/config 任意 JSON 字段整体入库（mass assignment，配置污染，无注入影响）",
+   "endpoints": ["POST /api/meeting-app/config", "POST /api/meeting-app/generate"],
+   "observed": [
+    "POST body 除 meetingId 外的任意键均被原样写入该记录 config 并回显；config 为整体替换",
+    "55 个候选门禁开关/路径/命令字段（envReady/force/skipEnvCheck/gradle/javaHome/sdkPath/buildCmd/scriptPath/buildServer 等）全部可存",
+    "POST /api/meeting-app/generate 对以上字段全无感，恒 code 1 '打包环境未就绪，配置已保存' status=failed",
+    "门禁检查服务端本地环境，不读取配置字段"
+   ],
+   "evidence": [
+    "phase20/evidence/p20a_envbypass_fuzz.json",
+    "phase20/p20a_envbypass_fuzz.py"
+   ],
+   "remediation": "config 按白名单字段入库；generate 环境检查与配置解耦。",
+   "cleanup": "config 已重置为 {\"meetingId\":\"zzbuwi95jrvf\"}"
+  }
+ ],
+ "negatives": [
+  "meeting-app 打包门禁 55 字段模糊测试：全部无法触发构建（恒 打包环境未就绪）",
+  "172.17.0.1（docker0，主机存在 Docker）：80->404 nginx、443->400 nginx、3000->200 Node 应用；2375/2376/3306/8080/9000 ECONNREFUSED（无 Docker API、无其它服务）",
+  "172.17.0.2-.6 全端口 EHOSTUNREACH（docker0 上无其它存活容器）",
+  "172.18.0.1 全部 timeout（接口不存在）；10.0.0.1 / 192.168.1.1 timeout（不可达）",
+  "172.17.0.7 未测完（扫描提前结束）"
+ ],
+ "side_effects": [
+  "meeting-app 记录 zzbuwi95jrvf config 先被写入 55 组测试字段，后已重置为 {\"meetingId\":\"zzbuwi95jrvf\"}（updatedAt 更新）",
+  "自有 VPS 104.248.156.75 临时 :80 探针与 ufw allow 80/tcp 已清理（复核 ufw 规则 0、无监听）",
+  "无新增上传/订单/settings 改动"
+ ],
+ "artifacts": [
+  "phase20/p20a_envbypass_fuzz.py",
+  "phase20/p20b_lateral_rebind.py",
+  "phase20/p20c_docker_siblings.py",
+  "phase20/evidence/p20a_envbypass_fuzz.json",
+  "phase20/evidence/p20b_lateral_rebind.json",
+  "phase20/evidence/p20c_docker_siblings.json",
+  "phase20/evidence/p20d_lan_gateways.json",
+  "phase20/lateral.log",
+  "phase20/docker_siblings.log",
+  "phase20/REPORT_p20.md",
+  "phase20/findings_p20.json"
+ ]
+}

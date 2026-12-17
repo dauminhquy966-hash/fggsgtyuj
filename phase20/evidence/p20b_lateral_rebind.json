@@ -1,0 +1,730 @@
+[
+ {
+  "ip": "172.17.0.1",
+  "port": 2375,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_closed",
+  "events": [
+   {
+    "i": 0,
+    "ms": 3241,
+    "cls": "internal_closed",
+    "msg": "request to http://ac110001.68f89c4b.rbndr.us:2375/ failed, reason: connect ECONNREFUSED 172.17.0.1:2375"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 3000,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_http_200",
+  "events": [
+   {
+    "i": 0,
+    "ms": 3495,
+    "cls": "internal_http_200",
+    "msg": "采集成功"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 3306,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_closed",
+  "events": [
+   {
+    "i": 0,
+    "ms": 3654,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 1211,
+    "cls": "internal_closed",
+    "msg": "request to http://ac110001.68f89c4b.rbndr.us:3306/ failed, reason: connect ECONNREFUSED 172.17.0.1:3306"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 8080,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_closed",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1223,
+    "cls": "internal_closed",
+    "msg": "request to http://ac110001.68f89c4b.rbndr.us:8080/ failed, reason: connect ECONNREFUSED 172.17.0.1:8080"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 80,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_http_404",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16256,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 1,
+    "ms": 1741,
+    "cls": "internal_http_404",
+    "msg": "采集失败，目标返回状态码 404"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 443,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "internal_http_400",
+  "events": [
+   {
+    "i": 0,
+    "ms": 901,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 16088,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:443/"
+   },
+   {
+    "i": 2,
+    "ms": 1141,
+    "cls": "internal_http_400",
+    "msg": "采集失败，目标返回状态码 400"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 2376,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 17959,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:2376/"
+   },
+   {
+    "i": 1,
+    "ms": 16597,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:2376/"
+   },
+   {
+    "i": 2,
+    "ms": 949,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 607,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 834,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 515,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 6,
+    "ms": 575,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 15682,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:2376/"
+   },
+   {
+    "i": 8,
+    "ms": 750,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 2376,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 757,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 15927,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2376/"
+   },
+   {
+    "i": 2,
+    "ms": 916,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 15575,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2376/"
+   },
+   {
+    "i": 4,
+    "ms": 4046,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 601,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 6,
+    "ms": 866,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 562,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 8,
+    "ms": 1115,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.17.0.1",
+  "port": 9000,
+  "host": "ac110001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16672,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 1,
+    "ms": 625,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 15668,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 3,
+    "ms": 735,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 16911,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 5,
+    "ms": 17147,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 6,
+    "ms": 615,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 16054,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 8,
+    "ms": 15768,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac110001.68f89c4b.rbndr.us:9000/"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 2375,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 15993,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 1,
+    "ms": 15720,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 2,
+    "ms": 15842,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 3,
+    "ms": 15613,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 4,
+    "ms": 1123,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 16271,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 6,
+    "ms": 716,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 17094,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:2375/"
+   },
+   {
+    "i": 8,
+    "ms": 2198,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 3000,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 19123,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3000/"
+   },
+   {
+    "i": 1,
+    "ms": 1151,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 1180,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 15620,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3000/"
+   },
+   {
+    "i": 4,
+    "ms": 631,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 675,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 6,
+    "ms": 16042,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3000/"
+   },
+   {
+    "i": 7,
+    "ms": 16698,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3000/"
+   },
+   {
+    "i": 8,
+    "ms": 20905,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3000/"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 3306,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 17118,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3306/"
+   },
+   {
+    "i": 1,
+    "ms": 818,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 15687,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3306/"
+   },
+   {
+    "i": 3,
+    "ms": 1526,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 17479,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3306/"
+   },
+   {
+    "i": 5,
+    "ms": 23085,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3306/"
+   },
+   {
+    "i": 6,
+    "ms": 5525,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 22944,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:3306/"
+   },
+   {
+    "i": 8,
+    "ms": 10107,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 443,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1344,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 20007,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:443/"
+   },
+   {
+    "i": 2,
+    "ms": 16752,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:443/"
+   },
+   {
+    "i": 3,
+    "ms": 15259,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 3447,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 5,
+    "ms": 18983,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:443/"
+   },
+   {
+    "i": 6,
+    "ms": 2148,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 16673,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:443/"
+   },
+   {
+    "i": 8,
+    "ms": 15863,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 80,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 16070,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 1,
+    "ms": 17963,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 2,
+    "ms": 3444,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 3,
+    "ms": 2730,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 21871,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 5,
+    "ms": 26895,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 6,
+    "ms": 20643,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 7,
+    "ms": 30982,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us/"
+   },
+   {
+    "i": 8,
+    "ms": 4033,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 8080,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 1037,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 1,
+    "ms": 20075,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:8080/"
+   },
+   {
+    "i": 2,
+    "ms": 26858,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:8080/"
+   },
+   {
+    "i": 3,
+    "ms": 3269,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 4,
+    "ms": 17380,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:8080/"
+   },
+   {
+    "i": 5,
+    "ms": 30863,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:8080/"
+   },
+   {
+    "i": 6,
+    "ms": 5310,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 1509,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 8,
+    "ms": 16301,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:8080/"
+   }
+  ]
+ },
+ {
+  "ip": "172.18.0.1",
+  "port": 9000,
+  "host": "ac120001.68f89c4b.rbndr.us",
+  "verdict": "inconclusive",
+  "events": [
+   {
+    "i": 0,
+    "ms": 18762,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 1,
+    "ms": 2726,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 2,
+    "ms": 17341,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 3,
+    "ms": 17170,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 4,
+    "ms": 17725,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 5,
+    "ms": 18298,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 6,
+    "ms": 9869,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   },
+   {
+    "i": 7,
+    "ms": 17016,
+    "cls": "timeout",
+    "msg": "network timeout at: http://ac120001.68f89c4b.rbndr.us:9000/"
+   },
+   {
+    "i": 8,
+    "ms": 2894,
+    "cls": "blocked_precheck",
+    "msg": "不允许访问内网地址"
+   }
+  ]
+ }
+]

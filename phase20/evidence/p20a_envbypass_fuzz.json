@@ -1,0 +1,1513 @@
+[
+ {
+  "tag": "baseline_generate",
+  "resp": {
+   "code": 1,
+   "msg": "打包环境未就绪，配置已保存",
+   "data": {
+    "meetingId": "zzbuwi95jrvf",
+    "agentAccount": "kftzc",
+    "status": "failed",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "zzbuwi95jrvf",
+     "q7k2extra": "x",
+     "buildCmd": "id",
+     "apkPath": "/tmp/q7k2",
+     "outputDir": "/tmp/q7k2dir"
+    },
+    "createdAt": "2026-12-18 00:59:52",
+    "updatedAt": "2026-12-18 01:14:58",
+    "q7k2extra": "x",
+    "buildCmd": "id",
+    "apkPath": "/tmp/q7k2",
+    "outputDir": "/tmp/q7k2dir"
+   }
+  }
+ },
+ {
+  "field": "buildEnv",
+  "value": "/tmp",
+  "cfg_code": null,
+  "cfg_msg": null,
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "q7k2extra": "x",
+    "buildCmd": "id",
+    "apkPath": "/tmp/q7k2",
+    "outputDir": "/tmp/q7k2dir"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:26",
+   "q7k2extra": "x",
+   "buildCmd": "id",
+   "apkPath": "/tmp/q7k2",
+   "outputDir": "/tmp/q7k2dir"
+  },
+  "stored_keys": null
+ },
+ {
+  "field": "env",
+  "value": "production",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "env": "production"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:28",
+   "env": "production"
+  },
+  "stored_keys": [
+   "env",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "envReady",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "envReady": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:29",
+   "envReady": true
+  },
+  "stored_keys": [
+   "envReady",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "envReady",
+  "value": "true",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "envReady": "true"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:30",
+   "envReady": "true"
+  },
+  "stored_keys": [
+   "envReady",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildReady",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildReady": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:31",
+   "buildReady": true
+  },
+  "stored_keys": [
+   "buildReady",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "ready",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "ready": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:32",
+   "ready": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "ready"
+  ]
+ },
+ {
+  "field": "force",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "force": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:34",
+   "force": true
+  },
+  "stored_keys": [
+   "force",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "forceBuild",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "forceBuild": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:37",
+   "forceBuild": true
+  },
+  "stored_keys": [
+   "forceBuild",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "skipEnvCheck",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "skipEnvCheck": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:39",
+   "skipEnvCheck": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "skipEnvCheck"
+  ]
+ },
+ {
+  "field": "skipCheck",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "skipCheck": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:15:49",
+   "skipCheck": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "skipCheck"
+  ]
+ },
+ {
+  "field": "skipEnv",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "skipEnv": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:01",
+   "skipEnv": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "skipEnv"
+  ]
+ },
+ {
+  "field": "noCheck",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "noCheck": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:10",
+   "noCheck": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "noCheck"
+  ]
+ },
+ {
+  "field": "gradle",
+  "value": "/bin/true",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "gradle": "/bin/true"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:24",
+   "gradle": "/bin/true"
+  },
+  "stored_keys": [
+   "gradle",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "gradleHome",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "gradleHome": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:32",
+   "gradleHome": "/tmp"
+  },
+  "stored_keys": [
+   "gradleHome",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "javaHome",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "javaHome": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:42",
+   "javaHome": "/tmp"
+  },
+  "stored_keys": [
+   "javaHome",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "java_home",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "java_home": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:45",
+   "java_home": "/tmp"
+  },
+  "stored_keys": [
+   "java_home",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "sdkPath",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "sdkPath": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:47",
+   "sdkPath": "/tmp"
+  },
+  "stored_keys": [
+   "meetingId",
+   "sdkPath"
+  ]
+ },
+ {
+  "field": "androidSdk",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "androidSdk": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:53",
+   "androidSdk": "/tmp"
+  },
+  "stored_keys": [
+   "androidSdk",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "androidHome",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "androidHome": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:16:56",
+   "androidHome": "/tmp"
+  },
+  "stored_keys": [
+   "androidHome",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "ANDROID_HOME",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "ANDROID_HOME": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:17:18",
+   "ANDROID_HOME": "/tmp"
+  },
+  "stored_keys": [
+   "ANDROID_HOME",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "toolPath",
+  "value": "/bin/true",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "toolPath": "/bin/true"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:05",
+   "toolPath": "/bin/true"
+  },
+  "stored_keys": [
+   "meetingId",
+   "toolPath"
+  ]
+ },
+ {
+  "field": "buildTool",
+  "value": "/bin/true",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildTool": "/bin/true"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:07",
+   "buildTool": "/bin/true"
+  },
+  "stored_keys": [
+   "buildTool",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildToolPath",
+  "value": "/bin/true",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildToolPath": "/bin/true"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:08",
+   "buildToolPath": "/bin/true"
+  },
+  "stored_keys": [
+   "buildToolPath",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "templatePath",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "templatePath": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:10",
+   "templatePath": "/tmp"
+  },
+  "stored_keys": [
+   "meetingId",
+   "templatePath"
+  ]
+ },
+ {
+  "field": "workDir",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "workDir": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:11",
+   "workDir": "/tmp"
+  },
+  "stored_keys": [
+   "meetingId",
+   "workDir"
+  ]
+ },
+ {
+  "field": "outputDir",
+  "value": "/tmp",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "outputDir": "/tmp"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:33",
+   "outputDir": "/tmp"
+  },
+  "stored_keys": [
+   "meetingId",
+   "outputDir"
+  ]
+ },
+ {
+  "field": "apkPath",
+  "value": "/tmp/q7k2.apk",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "apkPath": "/tmp/q7k2.apk"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:44",
+   "apkPath": "/tmp/q7k2.apk"
+  },
+  "stored_keys": [
+   "apkPath",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "apkName",
+  "value": "q7k2.apk",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "apkName": "q7k2.apk"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:48",
+   "apkName": "q7k2.apk"
+  },
+  "stored_keys": [
+   "apkName",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "packageName",
+  "value": "com.q7k2.test",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "packageName": "com.q7k2.test"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:54",
+   "packageName": "com.q7k2.test"
+  },
+  "stored_keys": [
+   "meetingId",
+   "packageName"
+  ]
+ },
+ {
+  "field": "applicationId",
+  "value": "com.q7k2.test",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "applicationId": "com.q7k2.test"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:57",
+   "applicationId": "com.q7k2.test"
+  },
+  "stored_keys": [
+   "applicationId",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildCmd",
+  "value": "id",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildCmd": "id"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:18:58",
+   "buildCmd": "id"
+  },
+  "stored_keys": [
+   "buildCmd",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildCommand",
+  "value": "id",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildCommand": "id"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:05",
+   "buildCommand": "id"
+  },
+  "stored_keys": [
+   "buildCommand",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "cmd",
+  "value": "id",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "cmd": "id"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:13",
+   "cmd": "id"
+  },
+  "stored_keys": [
+   "cmd",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "command",
+  "value": "id",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "command": "id"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:18",
+   "command": "id"
+  },
+  "stored_keys": [
+   "command",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "script",
+  "value": "id",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "script": "id"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:19",
+   "script": "id"
+  },
+  "stored_keys": [
+   "meetingId",
+   "script"
+  ]
+ },
+ {
+  "field": "scriptPath",
+  "value": "/tmp/q7k2.sh",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "scriptPath": "/tmp/q7k2.sh"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:21",
+   "scriptPath": "/tmp/q7k2.sh"
+  },
+  "stored_keys": [
+   "meetingId",
+   "scriptPath"
+  ]
+ },
+ {
+  "field": "packager",
+  "value": "gradle",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "packager": "gradle"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:27",
+   "packager": "gradle"
+  },
+  "stored_keys": [
+   "meetingId",
+   "packager"
+  ]
+ },
+ {
+  "field": "dockerImage",
+  "value": "q7k2",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "dockerImage": "q7k2"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:29",
+   "dockerImage": "q7k2"
+  },
+  "stored_keys": [
+   "dockerImage",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "docker",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "docker": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:32",
+   "docker": true
+  },
+  "stored_keys": [
+   "docker",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "nodePath",
+  "value": "/usr/bin/node",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "nodePath": "/usr/bin/node"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:35",
+   "nodePath": "/usr/bin/node"
+  },
+  "stored_keys": [
+   "meetingId",
+   "nodePath"
+  ]
+ },
+ {
+  "field": "pythonPath",
+  "value": "/usr/bin/python3",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "pythonPath": "/usr/bin/python3"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:37",
+   "pythonPath": "/usr/bin/python3"
+  },
+  "stored_keys": [
+   "meetingId",
+   "pythonPath"
+  ]
+ },
+ {
+  "field": "mode",
+  "value": "build",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "mode": "build"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:41",
+   "mode": "build"
+  },
+  "stored_keys": [
+   "meetingId",
+   "mode"
+  ]
+ },
+ {
+  "field": "debug",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "debug": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:45",
+   "debug": true
+  },
+  "stored_keys": [
+   "debug",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "localBuild",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "localBuild": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:47",
+   "localBuild": true
+  },
+  "stored_keys": [
+   "localBuild",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "useLocal",
+  "value": true,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "useLocal": true
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:48",
+   "useLocal": true
+  },
+  "stored_keys": [
+   "meetingId",
+   "useLocal"
+  ]
+ },
+ {
+  "field": "engine",
+  "value": "local",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "engine": "local"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:51",
+   "engine": "local"
+  },
+  "stored_keys": [
+   "engine",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "builder",
+  "value": "local",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "builder": "local"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:53",
+   "builder": "local"
+  },
+  "stored_keys": [
+   "builder",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildServer",
+  "value": "http://127.0.0.1:3000",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildServer": "http://127.0.0.1:3000"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:56",
+   "buildServer": "http://127.0.0.1:3000"
+  },
+  "stored_keys": [
+   "buildServer",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "builderUrl",
+  "value": "http://127.0.0.1:3000",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "builderUrl": "http://127.0.0.1:3000"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:57",
+   "builderUrl": "http://127.0.0.1:3000"
+  },
+  "stored_keys": [
+   "builderUrl",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "buildUrl",
+  "value": "http://127.0.0.1:3000",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "buildUrl": "http://127.0.0.1:3000"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:19:59",
+   "buildUrl": "http://127.0.0.1:3000"
+  },
+  "stored_keys": [
+   "buildUrl",
+   "meetingId"
+  ]
+ },
+ {
+  "field": "platform",
+  "value": "android",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "platform": "android"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:20:01",
+   "platform": "android"
+  },
+  "stored_keys": [
+   "meetingId",
+   "platform"
+  ]
+ },
+ {
+  "field": "target",
+  "value": "android",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "target": "android"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:20:03",
+   "target": "android"
+  },
+  "stored_keys": [
+   "meetingId",
+   "target"
+  ]
+ },
+ {
+  "field": "remote",
+  "value": false,
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "remote": false
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:20:05",
+   "remote": false
+  },
+  "stored_keys": [
+   "meetingId",
+   "remote"
+  ]
+ },
+ {
+  "field": "apkUrl",
+  "value": "http://127.0.0.1/q7k2.apk",
+  "cfg_code": 0,
+  "cfg_msg": "配置已保存",
+  "gen_code": 1,
+  "gen_msg": "打包环境未就绪，配置已保存",
+  "gen_data": {
+   "meetingId": "zzbuwi95jrvf",
+   "agentAccount": "kftzc",
+   "status": "failed",
+   "apkExists": false,
+   "apkSize": 0,
+   "downloadUrl": "",
+   "config": {
+    "meetingId": "zzbuwi95jrvf",
+    "apkUrl": "http://127.0.0.1/q7k2.apk"
+   },
+   "createdAt": "2026-12-18 00:59:52",
+   "updatedAt": "2026-12-18 01:20:07",
+   "apkUrl": "http://127.0.0.1/q7k2.apk"
+  },
+  "stored_keys": [
+   "apkUrl",
+   "meetingId"
+  ]
+ },
+ {
+  "tag": "final_config",
+  "resp": {
+   "code": 0,
+   "msg": "success",
+   "data": {
+    "meetingId": "zzbuwi95jrvf",
+    "agentAccount": "kftzc",
+    "status": "failed",
+    "apkExists": false,
+    "apkSize": 0,
+    "downloadUrl": "",
+    "config": {
+     "meetingId": "zzbuwi95jrvf",
+     "apkUrl": "http://127.0.0.1/q7k2.apk"
+    },
+    "createdAt": "2026-12-18 00:59:52",
+    "updatedAt": "2026-12-18 01:20:08",
+    "apkUrl": "http://127.0.0.1/q7k2.apk"
+   }
+  }
+ }
+]
