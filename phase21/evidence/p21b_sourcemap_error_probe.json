@@ -1,0 +1,762 @@
+{
+ "sourcemaps": [],
+ "errors": [
+  {
+   "probe": "bad_json",
+   "path": "/api/auth/login",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/auth/login",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/auth/login",
+   "status": 200,
+   "len": 58,
+   "body": "{\"code\":2,\"msg\":\"账号或密码不能为空\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/auth/verify-second-password",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/auth/verify-second-password",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/auth/verify-second-password",
+   "status": 200,
+   "len": 46,
+   "body": "{\"code\":1,\"msg\":\"参数不完整\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting/create",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/meeting/create",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/meeting/create",
+   "status": 200,
+   "len": 211,
+   "body": "{\"code\":0,\"msg\":\"会议已创建\",\"data\":{\"id\":7,\"meetingId\":\"mi2qayvm34d7\",\"agentAccount\":\"kftzc\",\"title\":\"\",\"password\":\"\",\"status\":\"active\",\"username\":\"kftzc\",\"createdAt\":\"2026-12-18 02:24:38\",\"endedAt\":null}}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting-app/config",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/meeting-app/config",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/meeting-app/config",
+   "status": 200,
+   "len": 46,
+   "body": "{\"code\":1,\"msg\":\"缺少会议号\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting-app/generate",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/meeting-app/generate",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/meeting-app/generate",
+   "status": 200,
+   "len": 288,
+   "body": "{\"code\":1,\"msg\":\"打包环境未就绪，配置已保存\",\"data\":{\"meetingId\":\"8jspaqdaaqbk\",\"agentAccount\":\"kftzc\",\"status\":\"failed\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":\"8jspaqdaaqbk\"},\"createdAt\":\"2026-12-18 02:24:42\",\"updatedAt\":\"2026-12-18 02:24:42\"}}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/caiji/xianyu",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/caiji/xianyu",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/caiji/xianyu",
+   "status": 200,
+   "len": 41,
+   "body": "{\"code\":1,\"msg\":\"缺少 url\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/caiji/jiaoyiyou",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/caiji/jiaoyiyou",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/caiji/jiaoyiyou",
+   "status": 404,
+   "len": 159,
+   "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/order/upload-remote-image",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/order/upload-remote-image",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/order/upload-remote-image",
+   "status": 200,
+   "len": 48,
+   "body": "{\"code\":1,\"msg\":\"缺少 url 参数\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/settings",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/settings",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/settings",
+   "status": 200,
+   "len": 58,
+   "body": "{\"code\":1,\"msg\":\"没有需要保存的设置\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/domain/bind",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/domain/bind",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/domain/bind",
+   "status": 200,
+   "len": 46,
+   "body": "{\"code\":1,\"msg\":\"请输入域名\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/upload",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/upload",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/upload",
+   "status": 200,
+   "len": 49,
+   "body": "{\"code\":1,\"msg\":\"未接收到文件\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/admin/upload",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/admin/upload",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/admin/upload",
+   "status": 200,
+   "len": 49,
+   "body": "{\"code\":1,\"msg\":\"未接收到文件\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/recharge/create",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json2",
+   "path": "/api/recharge/create",
+   "status": 400,
+   "len": 83,
+   "body": "{\"code\":1,\"msg\":\"Unexpected token '}', \\\"{\\\"a\\\":}\\\" is not valid JSON\",\"data\":null}"
+  },
+  {
+   "probe": "empty_json",
+   "path": "/api/recharge/create",
+   "status": 200,
+   "len": 56,
+   "body": "{\"code\":1,\"msg\":\"缺少或非法的 amount\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/caiji/xianyu",
+   "body_sent": {
+    "url": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "len": 87,
+   "body": "{\"code\":1,\"msg\":\"url 格式不正确，需以 http:// 或 https:// 开头\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/caiji/xianyu",
+   "body_sent": {
+    "url": [
+     "http://example.com"
+    ]
+   },
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/caiji/xianyu",
+   "body_sent": {
+    "url": 123
+   },
+   "status": 200,
+   "len": 87,
+   "body": "{\"code\":1,\"msg\":\"url 格式不正确，需以 http:// 或 https:// 开头\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/caiji/xianyu",
+   "body_sent": {
+    "url": true
+   },
+   "status": 200,
+   "len": 87,
+   "body": "{\"code\":1,\"msg\":\"url 格式不正确，需以 http:// 或 https:// 开头\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/config",
+   "body_sent": {
+    "meetingId": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "len": 255,
+   "body": "{\"code\":0,\"msg\":\"配置已保存\",\"data\":{\"meetingId\":{\"a\":1},\"agentAccount\":\"kftzc\",\"status\":\"not_started\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":{\"a\":1}},\"createdAt\":\"2026-12-18 02:24:55\",\"updatedAt\":\"2026-12-18 02:24:55\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/config",
+   "body_sent": {
+    "meetingId": [
+     "x"
+    ]
+   },
+   "status": 200,
+   "len": 251,
+   "body": "{\"code\":0,\"msg\":\"配置已保存\",\"data\":{\"meetingId\":[\"x\"],\"agentAccount\":\"kftzc\",\"status\":\"not_started\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":[\"x\"]},\"createdAt\":\"2026-12-18 02:24:55\",\"updatedAt\":\"2026-12-18 02:24:55\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/config",
+   "body_sent": {
+    "meetingId": 12345
+   },
+   "status": 200,
+   "len": 251,
+   "body": "{\"code\":0,\"msg\":\"配置已保存\",\"data\":{\"meetingId\":12345,\"agentAccount\":\"kftzc\",\"status\":\"not_started\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":12345},\"createdAt\":\"2026-12-18 02:24:55\",\"updatedAt\":\"2026-12-18 02:24:55\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/generate",
+   "body_sent": {
+    "meetingId": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "len": 299,
+   "body": "{\"code\":1,\"msg\":\"打包环境未就绪，配置已保存\",\"data\":{\"meetingId\":\"[object Object]\",\"agentAccount\":\"kftzc\",\"status\":\"not_started\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":\"[object Object]\"},\"createdAt\":\"2026-12-18 02:24:55\",\"updatedAt\":\"2026-12-18 02:24:56\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/generate",
+   "body_sent": {
+    "meetingId": [
+     "x"
+    ]
+   },
+   "status": 200,
+   "len": 271,
+   "body": "{\"code\":1,\"msg\":\"打包环境未就绪，配置已保存\",\"data\":{\"meetingId\":\"x\",\"agentAccount\":\"kftzc\",\"status\":\"not_started\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":\"x\"},\"createdAt\":\"2026-12-18 02:24:55\",\"updatedAt\":\"2026-12-18 02:24:56\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting-app/generate",
+   "body_sent": {
+    "meetingId": null
+   },
+   "status": 200,
+   "len": 288,
+   "body": "{\"code\":1,\"msg\":\"打包环境未就绪，配置已保存\",\"data\":{\"meetingId\":\"fjyv7s66c5nz\",\"agentAccount\":\"kftzc\",\"status\":\"failed\",\"apkExists\":false,\"apkSize\":0,\"downloadUrl\":\"\",\"config\":{\"meetingId\":\"fjyv7s66c5nz\"},\"createdAt\":\"2026-12-18 02:24:57\",\"updatedAt\":\"2026-12-18 02:24:57\"}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting/create",
+   "body_sent": {
+    "password": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "len": 227,
+   "body": "{\"code\":0,\"msg\":\"会议已创建\",\"data\":{\"id\":10,\"meetingId\":\"ez7wmz5g3gdf\",\"agentAccount\":\"kftzc\",\"title\":\"\",\"password\":\"[object Object]\",\"status\":\"active\",\"username\":\"kftzc\",\"createdAt\":\"2026-12-18 02:24:57\",\"endedAt\":null}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting/create",
+   "body_sent": {
+    "password": [
+     "1111"
+    ]
+   },
+   "status": 200,
+   "len": 216,
+   "body": "{\"code\":0,\"msg\":\"会议已创建\",\"data\":{\"id\":11,\"meetingId\":\"dys7ep3c3t9v\",\"agentAccount\":\"kftzc\",\"title\":\"\",\"password\":\"1111\",\"status\":\"active\",\"username\":\"kftzc\",\"createdAt\":\"2026-12-18 02:24:58\",\"endedAt\":null}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/meeting/create",
+   "body_sent": {
+    "password": 1111
+   },
+   "status": 200,
+   "len": 216,
+   "body": "{\"code\":0,\"msg\":\"会议已创建\",\"data\":{\"id\":12,\"meetingId\":\"ya6fmavh7qkb\",\"agentAccount\":\"kftzc\",\"title\":\"\",\"password\":\"1111\",\"status\":\"active\",\"username\":\"kftzc\",\"createdAt\":\"2026-12-18 02:24:58\",\"endedAt\":null}}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/auth/login",
+   "body_sent": {
+    "account": {
+     "a": 1
+    },
+    "password": "x"
+   },
+   "status": 200,
+   "len": 52,
+   "body": "{\"code\":2,\"msg\":\"账号或密码错误\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/auth/login",
+   "body_sent": {
+    "account": [
+     "kftzc"
+    ],
+    "password": [
+     "x"
+    ]
+   },
+   "status": 200,
+   "len": 52,
+   "body": "{\"code\":2,\"msg\":\"账号或密码错误\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/auth/login",
+   "body_sent": {
+    "account": "kftzc",
+    "password": {
+     "a": 1
+    }
+   },
+   "status": 500,
+   "len": 87,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误: Illegal arguments: object, string\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/order/upload-remote-image",
+   "body_sent": {
+    "url": {
+     "a": 1
+    }
+   },
+   "status": 200,
+   "len": 48,
+   "body": "{\"code\":1,\"msg\":\"缺少 url 参数\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/order/upload-remote-image",
+   "body_sent": {
+    "url": [
+     "http://example.com/a.png"
+    ]
+   },
+   "status": 200,
+   "len": 48,
+   "body": "{\"code\":1,\"msg\":\"缺少 url 参数\",\"data\":null}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/meeting-app/status/%",
+   "status": 400,
+   "len": 150,
+   "body": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/meeting-app/status/%E0%A4%A",
+   "status": 400,
+   "len": 150,
+   "body": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/meeting-app/status/%c0%af",
+   "status": 400,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/meeting-app/status/..%2f..%2f..%2fetc%2fpasswd",
+   "status": 200,
+   "len": 110,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"meetingId\":\"../../../etc/passwd\",\"status\":\"not_started\",\"apkExists\":false}}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/order/image/%",
+   "status": 400,
+   "len": 150,
+   "body": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/chat/image/%E0%A4%A",
+   "status": 400,
+   "len": 150,
+   "body": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/q7k2%",
+   "status": 400,
+   "len": 150,
+   "body": "<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/settings?__proto__[q7k2]=1",
+   "status": 200,
+   "len": 2775,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"site_name\":\"雨季\",\"recharge_min_amount\":\"1\",\"recharge_expire_minutes\":\"10\",\"default_platform\":\"xy\",\"enable_registration\":\"0\",\"enable_guest\":\"0\",\"announcement_text\":\"\",\"contact_info\":\"\",\"ai_provider\":\"\",\"ai_api_key\":\"\",\"ai_model\":\"qwen-turbo\",\"tg_title\":\"客服台正常\",\"tg_desc\":\"\",\"tg_title_color\":\"#f59e0b\",\"tg_username\":\"kftzc\",\"vapid_public_key\":\"BFtUIjRQvX"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/settings?constructor[prototype][q7k2]=1",
+   "status": 200,
+   "len": 2775,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"site_name\":\"雨季\",\"recharge_min_amount\":\"1\",\"recharge_expire_minutes\":\"10\",\"default_platform\":\"xy\",\"enable_registration\":\"0\",\"enable_guest\":\"0\",\"announcement_text\":\"\",\"contact_info\":\"\",\"ai_provider\":\"\",\"ai_api_key\":\"\",\"ai_model\":\"qwen-turbo\",\"tg_title\":\"客服台正常\",\"tg_desc\":\"\",\"tg_title_color\":\"#f59e0b\",\"tg_username\":\"kftzc\",\"vapid_public_key\":\"BFtUIjRQvX"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/order/list?page[]=1&limit[]=2",
+   "status": 200,
+   "len": 45,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"list\":[]}}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/order/list?page=1&limit=999999999999999999999",
+   "status": 200,
+   "len": 45,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"list\":[]}}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/admin/users?page[toString]=1",
+   "status": 500,
+   "len": 94,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误: Cannot convert object to primitive value\",\"data\":null}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/auth/me?token[]=x",
+   "status": 200,
+   "len": 363,
+   "body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"account\":\"kftzc\",\"role\":\"admin\",\"balance\":1314451,\"expireDays\":9999,\"token\":null,\"isExpired\":false,\"canUseChat\":true,\"isGuest\":false,\"hasGuestPassword\":false,\"visitCount\":0,\"guestCanSpend\":false,\"guestCanRecharge\":false,\"uid\":\"95c9bae6-c5c6-9efc-e2df-3d2d69b81282\",\"hasSecondaryPassword\":false,\"secondaryPasswordEnabled\":false}}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/caiji/xianyu",
+   "status": 404,
+   "len": 155,
+   "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/caiji/xianyu</pre>\n</body>\n</html>\n"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/admin/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/admin/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/meeting-app/config",
+   "status": 200,
+   "len": 73,
+   "body": "{\"code\":1,\"msg\":\"文件上传失败: Unexpected end of form\",\"data\":null}"
+  }
+ ],
+ "assets": [],
+ "stack_markers": [
+  {
+   "probe": "bad_json",
+   "path": "/api/auth/login",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/auth/verify-second-password",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting/create",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting-app/config",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/meeting-app/generate",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/caiji/xianyu",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/caiji/jiaoyiyou",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/order/upload-remote-image",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/settings",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/domain/bind",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/upload",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/admin/upload",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "bad_json",
+   "path": "/api/recharge/create",
+   "status": 400,
+   "len": 82,
+   "body": "{\"code\":1,\"msg\":\"Expected property name or '}' in JSON at position 1\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/caiji/xianyu",
+   "body_sent": {
+    "url": [
+     "http://example.com"
+    ]
+   },
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "type_confusion",
+   "path": "/api/auth/login",
+   "body_sent": {
+    "account": "kftzc",
+    "password": {
+     "a": 1
+    }
+   },
+   "status": 500,
+   "len": 87,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误: Illegal arguments: object, string\",\"data\":null}"
+  },
+  {
+   "probe": "edge_get",
+   "path": "/api/admin/users?page[toString]=1",
+   "status": 500,
+   "len": 94,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误: Cannot convert object to primitive value\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/admin/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  },
+  {
+   "probe": "bad_multipart",
+   "path": "/api/admin/upload",
+   "status": 500,
+   "len": 52,
+   "body": "{\"code\":1,\"msg\":\"服务器内部错误\",\"data\":null}"
+  }
+ ]
+}

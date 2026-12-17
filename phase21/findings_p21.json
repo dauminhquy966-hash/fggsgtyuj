@@ -1,0 +1,72 @@
+{
+ "phase": 21,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "account": "kftzc admin token (BBR-25)",
+ "theme": "server-side source / deployment material acquisition attempt + execution-boundary audit playbook",
+ "findings": [
+  {
+   "id": "PH21-01",
+   "severity": "info",
+   "title": "线上渠道无法取得后端源码/部署材料（阴性，非漏洞）",
+   "observed": [
+    "463 条静态/部署/备份/VCS 路径扫描：仅 /manifest.webmanifest(541B)、/sw.js(1547B) 两个公开 PWA 文件真实命中；其余为 404（nginx 9B/548B、Express 404）或 SPA fallback",
+    "前端 4 个 JS/CSS 资源无 sourceMappingURL，所有 .map 均 404",
+    "错误面只回 err.message，无 stack/绝对路径/模块名",
+    "grep.app/GitHub/Web 搜索关键串均无相关源码（非公开项目）"
+   ],
+   "evidence": [
+    "phase21/evidence/p21a_static_artifacts.json",
+    "phase21/evidence/p21b_sourcemap_error_probe.json",
+    "phase21/evidence/p21b_sourcemaps2.json"
+   ],
+   "next": "需授权方交付 STATIC_AUDIT_PLAYBOOK.md §1 材料清单；到位后运行 phase21/source_audit.sh <SRC_DIR> 并按 §2 矩阵审计"
+  },
+  {
+   "id": "BBR-32",
+   "severity": "low",
+   "title": "meeting-app 接口缺类型校验（非字符串 meetingId/password 可入库、generate 自动建会）+ 500 回显 err.message",
+   "endpoints": [
+    "POST /api/meeting-app/config",
+    "POST /api/meeting-app/generate",
+    "POST /api/meeting/create",
+    "GET /api/admin/users"
+   ],
+   "observed": [
+    "meeting-app/config 对 meetingId 为 object/array/number 仍 code 0 配置已保存并回显",
+    "meeting-app/generate 无/非法 meetingId 时自动新建会议(title=会议APP)与配置记录，object 被字符串化为 [object Object]",
+    "meeting/create password 为 object/array 也可建会（password 存为 [object Object]）",
+    "类型异常时 500 回显 err.message（Illegal arguments: object, string / Cannot convert object to primitive value），无 stack/路径"
+   ],
+   "impact": "数据污染/脏记录与轻微错误细节泄露；不构成认证绕过/RCE",
+   "evidence": ["phase21/evidence/p21b_sourcemap_error_probe.json"],
+   "remediation": "对 meetingId/password 等做 typeof 与格式校验；错误处理统一返回通用文案，消息仅入服务端日志。",
+   "cleanup": "本轮新建会议 id 7/8/9/10/11/12 已全部结束；meeting-app 配置记录无删除接口（残留）"
+  }
+ ],
+ "negatives": [
+  "package.json/锁文件/.env/.git/Dockerfile/nginx.conf/backup.zip/www.zip/sqlite/swagger 等 463 条路径全无真实文件",
+  "source map 全无；无内联 sourceMappingURL",
+  "错误栈/路径泄露探测（畸形 JSON、类型混淆、解码错误、畸形 multipart）未出现 stack/绝对路径",
+  "settings 39 个键无任何构建/路径/命令类配置键（meeting-app 门禁不可用 settings 造条件）",
+  "公开代码库/搜索引擎无该后端源码"
+ ],
+ "side_effects": [
+  "会议记录新增 6 条（id 7-12）均已 end；my-active 为空",
+  "meeting-app 配置记录新增 8jspaqdaaqbk、fjyv7s66c5nz 及 object/array meetingId 测试记录（无删除接口，残留）",
+  "settings/上传/订单/余额未改动"
+ ],
+ "artifacts": [
+  "phase21/p21a_static_artifacts.py",
+  "phase21/p21b_sourcemap_error_probe.py",
+  "phase21/evidence/p21a_static_artifacts.json",
+  "phase21/evidence/p21b_sourcemap_error_probe.json",
+  "phase21/evidence/p21b_sourcemaps2.json",
+  "phase21/static_artifacts.log",
+  "phase21/STATIC_AUDIT_PLAYBOOK.md",
+  "phase21/source_audit.sh",
+  "phase21/REPORT_p21.md",
+  "phase21/findings_p21.json"
+ ]
+}

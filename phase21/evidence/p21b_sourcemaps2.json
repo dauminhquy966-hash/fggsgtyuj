@@ -1,0 +1,38 @@
+[
+ {
+  "asset": "/assets/main-qt99bf9e09.js",
+  "asset_status": 200,
+  "asset_len": 2211895,
+  "sm_inline": false,
+  "map_status": 404,
+  "map_len": 548,
+  "map_ctype": null
+ },
+ {
+  "asset": "/assets/index-6d52af5d.css",
+  "asset_status": 200,
+  "asset_len": 1086019,
+  "sm_inline": false,
+  "map_status": 404,
+  "map_len": 548,
+  "map_ctype": null
+ },
+ {
+  "asset": "/kft-theme.css",
+  "asset_status": 200,
+  "asset_len": 28516,
+  "sm_inline": false,
+  "map_status": 404,
+  "map_len": 9,
+  "map_ctype": null
+ },
+ {
+  "asset": "/announce-fix.js",
+  "asset_status": 200,
+  "asset_len": 1133,
+  "sm_inline": false,
+  "map_status": 404,
+  "map_len": 9,
+  "map_ctype": null
+ }
+]

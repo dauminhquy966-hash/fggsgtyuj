@@ -1,0 +1,3722 @@
+{
+ "baselines": {
+  "root": {
+   "status": 200,
+   "len": 2999
+  },
+  "spa_unknown": {
+   "status": 200,
+   "len": 3043
+  },
+  "api_unknown": {
+   "status": 404,
+   "len": 162
+  }
+ },
+ "results": [
+  {
+   "path": "/.babelrc",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.DS_Store",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.dockerignore",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.env.bak",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.bak2",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.development.local",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.development",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.local",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.old",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.example",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/._.DS_Store",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.env.production",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.prod",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.production.local",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.staging",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.test",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.sample",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/COMMIT_EDITMSG",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env.save",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.env~",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.git/FETCH_HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/config",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/ORIG_HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/index",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/description",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/logs/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/refs/heads/main",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/packed-refs",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.git/refs/heads/master",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.hg/dirstate",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.hg/requires",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.htaccess",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.htpasswd",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.npmignore",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/.npmrc",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.svn/entries",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.svn/wc.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/.yarnrc",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.user.ini",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.well-known/security.txt",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/CHANGELOG.md",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/.yarnrc.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/Dockerfile.prod",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/README.md",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/Makefile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/LICENSE",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/VERSION",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/Thumbs.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/Procfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/ads.txt",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/api-docs.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/api-docs",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/api/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/api/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/api.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/api/Dockerfile",
+   "status": 404,
+   "len": 153,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/app.zip",
+   "status": 404,
+   "len": 150,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/app.js",
+   "status": 404,
+   "len": 149,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/backup.zip",
+   "status": 404,
+   "len": 153,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/config.json",
+   "status": 404,
+   "len": 154,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/docker-compose.yml",
+   "status": 404,
+   "len": 161,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/config.js",
+   "status": 404,
+   "len": 152,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/docs",
+   "status": 404,
+   "len": 147,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/index.js",
+   "status": 404,
+   "len": 151,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/openapi.json",
+   "status": 404,
+   "len": 155,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/api/server.js",
+   "status": 404,
+   "len": 152,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/source.zip",
+   "status": 404,
+   "len": 153,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/www.zip",
+   "status": 404,
+   "len": 150,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/swagger.json",
+   "status": 404,
+   "len": 155,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/api/src.zip",
+   "status": 404,
+   "len": 150,
+   "ctype": "",
+   "kind": "express_404",
+   "preview": ""
+  },
+  {
+   "path": "/app.cjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/app.js.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.mjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.service",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.ts",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/app/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/app/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/app/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/app/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/asset-manifest.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/app/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/assets/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/Dockerfile",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/app.js",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/app.zip",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/config.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/config.js",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/backup.zip",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/docker-compose.yml",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/index.js",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/openapi.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/server.js",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/source.zip",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/swagger.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/www.zip",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/assets/src.zip",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/babel.config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backend.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/babel.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup-2026.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.7z",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.rar",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/backup-old.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.tar",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup.sqlite",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/backup2026.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup20261217.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup_old.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/backup_20261217.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/bak.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/bootstrap.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/build/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/build/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/build/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/build/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/build/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/bun.lockb",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/code.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/conf/nginx.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.js.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.json.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/database.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/default.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/config/production.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/controllers/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/cron.d",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/crontab",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/crossdomain.xml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/data.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/data.sqlite",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/data.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/data.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/data.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/database.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/database.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/database.sqlite",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/db.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/database.sqlite3",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/db.sqlite",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/db.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/db.sqlite3",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/default",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/db.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dev.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/default.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/dist.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/dist/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/dist/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/dist/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/docker-compose.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/dist/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/docs/index.html",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/docs",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/dump.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/ecosystem.config.cjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/ecosystem.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/esbuild.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/ecosystem.config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/env.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/env.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/etc/nginx/nginx.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/files.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/fly.toml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/html/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/html/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/html.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/html/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/index.cjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/index.html.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/html/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/humans.txt",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/index.mjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/info.php",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/index.js.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/init.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/kft.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/latest.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/jsconfig.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/main.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/main.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/manifest.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/middleware/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/manifest.webmanifest",
+   "status": 200,
+   "len": 541,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "{\n  \"name\": \"官方客服\",\n  \"short_name\": \"官方客服\",\n  \"start_url\": \"/\",\n  \"scope\": \"/\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#ffffff\",\n  \"theme_color\": \"#ffffff\",\n  \"icons\": [\n   "
+  },
+  {
+   "path": "/models/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/mysql.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/middlewares/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/netlify.toml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/new.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/next.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/nginx.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/nginx/nginx.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/npm-shrinkwrap.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/nodemon.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/nuxt.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/old.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/openapi.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/package-lock.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/package.json.bak",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/package.json.old",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/phpinfo.php",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/pm2.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/php.ini",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/pnpm-lock.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/prod.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/precache-manifest.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/project.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/prisma/dev.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/public/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/public/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/public/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/public/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/public/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/public_html.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/render.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/release.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/redoc",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/rollup.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/robots.txt",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/root.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/routes/admin.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/routes/api.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/routes/auth.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/routes/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.cjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.js.bak",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.mjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.service",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/server.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server.ts",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/server/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/server/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/server/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/routes/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/server/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/service-worker.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/services/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/session.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/site.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/sessions.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/settings.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/sitemap.xml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/site.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/snowpack.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/sites-enabled/default",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/sites-available/default",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/source.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/sqlite.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/app/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/app.ts",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/api/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/config/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/routes/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/src/server.ts",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/start.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/src/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/src/main.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/static/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/static/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/storage.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/stats.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/static/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/supervisor.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/swagger-ui.html",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/swagger/index.html",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/swagger.yaml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/sw.js",
+   "status": 200,
+   "len": 1547,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "/* 雨季客服 Web Push：不拦截页面请求，仅处理后台消息通知 */\nself.addEventListener('install', function(){ self.skipWaiting(); });\nself.addEventListener('activate', function(event)"
+  },
+  {
+   "path": "/test.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/systemd.service",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/supervisord.conf",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/tsconfig.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/test.html",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/upload.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/v2/api-docs",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/utils/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/vite.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/vercel.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/version.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/vite.config.ts",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/vite.config.mjs",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/vue.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/web/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/web/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/web/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/web/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/web/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/webpack.config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/webpack-stats.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/workbox-*.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/webroot.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www.rar",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/.env",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/www/Dockerfile",
+   "status": 200,
+   "len": 3043,
+   "ctype": "",
+   "kind": "HIT_200",
+   "preview": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na"
+  },
+  {
+   "path": "/www/app.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/.git/HEAD",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/www/backup.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/app.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/config.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/config.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/docker-compose.yml",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/index.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/package.json",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/www/openapi.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/source.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/src.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/server.js",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/swagger.json",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/wwwroot.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/www/www.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/wwwroot.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yarn.lock",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.service",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yjkf.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.db",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.sql",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.sqlite",
+   "status": 404,
+   "len": 548,
+   "ctype": "",
+   "kind": "nginx_404_548",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.tar.gz",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yujiweb.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  },
+  {
+   "path": "/yuji.zip",
+   "status": 404,
+   "len": 9,
+   "ctype": "",
+   "kind": "nginx_404_9",
+   "preview": ""
+  }
+ ]
+}

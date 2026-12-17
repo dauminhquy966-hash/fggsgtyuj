@@ -1,0 +1,352 @@
+baseline root {'status': 200, 'len': 2999}
+baseline spa_unknown {'status': 200, 'len': 3043}
+baseline api_unknown {'status': 404, 'len': 162}
+api headers sample: {'Server': 'nginx', 'Content-Type': 'application/json; charset=utf-8', 'ETag': 'W/"45-Wm4hd9sjxFoNx7OMHM02cLiplcs"'}
+CAND 404 9 nginx_404_9 /.babelrc |  | 
+CAND 200 3043 HIT_200 /.DS_Store |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /.dockerignore |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /._.DS_Store |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /.env~ |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /.hg/dirstate |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /.hg/requires |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /.htaccess |  | 
+CAND 404 9 nginx_404_9 /.htpasswd |  | 
+CAND 200 3043 HIT_200 /.npmignore |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /.npmrc |  | 
+CAND 404 9 nginx_404_9 /.yarnrc |  | 
+CAND 404 9 nginx_404_9 /.user.ini |  | 
+CAND 404 9 nginx_404_9 /.well-known/security.txt |  | 
+CAND 404 9 nginx_404_9 /CHANGELOG.md |  | 
+CAND 404 9 nginx_404_9 /.yarnrc.yml |  | 
+CAND 404 9 nginx_404_9 /Dockerfile.prod |  | 
+CAND 200 3043 HIT_200 /Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /Makefile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /VERSION |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /Procfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /ads.txt |  | 
+CAND 404 9 nginx_404_9 /api-docs.json |  | 
+CAND 200 3043 HIT_200 /api-docs |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /api.zip |  | 
+CAND 404 9 nginx_404_9 /app.cjs |  | 
+CAND 404 9 nginx_404_9 /app.config.json |  | 
+CAND 404 9 nginx_404_9 /app.config.js |  | 
+CAND 404 9 nginx_404_9 /app.js.bak |  | 
+CAND 404 9 nginx_404_9 /app.json |  | 
+CAND 404 9 nginx_404_9 /app.mjs |  | 
+CAND 404 9 nginx_404_9 /app.js |  | 
+CAND 404 9 nginx_404_9 /app.service |  | 
+CAND 404 9 nginx_404_9 /app.tar.gz |  | 
+CAND 404 9 nginx_404_9 /app.ts |  | 
+CAND 404 9 nginx_404_9 /app.zip |  | 
+CAND 404 9 nginx_404_9 /app/app.zip |  | 
+CAND 404 9 nginx_404_9 /app/app.js |  | 
+CAND 200 3043 HIT_200 /app/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /app/backup.zip |  | 
+CAND 404 9 nginx_404_9 /app/config.js |  | 
+CAND 404 9 nginx_404_9 /app/config.json |  | 
+CAND 404 9 nginx_404_9 /app/index.js |  | 
+CAND 404 9 nginx_404_9 /app/openapi.json |  | 
+CAND 404 9 nginx_404_9 /app/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /app/server.js |  | 
+CAND 404 9 nginx_404_9 /app/source.zip |  | 
+CAND 404 9 nginx_404_9 /app/src.zip |  | 
+CAND 404 9 nginx_404_9 /app/swagger.json |  | 
+CAND 404 9 nginx_404_9 /asset-manifest.json |  | 
+CAND 404 9 nginx_404_9 /app/www.zip |  | 
+CAND 404 9 nginx_404_9 /babel.config.json |  | 
+CAND 404 9 nginx_404_9 /backend.zip |  | 
+CAND 404 9 nginx_404_9 /babel.config.js |  | 
+CAND 404 9 nginx_404_9 /backup-2026.zip |  | 
+CAND 404 9 nginx_404_9 /backup.7z |  | 
+CAND 404 9 nginx_404_9 /backup.rar |  | 
+CAND 404 9 nginx_404_9 /backup.sql |  | 
+CAND 404 9 nginx_404_9 /backup-old.zip |  | 
+CAND 404 9 nginx_404_9 /backup.tar |  | 
+CAND 404 9 nginx_404_9 /backup.tar.gz |  | 
+CAND 404 9 nginx_404_9 /backup.zip |  | 
+CAND 404 9 nginx_404_9 /backup2026.zip |  | 
+CAND 404 9 nginx_404_9 /backup20261217.zip |  | 
+CAND 404 9 nginx_404_9 /backup_old.zip |  | 
+CAND 404 9 nginx_404_9 /backup_20261217.zip |  | 
+CAND 404 9 nginx_404_9 /bak.zip |  | 
+CAND 404 9 nginx_404_9 /bootstrap.js |  | 
+CAND 404 9 nginx_404_9 /build.json |  | 
+CAND 404 9 nginx_404_9 /build.zip |  | 
+CAND 200 3043 HIT_200 /build/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /build/app.js |  | 
+CAND 404 9 nginx_404_9 /build/backup.zip |  | 
+CAND 404 9 nginx_404_9 /build/app.zip |  | 
+CAND 404 9 nginx_404_9 /build/config.json |  | 
+CAND 404 9 nginx_404_9 /build/config.js |  | 
+CAND 404 9 nginx_404_9 /build/index.js |  | 
+CAND 404 9 nginx_404_9 /build/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /build/openapi.json |  | 
+CAND 404 9 nginx_404_9 /build/server.js |  | 
+CAND 404 9 nginx_404_9 /build/source.zip |  | 
+CAND 404 9 nginx_404_9 /build/swagger.json |  | 
+CAND 404 9 nginx_404_9 /build/www.zip |  | 
+CAND 404 9 nginx_404_9 /build/src.zip |  | 
+CAND 404 9 nginx_404_9 /bun.lockb |  | 
+CAND 404 9 nginx_404_9 /code.zip |  | 
+CAND 404 9 nginx_404_9 /conf/nginx.conf |  | 
+CAND 404 9 nginx_404_9 /config.js |  | 
+CAND 404 9 nginx_404_9 /config.js.bak |  | 
+CAND 404 9 nginx_404_9 /config.json.bak |  | 
+CAND 404 9 nginx_404_9 /config.json |  | 
+CAND 404 9 nginx_404_9 /config.yml |  | 
+CAND 404 9 nginx_404_9 /config.yaml |  | 
+CAND 404 9 nginx_404_9 /config/app.js |  | 
+CAND 404 9 nginx_404_9 /config/config.json |  | 
+CAND 404 9 nginx_404_9 /config/database.js |  | 
+CAND 404 9 nginx_404_9 /config/index.js |  | 
+CAND 404 9 nginx_404_9 /config/default.json |  | 
+CAND 404 9 nginx_404_9 /config/production.json |  | 
+CAND 404 9 nginx_404_9 /controllers/index.js |  | 
+CAND 404 9 nginx_404_9 /cron.d |  | 
+CAND 200 3043 HIT_200 /crontab |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /crossdomain.xml |  | 
+CAND 404 9 nginx_404_9 /data.tar.gz |  | 
+CAND 404 9 nginx_404_9 /data.zip |  | 
+CAND 404 9 nginx_404_9 /data.sql |  | 
+CAND 404 9 nginx_404_9 /database.js |  | 
+CAND 404 9 nginx_404_9 /database.sql |  | 
+CAND 404 9 nginx_404_9 /db.js |  | 
+CAND 404 9 nginx_404_9 /db.sql |  | 
+CAND 200 3043 HIT_200 /default |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /db.zip |  | 
+CAND 404 9 nginx_404_9 /default.conf |  | 
+CAND 404 9 nginx_404_9 /dist.zip |  | 
+CAND 404 9 nginx_404_9 /dist/app.js |  | 
+CAND 200 3043 HIT_200 /dist/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /dist/app.zip |  | 
+CAND 404 9 nginx_404_9 /dist/backup.zip |  | 
+CAND 404 9 nginx_404_9 /dist/config.js |  | 
+CAND 404 9 nginx_404_9 /dist/config.json |  | 
+CAND 404 9 nginx_404_9 /dist/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /dist/openapi.json |  | 
+CAND 404 9 nginx_404_9 /dist/index.js |  | 
+CAND 404 9 nginx_404_9 /dist/server.js |  | 
+CAND 404 9 nginx_404_9 /dist/source.zip |  | 
+CAND 404 9 nginx_404_9 /dist/src.zip |  | 
+CAND 404 9 nginx_404_9 /dist/swagger.json |  | 
+CAND 404 9 nginx_404_9 /docker-compose.yaml |  | 
+CAND 404 9 nginx_404_9 /dist/www.zip |  | 
+CAND 404 9 nginx_404_9 /docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /docs/index.html |  | 
+CAND 200 3043 HIT_200 /docs |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /dump.sql |  | 
+CAND 404 9 nginx_404_9 /ecosystem.config.cjs |  | 
+CAND 404 9 nginx_404_9 /ecosystem.config.js |  | 
+CAND 404 9 nginx_404_9 /esbuild.config.js |  | 
+CAND 404 9 nginx_404_9 /ecosystem.config.json |  | 
+CAND 404 9 nginx_404_9 /env.json |  | 
+CAND 404 9 nginx_404_9 /env.js |  | 
+CAND 404 9 nginx_404_9 /etc/nginx/nginx.conf |  | 
+CAND 404 9 nginx_404_9 /files.zip |  | 
+CAND 404 9 nginx_404_9 /fly.toml |  | 
+CAND 404 9 nginx_404_9 /html.tar.gz |  | 
+CAND 200 3043 HIT_200 /html/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /html.zip |  | 
+CAND 404 9 nginx_404_9 /html/app.js |  | 
+CAND 404 9 nginx_404_9 /html/app.zip |  | 
+CAND 404 9 nginx_404_9 /html/backup.zip |  | 
+CAND 404 9 nginx_404_9 /html/config.js |  | 
+CAND 404 9 nginx_404_9 /html/index.js |  | 
+CAND 404 9 nginx_404_9 /html/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /html/config.json |  | 
+CAND 404 9 nginx_404_9 /html/openapi.json |  | 
+CAND 404 9 nginx_404_9 /html/server.js |  | 
+CAND 404 9 nginx_404_9 /html/source.zip |  | 
+CAND 404 9 nginx_404_9 /html/src.zip |  | 
+CAND 404 9 nginx_404_9 /html/www.zip |  | 
+CAND 404 9 nginx_404_9 /index.cjs |  | 
+CAND 404 9 nginx_404_9 /index.html.bak |  | 
+CAND 404 9 nginx_404_9 /html/swagger.json |  | 
+CAND 404 9 nginx_404_9 /humans.txt |  | 
+CAND 404 9 nginx_404_9 /index.js |  | 
+CAND 404 9 nginx_404_9 /index.mjs |  | 
+CAND 404 9 nginx_404_9 /info.php |  | 
+CAND 404 9 nginx_404_9 /index.js.bak |  | 
+CAND 404 9 nginx_404_9 /init.sql |  | 
+CAND 404 9 nginx_404_9 /kft.zip |  | 
+CAND 404 9 nginx_404_9 /latest.zip |  | 
+CAND 404 9 nginx_404_9 /jsconfig.json |  | 
+CAND 404 9 nginx_404_9 /main.js |  | 
+CAND 404 9 nginx_404_9 /manifest.json |  | 
+CAND 404 9 nginx_404_9 /middleware/index.js |  | 
+CAND 200 541 HIT_200 /manifest.webmanifest |  | {   "name": "官方客服",   "short_name": "官方客服",   "start_url": "/",   "scope": "/", 
+CAND 404 9 nginx_404_9 /models/index.js |  | 
+CAND 404 9 nginx_404_9 /mysql.sql |  | 
+CAND 404 9 nginx_404_9 /middlewares/index.js |  | 
+CAND 404 9 nginx_404_9 /netlify.toml |  | 
+CAND 404 9 nginx_404_9 /new.zip |  | 
+CAND 404 9 nginx_404_9 /next.config.js |  | 
+CAND 404 9 nginx_404_9 /nginx.conf |  | 
+CAND 404 9 nginx_404_9 /nginx/nginx.conf |  | 
+CAND 404 9 nginx_404_9 /npm-shrinkwrap.json |  | 
+CAND 404 9 nginx_404_9 /nodemon.json |  | 
+CAND 404 9 nginx_404_9 /nuxt.config.js |  | 
+CAND 404 9 nginx_404_9 /old.zip |  | 
+CAND 404 9 nginx_404_9 /openapi.json |  | 
+CAND 404 9 nginx_404_9 /openapi.yaml |  | 
+CAND 404 9 nginx_404_9 /phpinfo.php |  | 
+CAND 404 9 nginx_404_9 /pm2.json |  | 
+CAND 404 9 nginx_404_9 /php.ini |  | 
+CAND 404 9 nginx_404_9 /pnpm-lock.yaml |  | 
+CAND 404 9 nginx_404_9 /precache-manifest.js |  | 
+CAND 404 9 nginx_404_9 /project.zip |  | 
+CAND 200 3043 HIT_200 /public/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /public/app.js |  | 
+CAND 404 9 nginx_404_9 /public/config.js |  | 
+CAND 404 9 nginx_404_9 /public/backup.zip |  | 
+CAND 404 9 nginx_404_9 /public/app.zip |  | 
+CAND 404 9 nginx_404_9 /public/config.json |  | 
+CAND 404 9 nginx_404_9 /public/index.js |  | 
+CAND 404 9 nginx_404_9 /public/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /public/openapi.json |  | 
+CAND 404 9 nginx_404_9 /public/server.js |  | 
+CAND 404 9 nginx_404_9 /public/source.zip |  | 
+CAND 404 9 nginx_404_9 /public/src.zip |  | 
+CAND 404 9 nginx_404_9 /public/swagger.json |  | 
+CAND 404 9 nginx_404_9 /public/www.zip |  | 
+CAND 404 9 nginx_404_9 /public_html.zip |  | 
+CAND 404 9 nginx_404_9 /render.yaml |  | 
+CAND 404 9 nginx_404_9 /release.zip |  | 
+CAND 200 3043 HIT_200 /redoc |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /rollup.config.js |  | 
+CAND 404 9 nginx_404_9 /robots.txt |  | 
+CAND 404 9 nginx_404_9 /root.zip |  | 
+CAND 404 9 nginx_404_9 /routes/admin.js |  | 
+CAND 404 9 nginx_404_9 /routes/api.js |  | 
+CAND 404 9 nginx_404_9 /routes/auth.js |  | 
+CAND 404 9 nginx_404_9 /routes/index.js |  | 
+CAND 404 9 nginx_404_9 /server.config.js |  | 
+CAND 404 9 nginx_404_9 /server.cjs |  | 
+CAND 404 9 nginx_404_9 /server.js |  | 
+CAND 404 9 nginx_404_9 /server.js.bak |  | 
+CAND 404 9 nginx_404_9 /server.mjs |  | 
+CAND 404 9 nginx_404_9 /server.service |  | 
+CAND 404 9 nginx_404_9 /server.tar.gz |  | 
+CAND 404 9 nginx_404_9 /server.zip |  | 
+CAND 404 9 nginx_404_9 /server.ts |  | 
+CAND 404 9 nginx_404_9 /server/app.js |  | 
+CAND 200 3043 HIT_200 /server/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /server/backup.zip |  | 
+CAND 404 9 nginx_404_9 /server/config.js |  | 
+CAND 404 9 nginx_404_9 /server/app.zip |  | 
+CAND 404 9 nginx_404_9 /server/config.json |  | 
+CAND 404 9 nginx_404_9 /server/openapi.json |  | 
+CAND 404 9 nginx_404_9 /server/index.js |  | 
+CAND 404 9 nginx_404_9 /server/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /server/routes/index.js |  | 
+CAND 404 9 nginx_404_9 /server/server.js |  | 
+CAND 404 9 nginx_404_9 /server/source.zip |  | 
+CAND 404 9 nginx_404_9 /server/src.zip |  | 
+CAND 404 9 nginx_404_9 /server/swagger.json |  | 
+CAND 404 9 nginx_404_9 /server/www.zip |  | 
+CAND 404 9 nginx_404_9 /service-worker.js |  | 
+CAND 404 9 nginx_404_9 /services/index.js |  | 
+CAND 404 9 nginx_404_9 /site.tar.gz |  | 
+CAND 404 9 nginx_404_9 /settings.json |  | 
+CAND 404 9 nginx_404_9 /sitemap.xml |  | 
+CAND 404 9 nginx_404_9 /site.zip |  | 
+CAND 404 9 nginx_404_9 /snowpack.config.js |  | 
+CAND 200 3043 HIT_200 /sites-enabled/default |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 200 3043 HIT_200 /sites-available/default |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /source.zip |  | 
+CAND 404 9 nginx_404_9 /source.tar.gz |  | 
+CAND 404 9 nginx_404_9 /src.zip |  | 
+CAND 404 9 nginx_404_9 /src/app/index.js |  | 
+CAND 404 9 nginx_404_9 /src/app.ts |  | 
+CAND 404 9 nginx_404_9 /src.tar.gz |  | 
+CAND 404 9 nginx_404_9 /src/app.js |  | 
+CAND 404 9 nginx_404_9 /src/api/index.js |  | 
+CAND 404 9 nginx_404_9 /src/config/index.js |  | 
+CAND 404 9 nginx_404_9 /src/index.js |  | 
+CAND 404 9 nginx_404_9 /src/routes/index.js |  | 
+CAND 404 9 nginx_404_9 /src/server.ts |  | 
+CAND 404 9 nginx_404_9 /start.js |  | 
+CAND 404 9 nginx_404_9 /src/server.js |  | 
+CAND 404 9 nginx_404_9 /src/main.js |  | 
+CAND 200 3043 HIT_200 /static/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /static/app.js |  | 
+CAND 404 9 nginx_404_9 /static/config.js |  | 
+CAND 404 9 nginx_404_9 /static/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /static/backup.zip |  | 
+CAND 404 9 nginx_404_9 /static/config.json |  | 
+CAND 404 9 nginx_404_9 /static/index.js |  | 
+CAND 404 9 nginx_404_9 /static/openapi.json |  | 
+CAND 404 9 nginx_404_9 /static/app.zip |  | 
+CAND 404 9 nginx_404_9 /static/source.zip |  | 
+CAND 404 9 nginx_404_9 /static/server.js |  | 
+CAND 404 9 nginx_404_9 /static/src.zip |  | 
+CAND 404 9 nginx_404_9 /static/swagger.json |  | 
+CAND 404 9 nginx_404_9 /stats.json |  | 
+CAND 404 9 nginx_404_9 /static/www.zip |  | 
+CAND 404 9 nginx_404_9 /supervisor.conf |  | 
+CAND 404 9 nginx_404_9 /swagger-ui.html |  | 
+CAND 404 9 nginx_404_9 /swagger.json |  | 
+CAND 404 9 nginx_404_9 /swagger/index.html |  | 
+CAND 404 9 nginx_404_9 /swagger.yaml |  | 
+CAND 200 1547 HIT_200 /sw.js |  | /* 雨季客服 Web Push：不拦截页面请求，仅处理后台消息通知 */ self.addEventListener('install', function(
+CAND 404 9 nginx_404_9 /systemd.service |  | 
+CAND 404 9 nginx_404_9 /supervisord.conf |  | 
+CAND 404 9 nginx_404_9 /tsconfig.json |  | 
+CAND 404 9 nginx_404_9 /test.html |  | 
+CAND 404 9 nginx_404_9 /upload.zip |  | 
+CAND 200 3043 HIT_200 /v2/api-docs |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /utils/index.js |  | 
+CAND 404 9 nginx_404_9 /vite.config.js |  | 
+CAND 404 9 nginx_404_9 /vercel.json |  | 
+CAND 404 9 nginx_404_9 /version.json |  | 
+CAND 404 9 nginx_404_9 /vite.config.ts |  | 
+CAND 404 9 nginx_404_9 /vite.config.mjs |  | 
+CAND 404 9 nginx_404_9 /vue.config.js |  | 
+CAND 404 9 nginx_404_9 /web.tar.gz |  | 
+CAND 404 9 nginx_404_9 /web.zip |  | 
+CAND 200 3043 HIT_200 /web/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /web/backup.zip |  | 
+CAND 404 9 nginx_404_9 /web/app.zip |  | 
+CAND 404 9 nginx_404_9 /web/app.js |  | 
+CAND 404 9 nginx_404_9 /web/config.json |  | 
+CAND 404 9 nginx_404_9 /web/config.js |  | 
+CAND 404 9 nginx_404_9 /web/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /web/server.js |  | 
+CAND 404 9 nginx_404_9 /web/index.js |  | 
+CAND 404 9 nginx_404_9 /web/source.zip |  | 
+CAND 404 9 nginx_404_9 /web/openapi.json |  | 
+CAND 404 9 nginx_404_9 /web/swagger.json |  | 
+CAND 404 9 nginx_404_9 /web/src.zip |  | 
+CAND 404 9 nginx_404_9 /web/www.zip |  | 
+CAND 404 9 nginx_404_9 /webpack.config.js |  | 
+CAND 404 9 nginx_404_9 /webpack-stats.json |  | 
+CAND 404 9 nginx_404_9 /workbox-*.js |  | 
+CAND 404 9 nginx_404_9 /webroot.zip |  | 
+CAND 404 9 nginx_404_9 /www.tar.gz |  | 
+CAND 404 9 nginx_404_9 /www.rar |  | 
+CAND 404 9 nginx_404_9 /www.zip |  | 
+CAND 200 3043 HIT_200 /www/Dockerfile |  | <!DOCTYPE html> <html lang="zh-CN"> <head>   <meta charset="UTF-8">   <meta name
+CAND 404 9 nginx_404_9 /www/app.js |  | 
+CAND 404 9 nginx_404_9 /www/backup.zip |  | 
+CAND 404 9 nginx_404_9 /www/app.zip |  | 
+CAND 404 9 nginx_404_9 /www/config.js |  | 
+CAND 404 9 nginx_404_9 /www/config.json |  | 
+CAND 404 9 nginx_404_9 /www/docker-compose.yml |  | 
+CAND 404 9 nginx_404_9 /www/index.js |  | 
+CAND 404 9 nginx_404_9 /www/openapi.json |  | 
+CAND 404 9 nginx_404_9 /www/source.zip |  | 
+CAND 404 9 nginx_404_9 /www/src.zip |  | 
+CAND 404 9 nginx_404_9 /www/server.js |  | 
+CAND 404 9 nginx_404_9 /www/swagger.json |  | 
+CAND 404 9 nginx_404_9 /wwwroot.tar.gz |  | 
+CAND 404 9 nginx_404_9 /www/www.zip |  | 
+CAND 404 9 nginx_404_9 /wwwroot.zip |  | 
+CAND 404 9 nginx_404_9 /yuji.service |  | 
+CAND 404 9 nginx_404_9 /yjkf.zip |  | 
+CAND 404 9 nginx_404_9 /yuji.sql |  | 
+CAND 404 9 nginx_404_9 /yuji.tar.gz |  | 
+CAND 404 9 nginx_404_9 /yujiweb.zip |  | 
+CAND 404 9 nginx_404_9 /yuji.zip |  | 
+total 463 in 29 s
+Counter({'nginx_404_9': 315, 'nginx_404_548': 103, 'HIT_200': 30, 'express_404': 15})
+saved
