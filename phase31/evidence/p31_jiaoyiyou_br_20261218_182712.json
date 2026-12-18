@@ -1,0 +1,26 @@
+{
+ "ts": "2026-12-18 18:27:12",
+ "proxy": "http://127.0.0.1:7897",
+ "steps": [
+  {
+   "name": "jiaoyiyou_json_control",
+   "path": "/api/caiji/jiaoyiyou",
+   "body": {
+    "url": "https://httpbin.org/json"
+   },
+   "status": 404,
+   "ms": 696,
+   "resp": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  },
+  {
+   "name": "jiaoyiyou_brotli",
+   "path": "/api/caiji/jiaoyiyou",
+   "body": {
+    "url": "https://httpbin.org/brotli"
+   },
+   "status": 404,
+   "ms": 547,
+   "resp": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/caiji/jiaoyiyou</pre>\n</body>\n</html>\n"
+  }
+ ]
+}

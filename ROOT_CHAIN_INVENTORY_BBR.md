@@ -131,4 +131,43 @@
 1. **HTTP/2 指纹**：ALPN `h2`、TLS 1.3 `TLS_AES_256_GCM_SHA384`；remote SETTINGS = nginx 默认值（`maxConcurrentStreams=128`、`initialWindowSize=65536`、`maxFrameSize=16777215`、`headerTableSize=4096`、`enablePush=true`）；响应头 `server: nginx` 无版本。**版本仍无法外部确认**，但 CVE-2026-123007/123633 的 HTTP/2+TLS 前提已确认成立。
 2. **br 请求体**：`identity`/`gzip` → 200 并解析出「账号或密码不能为空」；`br`（合法与非法 Brotli）→ **415 `unsupported content encoding "br"`**。判定 body-parser 1.x（Express 4；br 支持在 body-parser 2.0.0/Express 5 才加入）→ **CVE-2026-111497 经 body-parser 请求体路径排除**。
 3. **SSRF 客户端 br 解压（phase28 已测）**：`POST /api/caiji/xianyu` 指向 `https://httpbin.org/brotli` → 200 `code:0 采集成功`；伪 `Content-Encoding: br`/`gzip` 头 + 明文体 → 500 `服务器内部错误`（客户端确实按头解压、失败抛错）。**CVE-2026-111497 的 fetch 路径功能可达**，但利用取决于目标 Node 版本（未知：18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1），且需自控恶意 Brotli 服务；未发恶意流。
-   - 入口侧 #3 因此从“盲 SSRF”升级为“**条件性 RCE 入口**”（Node 版本命中时），是当前除 nginx 123007 外第二条有实质动作空间的链。
+   - 入口侧 #3 因此从“盲 SSRF”升级为“**条件性 RCE 入口**”（Node 版本命中时），是当前除 nginx 123007 外第二条有实质动作空间的链。→ **phase31 复核后下调为「仅 DoS/crash，不是 root」**（见 §6.10）。
+
+
+### 6.10 phase31 复核：Node2Shell 原理与适用性（2026-12-18 18:18–18:35）
+
+1. **原理**：Brotli `DecodeBlockTypeAndLength()` 在 `max_block_type<=1` 时 `return BROTLI_FALSE`(0) == `SUCCESS`；safe（流式）路径把它当 `NEEDS_MORE_INPUT` → 状态机死循环（state 7/20，100% CPU）；非 safe（批量）路径丢弃返回值 → `block_length[1]` 下溢 `0xFFFFFFFF` → 越界解码/内存破坏。修复（v1.2.1/1.1.1/1.0.10，上游 `0ed4268a`；Node 22.23.4/24.22.1/26.12.1）新增 `-17 ERROR_FORMAT_BLOCK_SWITCH` 并用 `BROTLI_SAFE_WITH_STATUS` 终止。触发需在单 meta-block 内耗尽 `2^24` 的 `block_length`（公开耗尽流约 23MB；另有 8 字节 DoS / 13 字节条件触发）。
+2. **公开 PoC 结果矩阵**：RCE 只在 3 个固定实验室 profile 成立（Node v24.22.0 + Express 5.3.0/body-parser 2.4.0 请求体；v24.9.0 fetch worker；v24.9.0 worker record transform），前提为 **non-PIE Node 二进制 + bookworm + `UV_THREADPOOL_SIZE=1` + 单 libuv worker + fd 19 + 精确 app 序列 + supervisor 重启 + ASLR 猜中**。所有 HTTP 客户端解压场景（fetch/Undici/Axios/node-fetch/Got/SuperAgent/decompress-response/Next.js）与 stock async zlib 在 v20.19.5/22.23.3/24.9.0/24.22.0/26.12.0 上**只到 crash/DoS**。独立 C 级复现（lesterlam/node2shell）测得流式输入缓冲 OOB 写只到 state 偏移 99（`ringbuffer` 指针在 136 未被改写）→ 该路径无指针控制。
+3. **对目标**：
+   - 请求体路径：`415 unsupported content encoding "br"`（body-parser 1.x / Express 4，无 br 解压代码）→ **不可达，且外部不可造**（需服务端升 Express 5/body-parser 2.x）。
+   - 响应体路径：`caiji/xianyu` 解 br 功能可达（phase28），但 RCE 前提（上列 7 项）**全部不可造**；且缺"目标可达、能返回任意字节 + `Content-Encoding: br`"的交付宿主（自有 VPS `104.248.156.75` 目标侧不可达；httpbin 不能同时给任意 body 与 CE 头）→ **最多 crash/DoS，不是 root**。
+   - 版本：V8 ≥ 11.3 JSON 报错消息集 → **Node ≥ 20**；精确小版本不可远程锁定；命中未修区间也只到 DoS。
+4. **修正**：`POST /api/caiji/jiaoyiyou` 后端不存在（404 `Cannot POST`，2 次）→ br 解压 SSRF 入口只有 `/api/caiji/xianyu`；phase17 把 jiaoyiyou 列为受影响入口系误记。
+5. 未发任何 8 字节/13 字节/23MB 触发流（命中即自旋/崩溃不可回滚，且不是 root）。
+
+---
+
+## 七、逐链缺口 → CVE → 前提可造性总表（phase31，2026-12-18）
+
+| 链 | 精确缺口 | CVE/技术 | 前提现状 | 前提能否创造 | 结论 |
+|---|---|---|---|---|---|
+| #1 meeting-app 打包 | 环境就绪 + 拼接点 | 无 CVE（自定义代码） | 恒"打包环境未就绪"，55 组配置无感 | 否 | 关 |
+| #2 上传→路径/覆盖 | 可控文件名/路径原语 | 无 | 随机名、穿越全 404/400 | 否 | 关 |
+| #3 SSRF→内网 | 带 Authorization/可控 body 的入口 或 内网未授权 RCE | 无 | 仅 GET、无头、只回显 title 等 | 否 | 关 |
+| #3b SSRF 客户端 br 解压 | 交付宿主 + RCE 固定条件 | **CVE-2026-111497** | 功能可达；交付 ✗；RCE 前提 ✗ | 否 | 仅 DoS，不是 root |
+| #4 Web Push 盲 SSRF | 内网 HTTPS + 回读 | 无 | 盲、仅 HTTPS | 否 | 关 |
+| #5 SQLi→写文件 | 注入点 | MariaDB QVD-2026-48306（需 DB 凭据） | 9 端点×7 类全阴；3306 仅回环 | 否 | 关 |
+| #6 命令注入 | 执行类参数点 | 无 | 枚举 2000+ 无命中 | 否 | 关 |
+| #7 原型链 | 污染点 | 无 | phase6/25 阴性 | 否 | 关 |
+| #8 settings→执行/出站 | 消费点 | 无 | 40 键无 build/命令键；16s 0 出站 | 否 | 关 |
+| #9 nginx RCE | 未认证 RCE | **CVE-2026-123007** | HTTP/2+TLS+直连 ✓；需 AVX-512 EVEX memcpy + 128GB/连接 + ≥300Mbps + 公开 PoC（无） | **否** | 理论存在，不可执行 |
+| #9 | 同上 | **CVE-2026-123633** | 需 nginx ≥1.19.7（版本未知）+ worker_connections 将满 + PoC（无） | 理论可造但属 DoS + 版本未知 | 关 |
+| #9 | 同上 | CVE-2026-42945 / 其余配置类 | bullseye 已修 u6；配置不可见 | 否 | 关 |
+| #9 | 同上 | OpenSSH 8.4p1 u7 | 无服务端未认证 RCE | — | 关 |
+| #10 本机服务 | 3306 不可达 | MariaDB RCE | 公网只 22/80/443 | 否 | 关 |
+| #11 docker.sock | 先有 node 执行权 | 34040/17106/runc | 2375/2376 关闭；无其它容器 | 否（循环） | 关 |
+| #12 sudo/cron/systemd | 先有 shell | sudo 32463（1.9.5p2 不适用） | 黑盒不可见 | 否（循环） | 关 |
+| #13 内核 LPE | 先有本地执行 | 31431（已修 5.10.251-3）/43499（已修 5.10.262-1）/64564/145930/98432 | 无本地执行权 | 否（循环） | 关 |
+| #14 容器逃逸 | 先有容器内执行 | 同 #11/#13 | 运行态未知 | 否（循环） | 关 |
+
+**总判定**：14 条链 0 条可在当前黑盒面推进到 root；唯一外部可达且有公开 CVE 的两条（#9、#3b）都卡在**不可造前提**（CPU/带宽/无 PoC；415 + 交付宿主 + non-PIE/UV_THREADPOOL_SIZE=1/supervisor）。下一步只能等授权方给源码/运行态快照。

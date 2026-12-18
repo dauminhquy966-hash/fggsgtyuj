@@ -1,0 +1,49 @@
+{
+ "ts": "2026-12-18 18:18:49",
+ "steps": [
+  {
+   "name": "login_bad_token",
+   "path": "/api/auth/login",
+   "raw": "{bad",
+   "status": 400,
+   "resp": {
+    "code": 1,
+    "msg": "Expected property name or '}' in JSON at position 1",
+    "data": null
+   }
+  },
+  {
+   "name": "login_unterminated",
+   "path": "/api/auth/login",
+   "raw": "{\"a\":1",
+   "status": 400,
+   "resp": {
+    "code": 1,
+    "msg": "Expected ',' or '}' after property value in JSON at position 6",
+    "data": null
+   }
+  },
+  {
+   "name": "login_trailing",
+   "path": "/api/auth/login",
+   "raw": "{\"account\":\"a\",\"password\":\"b\"} extra",
+   "status": 400,
+   "resp": {
+    "code": 1,
+    "msg": "Unexpected non-whitespace character after JSON at position 31",
+    "data": null
+   }
+  },
+  {
+   "name": "login_bad_key",
+   "path": "/api/auth/login",
+   "raw": "{\"a\":}",
+   "status": 400,
+   "resp": {
+    "code": 1,
+    "msg": "Unexpected token '}', \"{\"a\":}\" is not valid JSON",
+    "data": null
+   }
+  }
+ ]
+}

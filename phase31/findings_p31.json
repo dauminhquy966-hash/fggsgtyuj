@@ -1,0 +1,57 @@
+{
+ "phase": 31,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "Node2Shell (CVE-2026-111497) principle + applicability; per-root-chain gap -> CVE -> precondition creatability",
+ "findings": [
+  {
+   "id": "P31-01",
+   "severity": "info",
+   "status": "confirmed",
+   "title": "POST /api/caiji/jiaoyiyou 后端不存在（404 Cannot POST），phase17 把它列为 SSRF 入口是误记",
+   "detail": "POST /api/caiji/jiaoyiyou {url: https://httpbin.org/json} -> 404 Express default page 'Cannot POST /api/caiji/jiaoyiyou'; same with httpbin.org/brotli. Frontend bundle does call I('/api/caiji/jiaoyiyou', {method:'POST', body:JSON.stringify({url:K})}) but backend route is absent. Brotli-decompressing SSRF entry is only /api/caiji/xianyu (plus same-family /api/order/upload-remote-image, not retested).",
+   "evidence": [
+    "phase31/evidence/p31_jiaoyiyou_br_20261218_182712.json"
+   ]
+  },
+  {
+   "id": "P31-02",
+   "severity": "high",
+   "status": "confirmed",
+   "title": "Node2Shell 对目标不构成 root 链：请求体路径 415 结构不可达；SSRF 响应体路径仅 DoS，RCE 前提外部不可造且无交付宿主",
+   "detail": "Request-body path: Express 4 + body-parser 1.x returns 415 'unsupported content encoding \"br\"' (phase27) - no br inflate code exists; cannot be created externally (needs Express 5 / body-parser 2.x). Response-body path: /api/caiji/xianyu decompresses br (phase28), but public PoC matrix shows HTTP-client decompression (fetch/Undici/Axios/node-fetch/Got/SuperAgent/decompress-response/Next.js on v24.22.0) yields only crash/DoS; RCE verified only in 3 pinned lab profiles requiring non-PIE Node binary, bookworm userspace, UV_THREADPOOL_SIZE=1, single libuv worker, fd 19, exact app sequence, supervisor restart loop, ASLR luck - none creatable from outside. Delivery host also missing: own VPS 104.248.156.75 unreachable from target (phase17/20 15-17s timeout); httpbin can set Content-Encoding but not arbitrary body, /base64 gives arbitrary body but no Content-Encoding header. Node version: malformed-JSON error message set (V8 >= 11.3) => Node >= 20; exact minor not observable; even if in affected range, outcome is DoS/crash only.",
+   "evidence": [
+    "phase31/evidence/p31_json_err_20261218_181859.json",
+    "phase31/REPORT_p31.md"
+   ]
+  },
+  {
+   "id": "P31-03",
+   "severity": "info",
+   "status": "confirmed",
+   "title": "Node >= 20 指纹：4 条畸形 JSON 报错属 V8 >= 11.3 消息集",
+   "detail": "POST /api/auth/login malformed bodies -> 400 {code:1,msg}: {bad -> Expected property name or '}' in JSON at position 1; {\"a\":1 -> Expected ',' or '}' after property value in JSON at position 6; trailing -> Unexpected non-whitespace character after JSON at position 31; {\"a\":} -> Unexpected token '}', \"{\"a\":}\" is not valid JSON. This message set was introduced with the V8 JSON parser message rewrite (V8 11.3 / Node 20), so the target is not Node 18.x. Exact minor (20/22/24/26) not determinable from black-box responses.",
+   "evidence": [
+    "phase31/evidence/p31_json_err_20261218_181859.json"
+   ]
+  }
+ ],
+ "negatives": [
+  "Node2Shell body path: not reachable (415, body-parser 1.x)",
+  "Node2Shell fetch path: functional br decompression reachable, but no RCE profile applies; only crash/DoS; delivery origin unavailable",
+  "8-byte / 13-byte / 23MB trigger payloads NOT sent (side effects: non-recoverable decoder spin/crash; not root; no delivery host)",
+  "No CVE maps to the 12 non-nginx/non-node chains; kernel LPEs require prior local exec (circular); Docker/MariaDB need API/SQL primitives not available"
+ ],
+ "side_effects": [
+  "none: 6 read-only requests (4 malformed-JSON logins, 2 jiaoyiyou 404); no writes, no uploads, no exploit trigger sent"
+ ],
+ "artifacts": [
+  "phase31/p31_jiaoyiyou_br.py",
+  "phase31/REPORT_p31.md",
+  "phase31/findings_p31.json",
+  "phase31/evidence/p31_json_err_20261218_181859.json",
+  "phase31/evidence/p31_jiaoyiyou_br_20261218_182712.json",
+  "ROOT_CHAIN_INVENTORY_BBR.md (S6.10 + S7 added)"
+ ]
+}
