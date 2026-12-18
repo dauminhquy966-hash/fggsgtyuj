@@ -1,0 +1,35 @@
+# PHASE33B-07 / nginx 编码绕过直达 PB 后，users token 对 PB 数据面的权限边界（2026-12-19 02:45-02:52 CST）
+# 出口 VPS 104.248.156.75，curl -sk --path-as-is --resolve txzxkf.com:443:38.55.99.8，1 req/s
+# 背景：PH33B-04 确认 /api/%63ollections/... 可绕过 nginx 字面路径拦截直达 PocketBase。
+#       本轮用 PB users 集合公开注册拿到的新 token，逐集合验证 PB 原生规则（Authorization 头），非网关 x-rcs-visitor 头。
+
+1) 公开注册（PB users 集合）
+POST /api/%63ollections/users/records {"email":"zz_p33d@example.invalid","password":"Zz9!p33probeD","passwordConfirm":"Zz9!p33probeD"}
+-> 200, id=1xe6dyfzvwh22x0
+POST /api/%63collections/users/auth-with-password -> 200, token len=224
+
+2) users 列表
+GET /api/%63ollections/users/records?perPage=2   (匿名)
+-> 200 {"items":[],"page":1,"perPage":2,"totalItems":0,"totalPages":0}      # 匿名列表为空，listRule 限制
+GET /api/%63ollections/users/records?perPage=3   (users token)
+-> 200 {"items":[{... email:"zz_p33d@example.invalid", id:"1xe6dyfzvwh22x0", emailVisibility:false, verified:false}],"totalItems":1}
+   # 已认证仅见自己 1 条；无全量用户枚举
+
+3) 自记录读写
+GET  /api/%63ollections/users/records/<id>  (users token) -> 200 自己的记录（含 email）
+DELETE /api/%63ollections/users/records/<id> (users token) -> 204 删除成功（测试账号已删）
+
+4) 其他集合（users token，PB 直连）
+tickets       -> 401 48 {"message":"登录已失效，请重新登录"}   # 网关按解码后路径接管，要求网关 visitor 会话
+messages      -> 401 48 同上
+rcs_users     -> 401 48 同上
+rcs_settings  -> 401 48 同上
+rcs_uploads   -> 401 48 同上
+rcs_admins    -> 403 24 {"message":"forbidden"}                 # 到达 PB，被集合规则拒绝
+
+结论：
+- 编码绕过直达 PB 的收益仅限 PB 自身路由（_superusers/settings/backups/crons/logs 全 401 需 superuser；users 仅自助读删）。
+- 网关自己处理的集合路径（tickets/messages/rcs_*）即使编码也由网关按解码路径接管返回 401，不落到 PB。
+- rcs_admins 到 PB 但 403。PB 直连数据面无新增泄露；测试账号 1 个已删除（204），无其他写入残留。
+
+附带清理：VPS 本地 PB 0.35 lab 进程已停止（pgrep 无 pocketbase serve；qemu 无残留）；目标 /api/health 200 正常。

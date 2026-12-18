@@ -115,6 +115,7 @@
 | PHASE33B-04 | 已做（只读，目标零写入残留） | 非 root 采集器 `collect_host_snapshot_noroot.sh`（lab 15/15 验证，可确认 4 项主机事实中的大部分）；PB superuser API 经编码绕过可达但全 401/通用 400，PB 0.35 lab 无 superuser→文件写/执行；users 公开注册 token 被拒；login-salt 无 oracle | 若有主机普通用户入口，运行 noroot 脚本回传；否则保持监控新 CVE | `phase32b/collect_host_snapshot_noroot.sh`、`phase33_tx_b/evidence/pb_superuser_encoded_20261219.txt`、`phase33_tx_b/lab_validation/noroot/*` |
 | PHASE33B-05 | 已做（lab，仅 VPS 本地实例，目标零请求） | PB 0.35.0 假设已持 superuser：可续期/改 settings/建 collection+传文件/建备份+恢复，但备份名与文件名遍历全被净化、zip 仅含 db、view 查询多语句/ATTACH/DROP 全 400、备份下载 403；**无 superuser→任意文件写/命令执行/SQL 任意语句** | 该面封闭，不再投入 | `phase33_tx_b/pb_superuser_escalation_lab.py`、`phase33_tx_b/evidence/pb_superuser_escalation_lab_20261219.{md,raw.txt}` |
 | PHASE33B-06 | 已做（目标 4 请求，1 匿名埋点残留） | 匿名 `POST app/hit`、`meet/hit` 返回 `{"ok":true/false}`，无 gate、无回显、无注入面（可刷计数，低危）；nginx 2026 年 41 条公告复扫：适用 1.20.1 的 RCE 类全为配置门控，无配置的仅 DoS/mail 模块；**无新无条件 Stage I** | 维持监控新公告；唯一可推进项仍是拿普通用户入口跑 `collect_host_snapshot_noroot.sh` | `phase33_tx_b/evidence/anon_beacon_and_nginx_advisory_sweep_20261219.md` |
+| PHASE33B-07 | 已做（只读；1 测试账号已删；VPS lab 已停） | nginx 编码绕过直达 PB 后用公开注册 users token 测 PB 原生规则：`users` 匿名列表空、已认证仅见自己 1 条、可读删自记录；`tickets/messages/rcs_users/rcs_settings/rcs_uploads` 被网关按解码路径接管 401；`rcs_admins` 到 PB 但 403；`_superusers/settings/backups/crons/logs` 全 401。PB 直连数据面无新增泄露。tx 线公开面可做项归零 | 无线上动作；仅剩主机只读入口（非 root 采集器）或新 CVE 情报 | `phase33_tx_b/evidence/pb_direct_users_token_20261219.txt` |
 
 #### 3.1.2 tx 当前能力与边界
 
