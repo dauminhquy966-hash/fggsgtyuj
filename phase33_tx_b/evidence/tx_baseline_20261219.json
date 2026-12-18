@@ -1,0 +1,65 @@
+{
+  "epoch": {
+    "ctype": "application/json; charset=utf-8",
+    "head": "{\"epoch\":50} ",
+    "path": "/api/rcs/data/epoch",
+    "server": "nginx",
+    "sha16": "0ef7d2013fb2edaf",
+    "size": 13,
+    "status": "200"
+  },
+  "health": {
+    "ctype": "application/json; charset=utf-8",
+    "head": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+    "path": "/api/health",
+    "server": "nginx",
+    "sha16": "76686c64231f7a25",
+    "size": 51,
+    "status": "200"
+  },
+  "netinfo": {
+    "ctype": "application/json; charset=utf-8",
+    "head": "{\"asn\":\"AS14061\",\"city\":\"新加坡\",\"country\":\"新加坡\",\"ip\":\"104.248.156.75\",\"isp\":\"DigitalOcean, LLC\",\"ok\":true,\"pro",
+    "path": "/api/rcs/netinfo",
+    "server": "nginx",
+    "sha16": "cb1b713bd9422b86",
+    "size": 158,
+    "status": "200"
+  },
+  "settings_enc": {
+    "ctype": "application/json; charset=utf-8",
+    "head": "{\"data\":{},\"message\":\"The request requires valid record authorization token.\",\"status\":401} ",
+    "path": "/api/%73ettings",
+    "server": "nginx",
+    "sha16": "aa81595cbae49f8e",
+    "size": 92,
+    "status": "401"
+  },
+  "settings_lit": {
+    "ctype": "text/html; charset=utf-8",
+    "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c",
+    "path": "/api/settings",
+    "server": "nginx",
+    "sha16": "55f7d9e99b8e2d4e",
+    "size": 146,
+    "status": "404"
+  },
+  "spa_index": {
+    "ctype": "text/html; charset=utf-8",
+    "head": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/",
+    "path": "/",
+    "server": "nginx",
+    "sha16": "5a9f44d1e974beed",
+    "size": 33752,
+    "status": "200"
+  },
+  "su_methods_enc": {
+    "ctype": "application/json; charset=utf-8",
+    "head": "{\"password\":{\"identityFields\":[\"email\"],\"enabled\":true},\"oauth2\":{\"providers\":[],\"enabled\":false},\"mfa\":{\"enabled\":false",
+    "path": "/api/%63ollections/_superusers/auth-methods",
+    "server": "nginx",
+    "sha16": "05908c0a9946f3c5",
+    "size": 240,
+    "status": "200"
+  }
+}

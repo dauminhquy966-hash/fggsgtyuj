@@ -1,0 +1,39 @@
+# PHASE33B-08 / users 集合 auth-methods 复核 + tx 指纹监视基线与比对（2026-12-19 02:53-03:05 CST）
+# 出口 VPS 104.248.156.75，curl -sk --path-as-is --resolve txzxkf.com:443:38.55.99.8，1 req/s，全部 GET
+
+## 1. PB 集合 auth-methods 复核（编码路径直达 PB）
+
+GET /api/%63ollections/users/auth-methods
+-> 200 240B
+{"password":{"identityFields":["email"],"enabled":true},"oauth2":{"providers":[],"enabled":false},
+ "mfa":{"enabled":false,"duration":0},"otp":{"enabled":false,"duration":0},
+ "authProviders":null,"usernamePassword":false,"emailPassword":true}
+
+GET /api/%63ollections/rcs_users/auth-methods
+-> 404 81B {"data":{},"message":"Missing or invalid auth collection context.","status":404}
+   (rcs_users 不是 auth 集合；该路由到 PB，未被网关接管)
+
+结论：
+- users 集合 oauth2 关闭（providers 空）、MFA/OTP 关闭、仅 email+password。
+- 因此 CVE-2026-44166（OAuth2 未验证→已验证自动关联账号预劫持，影响 0.23.0–0.37.3）在目标上不适用；
+  PB 侧唯一可用认证面就是 email+password（无自助注册以外入口），与 PHASE33B-04 一致。
+- 无新增可测面。
+
+## 2. tx 指纹监视工具（只读，7 个 GET，1 req/s）
+
+脚本：`phase33_tx_b/tx_fingerprint_watch.py`（参数 --ip/--domain/--out/--baseline，curl 实现，零写操作）
+基线：`phase33_tx_b/evidence/tx_baseline_20261219.json`
+
+基线结果（2026-12-19 02:53 CST）：
+  health          200  51B  sha16=76686c64231f7a25  {"message":"API is healthy.","code":200,"data":{}}
+  epoch           200  13B  sha16=0ef7d2013fb2edaf  {"epoch":50}
+  netinfo         200 158B  sha16=cb1b713bd9422b86  (回显客户端 IP/ASN，VPS 出口)
+  settings_lit    404 146B  sha16=55f7d9e99b8e2d4e  nginx 404 HTML（字面路径仍被拦）
+  settings_enc    401  92B  sha16=aa81595cbae49f8e  PB 401 JSON（编码绕过仍可达 PB，需 superuser）
+  su_methods_enc  200 240B  sha16=05908c0a9946f3c5  _superusers auth-methods（email/password only）
+  spa_index       200 33752B sha16=5a9f44d1e974beed SPA index 未变
+比对复跑：TOTAL_CHANGED=0
+
+用途：后续每次接手先跑一次 `python3 tx_fingerprint_watch.py --baseline tx_baseline_20261219.json`，
+若 settings_enc 变 404/200、spa_index/health 的 sha 变化、或 su_methods 字段变化，说明目标被整改/升级，再决定是否重开评估。
+本轮合计 16 次只读 GET（2 次 auth-methods + 7 基线 + 7 比对），无凭据、无登录、无写入。
