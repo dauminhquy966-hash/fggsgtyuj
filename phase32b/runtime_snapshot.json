@@ -1,0 +1,286 @@
+{
+  "phase": "PHASE32-B",
+  "title": "TX nginx Worker SELinux Runtime Profile",
+  "generated_at_utc": "2026-12-18T14:45:00Z",
+  "target": {
+    "domain": "txzxkf.com",
+    "ip": "38.55.99.8",
+    "note": "target identity is fixed by prior phases; nothing in this file was collected from the target in this round"
+  },
+  "snapshot": {
+    "status": "NOT_PROVIDED",
+    "source": null,
+    "provided_by": null,
+    "collected_at_utc": null,
+    "received_at_utc": null,
+    "sha256": null,
+    "artifact_path": null,
+    "check_note": "workspace recon_20261217/, workspace .workbuddy/, and VPS /root were checked on 2026-12-18T14:35Z; no operator-provided host read-only snapshot exists"
+  },
+  "policy": {
+    "only_operator_provided_readonly_snapshot": true,
+    "target_requests_this_round": 0,
+    "remote_exploit_attempts": 0,
+    "local_privesc_attempts": 0,
+    "inference_from_banner_or_version_forbidden": true,
+    "unknown_policy": "every target field without snapshot evidence stays UNKNOWN; no value may be inferred from SSH banner, nginx version, TLS cert, open ports, or application responses"
+  },
+  "collection_script": "phase32b/collect_host_snapshot.sh",
+  "items": {
+    "1_os_release_and_uname": {
+      "status": "UNKNOWN",
+      "value": {
+        "os_release": "UNKNOWN",
+        "centos_release": "UNKNOWN",
+        "uname": "UNKNOWN",
+        "kernel_release": "UNKNOWN",
+        "arch": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "cat /etc/os-release",
+        "cat /etc/centos-release 2>/dev/null; cat /etc/redhat-release 2>/dev/null",
+        "uname -a"
+      ],
+      "accepted_value_note": "literal strings; do not substitute 'CentOS 7' or '3.10' from prior inference",
+      "evidence_ref": null
+    },
+    "2_getenforce": {
+      "status": "UNKNOWN",
+      "value": {
+        "getenforce": "UNKNOWN",
+        "sysfs_enforce": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "getenforce",
+        "cat /sys/fs/selinux/enforce",
+        "sestatus | head -20"
+      ],
+      "accepted_values": ["Enforcing", "Permissive", "Disabled"],
+      "evidence_ref": null
+    },
+    "3_nginx_selinux_context": {
+      "status": "UNKNOWN",
+      "value": {
+        "master_pid": "UNKNOWN",
+        "master_context": "UNKNOWN",
+        "worker_pids": "UNKNOWN",
+        "worker_contexts": "UNKNOWN",
+        "master_parent_comm": "UNKNOWN",
+        "master_parent_context": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "ps -eo pid,ppid,user,group,label,comm,args | grep -E '[n]ginx'",
+        "for p in $(pgrep -x nginx); do echo \"pid=$p ctx=$(cat /proc/$p/attr/current)\"; done",
+        "mp=$(pgrep -o -x nginx); pp=$(ps -o ppid= -p $mp | tr -d ' '); cat /proc/$pp/comm; cat /proc/$pp/attr/current"
+      ],
+      "decision_values": {
+        "unconfined_t": "system_u:system_r:unconfined_t:* or unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 -> lab E2/E3 launch condition PRESENT",
+        "httpd_t": "system_u:system_r:httpd_t:s0 -> lab E1/E1c systemd launch condition (confined)",
+        "other": "any other domain must be recorded literally and evaluated separately; do not map to either lab branch"
+      },
+      "evidence_ref": null
+    },
+    "4_nginx_launch_management": {
+      "status": "UNKNOWN",
+      "value": {
+        "systemd_unit_fragment_path": "UNKNOWN",
+        "drop_in_paths": "UNKNOWN",
+        "unit_file_state": "UNKNOWN",
+        "active_state": "UNKNOWN",
+        "main_pid": "UNKNOWN",
+        "exec_start": "UNKNOWN",
+        "unit_type": "UNKNOWN",
+        "pm2_present": "UNKNOWN",
+        "panel_present": "UNKNOWN",
+        "init_script_present": "UNKNOWN",
+        "rc_local_launch": "UNKNOWN",
+        "cron_launch": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "systemctl cat nginx",
+        "systemctl show nginx -p FragmentPath -p DropInPaths -p UnitFileState -p ActiveState -p Type -p User -p ExecStart -p MainPID",
+        "systemctl is-enabled nginx; systemctl is-active nginx",
+        "which pm2; pm2 list",
+        "ls -d /www/server/panel /usr/local/bt /opt/bt /usr/local/nginx 2>/dev/null",
+        "ls -la /etc/init.d/ | grep -i nginx",
+        "cat /etc/rc.local 2>/dev/null; crontab -l 2>/dev/null"
+      ],
+      "evidence_ref": null
+    },
+    "5_component_versions": {
+      "status": "UNKNOWN",
+      "value": {
+        "polkit": "UNKNOWN",
+        "sudo": "UNKNOWN",
+        "packagekit": "UNKNOWN",
+        "kernel": "UNKNOWN",
+        "glibc": "UNKNOWN",
+        "nginx": "UNKNOWN",
+        "openssl": "UNKNOWN",
+        "sudo_changelog_cve_2021_3156_entries": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "rpm -q --qf '%{NAME}|%{VERSION}|%{RELEASE}|%{ARCH}\\n' polkit sudo PackageKit kernel glibc nginx openssl",
+        "pkexec --version; sudo -V | head -1; nginx -v",
+        "rpm -q --changelog sudo | grep -c -i CVE-2021-3156"
+      ],
+      "evidence_ref": null
+    },
+    "6_httpd_tmp_exec": {
+      "status": "UNKNOWN",
+      "value": {
+        "getsebool": "UNKNOWN",
+        "sysfs_boolean": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "getsebool httpd_tmp_exec",
+        "sestatus -b | grep httpd_tmp_exec",
+        "cat /sys/fs/selinux/booleans/httpd_tmp_exec 2>/dev/null"
+      ],
+      "accepted_values": ["on", "off"],
+      "evidence_ref": null
+    },
+    "7_worker_uid_gid_capabilities": {
+      "status": "UNKNOWN",
+      "value": {
+        "master_uid_gid": "UNKNOWN",
+        "worker_uid_gid": "UNKNOWN",
+        "worker_groups": "UNKNOWN",
+        "worker_cap_inh": "UNKNOWN",
+        "worker_cap_prm": "UNKNOWN",
+        "worker_cap_eff": "UNKNOWN",
+        "worker_cap_bnd": "UNKNOWN",
+        "worker_cap_amb": "UNKNOWN",
+        "worker_no_new_privs": "UNKNOWN",
+        "worker_seccomp": "UNKNOWN",
+        "nginx_conf_user_directive": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "for p in $(pgrep -x nginx); do grep -E '^(Name|Uid|Gid|Groups|CapInh|CapPrm|CapEff|CapBnd|CapAmb|NoNewPrivs|Seccomp):' /proc/$p/status; done",
+        "grep -nE '^[[:space:]]*(user|worker_processes|worker_connections)' /etc/nginx/nginx.conf"
+      ],
+      "evidence_ref": null
+    },
+    "8_packagekit_state": {
+      "status": "UNKNOWN",
+      "value": {
+        "installed": "UNKNOWN",
+        "package_version": "UNKNOWN",
+        "service_enabled": "UNKNOWN",
+        "service_active": "UNKNOWN",
+        "daemon_path": "UNKNOWN",
+        "dbus_policy_present": "UNKNOWN"
+      },
+      "readonly_cmd": [
+        "rpm -q PackageKit",
+        "systemctl is-enabled packagekit; systemctl is-active packagekit",
+        "ls -la /usr/libexec/packagekitd",
+        "ls -la /etc/dbus-1/system.d/org.freedesktop.PackageKit.conf"
+      ],
+      "evidence_ref": null
+    },
+    "9_lab_transfer_assessment": {
+      "status": "DONE_CONDITIONAL",
+      "value": {
+        "lab_baseline_transferable_now": false,
+        "transferable_if_snapshot_matches": [
+          "B1 systemd -> httpd_t",
+          "B2 httpd_t + httpd_tmp_exec=off -> PwnKit AVC blocked",
+          "B3 httpd_t + httpd_tmp_exec=on -> PwnKit confined root only",
+          "B4 httpd_t -> PackageKit D-Bus denied, sudo no transition",
+          "B6 unconfined_t launch -> PwnKit full root (reads /etc/shadow)",
+          "B7 unconfined_t + PackageKit unpatched -> euid 0 (2/2 in lab)",
+          "B8 sudo version boundary 1.8.23-10.el7_9.1",
+          "B9 kernel 3.10 modules absent -> Copy Fail/Fragnesia/Dirty Wrap/Dirty Frag closed",
+          "B10 glibc 2.17-317 -> CVE-2026-136270 no %n, CVE-2024-2961 absorbed"
+        ],
+        "not_transferable": [
+          "all lab version strings",
+          "lab httpd_t / unconfined_t domain conclusion",
+          "lab httpd_tmp_exec=off",
+          "lab worker uid 997 / groups / caps",
+          "lab PackageKit 2/2 root result",
+          "lab sudo fixed build",
+          "any historical OS/kernel inference"
+        ],
+        "always_true_regardless_of_snapshot": "B11: root_chain_count=0; unconfined_t is a stage-II amplifier only"
+      },
+      "matrix_ref": "phase32b/root_boundary_matrix.md",
+      "evidence_ref": "phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md"
+    }
+  },
+  "derived_conclusions": {
+    "unconfined_t_launch_condition": "UNKNOWN",
+    "unconfined_t_launch_condition_basis": "requires item 2 (getenforce) + item 3 (master/worker SELinux context) + item 4 (launch manager); none available",
+    "root_chain_count": 0,
+    "root_chain_count_note": "unchanged from phase10_tx; unconfined_t is a stage-II amplifier only and does not create a remote entry primitive",
+    "transferable_lab_conclusions": "CONDITIONAL_ON_UNKNOWN_FIELDS",
+    "transfer_matrix_ref": "phase32b/root_boundary_matrix.md"
+  },
+  "lab_baseline": {
+    "label": "LAB_VM310_NOT_TARGET",
+    "note": "values below are from the VPS-local CentOS 7.9 VM used in phase10_tx; they are NOT target observations and must never be copied into the items above",
+    "host": "lab310 (QEMU, VPS 104.248.156.75, ssh 127.0.0.1:2222)",
+    "os_release": "CentOS Linux release 7.9.2009 (Core)",
+    "kernel": "3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020 x86_64",
+    "glibc": "glibc-2.17-317.el7.x86_64",
+    "openssl": "openssl-1.0.2k-19.el7.x86_64",
+    "systemd": "systemd-219-78.el7.x86_64",
+    "selinux": {
+      "mode": "Enforcing",
+      "cmdline": "selinux=1 enforcing=1",
+      "httpd_tmp_exec": "off",
+      "systemd_start": {
+        "master": "root system_u:system_r:httpd_t:s0 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf",
+        "workers": "nginx(uid 997) system_u:system_r:httpd_t:s0 nginx: worker process",
+        "source": "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_e1c.txt"
+      },
+      "manual_root_start": {
+        "master": "root unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf",
+        "workers": "nginx(uid 997) unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nginx: worker process",
+        "source": "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt"
+      }
+    },
+    "packages": {
+      "nginx": "nginx-1.20.1-1.el7.ngx.x86_64 (nginx.org EL7 RPM, installed by lab)",
+      "polkit": "polkit-0.112-26.el7.x86_64",
+      "sudo": "sudo-1.8.23-10.el7_9.3.x86_64 (full-updated 7.9; CVE-2021-3156 fixed)",
+      "PackageKit": "PackageKit-1.1.10-2.el7.centos.x86_64 (not in minimal ISO; installed from vault during PH10-VM310-PKGKIT-01)",
+      "python3": "python3-3.6.8 (installed for lab only)"
+    },
+    "kernel_modules": {
+      "algif_aead": "ABSENT",
+      "algif_skcipher": "ABSENT",
+      "espintcp": "ABSENT",
+      "tls": "ABSENT",
+      "sctp": "present",
+      "esp4": "present",
+      "esp6": "present",
+      "source": "phase10_tx/evidence/vm310_httpd_reach_20261218.txt"
+    },
+    "evidence_refs": [
+      "phase10_tx/c7lab/evidence/vm310_centos7_defaults.txt",
+      "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_e1c.txt",
+      "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt",
+      "phase10_tx/evidence/vm310_httpd_reach_20261218.txt",
+      "phase10_tx/evidence/pkgkit_lpe_vm310_20261218.txt"
+    ]
+  },
+  "unknowns": [
+    "1_os_release_and_uname",
+    "2_getenforce",
+    "3_nginx_selinux_context",
+    "4_nginx_launch_management",
+    "5_component_versions",
+    "6_httpd_tmp_exec",
+    "7_worker_uid_gid_capabilities",
+    "8_packagekit_state",
+    "derived_conclusions.unconfined_t_launch_condition"
+  ],
+  "artifacts": {
+    "report": "phase32b/REPORT.md",
+    "matrix": "phase32b/root_boundary_matrix.md",
+    "collector": "phase32b/collect_host_snapshot.sh",
+    "this_file": "phase32b/runtime_snapshot.json"
+  }
+}

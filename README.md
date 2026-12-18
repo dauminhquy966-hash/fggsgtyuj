@@ -324,6 +324,7 @@ recon_20261217/
 - **PH10-GAPMAP-01（root 链缺口逐条对照 + 前提能否创造，2026-12-18 10:20–10:50 UTC，目标零请求）**：4 条端到端候选 + 10 个阶段 II 候选 + 全部 nginx 1.20.1 命中 CVE 逐条拆「缺口→类型(T1 算术下界/T2 nginx.conf 指令/T3 运行期状态/T4 主机环境/T5 可控上游或 DNS)→CVE 检索→能否创造」；**补缺口的 CVE = 0**；唯一可造的 T3 状态（h2 连接槽压力→123633 UAF 仅崩溃且利用需可控上游；TLS1.3→141128/118899 DoS；123007 超发 oracle）都到不了 root。更正：sudo Baron Samedit 修复版 `1.8.23-10.el7_9.1`（全更新 7.9 为 `_9.3` 已修）；40701 需 mTLS。文档 `phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md`、REPORT §3.29。
 
 - **PH10-VM310-HTTPD-01（worker 域 `httpd_t` 阶段 II 可达性实测，2026-12-18 10:29–10:45 UTC，仅 VPS 本地 VM，目标零请求）**：systemd wrapper 以 `httpd_t`+uid 1000 运行：PackageKit `CreateTransaction` 被 SELinux 拒（`AccessDenied ... 0 matched rules ... packagekitd`；`httpd_t` 对 `rpm_script_tmp_t` 无 execute）；sudo `1.8.23-10.el7_9.3` 已修（`sudoedit -s /` usage）且 `httpd_t` 下无域转换（仅可能受限 root）；内核模块 `algif_aead`/`algif_skcipher`/`espintcp`/`tls` 全 ABSENT。默认 systemd+Enforcing+`httpd_tmp_exec=off` 形态下 worker 域无可用 LPE。证据 `phase10_tx/evidence/vm310_httpd_reach_20261218.txt`。
+- **PHASE32-B（TX nginx worker SELinux 运行态画像，2026-12-18 14:35–14:45 UTC，目标零请求）**：授权方主机只读快照未提供（工作区 / `.workbuddy/` / VPS `/root` 核查无输入）→ 9 项全 `UNKNOWN`，`unconfined_t` 启动条件 = `UNKNOWN`；不从 SSH banner / nginx 版本推断 SELinux 域。产出 `phase32b/REPORT.md`、`phase32b/runtime_snapshot.json`（9 项模板 + `lab_baseline` 单列）、`phase32b/root_boundary_matrix.md`（B1–B11 迁移矩阵 + 判定表 + 禁止推断清单）、`phase32b/collect_host_snapshot.sh`（只读 9 段采集，无写/无服务变更/无网络）。恒真结论 B11：root 链仍 0，`unconfined_t` 仅为阶段 II 放大器。
 
 ## 21. 阶段十四（bbr 专线）：应用层 RCE 面深挖（meeting-app 图标任意扩展名上传 + 上传/管理面复核，见 `phase14/`）
 
