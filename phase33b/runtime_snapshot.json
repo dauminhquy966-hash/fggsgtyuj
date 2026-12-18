@@ -5,26 +5,86 @@
  "snapshot_provided": false,
  "note": "all fields UNKNOWN - no authorized read-only snapshot provided; do not fill by inference",
  "fields": {
-  "os_release": {"value": "UNKNOWN", "collect": "cat /etc/os-release"},
-  "kernel_uname": {"value": "UNKNOWN", "collect": "uname -a"},
-  "kernel_package": {"value": "UNKNOWN", "collect": "dpkg -l | grep -E '^ii  linux-image'; apt-cache policy linux-image-$(uname -r)"},
-  "kernel_changelog_cve_145930": {"value": "UNKNOWN", "collect": "apt changelog linux-image-$(uname -r) | grep -i CVE-2026-145930"},
-  "kernel_changelog_cve_64564": {"value": "UNKNOWN", "collect": "apt changelog linux-image-$(uname -r) | grep -i CVE-2026-64564"},
-  "glibc": {"value": "UNKNOWN", "collect": "ldd --version | head -1"},
-  "node_process_uid_gid": {"value": "UNKNOWN", "collect": "ps -eo pid,user,uid,gid,args | grep node; grep -E '^(Uid|Gid|Groups):' /proc/<pid>/status"},
-  "node_caps": {"value": "UNKNOWN", "collect": "grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/<pid>/status"},
-  "node_uid_map": {"value": "UNKNOWN", "collect": "cat /proc/<pid>/uid_map"},
-  "node_cgroup": {"value": "UNKNOWN", "collect": "cat /proc/<pid>/cgroup; cat /proc/1/cgroup"},
-  "node_namespaces": {"value": "UNKNOWN", "collect": "readlink /proc/<pid>/ns/mnt /proc/<pid>/ns/pid /proc/<pid>/ns/net /proc/<pid>/ns/user"},
-  "apparmor_status": {"value": "UNKNOWN", "collect": "aa-status 2>/dev/null | head -20; cat /proc/<pid>/attr/current"},
-  "tls_module": {"value": "UNKNOWN", "collect": "lsmod | grep -w tls; modinfo tls 2>/dev/null | head -5"},
-  "sctp_module": {"value": "UNKNOWN", "collect": "lsmod | grep sctp; modinfo sctp 2>/dev/null | head -5"},
-  "unprivileged_userns": {"value": "UNKNOWN", "collect": "sysctl kernel.unprivileged_userns_clone user.max_user_namespaces 2>/dev/null"},
-  "container_runtime": {"value": "UNKNOWN", "collect": "docker ps -a --no-trunc; docker inspect <id> --format '{{.Config.User}} | {{.HostConfig.Privileged}} | {{json .HostConfig.CapAdd}} | {{json .HostConfig.Binds}} | {{.HostConfig.RestartPolicy.Name}}'"},
-  "docker_sock": {"value": "UNKNOWN", "collect": "ls -l /var/run/docker.sock"},
-  "mounts": {"value": "UNKNOWN", "collect": "mount | grep -E 'overlay|docker' | head -20"},
-  "listening_ports": {"value": "UNKNOWN", "collect": "ss -lntp"},
-  "restart_policy": {"value": "UNKNOWN", "collect": "systemctl show <node-service> -p Restart,User,MainPID; docker inspect <id> --format '{{.HostConfig.RestartPolicy.Name}}'"}
+  "os_release": {
+   "value": "UNKNOWN",
+   "collect": "cat /etc/os-release"
+  },
+  "kernel_uname": {
+   "value": "UNKNOWN",
+   "collect": "uname -a"
+  },
+  "kernel_package": {
+   "value": "UNKNOWN",
+   "collect": "dpkg -l | grep -E '^ii  linux-image'; apt-cache policy linux-image-$(uname -r)"
+  },
+  "kernel_changelog_cve_145930": {
+   "value": "UNKNOWN",
+   "collect": "apt changelog linux-image-$(uname -r) | grep -i CVE-2026-145930"
+  },
+  "kernel_changelog_cve_64564": {
+   "value": "UNKNOWN",
+   "collect": "apt changelog linux-image-$(uname -r) | grep -i CVE-2026-64564"
+  },
+  "glibc": {
+   "value": "UNKNOWN",
+   "collect": "ldd --version | head -1"
+  },
+  "node_process_uid_gid": {
+   "value": "UNKNOWN",
+   "collect": "ps -eo pid,user,uid,gid,args | grep node; grep -E '^(Uid|Gid|Groups):' /proc/<pid>/status"
+  },
+  "node_caps": {
+   "value": "UNKNOWN",
+   "collect": "grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/<pid>/status"
+  },
+  "node_uid_map": {
+   "value": "UNKNOWN",
+   "collect": "cat /proc/<pid>/uid_map"
+  },
+  "node_cgroup": {
+   "value": "UNKNOWN",
+   "collect": "cat /proc/<pid>/cgroup; cat /proc/1/cgroup"
+  },
+  "node_namespaces": {
+   "value": "UNKNOWN",
+   "collect": "readlink /proc/<pid>/ns/mnt /proc/<pid>/ns/pid /proc/<pid>/ns/net /proc/<pid>/ns/user"
+  },
+  "apparmor_status": {
+   "value": "UNKNOWN",
+   "collect": "aa-status 2>/dev/null | head -20; cat /proc/<pid>/attr/current"
+  },
+  "tls_module": {
+   "value": "UNKNOWN",
+   "collect": "lsmod | grep -w tls; modinfo tls 2>/dev/null | head -5"
+  },
+  "sctp_module": {
+   "value": "UNKNOWN",
+   "collect": "lsmod | grep sctp; modinfo sctp 2>/dev/null | head -5"
+  },
+  "unprivileged_userns": {
+   "value": "UNKNOWN",
+   "collect": "sysctl kernel.unprivileged_userns_clone user.max_user_namespaces 2>/dev/null"
+  },
+  "container_runtime": {
+   "value": "UNKNOWN",
+   "collect": "docker ps -a --no-trunc; docker inspect <id> --format '{{.Config.User}} | {{.HostConfig.Privileged}} | {{json .HostConfig.CapAdd}} | {{json .HostConfig.Binds}} | {{.HostConfig.RestartPolicy.Name}}'"
+  },
+  "docker_sock": {
+   "value": "UNKNOWN",
+   "collect": "ls -l /var/run/docker.sock"
+  },
+  "mounts": {
+   "value": "UNKNOWN",
+   "collect": "mount | grep -E 'overlay|docker' | head -20"
+  },
+  "listening_ports": {
+   "value": "UNKNOWN",
+   "collect": "ss -lntp"
+  },
+  "restart_policy": {
+   "value": "UNKNOWN",
+   "collect": "systemctl show <node-service> -p Restart,User,MainPID; docker inspect <id> --format '{{.HostConfig.RestartPolicy.Name}}'"
+  }
  },
  "collection_commands": [
   "cat /etc/os-release",
@@ -42,5 +102,23 @@
   "ss -lntp",
   "docker ps -a --no-trunc",
   "ls -l /var/run/docker.sock"
- ]
+ ],
+ "updated_at": "2026-12-19T00:16:00+08:00",
+ "blackbox_verification": {
+  "status": "no external leak for any kernel/host field; target unreachable via Clash 00:09-00:16 (+08)",
+  "userspace_evidence": "Debian 11 (OpenSSH 8.4p1-5+deb11u7, nginx Debian-style pages)",
+  "docker_evidence": "docker0 172.17.0.1 reachable, 172.17.0.2-.7 EHOSTUNREACH, 2375/2376 closed (phase20)",
+  "still_unknown": [
+   "kernel_version",
+   "kernel_package",
+   "tls_module",
+   "sctp_module",
+   "unprivileged_userns",
+   "seccomp",
+   "apparmor",
+   "node_process_identity",
+   "container_identity"
+  ],
+  "reference": "phase34b/blackbox_host_facts.json, phase34b/kernel_patch_status.json"
+ }
 }

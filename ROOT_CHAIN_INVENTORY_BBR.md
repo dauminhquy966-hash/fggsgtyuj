@@ -176,7 +176,7 @@
 ### 6.11 phase32a 复核（2026-12-18 22:35–23:05，零生产请求）
 
 - **BBR-33 勘误/下调**：上游 web-push 3.x（核对 3.0.0/3.4.0/3.5.0/3.6.7 的 `src/web-push-lib.js`）发送固定用 `https.request()`，不按 scheme 切换、不跟随重定向、`rejectUnauthorized` 默认开启；`http://webhook.site` 的 POST 落在 https 是库默认连 443 做 TLS 的结果，**不是重定向**（或应用保存时归一化，待源码）。目标头集（`urgency: normal` + `aes128gcm` + `vapid t=,k=`）→ web-push ≥ 3.5.0。因此 BBR-33 只能盲打"证书对 endpoint 主机名有效的公网 HTTPS 主机"：内部 `:3000`/`:80` 明文只收到 TLS ClientHello；`:443` 单域证书对 `127.0.0.1`/rbndr 域名校验不过；`:22`/`:3306` 非 TLS；VAPID 头不满足 Bearer；body 为 aes128gcm 密文；无响应回读。**风险等级建议 中 → 低**（仍需 endpoint 白名单）。
-- **Node2Shell**：保留为**有条件的应用进程 RCE 候选**（不写"不可能"）；请求体路径 415 结构不可达；SSRF 响应体路径为流式 zlib（公开矩阵只到 crash/DoS）；待授权方只读运行态事实（精确 Node/brotli 版本、`-17` 补丁常量、PIE、`UV_THREADPOOL_SIZE`、UID/CapEff/Seccomp/cgroup）优先排除或确认。未发任何恶意 Brotli 流。
+- **Node2Shell**：保留为**有条件的应用进程 RCE 候选**（不写"不可能"）；请求体路径 415 结构不可达；SSRF 响应体路径为流式 zlib（~~公开矩阵只到 crash/DoS~~ 已勘误：流式同样可 RCE，见 §6.12/§6.13）；待授权方只读运行态事实（精确 Node/brotli 版本、`-17` 补丁常量、PIE、`UV_THREADPOOL_SIZE`、UID/CapEff/Seccomp/cgroup）优先排除或确认。未发任何恶意 Brotli 流。
 - 产物：`phase32a/REPORT.md`、`findings.json`、`runtime_requirements.md`。
 
 
@@ -185,3 +185,10 @@
 - **33-A 结论 C**：phase31「HTTP 客户端解压只到 DoS」过早降级——Imperva（官方 Node 24.22.0 arm64，fetch 响应解压 RCE）与 ELLIO（x86-64：裸 node:http / node:24.22.0-slim / Express 5.3.0 / Koa 3 均拿 shell，权限=服务账号；官方 Node 构建非 PIE、版本特定偏移、socket fd；开 ASLR 平均 5 次）证明响应解压可到 RCE；BBR 缺：实际客户端/解压 API、Node 精确版本与补丁、二进制构建、运行态（UID/容器/重启/fd）。
 - **33-B**：无快照，全部 UNKNOWN。Dirty Wrap（CVE-2026-145930，kTLS，≥4.20，5.10 在范围，记录 bullseye 无修复，公开利用默认配置六家族 <1s root）与 SCTPhantom（CVE-2026-64564，SCTP ASCONF UAF，自 2.6.25，Docker→宿主 root 已验证，记录 bullseye 无修复）均为条件候选；需内核包/changelog、tls/sctp、userns、seccomp/AppArmor、容器身份。不写成已适用/已提权。
 - 产物：`phase33a/`（REPORT.md、findings.json、runtime_profile.json、client_path_matrix.md）、`phase33b/`（REPORT.md、kernel_matrix.json、runtime_snapshot.json、root_boundary_matrix.md）。
+
+### 6.13 phase34a/34b 核验（2026-12-19 00:06–00:16，黑盒，目标经 Clash 不可达）
+
+- **34-A（Node 运行时，无源码）**：客户端库族锁定 **node-fetch v2.x**——phase17/20 的 `network timeout at: <url>`（v2 `timeout` 选项专属，v3 已移除）、`request to <url> failed, reason: <Node 核心错误>`、`reason: Parse Error: Expected HTTP/, RTSP/ or ICE/` 与 node-fetch 2.6.7 源码逐字一致；152 条 timeout 样本最小 15452ms → `timeout: 15000` 级；解压 = v2 响应分支 `zlib.createBrotliDecompress()` 流式（默认 `Accept-Encoding: gzip,deflate`，但服务端强制 `Content-Encoding: br` 仍解压 → 与 phase28 一致；旧 `client_path_matrix` 的「v2 不支持 br」已勘误）。**流式不再等于只到 DoS**（phase33a 结论 C）。黑盒面已审计：dashboard `server` 仅内存/CPU/uptime/threadCount，settings/auth 无版本，错误体无堆栈、nginx 隐藏版本 → Node 精确版本/补丁状态/PIE/UID/容器/重启策略全部 **UNKNOWN**，不猜。动态探测（webhook.site 请求头捕获、redirect-to、health）因目标经 Clash 00:09–00:16 不可达（HTTP :80 → 代理 502 ~10.1–10.4s；TLS :443 → CONNECT 200 后 EOF）未完成，0 个完成请求，脚本 `phase34a/p34a_client_fingerprint.py` 就绪。
+- **34-B（内核/宿主边界，黑盒 + 公开 tracker）**：Debian 11 LTS 于 2026-08-31 结束（ELTS 付费至 2031-06-30）。Freexian ELTS tracker（2026-12-19 抓取）：CVE-2026-145930（Dirty Wrap，kTLS，修复 commit 80a1419）与 CVE-2026-64564（SCTPhantom，SCTP ASCONF UAF，修复 9b2854f）在 **bullseye `linux` 5.10.275-1 均 vulnerable、5.10 分支 `end-of-life` 无修复**；仅 bullseye `linux-6.1` 回移包已修（145930 → 6.1.195-1~deb11u1 / ELA-1946-1；64564 → 6.1.187-1~deb11u1 / ELA-1821-1）。目标内核版本无任何外部泄露 → UNKNOWN；tls/sctp 模块、userns、Seccomp、AppArmor、容器身份全 UNKNOWN（宿主有 docker0 172.17.0.1、172.17.0.2–.7 EHOSTUNREACH、2375/2376 关闭，不证明 Node 在容器内）。两候选维持条件候选；判定树与只读采集命令见 `phase34b/REPORT.md`。
+- **旧文档同步修正**：`phase32a/REPORT.md`（顶部勘误 + §0/§3.1/§3.2/§3.3）、`phase32a/runtime_requirements.md`（顶部勘误 + A5/A6/B1/B2 + §E 重写）、`phase32a/findings.json`（P32A-03）、`phase33a/REPORT.md` §2、`phase33a/runtime_profile.json`、`phase33a/client_path_matrix.md`（§2 + §5）、`phase33b/kernel_matrix.json`、`phase33b/runtime_snapshot.json`。
+- 产物：`phase34a/`（REPORT.md、findings.json、runtime_verification_matrix.json、p34a_client_fingerprint.py、evidence/×2）、`phase34b/`（REPORT.md、kernel_patch_status.json、blackbox_host_facts.json）。

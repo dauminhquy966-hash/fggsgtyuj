@@ -75,7 +75,7 @@ ELLIO 复现的关键定量事实（公开报道）：
 
 | 问题 | 当前状态 |
 |---|---|
-| 客户端是 node-fetch / Undici（全局 fetch）/ axios / got / superagent / 其它 | **UNKNOWN**（`network timeout at:` 只是线索，不作结论） |
+| 客户端是 node-fetch / Undici（全局 fetch）/ axios / got / superagent / 其它 | **UNKNOWN（2026-12-19 更新：强线索指向 node-fetch v2.x）**——phase17 错误串 `network timeout at: <url>`（v2 `timeout` 选项专属，v3 已移除）+ `request to <url> failed, reason: …` 与 node-fetch 2.6.7 源码逐字一致；且 v2 在响应 `Content-Encoding: br` 时同样走 `zlib.createBrotliDecompress()` 流式解压（不因默认 `Accept-Encoding: gzip,deflate` 而不解 br）。精确版本仍以 lockfile/源码为准，详见 `client_path_matrix.md` §5、`phase34a/` |
 | 解压 API 是流式 `createBrotliDecompress` 还是批量 `brotliDecompress(Sync)` | **UNKNOWN** |
 | 是否还有其它 Brotli 解压调用点（上传、导入、缓存、WS 等） | **UNKNOWN** |
 | URL / 响应头 / 响应正文能否由外部影响 | URL：**能**（请求参数）；响应头/正文：**能**（攻击者选定外部服务器） |

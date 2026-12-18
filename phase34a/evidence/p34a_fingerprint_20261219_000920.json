@@ -32,6 +32,15 @@
    "status": -1,
    "ms": 10411,
    "resp": ""
+  },
+  {
+   "name": "health",
+   "method": "GET",
+   "path": "/api/health",
+   "body": null,
+   "status": -1,
+   "ms": 10387,
+   "resp": ""
   }
  ],
  "webhook_bin": {

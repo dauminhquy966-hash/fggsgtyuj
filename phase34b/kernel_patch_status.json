@@ -1,0 +1,68 @@
+{
+ "phase": "34b",
+ "fetched_at": "2026-12-19T00:15:00+08:00",
+ "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "target_kernel_status": "UNKNOWN (no host snapshot; no kernel version leak on any external surface)",
+ "target_userspace_evidence": "Debian 11 (bullseye): OpenSSH 8.4p1 Debian-5+deb11u7 (1:8.4p1-5+deb11u7, final LTS package, DLA-4584-1 2026-05-15); nginx Debian-style error pages",
+ "debian11_lifecycle": {
+  "lts_end": "2026-08-31",
+  "elts_start": "2026-09-01",
+  "elts_provider": "Freexian (commercial)",
+  "elts_end_planned": "2031-06-30",
+  "implication": "no free security updates for bullseye since 2026-09-01; bullseye 5.10 kernel branch is EOL/unfixed in ELTS tracker for both CVEs; fixes exist only in bullseye linux-6.1 backport packages via ELTS"
+ },
+ "cves": [
+  {
+   "cve": "CVE-2026-145930",
+   "name": "Dirty Wrap",
+   "subsystem": "kTLS send path (sk_msg ring cursor / splice page-cache write)",
+   "upstream_fix": "80a141905909ae1f46938180e7fb8c7291363c9a (7.4-rc6)",
+   "fixed_upstream_versions": ["6.1.195", "6.6.165", "6.12.122", "6.18.68", "7.3.9", "7.4-rc6"],
+   "debian_tracker": {
+    "bullseye": "not listed (LTS ended 2026-08-31)",
+    "bookworm": {"6.1.176-1": "vulnerable", "6.1.195-1 (security)": "fixed", "advisory": "DLA-4991-1"},
+    "trixie": {"6.12.117-1": "vulnerable", "6.12.122-1 (security)": "fixed"},
+    "forky_sid": {"7.3.9-1": "fixed"}
+   },
+   "freexian_elts_tracker": {
+    "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
+    "linux-6.1 bullseye backport": {"version": "6.1.195-1~deb11u1", "status": "fixed", "advisory": "ELA-1946-1"}
+   },
+   "target_assessment": "if kernel is stock bullseye 5.10 (<=5.10.275-1): VULNERABLE per ELTS tracker, 5.10 branch EOL; if bullseye linux-6.1 >= 6.1.195-1~deb11u1: fixed; actual kernel UNKNOWN",
+   "source_urls": ["https://security-tracker.debian.org/tracker/CVE-2026-145930", "https://deb.freexian.com/extended-lts/tracker/CVE-2026-145930"]
+  },
+  {
+   "cve": "CVE-2026-64564",
+   "name": "SCTPhantom",
+   "subsystem": "SCTP ASCONF DEL-IP transport UAF",
+   "upstream_fix": "9b2854f86f0b56e9027d68e7a3fc909d1a9b566f (7.2-rc5)",
+   "fixed_upstream_versions": ["6.1.187", "6.12.101", "7.1.6"],
+   "debian_tracker": {
+    "bullseye": "not listed (LTS ended 2026-08-31)",
+    "bookworm": {"6.1.176-1": "vulnerable", "6.1.187-1": "fixed (DLA-4777-1)", "6.1.195-1 (security)": "fixed"},
+    "trixie": {"6.12.117-1": "vulnerable", "6.12.101-1": "fixed (DSA-6415-1)", "6.12.122-1 (security)": "fixed"},
+    "forky_sid": {"7.3.9-1": "fixed"},
+    "linux-6.12 bookworm security": {"6.12.121-1~deb12u1": "fixed (DLA-4745-1)"}
+   },
+   "freexian_elts_tracker": {
+    "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
+    "linux-6.1 bullseye backport": {"version": "6.1.187-1~deb11u1", "status": "fixed", "advisory": "ELA-1821-1"}
+   },
+   "target_assessment": "if kernel is stock bullseye 5.10 (<=5.10.275-1): VULNERABLE per ELTS tracker, 5.10 branch EOL; if bullseye linux-6.1 >= 6.1.187-1~deb11u1: fixed; actual kernel UNKNOWN",
+   "source_urls": ["https://security-tracker.debian.org/tracker/CVE-2026-64564", "https://deb.freexian.com/extended-lts/tracker/CVE-2026-64564"]
+  }
+ ],
+ "reachability_preconditions_unverified": [
+  "tls module present / autoloadable (Dirty Wrap) - UNKNOWN",
+  "sctp module present / autoloadable (SCTPhantom) - UNKNOWN",
+  "unprivileged user namespaces - UNKNOWN",
+  "seccomp allows splice / setsockopt(SOL_TLS) / SCTP socket - UNKNOWN",
+  "AppArmor - UNKNOWN",
+  "container identity / privileged / docker.sock - UNKNOWN (host has docker0 172.17.0.1 reachable, 172.17.0.2-.7 EHOSTUNREACH, 2375/2376 closed)"
+ ],
+ "notes": [
+  "No candidate marked applicable or excluded; no production LPE executed",
+  "Dirty Wrap / SCTPhantom remain conditional kernel candidates gated on kernel snapshot",
+  "Mitigations: upgrade kernel (ELTS 6.1 backport or supported distro); blacklist tls/sctp if no patch; container seccomp/privileged/docker.sock hardening; disable unprivileged userns"
+ ]
+}

@@ -35,25 +35,28 @@
   {
    "id": "P32A-03",
    "severity": "high",
-   "status": "conditional",
-   "title": "CVE-2026-111497 (Node2Shell) 保留为有条件的应用进程 RCE 候选，不写「不可能」；由授权方运行态信息优先排除",
-   "detail": "Known: request-body br path is 415 (Express 4 + body-parser 1.x, structurally unreachable); SSRF fetch path (caiji/xianyu) decompresses br via node-fetch-style streaming zlib (safe path), and the public PoC matrix yields only crash/DoS for HTTP-client decompression; Node >= 20 (V8 >= 11.3 JSON error messages). Unknown (required from authorized snapshot): exact Node version and brotli version, patch state (BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH == -17 means patched), whether node binary is PIE, UV_THREADPOOL_SIZE / libuv worker count, process Uid/Gid/CapEff/Seccomp/NoNewPrivs, cgroup/mountinfo container identity, and whether any app code calls zlib.brotliDecompress* (batch/non-safe) on attacker-controlled data. Public RCE profiles additionally require Express 5 + body-parser 2.4.0 (not present), non-PIE binary, bookworm (target is Debian 11), UV_THREADPOOL_SIZE=1, single worker, fd 19, exact app sequence, supervisor restart, ASLR luck. No malicious Brotli data sent to production.",
+   "status": "conditional (erratum 2026-12-19: superseded by phase33a verdict C)",
+   "title": "CVE-2026-111497 (Node2Shell) 保留为有条件的应用进程 RCE 候选；响应解压（流式）路径不能被降级为仅 DoS（phase33a 勘误）",
+   "detail": "ERRATUM 2026-12-19: the earlier sentence 'the reachable fetch path publicly only crash/DoS' is WITHDRAWN (superseded by phase33a verdict C). Imperva (official Node 24.22.0 linux arm64, built-in fetch() consuming a malicious Brotli response) and ELLIO (x86-64: bare node:http, node:24.22.0-slim, Express 5.3.0, Koa 3) publicly demonstrated RCE via response decompression; node-fetch/undici internally use streaming zlib.createBrotliDecompress, so streaming vs batch is NOT a DoS-vs-RCE boundary. Known: request-body br path is 415 (Express 4 + body-parser 1.x, structurally unreachable); SSRF fetch path (caiji/xianyu) decompresses br responses (phase28) via node-fetch-v2-style streaming createBrotliDecompress (error strings 'network timeout at: <url>' and 'request to <url> failed, reason: ...' match node-fetch v2; v3 removed the timeout option); Node >= 20 (V8 >= 11.3 JSON error messages). Unknown and not guessable remotely: exact Node version (fixed versions 22.23.4 / 24.22.1 / 26.12.1; EOL 18/20/25 remain affected), patch state (BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH == -17 means patched; process.versions.brotli alone is NOT a patch criterion), whether node binary is PIE, UV_THREADPOOL_SIZE / libuv worker count, process Uid/Gid/CapEff/Seccomp/NoNewPrivs, cgroup/mountinfo container identity, other brotli call sites. Public success rates / required socket fd / version-specific offsets must NOT be transferred to the target. No malicious Brotli data sent to production.",
    "evidence": [
     "phase27/REPORT_p27.md",
     "phase28/REPORT_p28.md",
-    "phase31/REPORT_p31.md"
-   ]
+    "phase31/REPORT_p31.md",
+    "phase33a/REPORT.md"
+   ],
+   "superseded_by": "phase33a"
   }
  ],
  "answers": {
-  "reachable_rce_path": "none demonstrated; BBR-33 cannot reach internal services (https.request + cert verification + non-Bearer + encrypted body + blind); Node2Shell remains a conditional application-process RCE candidate pending runtime facts, with the reachable fetch path publicly only crash/DoS",
+  "reachable_rce_path": "none demonstrated; BBR-33 cannot reach internal services (https.request + cert verification + non-Bearer + encrypted body + blind); Node2Shell remains a CONDITIONAL application-process RCE candidate (phase33a verdict C): response-decompression path (node-fetch v2 streaming createBrotliDecompress) is publicly RCE-capable, gated on exact Node version/patch state, binary build and runtime facts (all UNKNOWN without snapshot)",
   "execution_identity_if_true": "unknown; must come from read-only snapshot: Node process Uid/Gid/CapEff/Seccomp/cgroup/uid_map; classify as node user vs container root vs host root; do not equate container UID 0 with host root",
   "missing_deployment_conditions": [
-   "request-body br decompression (Express 5 + body-parser 2.x) - absent (415)",
-   "exact affected unpatched Node version - unknown (>=20 only)",
-   "non-PIE Node binary - unknown",
-   "UV_THREADPOOL_SIZE=1 + single libuv worker - unknown",
-   "exact app sequence / fd 19 / supervisor restart - unknown or mismatched (fetch path uses streaming zlib)",
+   "exact affected unpatched Node version - UNKNOWN (>=20 only; fixed 22.23.4 / 24.22.1 / 26.12.1; EOL 18/20/25 affected)",
+   "Brotli patch state - UNKNOWN (BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH -17 = patched; process.versions.brotli alone insufficient)",
+   "non-PIE Node binary - UNKNOWN (official builds per ELLIO are non-PIE; distro/custom builds may differ)",
+   "UV_THREADPOOL_SIZE=1 + single libuv worker - UNKNOWN (public profile input, not a proof of impossibility)",
+   "version-specific offsets / accepted socket fd / restart-or-reconnect behaviour - UNKNOWN; must be validated in an isolated same-version lab (phase33a §4), public rates not transferable",
+   "other brotli call sites (batch brotliDecompress(Sync), upload/import/cache/WS) - UNKNOWN",
    "BBR-33 side: internal TLS target with matching cert, TLS verification bypass, Bearer auth satisfaction, plaintext JSON body, response readback - all absent"
   ]
  },
@@ -64,5 +67,10 @@
   "phase32a/REPORT.md",
   "phase32a/findings.json",
   "phase32a/runtime_requirements.md"
- ]
+ ],
+ "erratum": {
+  "date": "2026-12-19",
+  "superseded_by": "phase33a/REPORT.md",
+  "note": "Removed outdated 'only crash/DoS' judgement for streaming response decompression; synced runtime_requirements.md section E and P32A-03."
+ }
 }

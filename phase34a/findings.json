@@ -1,0 +1,61 @@
+{
+ "phase": "34a",
+ "date": "2026-12-19",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "mode": "black-box only; no source/lockfile/snapshot (not requested again); zero completed requests to target (4 attempts failed at network layer ~10s); public upstream source (node-fetch 2.6.7) + existing evidence",
+ "findings": [
+  {
+   "id": "P34A-01",
+   "severity": "info",
+   "status": "confirmed (library family; exact version UNKNOWN)",
+   "title": "caiji/xianyu HTTP 客户端 = node-fetch v2.x；Brotli 响应经流式 zlib.createBrotliDecompress() 解压（非 DoS-only）",
+   "detail": "Existing target evidence (phase17/20/28) matches node-fetch 2.6.7 source verbatim: (a) 'network timeout at: ${request.url}' is emitted only by node-fetch v2's timeout option (removed in v3; v3 uses AbortSignal -> 'The operation was aborted.'); 152 timeout samples min 15452ms => timeout ~15000ms. (b) 'request to ${request.url} failed, reason: ${err.message}' is v2 FetchError 'system' wrapper; Node core errors appear inside reason ('Parse Error: Expected HTTP/, RTSP/ or ICE/' for SSH/MySQL; 'connect ECONNREFUSED 127.0.0.1:<port>'). (c) node-fetch 2.6.7 decompression branch: if (codings == 'br' && typeof zlib.createBrotliDecompress === 'function') body = body.pipe(zlib.createBrotliDecompress()) - streaming, no zlibOptions. v2 sets default Accept-Encoding 'gzip,deflate' (does not advertise br) but still decodes a server-forced Content-Encoding: br, which is exactly phase28 (httpbin.org/brotli -> 200 collected; fake CE:br + plain body -> 500). Default UA would be 'node-fetch/1.0 (+https://github.com/bitinn/node-fetch)' (header capture pending, target unreachable this round). Streaming response decompression is NOT a DoS-only boundary: Imperva (official Node 24.22.0 fetch response path) and ELLIO both achieved RCE via response decompression whose internals are streaming createBrotliDecompress (phase33a verdict C). Exact node-fetch version remains UNKNOWN without lockfile.",
+   "evidence": [
+    "phase17/evidence/p17_rebind_portscan.json",
+    "phase17/evidence/p17_rebind_portscan2.json",
+    "phase17/evidence/p17_rebinding_probe.json",
+    "phase20/evidence/p20c_docker_siblings.json",
+    "phase28/evidence/p28_caiji_brotli_20261218_180333.json",
+    "unpkg.com/node-fetch@2.6.7/lib/index.js",
+    "unpkg.com/node-fetch@3.3.2/src/index.js"
+   ]
+  },
+  {
+   "id": "P34A-02",
+   "severity": "info",
+   "status": "negative (exhausted black-box surface)",
+   "title": "黑盒面无法给出 Node 精确版本/补丁状态/PIE/UID/容器/重启策略；这些字段保持 UNKNOWN",
+   "detail": "Audited read-only surfaces: /api/admin/monitoring/dashboard data.server has only memoryUsed/memoryMax/memoryPercent/processors/uptime/threadCount (no version); /api/settings has business keys only; /api/auth/me and my-permissions have no runtime fields; /api/health on bbr is 404; error bodies are generic ({code:1,msg}) with no stack; nginx hides its version; no X-Powered-By version. Only Node >= 20 is inferable (V8 >= 11.3 JSON error texts, phase21/31). Remaining fields (exact Node version among fixed 22.23.4 / 24.22.1 / 26.12.1 or EOL 18/20/25; BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH -17; built-in vs dynamic libbrotli; PIE/non-PIE; UV_THREADPOOL_SIZE; process Uid/Gid/CapEff/Seccomp/NoNewPrivs; cgroup/container; restart policy) require the authorized read-only snapshot (phase32a/runtime_requirements.md). Not guessed.",
+   "evidence": [
+    "phase15/evidence/p15_admin_ro.json",
+    "phase21/evidence/p21b_sourcemap_error_probe.json",
+    "phase31/REPORT_p31.md",
+    "phase34a/runtime_verification_matrix.json"
+   ]
+  },
+  {
+   "id": "P34A-03",
+   "severity": "info",
+   "status": "blocked (target unreachable via proxy)",
+   "title": "本轮动态探测（webhook.site 请求头捕获 / redirect-to / health）被目标可达性阻断，0 个完成请求",
+   "detail": "2026-12-19 00:09-00:16 (+08): Clash 7897 healthy (google 204, exit 168.144.131.3, webhook.site reachable). All requests to 206.187.201.175 via the proxy failed at ~10.1-10.6s: plain HTTP :80 -> proxy 502; HTTPS :443 -> CONNECT 200 then TLS handshake EOF/no response; openssl s_client -> unexpected eof. A fresh webhook.site bin (b01a7732-00db-404c-b7a2-f6ca24f2bee4) received 0 requests. Cannot distinguish target-side IP ban of the exit IP from target/HK-line outage from the client. Probing stopped to avoid a retry storm; p34a_client_fingerprint.py is ready to run when reachable.",
+   "evidence": [
+    "phase34a/evidence/p34a_fingerprint_20261219_000920.json",
+    "phase34a/evidence/p34a_reachability_20261219.json"
+   ]
+  }
+ ],
+ "verdict": "Phase33a verdict C stands. Client/decompression path is now pinned to node-fetch v2.x streaming zlib.createBrotliDecompress (response path, attacker-controlled) - no longer a DoS-only or unknown-client gap. Remaining gates are pure runtime facts (exact Node version + patch state, binary build, process identity/container/restart), all UNKNOWN without a snapshot and not obtainable black-box.",
+ "side_effects": [
+  "target: 0 completed requests (4 attempts timed out at network layer); no writes; no malicious Brotli",
+  "external: 1 empty webhook.site bin created; public source reads on unpkg (node-fetch)"
+ ],
+ "artifacts": [
+  "phase34a/REPORT.md",
+  "phase34a/findings.json",
+  "phase34a/runtime_verification_matrix.json",
+  "phase34a/p34a_client_fingerprint.py",
+  "phase34a/evidence/p34a_fingerprint_20261219_000920.json",
+  "phase34a/evidence/p34a_reachability_20261219.json"
+ ]
+}

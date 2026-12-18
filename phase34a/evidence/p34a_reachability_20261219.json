@@ -1,0 +1,54 @@
+{
+ "phase": "34a",
+ "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "proxy": "http://127.0.0.1:7897",
+ "exit_ip_observed": "168.144.131.3",
+ "proxy_health": "ok: https://www.google.com/generate_204 -> 204; https://api.ipify.org -> 168.144.131.3",
+ "checks": [
+  {
+   "ts": "2026-12-19 00:06:19 +08:00",
+   "what": "proxy health before probing",
+   "result": "google generate_204 -> 204 (proxy up)"
+  },
+  {
+   "ts": "2026-12-19 00:09:20 +08:00",
+   "what": "phase34a script: GET /api/auth/me, POST /api/caiji/xianyu x2, GET /api/health",
+   "result": "all 4 failed at network layer (status -1, ~10.1-10.6s each); no HTTP response received",
+   "evidence": "phase34a/evidence/p34a_fingerprint_20261219_000920.json"
+  },
+  {
+   "ts": "2026-12-19 00:10 +08:00",
+   "what": "curl -x proxy https://TARGET/api/health",
+   "result": "CONNECT tunnel 200 established; schannel: failed to receive handshake, SSL/TLS connection failed; code 000, 10.3s"
+  },
+  {
+   "ts": "2026-12-19 00:11 +08:00",
+   "what": "curl -x proxy http://TARGET/api/health and http://TARGET/",
+   "result": "502 Bad Gateway from proxy after ~10.19s / 10.41s"
+  },
+  {
+   "ts": "2026-12-19 00:12 +08:00",
+   "what": "openssl s_client -proxy 127.0.0.1:7897 -connect TARGET:443",
+   "result": "CONNECT ok; unexpected eof while reading; no peer certificate"
+  },
+  {
+   "ts": "2026-12-19 00:13 +08:00",
+   "what": "retry http://TARGET/ via proxy",
+   "result": "502 after 10.41s"
+  },
+  {
+   "ts": "2026-12-19 00:15 +08:00",
+   "what": "retry https://TARGET/api/health and http://TARGET/ via proxy",
+   "result": "000 (10.08s) / 502 (10.08s)"
+  }
+ ],
+ "webhook_bin": {
+  "uuid": "b01a7732-00db-404c-b7a2-f6ca24f2bee4",
+  "url": "https://webhook.site/b01a7732-00db-404c-b7a2-f6ca24f2bee4",
+  "created": "2026-12-19 00:09 +08:00",
+  "requests_captured": 0,
+  "note": "target never reached the bin because the target-side caiji fetch call itself failed at the outer request layer (target unreachable via exit IP)"
+ },
+ "diagnosis": "Exit node and proxy are healthy (google 204, webhook.site reachable, exit IP unchanged 168.144.131.3). Target 206.187.201.175 is not answering from this exit: TCP connect/TLS handshake times out at ~10s (Clash dial timeout -> 502 on plain HTTP; TLS tunnel closed with EOF). Cannot distinguish target-side IP ban of 168.144.131.3 from target/HK-line outage from the client side. Probes stopped to avoid a retry storm.",
+ "side_effects": "target received 0 completed requests; no writes; no malicious Brotli; one external webhook.site bin created (expires in 7 days, empty)"
+}

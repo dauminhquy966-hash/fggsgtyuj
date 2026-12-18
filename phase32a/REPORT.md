@@ -5,13 +5,15 @@
 - 约束：**零生产请求**。仅用现有仓库证据 + 公开上游源码（unpkg 上 web-push 3.0.0 / 3.4.0 / 3.5.0 / 3.6.7 的 `src/web-push-lib.js`）。未取得授权方源码与只读运行态快照 → 相关项全部标为「待授权方输入」，不猜、不盲测。
 - 范围：① BBR-33（Web Push endpoint）真实边界；② CVE-2026-111497（Node2Shell）是否具备主机级风险。
 
+> **勘误（2026-12-19，以 `phase33a/REPORT.md` 结论 C 为准）**：本报告成稿时（22:35–23:05）把 Node2Shell 的 SSRF 响应解压路径写成「流式解压 → 公开矩阵只到 crash/DoS」，并据此在 §3.2/§3.3 使用「只到 crash/DoS」的措辞。该判断已被 `phase33a` 推翻：Imperva（官方 Node 24.22.0 linux arm64，内置 `fetch()` 响应解压）与 ELLIO（x86-64 裸 `node:http` / `node:24.22.0-slim` / Express 5.3.0 / Koa 3）公开证明**响应解压（内部即流式 `createBrotliDecompress`）可到 RCE**；目标是否成立取决于 Node 精确版本与补丁状态、二进制构建、运行态（见 phase33a §3、phase34a）。下文已就地把相关句子改为与 phase33a 一致的表述；`runtime_requirements.md` §E 同步重写。
+
 ---
 
 ## 0. 结论摘要（先回答三个问题）
 
 1. **是否存在目标真实可达的 RCE 路径？** 当前证据下 **没有已证可达的 RCE**。
    - BBR-33：**不能**作为通往内部服务/命令执行的 SSRF。上游 web-push 3.x 的发送实现是 `https.request()` 写死、不按 scheme 切换、不跟随重定向、证书校验默认开启；内部监听里没有"证书对 attacker 可控主机名有效"的 TLS 服务，`:3000`/`:80` 是明文 HTTP（只会收到 TLS ClientHello 后握手失败），`:443` 是单域证书（`127.0.0.1` 主机名校验失败）；VAPID Authorization 不是 Bearer，body 是 aes128gcm 密文，且无响应回读。
-   - Node2Shell：**保留为"有条件的应用进程 RCE 候选"**，不写"不可能"。已知证据把它压到很窄（请求体路径 415；SSRF 响应体路径为流式解压，公开矩阵只到 crash/DoS），但精确 Node 版本、补丁状态、二进制是否 PIE、线程池配置、进程身份都未取得 → 这些是**排除或确认它的必要运行态事实**，不是靠远程指纹能定的。
+   - Node2Shell：**保留为"有条件的应用进程 RCE 候选"**，不写"不可能"。请求体路径 415 结构不可达；SSRF 响应体路径可触发客户端 Brotli 解压（phase28），**该路径不能按 DoS 关闭**（phase33a 结论 C：Imperva/ELLIO 已在 fetch 响应解压路径拿到 RCE，且 node-fetch 内部同样是流式 `createBrotliDecompress`）。精确 Node 版本与补丁状态、二进制是否 PIE、线程池配置、进程身份都未取得 → 这些是**确认或排除它的必要运行态事实**，不靠远程指纹猜（版本不能猜；`process.versions.brotli` 不能单独判补丁；公开成功率/偏移不套用）。
 2. **若成立，执行身份是什么？** **未知，必须由只读快照给出**：Node 进程 `Uid/Gid/Groups`、`CapEff/CapBnd`、`Seccomp`、`NoNewPrivs`、cgroup/namespace、是否容器、`/proc/<pid>/uid_map`。即使未来某条解码路径 RCE 成立，也要按「node 用户 / 容器内 root / 宿主机 root」三档分开写；当前无任何证据表明 Node 是宿主 root，也无证据表明它在容器内。
 3. **若不成立，缺哪些部署条件？** 见 §3.2 表：请求体 br 解压能力（缺，415）、受影响且未修的精确 Node 版本（未知）、non-PIE 二进制（未知）、`UV_THREADPOOL_SIZE=1` + 单 libuv worker（未知）、精确 app 序列/fd 19/supervisor 重启（未知/不匹配）、以及 BBR-33 侧的：内部 TLS 目标、证书绕过、Bearer 认证满足、明文 JSON body、响应回读（全部不成立）。
 
@@ -121,7 +123,7 @@ phase23 观察到：订阅 `http://webhook.site/<uuid>` 后，POST 落在 `https
 ### 3.1 已有证据
 
 - 请求体 `Content-Encoding: br` → **415**（Express 4 + body-parser 1.x；br 解压能力在 body-parser 2.x / Express 5 才引入）→ 该路径**结构不可达**。
-- `caiji/xianyu` 对 `httpbin.org/brotli` 200 采集成功；伪 CE 头 + 明文体 500 → 客户端确实按 `Content-Encoding` 解压。错误串 `network timeout at: <url>` 属 node-fetch 家族 → 走 `zlib.createBrotliDecompress()` **流式**解压（safe 路径）。
+- `caiji/xianyu` 对 `httpbin.org/brotli` 200 采集成功；伪 CE 头 + 明文体 500 → 客户端确实按 `Content-Encoding` 解压。错误串 `network timeout at: <url>` + `request to <url> failed, reason: …` 属 **node-fetch v2 家族**（v2 的 `timeout` 选项专属报错；v3 已移除 `timeout` 选项）→ 走 `zlib.createBrotliDecompress()` **流式**解压。**注意（phase33a 勘误）：流式解压不等于只到 DoS——node-fetch/undici 内部都是流式，Imperva/ELLIO 已在响应解压路径拿到 RCE。**
 - Node ≥ 20（V8 ≥ 11.3 JSON 报错集）；精确小版本未知。
 
 ### 3.2 公开 RCE 条件 vs 目标现状
@@ -134,13 +136,14 @@ phase23 观察到：订阅 `http://webhook.site/<uuid>` 后，POST 落在 `https
 | Debian bookworm 用户态 | **不匹配**（Debian 11 bullseye） | phase13/22；不等于不能，但 profile 不匹配 |
 | `UV_THREADPOOL_SIZE=1` + 单 libuv worker | **未知**；dashboard `threadCount: 8` 只是应用自报弱线索，不能当结论 | 待 `/proc/<pid>/environ`、`/proc/<pid>/status` |
 | 精确 app 序列、fd 19、supervisor 重启、ASLR 猜中 | **未知/不匹配**（触发路径是 node-fetch 流式解压，不在 3 个 profile 里） | 待源码 |
-| 解压调用路径与 PoC 一致 | 目标可达路径是流式 zlib（safe）→ 公开矩阵中该路径只到 **crash/DoS** | phase31 §2.3 |
+| 解压调用路径与 PoC 一致 | 目标可达路径是 node-fetch 流式 `createBrotliDecompress`（响应体，数据 attacker 可控）；**流式路径本身已被 Imperva/ELLIO 证明可 RCE**（phase33a），不再写「只到 crash/DoS」；需按目标精确版本做隔离复现 | phase28 + phase33a |
 
 ### 3.3 结论
 
 - **当前不是"已找到 RCE"，也不写"完全不可能"**：分类为**有条件的应用进程 RCE 候选**，由授权方运行态信息优先排除。
 - 需要的最小运行态事实集（只读，见 `runtime_requirements.md`）：`node -v` / `process.versions`（含 brotli）/ `BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` 常量（-17=已修）/ 二进制 PIE 与动态链接 brotli 情况 / `UV_THREADPOOL_SIZE` / Node 进程 `Uid,Gid,CapEff,Seccomp,NoNewPrivs` / cgroup 与 mountinfo（是否容器）/ 源码里所有 `zlib.brotliDecompress*`、`fetch`、`node-fetch`、`axios` 的调用点。
 - **不向生产目标发送恶意 Brotli 数据**（8B/13B/23MB 触发均不发）。
+- **（2026-12-19 勘误）**：最终定性以 `phase33a` 结论 **C** 为准——应用进程 RCE 条件性存在（架构与公开复现支持），缺部署与运行态证据；既不是「已证 RCE」，也不是「仅 DoS」。
 
 ---
 

@@ -1,0 +1,25 @@
+{
+ "phase": "34b",
+ "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "collected_at": "2026-12-19T00:16:00+08:00",
+ "method": "black-box only (existing phase evidence + this round reachability checks); zero host access; zero LPE",
+ "observable_facts": {
+  "ssh_banner": {"value": "SSH-2.0-OpenSSH_8.4p1 Debian-5+deb11u7", "auth_methods": "password only", "inference": "Debian 11 bullseye userspace, final LTS package 1:8.4p1-5+deb11u7 (DLA-4584-1, 2026-05-15)", "evidence": "phase22/TARGET_HOST_PROFILE.md, phase17"},
+  "public_ports": {"value": [22, 80, 443], "evidence": "phase13/phase22"},
+  "nginx": {"version": "hidden", "features": "HTTP/2, TLS1.3, Debian-style 404/400 pages", "evidence": "phase13/phase22"},
+  "tls_cert": {"value": "Let's Encrypt single-domain yjkftzczczc.yjkft.bbroot.com (no 127.0.0.1 IP SAN)", "evidence": "phase17/phase22"},
+  "loopback_listeners_via_ssrf": {"open": {"22": "SSH", "80": "nginx plain", "443": "nginx TLS", "3000": "Express (Node)", "3306": "non-HTTP (MySQL/MariaDB handshake)"}, "closed": "6379/11211/2375/2376/9200/5432/25/8000/5001/8080/9000 etc -> ECONNREFUSED", "evidence": "phase17/phase20"},
+  "docker": {"docker0_gateway": "172.17.0.1 reachable from host via SSRF rebind", "siblings": "172.17.0.2-.7 all EHOSTUNREACH", "docker_api": "2375/2376 closed", "inference": "Docker installed on host; no live sibling containers observed at test time; does NOT prove whether Node runs in a container", "evidence": "phase20"},
+  "http_headers": {"leak": "none (nginx version hidden, no X-Powered-By version, no stack traces in error bodies)", "evidence": "phase13/phase21/phase28"},
+  "kernel_version": {"value": "UNKNOWN", "note": "no external surface leaks kernel/package version"},
+  "kernel_package": {"value": "UNKNOWN"},
+  "tls_module": {"value": "UNKNOWN"},
+  "sctp_module": {"value": "UNKNOWN"},
+  "unprivileged_userns": {"value": "UNKNOWN"},
+  "seccomp": {"value": "UNKNOWN"},
+  "apparmor": {"value": "UNKNOWN"},
+  "node_process_identity": {"value": "UNKNOWN", "options": ["host ordinary user", "container ordinary user", "container UID 0", "host UID 0"]}
+ },
+ "reachability_this_round": "target unreachable via Clash 7897 from exit 168.144.131.3 at 00:09-00:16 (+08): HTTP :80 -> proxy 502 after ~10.1-10.4s; HTTPS :443 -> CONNECT 200 then TLS EOF; see phase34a/evidence/p34a_reachability_20261219.json",
+ "conclusion": "kernel candidates remain conditional; per ELTS tracker (2026-12-19) default bullseye 5.10 (<=5.10.275-1) is vulnerable to both CVE-2026-145930 and CVE-2026-64564 with 5.10 branch EOL; fixed only via bullseye linux-6.1 backport (6.1.195-1~deb11u1 / 6.1.187-1~deb11u1, ELTS). Actual target kernel UNKNOWN."
+}

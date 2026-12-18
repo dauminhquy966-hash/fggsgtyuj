@@ -4,6 +4,13 @@
 > 约束：只在授权主机上只读执行；不写、不改、不重启；不向生产发送任何 Brotli 触发流。
 > 采集物：命令输出 + `package-lock.json` + 相关源码片段 + 只读快照。凭据/密钥值不要采集（`vapid_private_key` 等只记录是否存在）。
 
+> **勘误（2026-12-19，以 `phase33a/REPORT.md` 结论 C 为准）**
+>
+> 1. 本文档 §E 旧版第 2 行写「若只有流式 `createBrotliDecompress`（fetch/caiji）→ 公开矩阵下仍只到 crash/DoS」。该判断**已作废**：Imperva（官方 Node 24.22.0 linux arm64，内置 `fetch()` 消费恶意 Brotli 响应）与 ELLIO（x86-64：裸 `node:http`、`node:24.22.0-slim`、Express 5.3.0、Koa 3）已公开证明**响应解压路径（node-fetch/undici 内部都是流式 `createBrotliDecompress`）可到 RCE**。流式 vs 批量只是利用 profile 的输入项，**不再是 DoS 与 RCE 的分界**。
+> 2. **Node 版本不能猜**：公开修复版本为 Node 22.23.4 / 24.22.1 / 26.12.1；已 EOL 的 18/20/25 视为持续受影响（无修复）。必须由 `node -v` + `process.versions` 给出。
+> 3. **`process.versions.brotli` 不能单独判定补丁状态**：发行版/上游回移可能不改版本串；必须用 `zlib.constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH === -17` + 包 changelog/动态库版本交叉验证。
+> 4. **公开成功率/所需 fd/内存偏移不得套用到目标**：ELLIO 的「开 ASLR 平均 5 次」、fd 依赖、24.22.0 偏移均只对其固定环境成立；跨版本 10000 次失败。目标只能通过同版本隔离环境复现来确认（phase33a §4）。
+
 ---
 
 ## A. 依赖与源码（决定 BBR-33 的边界、Node2Shell 的调用路径）
@@ -14,8 +21,8 @@
 | A2 | 发送调用点 | 源码中 `sendNotification(`、`setVapidDetails(`、`webpush.` 调用处整段 | 是否传 `options`（`agent`/`proxy`/`timeout`/`headers`）；是否包在 try/catch 里；结果是否被回显 |
 | A3 | 订阅保存逻辑 | `POST /api/push/subscribe` 的 handler | 是否改写 endpoint（http→https、去尾斜杠等）；是否做任何校验 |
 | A4 | 触发逻辑 | 客服消息 → 推送的调用链（`chat/send` → push） | 触发是否匿名可达；失败是否只进日志 |
-| A5 | 抓取客户端 | `caiji/xianyu`、`upload-remote-image` 的实现：用的 `node-fetch` / `axios` / `undici` 及版本 | 确认解压是流式（`createBrotliDecompress`）还是批量（`brotliDecompress(Sync)`） |
-| A6 | 全仓 brotli 调用 | `grep -rn "brotliDecompress\|createBrotliDecompress\|brotli" <app>/ --include=*.js --include=*.ts -l` | 是否存在对攻击者可控数据做**批量/非 safe** 解压的调用点（Node2Shell RCE profile 的关键差异） |
+| A5 | 抓取客户端 | `caiji/xianyu`、`upload-remote-image` 的实现：用的 `node-fetch` / `axios` / `undici` 及版本 | 固定客户端库+版本+解压 API（流式 `createBrotliDecompress` 或批量 `brotliDecompress(Sync)`）。**两者都能进入 CVE-2026-111497 的利用评估（phase33a）**；流式不再等于「只到 DoS」 |
+| A6 | 全仓 brotli 调用 | `grep -rn "brotliDecompress\|createBrotliDecompress\|brotli" <app>/ --include=*.js --include=*.ts -l` | 枚举所有对攻击者可控数据做解压的调用点（响应解压 / 请求体 / 上传 / 导入 / 缓存 / WS）。响应解压路径已公开可 RCE，批量路径同样要评估；不再用「流式/批量」直接下 DoS 结论 |
 | A7 | Express / body-parser | `package.json` / lock 中 `express`、`body-parser` 版本 | 与 phase27 的 415 互证（Express 4 / body-parser 1.x） |
 | A8 | 依赖锁文件 | 完整 `package-lock.json`（或 `npm ls --depth=0 --json`） | 固定全部版本，替代推断 |
 
@@ -23,8 +30,8 @@
 
 | # | 采集 | 命令 | 判定 |
 |---|---|---|---|
-| B1 | 精确版本 | `node -v`；`node -p "process.versions"`（含 `node`、`v8`、`brotli`、`openssl`、`modules`） | 是否落在 22.x<22.23.4 / 24.x<24.22.1 / 26.x<26.12.1，或 18/20/25（EOL 无修复） |
-| B2 | 补丁状态 | `node -p "require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH \|\| 'VULNERABLE'"` | `-17` = 已修；`VULNERABLE` = 未修 |
+| B1 | 精确版本 | `node -v`；`node -p "process.versions"`（含 `node`、`v8`、`brotli`、`openssl`、`modules`） | 修复版本：Node 22.23.4 / 24.22.1 / 26.12.1。落在 22.x<22.23.4、24.x<24.22.1、26.x<26.12.1，或已 EOL 的 18/20/25 → 受影响。**版本不能靠远程指纹猜** |
+| B2 | 补丁状态 | `node -p "require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH \|\| 'VULNERABLE'"` | `-17` = 已修；`VULNERABLE` = 未修。**`process.versions.brotli` 不能单独作判据**（回移可能不改版本串）；需与 B4（内置/动态链接）、包 changelog 交叉验证 |
 | B3 | 二进制路径与构建类型 | `readlink -f $(which node)`；`file <path>`；`readelf -h <path> \| grep Type` | `EXEC` = non-PIE（RCE profile 条件之一）；`DYN` = PIE |
 | B4 | brotli 来源 | `ldd <node>`；`dpkg -l \| grep -iE 'nodejs\|libbrotli'`；`dpkg -L libbrotlidec1 2>/dev/null \| head` | 是内置 `deps/brotli` 还是动态链接系统 `libbrotli`（Debian 打包版需系统 brotli 升级才修） |
 | B5 | 进程启动参数 | `tr '\0' '\n' < /proc/<node-pid>/environ \| grep -E 'UV_THREADPOOL_SIZE\|NODE_TLS_REJECT_UNAUTHORIZED\|NODE_OPTIONS\|NODE_ENV\|NODE_EXTRA_CA_CERTS'` | `UV_THREADPOOL_SIZE`（RCE profile 需 =1）；`NODE_TLS_REJECT_UNAUTHORIZED=0` 会改变 BBR-33 证书校验结论 |
@@ -51,14 +58,15 @@
 
 ---
 
-## E. 输出 → 结论映射
+## E. 输出 → 结论映射（2026-12-19 按 phase33a 结论 C 重写）
 
 | 若看到 | 则结论 |
 |---|---|
 | B2 = `-17` | Node2Shell **已修**，候选关闭 |
-| B2 = `VULNERABLE` 且 B1 在受影响区间 | 版本命中；继续看 B5/B3/B6 与 A5/A6：若只有流式 `createBrotliDecompress`（fetch/caiji）→ 公开矩阵下仍只到 crash/DoS；若存在批量 `brotliDecompress(Sync)` 且数据 attacker 可控 → 需按公开 profile 重新评估（仍受 non-PIE、`UV_THREADPOOL_SIZE=1`、supervisor 等条件约束） |
-| B3 = `DYN`（PIE） | 公开 RCE profile 不成立（profile 要求 non-PIE），只余 DoS/crash 风险 |
-| B5 无 `UV_THREADPOOL_SIZE` 或 ≠1 | 公开 RCE profile 不成立 |
+| B2 = `VULNERABLE` 且 B1 落在受影响区间（22.x<22.23.4 / 24.x<24.22.1 / 26.x<26.12.1，或 EOL 的 18/20/25） | 版本命中。**不论客户端是流式还是批量解压，都进入 phase33a §4 的同版本隔离复现**：用目标真实客户端库+版本去消费本地恶意 Brotli 响应（只回环、只执行 `id`/写本地标记），记录命中率、fd 依赖、是否需重启/重连、进程身份；不得因「只有流式」下调为 DoS |
+| B2 = `VULNERABLE` 且 B1 不在受影响区间且非 EOL | 版本不命中；关闭（但仍需 B4 核对是否动态链接系统 libbrotli 且该系统库未打补丁） |
+| B3 = `DYN`（PIE） | ELLIO 式固定基址 ROP 前提不满足 → 影响利用难度/可行性，**不等于不可能**；仍按 C 处理，由同版本隔离复现给出结论 |
+| B5 无 `UV_THREADPOOL_SIZE` 或 ≠1 | 与公开 profile 参数不匹配（ELLIO 公开条件之一），但不单独证明不可能；记录为复现输入项，由隔离复现验证 |
 | C2 显示容器内且 C1 Uid=0 | 执行身份 = **容器内 root**，不是宿主 root；宿主 root 还需 C3（privileged / docker.sock / 宿主挂载）证据 |
 | C1 Uid≠0 且非容器 | 执行身份 = 该普通用户；宿主 root 需另找 LPE |
 | D1 无 `IP Address:127.0.0.1` 且 D3 未关闭校验 | BBR-33 无法命中内部 443；结论与 §2.4 一致 |

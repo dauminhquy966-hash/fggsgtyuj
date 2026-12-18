@@ -4,35 +4,130 @@
  "collected_at": "2026-12-18T23:45:00+08:00",
  "source": "no authorized snapshot provided; all runtime fields UNKNOWN",
  "fields": {
-  "os_release": {"value": "UNKNOWN", "hint": "Debian 11 (bullseye) inferred from OpenSSH banner + nginx default 404 (phase13/22); not snapshot-confirmed", "collect": "cat /etc/os-release"},
-  "kernel": {"value": "UNKNOWN", "collect": "uname -a; dpkg -l | grep -E '^ii  linux-image'"},
-  "node_version": {"value": "UNKNOWN", "hint": ">= 20 inferred from V8 JSON error message set (phase31)", "collect": "node -v; node -p 'JSON.stringify(process.versions)'"},
-  "node_brotli_version_string": {"value": "UNKNOWN", "note": "process.versions.brotli MUST NOT be used alone as patch criterion (distro/upstream backports may not change the string)", "collect": "node -p 'process.versions.brotli'"},
-  "brotli_patch_state": {"value": "UNKNOWN", "collect": "node -p \"require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH || 'VULNERABLE'\"", "decision": "-17 => patched; VULNERABLE => unpatched"},
-  "brotli_implementation": {"value": "UNKNOWN", "collect": "ldd $(readlink -f $(which node)) | grep -i brotli; dpkg -l | grep -iE 'libbrotli|nodejs'; dpkg -L libbrotlidec1 2>/dev/null | head"},
-  "node_binary_path": {"value": "UNKNOWN", "collect": "readlink -f $(which node); file <path>"},
-  "node_binary_pie": {"value": "UNKNOWN", "collect": "readelf -h <path> | grep Type", "decision": "EXEC = non-PIE (matches ELLIO prerequisite); DYN = PIE"},
-  "node_binary_build": {"value": "UNKNOWN", "note": "official nodejs.org build vs Debian package vs custom; ELLIO's non-PIE finding applies to official builds", "collect": "node -p 'process.config.variables.node_shared_brotli, process.config.variables.v8_enable_pointer_compression'; ls -l /usr/bin/node /usr/local/bin/node 2>/dev/null"},
-  "uv_threadpool_size": {"value": "UNKNOWN", "hint": "dashboard threadCount=8 (phase15) is an app-reported weak signal, not proof", "collect": "tr '\\0' '\\n' < /proc/<node-pid>/environ | grep -E 'UV_THREADPOOL_SIZE|NODE_OPTIONS|NODE_TLS_REJECT_UNAUTHORIZED|NODE_ENV'"},
-  "process_threads": {"value": "UNKNOWN", "collect": "grep -E '^Threads' /proc/<node-pid>/status; ls /proc/<node-pid>/task | wc -l"},
-  "node_process_uid_gid": {"value": "UNKNOWN", "collect": "ps -eo pid,ppid,user,uid,gid,group,args | grep -E 'node|nginx'; grep -E '^(Uid|Gid|Groups):' /proc/<node-pid>/status"},
-  "node_capabilities": {"value": "UNKNOWN", "collect": "grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/<node-pid>/status"},
-  "node_cgroup": {"value": "UNKNOWN", "collect": "cat /proc/<node-pid>/cgroup; cat /proc/1/cgroup"},
-  "node_namespaces": {"value": "UNKNOWN", "collect": "readlink /proc/<node-pid>/ns/mnt /proc/<node-pid>/ns/pid /proc/<node-pid>/ns/net /proc/<node-pid>/ns/user; cat /proc/<node-pid>/uid_map"},
-  "node_container": {"value": "UNKNOWN", "collect": "grep -E 'overlay|docker|containerd' /proc/<node-pid>/mountinfo | head; docker ps -a --no-trunc"},
-  "docker_sock": {"value": "UNKNOWN", "collect": "ls -l /var/run/docker.sock; docker inspect <id> --format '{{json .HostConfig.Binds}} {{.HostConfig.Privileged}} {{.Config.User}} {{.HostConfig.RestartPolicy.Name}}'"},
-  "restart_policy": {"value": "UNKNOWN", "collect": "systemctl cat <node-service> | grep -E 'User=|ExecStart=|Environment=|Restart='; docker inspect <id> --format '{{.HostConfig.RestartPolicy.Name}}'"},
-  "app_http_client": {"value": "UNKNOWN", "hint": "error string 'network timeout at: <url>' observed (phase17) is only a lead, not proof of library/version", "collect": "package.json / package-lock.json; source of /api/caiji/xianyu handler"},
-  "app_decompression_api": {"value": "UNKNOWN", "collect": "source: grep -rn 'createBrotliDecompress\\|brotliDecompress\\|decompress' <app>/ --include=*.js"},
-  "other_brotli_call_sites": {"value": "UNKNOWN", "collect": "grep -rln 'brotli' <app>/ --include=*.js --include=*.ts"},
-  "app_restart_supervisor": {"value": "UNKNOWN", "collect": "systemd unit / pm2 list / docker restart policy"}
+  "os_release": {
+   "value": "UNKNOWN",
+   "hint": "Debian 11 (bullseye) inferred from OpenSSH banner + nginx default 404 (phase13/22); not snapshot-confirmed",
+   "collect": "cat /etc/os-release"
+  },
+  "kernel": {
+   "value": "UNKNOWN",
+   "collect": "uname -a; dpkg -l | grep -E '^ii  linux-image'"
+  },
+  "node_version": {
+   "value": "UNKNOWN",
+   "hint": ">= 20 inferred from V8 JSON error message set (phase31)",
+   "collect": "node -v; node -p 'JSON.stringify(process.versions)'"
+  },
+  "node_brotli_version_string": {
+   "value": "UNKNOWN",
+   "note": "process.versions.brotli MUST NOT be used alone as patch criterion (distro/upstream backports may not change the string)",
+   "collect": "node -p 'process.versions.brotli'"
+  },
+  "brotli_patch_state": {
+   "value": "UNKNOWN",
+   "collect": "node -p \"require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH || 'VULNERABLE'\"",
+   "decision": "-17 => patched; VULNERABLE => unpatched"
+  },
+  "brotli_implementation": {
+   "value": "UNKNOWN",
+   "collect": "ldd $(readlink -f $(which node)) | grep -i brotli; dpkg -l | grep -iE 'libbrotli|nodejs'; dpkg -L libbrotlidec1 2>/dev/null | head"
+  },
+  "node_binary_path": {
+   "value": "UNKNOWN",
+   "collect": "readlink -f $(which node); file <path>"
+  },
+  "node_binary_pie": {
+   "value": "UNKNOWN",
+   "collect": "readelf -h <path> | grep Type",
+   "decision": "EXEC = non-PIE (matches ELLIO prerequisite); DYN = PIE"
+  },
+  "node_binary_build": {
+   "value": "UNKNOWN",
+   "note": "official nodejs.org build vs Debian package vs custom; ELLIO's non-PIE finding applies to official builds",
+   "collect": "node -p 'process.config.variables.node_shared_brotli, process.config.variables.v8_enable_pointer_compression'; ls -l /usr/bin/node /usr/local/bin/node 2>/dev/null"
+  },
+  "uv_threadpool_size": {
+   "value": "UNKNOWN",
+   "hint": "dashboard threadCount=8 (phase15) is an app-reported weak signal, not proof",
+   "collect": "tr '\\0' '\\n' < /proc/<node-pid>/environ | grep -E 'UV_THREADPOOL_SIZE|NODE_OPTIONS|NODE_TLS_REJECT_UNAUTHORIZED|NODE_ENV'"
+  },
+  "process_threads": {
+   "value": "UNKNOWN",
+   "collect": "grep -E '^Threads' /proc/<node-pid>/status; ls /proc/<node-pid>/task | wc -l"
+  },
+  "node_process_uid_gid": {
+   "value": "UNKNOWN",
+   "collect": "ps -eo pid,ppid,user,uid,gid,group,args | grep -E 'node|nginx'; grep -E '^(Uid|Gid|Groups):' /proc/<node-pid>/status"
+  },
+  "node_capabilities": {
+   "value": "UNKNOWN",
+   "collect": "grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/<node-pid>/status"
+  },
+  "node_cgroup": {
+   "value": "UNKNOWN",
+   "collect": "cat /proc/<node-pid>/cgroup; cat /proc/1/cgroup"
+  },
+  "node_namespaces": {
+   "value": "UNKNOWN",
+   "collect": "readlink /proc/<node-pid>/ns/mnt /proc/<node-pid>/ns/pid /proc/<node-pid>/ns/net /proc/<node-pid>/ns/user; cat /proc/<node-pid>/uid_map"
+  },
+  "node_container": {
+   "value": "UNKNOWN",
+   "collect": "grep -E 'overlay|docker|containerd' /proc/<node-pid>/mountinfo | head; docker ps -a --no-trunc"
+  },
+  "docker_sock": {
+   "value": "UNKNOWN",
+   "collect": "ls -l /var/run/docker.sock; docker inspect <id> --format '{{json .HostConfig.Binds}} {{.HostConfig.Privileged}} {{.Config.User}} {{.HostConfig.RestartPolicy.Name}}'"
+  },
+  "restart_policy": {
+   "value": "UNKNOWN",
+   "collect": "systemctl cat <node-service> | grep -E 'User=|ExecStart=|Environment=|Restart='; docker inspect <id> --format '{{.HostConfig.RestartPolicy.Name}}'"
+  },
+  "app_http_client": {
+   "value": "UNKNOWN (strong lead: node-fetch v2.x)",
+   "hint": "phase17 error strings 'network timeout at: <url>' (node-fetch v2 timeout option only; removed in v3) and 'request to <url> failed, reason: ...' match node-fetch 2.6.7 source verbatim; v2 decompresses br responses via zlib.createBrotliDecompress() even though default Accept-Encoding is 'gzip,deflate'. Library family = node-fetch@2.x; exact version still UNKNOWN (no lockfile/source).",
+   "collect": "package.json / package-lock.json; source of /api/caiji/xianyu handler; phase34a header capture (User-Agent/Accept-Encoding)"
+  },
+  "app_decompression_api": {
+   "value": "UNKNOWN (inferred: streaming zlib.createBrotliDecompress via node-fetch v2 response path)",
+   "hint": "phase28: httpbin.org/brotli decoded; fake CE:br + plain body -> 500. node-fetch 2.6.7 source: codings=='br' -> body.pipe(zlib.createBrotliDecompress()). Streaming is NOT a DoS-only boundary (phase33a verdict C).",
+   "collect": "source: grep -rn 'createBrotliDecompress\\|brotliDecompress\\|decompress' <app>/ --include=*.js"
+  },
+  "other_brotli_call_sites": {
+   "value": "UNKNOWN",
+   "collect": "grep -rln 'brotli' <app>/ --include=*.js --include=*.ts"
+  },
+  "app_restart_supervisor": {
+   "value": "UNKNOWN",
+   "collect": "systemd unit / pm2 list / docker restart policy"
+  }
  },
  "decision_map": [
-  {"if": "brotli_patch_state == -17", "then": "A: fixed, chain closed"},
-  {"if": "brotli_patch_state == VULNERABLE and node_version in affected range and client_path is fetch/response decompression", "then": "C/D: RCE conditions possible; proceed to isolated repro with exact versions"},
-  {"if": "brotli_patch_state == VULNERABLE and client_path is streaming only and no public RCE for that client+version", "then": "B or C depending on ELLIO-style version-specific exploit applicability; do not assert without isolated repro"},
-  {"if": "node_binary_pie == DYN (PIE)", "then": "ELLIO-style fixed-base ROP prerequisite not met; still crash/DoS risk; re-evaluate"},
-  {"if": "node_process_uid_gid uid != 0", "then": "shell identity = that user (not root); phase33b decides LPE"},
-  {"if": "node_container == true and uid == 0", "then": "shell identity = container root; host root requires phase33b escape"}
- ]
+  {
+   "if": "brotli_patch_state == -17",
+   "then": "A: fixed, chain closed"
+  },
+  {
+   "if": "brotli_patch_state == VULNERABLE and node_version in affected range and client_path is fetch/response decompression",
+   "then": "C/D: RCE conditions possible; proceed to isolated repro with exact versions"
+  },
+  {
+   "if": "brotli_patch_state == VULNERABLE and client_path is streaming only and no public RCE for that client+version",
+   "then": "B or C depending on ELLIO-style version-specific exploit applicability; do not assert without isolated repro"
+  },
+  {
+   "if": "node_binary_pie == DYN (PIE)",
+   "then": "ELLIO-style fixed-base ROP prerequisite not met; still crash/DoS risk; re-evaluate"
+  },
+  {
+   "if": "node_process_uid_gid uid != 0",
+   "then": "shell identity = that user (not root); phase33b decides LPE"
+  },
+  {
+   "if": "node_container == true and uid == 0",
+   "then": "shell identity = container root; host root requires phase33b escape"
+  }
+ ],
+ "updated_at": "2026-12-19T00:12:00+08:00",
+ "update_note": "phase34a: node-fetch v2 lead from verbatim error-string match + upstream source check; all deployment/runtime fields remain UNKNOWN"
 }
