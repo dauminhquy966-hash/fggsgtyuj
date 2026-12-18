@@ -126,8 +126,8 @@
 | #10 3306 | 不可达 | 不变（MariaDB RCE 需认证） |
 | #1/#2/#3/#4/#5/#6/#7/#8 原有 | — | 不变（均为自定义代码逻辑，无 CVE 可套） |
 
-### 6.9 下一步可做的低成本确认（待批准）
+### 6.9 低成本确认结果（phase27，2026-12-18 17:53–18:00，5 次请求）
 
-1. 单次 TLS 握手读 HTTP/2 SETTINGS 帧 + 响应头，尝试进一步指纹 nginx 精确版本（隐藏 `Server` 头下收益有限）。
-2. 对 JSON 端点发一次 `Content-Encoding: br` + 合法小 Brotli 体，看是否 200/400（判断 body-parser 是否解 br，为 CVE-2026-111497 适用性提供依据）。
-3. 触发一次极小的 HTTP/2 异常序列确认 worker 是否稳定（不做 128GB 级利用尝试）。
+1. **HTTP/2 指纹**：ALPN `h2`、TLS 1.3 `TLS_AES_256_GCM_SHA384`；remote SETTINGS = nginx 默认值（`maxConcurrentStreams=128`、`initialWindowSize=65536`、`maxFrameSize=16777215`、`headerTableSize=4096`、`enablePush=true`）；响应头 `server: nginx` 无版本。**版本仍无法外部确认**，但 CVE-2026-123007/123633 的 HTTP/2+TLS 前提已确认成立。
+2. **br 请求体**：`identity`/`gzip` → 200 并解析出「账号或密码不能为空」；`br`（合法与非法 Brotli）→ **415 `unsupported content encoding "br"`**。判定 body-parser 1.x（Express 4；br 支持在 body-parser 2.0.0/Express 5 才加入）→ **CVE-2026-111497 经 body-parser 请求体路径排除**。
+3. 残留：CVE-2026-111497 的 `fetch()`/HTTP 客户端消费恶意 Brotli 响应路径，可经 SSRF 入口（`caiji/xianyu`、`caiji/jiaoyiyou`、`upload-remote-image`）指向返回 `Content-Encoding: br` 的地址验证；未执行。
