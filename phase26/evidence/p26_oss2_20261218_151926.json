@@ -1,0 +1,287 @@
+{
+ "ts": "2026-12-18 15:19:26",
+ "wh": "e787bd54-f7e6-4689-ab80-ca440bbbf4d2",
+ "steps": [
+  {
+   "name": "set_storage_type",
+   "req": null,
+   "status": 200,
+   "ms": 341,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "storage_type",
+       "value": "oss",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_endpoint",
+   "req": null,
+   "status": 200,
+   "ms": 892,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_endpoint",
+       "value": "https://webhook.site/e787bd54-f7e6-4689-ab80-ca440bbbf4d2",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_access_key",
+   "req": null,
+   "status": 200,
+   "ms": 500,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_access_key",
+       "value": "p26testkey",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_secret_key",
+   "req": null,
+   "status": 200,
+   "ms": 312,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_secret_key",
+       "value": "p26testsecret",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_bucket_name",
+   "req": null,
+   "status": 200,
+   "ms": 336,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_bucket_name",
+       "value": "p26bucket",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_region",
+   "req": null,
+   "status": 200,
+   "ms": 525,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_region",
+       "value": "auto",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "low_chat_upload_image",
+   "req": null,
+   "status": 200,
+   "ms": 623,
+   "resp": {
+    "code": 0,
+    "msg": "上传成功",
+    "data": {
+     "imagePath": "/uploads/1797578378373-a697401c.png",
+     "url": "/uploads/1797578378373-a697401c.png",
+     "fileName": "1797578378373-a697401c.png"
+    }
+   }
+  },
+  {
+   "name": "anon_order_upload_image",
+   "req": null,
+   "status": 200,
+   "ms": 379,
+   "resp": {
+    "code": 0,
+    "msg": "上传成功",
+    "data": {
+     "id": null,
+     "imagePath": "/uploads/1797578380124-609da003.png",
+     "filename": "1797578380124-609da003.png",
+     "size": 11
+    }
+   }
+  },
+  {
+   "name": "low_avatar_upload",
+   "req": null,
+   "status": 200,
+   "ms": 517,
+   "resp": {
+    "code": 0,
+    "msg": "头像上传成功",
+    "data": {
+     "avatar": "/uploads/avatars/av-1797578381912-467eb3af4cb94652b47480b3f4d3cb3b.png"
+    }
+   }
+  },
+  {
+   "name": "set_oss_endpoint",
+   "req": null,
+   "status": 200,
+   "ms": 609,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_endpoint",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_access_key",
+   "req": null,
+   "status": 200,
+   "ms": 483,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_access_key",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_secret_key",
+   "req": null,
+   "status": 200,
+   "ms": 599,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_secret_key",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_bucket_name",
+   "req": null,
+   "status": 200,
+   "ms": 511,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_bucket_name",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_region",
+   "req": null,
+   "status": 200,
+   "ms": 499,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_region",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_storage_type",
+   "req": null,
+   "status": 200,
+   "ms": 2717,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "storage_type",
+       "value": "local",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "wh_requests": {
+  "data": [],
+  "total": 0,
+  "per_page": 50,
+  "current_page": 1,
+  "is_last_page": true,
+  "from": 1,
+  "to": 0
+ }
+}

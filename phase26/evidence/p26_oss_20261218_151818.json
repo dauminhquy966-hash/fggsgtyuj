@@ -1,0 +1,341 @@
+{
+ "ts": "2026-12-18 15:18:18",
+ "wh": "e787bd54-f7e6-4689-ab80-ca440bbbf4d2",
+ "steps": [
+  {
+   "name": "set_storage_type",
+   "req": {
+    "key": "storage_type",
+    "value": "oss"
+   },
+   "status": 200,
+   "ms": 1812,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "storage_type",
+       "value": "oss",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_endpoint",
+   "req": {
+    "key": "oss_endpoint",
+    "value": "https://webhook.site/e787bd54-f7e6-4689-ab80-ca440bbbf4d2"
+   },
+   "status": 200,
+   "ms": 1229,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_endpoint",
+       "value": "https://webhook.site/e787bd54-f7e6-4689-ab80-ca440bbbf4d2",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_access_key",
+   "req": {
+    "key": "oss_access_key",
+    "value": "***"
+   },
+   "status": 200,
+   "ms": 982,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_access_key",
+       "value": "p26testkey",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_secret_key",
+   "req": {
+    "key": "oss_secret_key",
+    "value": "***"
+   },
+   "status": 200,
+   "ms": 688,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_secret_key",
+       "value": "p26testsecret",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_bucket_name",
+   "req": {
+    "key": "oss_bucket_name",
+    "value": "p26bucket"
+   },
+   "status": 200,
+   "ms": 715,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_bucket_name",
+       "value": "p26bucket",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_region",
+   "req": {
+    "key": "oss_region",
+    "value": "auto"
+   },
+   "status": 200,
+   "ms": 717,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_region",
+       "value": "auto",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "low_files_upload_oss",
+   "req": null,
+   "status": 200,
+   "ms": 773,
+   "resp": {
+    "code": 0,
+    "msg": "上传成功",
+    "data": {
+     "filename": "1797578313791-b5b2aebcda0146018e1e34b500b787f9.txt",
+     "originalname": "p26probe.txt",
+     "path": "common/1797578313791-b5b2aebcda0146018e1e34b500b787f9.txt",
+     "url": "/uploads/common/1797578313791-b5b2aebcda0146018e1e34b500b787f9.txt",
+     "size": 12,
+     "mimetype": "text/plain"
+    }
+   }
+  },
+  {
+   "name": "low_upload_oss",
+   "req": null,
+   "status": 200,
+   "ms": 596,
+   "resp": {
+    "code": 0,
+    "msg": "上传成功",
+    "data": {
+     "filename": "1797578315783-f77f8536ebff42739cec988b3e5f8a2d.txt",
+     "originalname": "p26probe.txt",
+     "path": "common/1797578315783-f77f8536ebff42739cec988b3e5f8a2d.txt",
+     "url": "/uploads/common/1797578315783-f77f8536ebff42739cec988b3e5f8a2d.txt",
+     "size": 13,
+     "mimetype": "text/plain"
+    }
+   }
+  },
+  {
+   "name": "admin_admin_upload_oss",
+   "req": null,
+   "status": 200,
+   "ms": 664,
+   "resp": {
+    "code": 0,
+    "msg": "上传成功",
+    "data": {
+     "filename": "1797578317739-ede74892b0cd44c2afe5ab38c2b59ca7.png",
+     "originalname": "p26probe.png",
+     "path": "common/1797578317739-ede74892b0cd44c2afe5ab38c2b59ca7.png",
+     "url": "/uploads/common/1797578317739-ede74892b0cd44c2afe5ab38c2b59ca7.png",
+     "size": 11,
+     "mimetype": "image/png"
+    }
+   }
+  },
+  {
+   "name": "set_oss_endpoint",
+   "req": {
+    "key": "oss_endpoint",
+    "value": ""
+   },
+   "status": 200,
+   "ms": 750,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_endpoint",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_access_key",
+   "req": {
+    "key": "oss_access_key",
+    "value": "***"
+   },
+   "status": 200,
+   "ms": 694,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_access_key",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_secret_key",
+   "req": {
+    "key": "oss_secret_key",
+    "value": "***"
+   },
+   "status": 200,
+   "ms": 976,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_secret_key",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_bucket_name",
+   "req": {
+    "key": "oss_bucket_name",
+    "value": ""
+   },
+   "status": 200,
+   "ms": 755,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_bucket_name",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_oss_region",
+   "req": {
+    "key": "oss_region",
+    "value": ""
+   },
+   "status": 200,
+   "ms": 645,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "oss_region",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_storage_type",
+   "req": {
+    "key": "storage_type",
+    "value": "local"
+   },
+   "status": 200,
+   "ms": 19089,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "storage_type",
+       "value": "local",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "orig": {
+  "storage_type": "local",
+  "oss_endpoint": "",
+  "oss_access_key": "***",
+  "oss_secret_key": "***",
+  "oss_bucket_name": "",
+  "oss_region": ""
+ },
+ "wh_requests": {
+  "data": [],
+  "total": 0,
+  "per_page": 50,
+  "current_page": 1,
+  "is_last_page": true,
+  "from": 1,
+  "to": 0
+ }
+}

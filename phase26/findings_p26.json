@@ -1,0 +1,65 @@
+{
+ "phase": 26,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "find new SSRF entry (OSS settings / telegram proxy / redirect hop / schemes)",
+ "findings": [
+  {
+   "id": "P26-01",
+   "severity": "info",
+   "status": "negative",
+   "title": "OSS 存储配置（storage_type=oss + oss_endpoint）不触发出站，不是 SSRF 入口",
+   "detail": "storage_type=oss + oss_endpoint=https://webhook.site/<token> 后，files/upload、upload、admin/upload、chat/upload-image、order/upload-image、auth/avatar/upload 全部落本地 /uploads；webhook.site 0 请求；/api/admin/test-oss 404。设置已还原。",
+   "evidence": [
+    "phase26/evidence/p26_oss_20261218_151818.json",
+    "phase26/evidence/p26_oss2_20261218_151926.json"
+   ]
+  },
+  {
+   "id": "P26-02",
+   "severity": "info",
+   "status": "negative",
+   "title": "Telegram 代理配置（telegram_bot_token + proxy_host/port）无可观测出站",
+   "detail": "写入假 token 与 proxy_host=webhook.site:80，16 秒内 webhook.site 0 请求；功能疑似未启用。已还原为空。",
+   "evidence": [
+    "phase26/evidence/p26_tg_20261218_152020.json"
+   ]
+  },
+  {
+   "id": "P26-03",
+   "severity": "info",
+   "status": "negative",
+   "title": "SSRF 守卫对重定向逐跳校验：302 到私网/环回/元数据一律 403 拦截",
+   "detail": "caiji 跟随公网 302 正常（finalUrl=example.com）；重定向到 127.0.0.1:1、127.0.0.1:3000、169.254.169.254、10.0.0.1 均返回 目标返回状态码 403；upload-remote-image 同样 403。公网 example.com:81 报网络错误。redirect 绕过阴性。",
+   "evidence": [
+    "phase26/evidence/p26_redirect_probe.json",
+    "phase26/evidence/p26_redirect_probe2.json",
+    "phase26/evidence/p26_redirect_probe3.json"
+   ]
+  },
+  {
+   "id": "P26-04",
+   "severity": "info",
+   "status": "negative",
+   "title": "协议白名单：file/gopher/dict 被拒",
+   "detail": "caiji: url 格式不正确，需以 http:// 或 https:// 开头; upload-remote-image: 仅支持 http/https 协议的图片地址。",
+   "evidence": [
+    "phase26/evidence/p26_scheme_probe.json"
+   ]
+  }
+ ],
+ "side_effects": [
+  "settings storage_type/oss_*/telegram_* 写入后已全部还原并复查",
+  "webhook.site token deleted 204",
+  "6 uploads (2 txt, 3 png, 1 avatar png) residual; @xk5520 avatar overwritten"
+ ],
+ "artifacts": [
+  "phase26/p26_oss_ssrf.py",
+  "phase26/p26_oss_ssrf2.py",
+  "phase26/p26_tg_proxy.py",
+  "phase26/REPORT_p26.md",
+  "phase26/findings_p26.json",
+  "phase26/evidence/*"
+ ]
+}

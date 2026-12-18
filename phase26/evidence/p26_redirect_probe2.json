@@ -1,0 +1,42 @@
+[
+ {
+  "name": "caiji_httpbin_benign_redirect",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=https%3A%2F%2Fexample.com%2F",
+  "status": 200,
+  "ms": 1315,
+  "resp": "{\"code\":0,\"msg\":\"采集成功\",\"data\":{\"url\":\"https://httpbin.org/redirect-to?url=https%3A%2F%2Fexample.com%2F\",\"title\":\"Example Domain\",\"price\":\"\",\"image\":\"\",\"description\":\"\",\"sellerName\":\"\",\"source\":\"unknown\",\"finalUrl\":\"https://example.com/\",\"collectedAt\":\"2026-12-18T07:22:16.358Z\"}}"
+ },
+ {
+  "name": "caiji_httpbingo_root",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbingo.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A3000%2F",
+  "status": 200,
+  "ms": 1066,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "caiji_httpbingo_license",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbingo.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A3000%2Fapi%2Flicense%2Finfo",
+  "status": 200,
+  "ms": 731,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "caiji_httpbun_root",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbun.com/redirect-to?url=http%3A%2F%2F127.0.0.1%3A3000%2F",
+  "status": 200,
+  "ms": 757,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "remoteimg_httpbingo_root",
+  "path": "/api/order/upload-remote-image",
+  "url": "https://httpbingo.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A3000%2F",
+  "status": 200,
+  "ms": 610,
+  "resp": "{\"code\":1,\"msg\":\"下载远程图片失败: HTTP 403\",\"data\":null}"
+ }
+]

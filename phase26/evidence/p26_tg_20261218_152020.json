@@ -1,0 +1,123 @@
+{
+ "ts": "2026-12-18 15:20:20",
+ "wh": "e787bd54-f7e6-4689-ab80-ca440bbbf4d2",
+ "steps": [
+  {
+   "name": "set_telegram_bot_token",
+   "status": 200,
+   "ms": 688,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_bot_token",
+       "value": "123456789:AAHp26TestTokenAAAAAAAAAAAAAAAAAA",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_telegram_proxy_host",
+   "status": 200,
+   "ms": 651,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_proxy_host",
+       "value": "webhook.site",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_telegram_proxy_port",
+   "status": 200,
+   "ms": 823,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_proxy_port",
+       "value": "80",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_telegram_bot_token",
+   "status": 200,
+   "ms": 461,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_bot_token",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_telegram_proxy_host",
+   "status": 200,
+   "ms": 516,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_proxy_host",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "set_telegram_proxy_port",
+   "status": 200,
+   "ms": 459,
+   "resp": {
+    "code": 0,
+    "msg": "设置保存成功",
+    "data": {
+     "saved": [
+      {
+       "key": "telegram_proxy_port",
+       "value": "",
+       "isPublic": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "wh_requests": {
+  "data": [],
+  "total": 0,
+  "per_page": 50,
+  "current_page": 1,
+  "is_last_page": true,
+  "from": 1,
+  "to": 0
+ }
+}

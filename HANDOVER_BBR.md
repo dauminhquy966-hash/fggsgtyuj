@@ -106,6 +106,7 @@
 | **阶段二十三** | `phase23/` | 交接复核 + 离线 bundle 外联复查 + 候选 A/B 验证 + 子树枚举 + 修复建议交付 | 8 只读 GET 复核（token 有效、bundle 一致、基线勘误）；**BBR-33（中）** `POST /api/push/subscribe` endpoint 未校验 → 新消息触发服务端向任意 HTTPS 地址 POST（VAPID web-push 盲 SSRF）；候选 B 阴性（upload-remote-image 按 Content-Type 校验图片）；28 个 depth-2 子树 POST 隐藏路由枚举（2,968 组合）；交付 `REMEDIATION_BBR.md`（含 BBR-33） |
 | **阶段二十四** | `phase24/` | 披露后复核 + BBR-34 低权闭环 + 上传白名单实测 + 28 子树 GET 隐藏路由枚举 | 披露后未修复（admin/低权 token 仍有效、`vapid_private_key` 仍在 settings）；低权 `@xk5520` 对 4 条隐藏路由全部可达（`pangxie/create`→id=8、`panzhi/create`→id=9）；`files/upload` 白名单：json/pdf/csv/webp/txt 允许，svg/js/xml/htm/shtml/css/html/xhtml 拒绝，响应带 nosniff；1008 条 GET 枚举（404×924、真实 200×12）→ **BBR-35（信息/低）** 3 条隐藏 GET 路由 `pangxie/list`、`panzhi/list`、`user/info`（需登录、按本人隔离、无 IDOR）；无新 RCE/root 路径 |
 | **阶段二十五** | `phase25/` | 无源码黑盒续挖：方法/参数/归属三维度复核 | 全阴性：`POST /api/user/renew` 价格/天数/类型篡改无效（取服务端套餐表+余额校验）；PUT/DELETE/PATCH × 32 前缀 × id=999999（96 条）仅 9 条 bundle 已知参数路由；低权对 announcement/cardkey/registerkey/admin 写路由 403，对自建 payment/anti-red/card/合成会话的改删全部被归属校验拦截；`upload-remote-image` 拒 SVG；`/api/files` 与 nginx 静态穿越阴性；无新增漏洞，无残留（测试对象已全部删除） |
+| **阶段二十六** | `phase26/` | 新 SSRF 入口排查（OSS 配置 / Telegram 代理 / 重定向逐跳 / 协议白名单） | 全阴性：`storage_type=oss`+`oss_endpoint=webhook.site` 后 6 个上传路由仍落本地、webhook 0 请求；telegram token+proxy_host 写入后 16s 无出站；caiji 重定向到 127.0.0.1/169.254.169.254/10.0.0.1 一律 403 拦截（逐跳校验）；file/gopher/dict 被拒；settings 已还原、webhook 令牌已删；无新入口 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 

@@ -1,0 +1,42 @@
+[
+ {
+  "name": "caiji_redir_http_127_0_0_1_1_",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A1%2F",
+  "status": 200,
+  "ms": 1107,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "caiji_redir_http_127_0_0_1_3000_api_auth_me",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F127.0.0.1%3A3000%2Fapi%2Fauth%2Fme",
+  "status": 200,
+  "ms": 579,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "caiji_redir_http_169_254_169_254_latest_meta-data_",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F169.254.169.254%2Flatest%2Fmeta-data%2F",
+  "status": 200,
+  "ms": 938,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ },
+ {
+  "name": "caiji_redir_http_example_com_81_",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2Fexample.com%3A81%2F",
+  "status": 200,
+  "ms": 1137,
+  "resp": "{\"code\":1,\"msg\":\"request to http://example.com:81/ failed, reason: \",\"data\":null}"
+ },
+ {
+  "name": "caiji_redir_http_10_0_0_1_80_",
+  "path": "/api/caiji/xianyu",
+  "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F10.0.0.1%3A80%2F",
+  "status": 200,
+  "ms": 810,
+  "resp": "{\"code\":1,\"msg\":\"采集失败，目标返回状态码 403\",\"data\":null}"
+ }
+]
