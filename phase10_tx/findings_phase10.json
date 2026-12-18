@@ -1303,6 +1303,53 @@
         "phase10_tx/c7lab/scripts/vm310/privesc/pwnkit_proof.c",
         "phase10_tx/c7lab/scripts/vm310/privesc/bpf_probe.c"
       ]
+    },
+    {
+      "id": "PH10-VM310-02",
+      "title": "Stage II-E: remediation verified on real CentOS 7.9 kernel-3.10 VM - after yum update polkit-0.112-26.el7_9.1 + sudo-1.8.23-10.el7_9.3, PwnKit PoC as labuser fails (rc=1, pkexec usage only, no root proof file); explicit sysctls dmesg_restrict=1, yama.ptrace_scope=1, perf_event_paranoid=3 take effect (dmesg EPERM, perf_event_open EACCES, bpf EPERM, unshare -U EINVAL, kallsyms zeroed)",
+      "ts_utc": "2026-12-18T03:48Z",
+      "target_requests": 0,
+      "writes": "local VM only (yum update polkit sudo from vault-updates; /etc/sysctl.d/99-hardening.conf)",
+      "lab": "same QEMU/KVM CentOS 7.9.2009 VM as PH10-VM310-01 (kernel 3.10.0-1160.el7.x86_64, SELinux Enforcing)",
+      "before": {
+        "polkit": "0.112-26.el7",
+        "sudo": "1.8.23-10.el7",
+        "pkexec": "23576 B 2020-04-01",
+        "sudo_bin": "147336 B 2020-09-30"
+      },
+      "after": {
+        "polkit": "0.112-26.el7_9.1",
+        "sudo": "1.8.23-10.el7_9.3",
+        "pkexec": "27672 B 2022-01-25 setuid root",
+        "sudo_bin": "151424 B 2023-01-25 setuid root"
+      },
+      "pwnkit_rerun": {
+        "exploit_rc": 1,
+        "output": "pkexec usage/help text only",
+        "proof_file": "absent"
+      },
+      "hardening_sysctl": {
+        "kernel.dmesg_restrict": 1,
+        "kernel.yama.ptrace_scope": 1,
+        "kernel.perf_event_paranoid": 3,
+        "kernel.kptr_restrict": 1,
+        "user.max_user_namespaces": 0
+      },
+      "nonroot_after": {
+        "dmesg": "Operation not permitted",
+        "bpf_map_create": "EPERM",
+        "bpf_prog_load": "EPERM",
+        "perf_event_open_self_sw": "EACCES",
+        "unshare_U": "EINVAL",
+        "kallsyms": "addresses 0"
+      },
+      "conclusion": "REMEDIATION_TX 3.3 items 3/4 verified effective on real kernel 3.10: updating polkit/sudo closes the PwnKit root path; explicit dmesg_restrict=1/yama.ptrace_scope=1/perf_event_paranoid=3 removes the remaining hardening gaps; patched CentOS 7.9 default surface returns to negative for local root",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/vm310_centos7_remediation_verify.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/vm310/vm310_remediation_verify.sh"
+      ]
     }
   ]
 }

@@ -1,0 +1,47 @@
+=== vm310_remediation_verify begin 2026-12-18T03:48:31Z ===
+--- [0] versions
+3.10.0-1160.el7.x86_64
+polkit-0.112-26.el7_9.1.x86_64
+sudo-1.8.23-10.el7_9.3.x86_64
+glibc-2.17-326.el7_9.3.x86_64
+-rwsr-xr-x. 1 root root  27672 Jan 25  2022 /usr/bin/pkexec
+---s--x--x. 1 root root 151424 Jan 25  2023 /usr/bin/sudo
+Enforcing
+--- [A] PwnKit PoC re-run as labuser after polkit fix
+pkexec --version |
+       --help |
+       --disable-internal-agent |
+       [--user username] PROGRAM [ARGUMENTS...]
+
+See the pkexec manual page for more details.
+
+Report bugs to: http://lists.freedesktop.org/mailman/listinfo/polkit-devel
+polkit home page: <http://www.freedesktop.org/wiki/Software/polkit>
+exploit_rc=1
+PROOF_FILE_ABSENT (expected after fix)
+ls: cannot access /tmp/pwnkit_root.txt: No such file or directory
+--- [B] hardening sysctls (REMEDIATION_TX 3.3 item 4)
+kernel.dmesg_restrict = 1
+kernel.yama.ptrace_scope = 1
+kernel.perf_event_paranoid = 3
+## live values:
+kernel.kptr_restrict                 = 1
+kernel.dmesg_restrict                = 1
+kernel.perf_event_paranoid           = 3
+kernel.yama.ptrace_scope             = 1
+user.max_user_namespaces             = 0
+## non-root probes after hardening (labuser):
+## dmesg:
+dmesg: read kernel buffer failed: Operation not permitted
+## perf probe:
+bpf(BPF_MAP_CREATE) = -1 errno=1 (Operation not permitted)
+bpf(BPF_PROG_LOAD) = -1 errno=1 (Operation not permitted)
+perf_event_open(sw cpu-clock, self) = -1 errno=13 (Permission denied)
+uid=1000 euid=1000
+## unshare -U:
+unshare: unshare failed: Invalid argument
+rc=1
+## kallsyms:
+0000000000000000 A irq_stack_union
+0000000000000000 A __per_cpu_start
+=== vm310_remediation_verify end ===

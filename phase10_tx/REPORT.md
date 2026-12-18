@@ -554,6 +554,16 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **加固更新（已写入 `REMEDIATION_TX.md §3.3` 第 3/4 条与 §7）**：`polkit ≥ 0.112-26.el7_9.1`、`sudo ≥ 1.8.23-10.el7_9.1`（或 `chmod 0755 /usr/bin/pkexec` / 卸载 polkit）；显式设 `kernel.dmesg_restrict=1`、`kernel.yama.ptrace_scope=1`、`kernel.perf_event_paranoid=3`（保留 `kptr_restrict=1`、`fs.protected_*`、`user.max_user_namespaces=0` 默认）；保持 SELinux Enforcing 与 firewalld 默认 zone（仅 ssh/dhcpv6-client）。
 
 
+## 3.21 阶段 II-E（PH10-VM310-02）：真实 CentOS 7.9 / 3.10 VM 上修复验证——polkit/sudo 升级后 PwnKit 关闭 + 硬化 sysctl 生效（2026-12-18 03:48 UTC，目标零请求）
+
+承接 §3.20（PH10-VM310-01：2009 ISO 默认安装 PwnKit 实测 root），本轮在同一台真实 3.10.0-1160 VM 上验证 `REMEDIATION_TX.md §3.3` 第 3/4 条修复是否真正关闭路径：脚本 `c7lab/scripts/vm310/vm310_remediation_verify.sh`，证据 `c7lab/evidence/vm310_centos7_remediation_verify.txt`（1676 B）。
+
+- **补丁升级（VM 内 `yum update -y polkit sudo`，vault-updates 源）**：`polkit-0.112-26.el7` → **`polkit-0.112-26.el7_9.1`**（`/usr/bin/pkexec` 重建于 2022-01-25，27672 B，仍为 setuid `-rwsr-xr-x root:root`）；`sudo-1.8.23-10.el7` → **`sudo-1.8.23-10.el7_9.3`**（重建于 2023-01-25，151424 B，含 CVE-2021-3156 修复及后续累积补丁）。SELinux 仍 `Enforcing`。
+- **PwnKit 复测（同一 PoC、同一 labuser uid 1000、同一目录 `/tmp/pk`）**：`exploit_rc=1`，pkexec 仅输出用法帮助（argc=0 → argv/envp 错位不再触发 gconv 模块加载），`/tmp/pwnkit_root.txt` **不存在**（`PROOF_FILE_ABSENT`）→ 修复版关闭该提权路径。
+- **硬化 sysctl（`/etc/sysctl.d/99-hardening.conf`：`kernel.dmesg_restrict=1`、`kernel.yama.ptrace_scope=1`、`kernel.perf_event_paranoid=3`，`sysctl -p` 生效）**：live 值 `kptr_restrict=1`、`dmesg_restrict=1`、`perf_event_paranoid=3`、`yama ptrace_scope=1`、`user.max_user_namespaces=0`；labuser 复测：`dmesg` → `read kernel buffer failed: Operation not permitted`；`bpf(MAP_CREATE/PROG_LOAD)` 仍 `EPERM`；`perf_event_open(self)` 仍 `EACCES`；`unshare -U` 仍 `EINVAL`；`/proc/kallsyms` 地址仍全 0。
+- **判定**：`REMEDIATION_TX.md §3.3` 第 3 条（polkit ≥ 0.112-26.el7_9.1 / sudo ≥ 1.8.23-10.el7_9.1，或去 pkexec setuid）与第 4 条（显式 `dmesg_restrict=1`、`yama ptrace_scope=1`、`perf_event_paranoid=3`）在真实 3.10 内核上**验证有效**；升级后默认面不再存在已证本地 root 路径（阶段 II 在已打补丁的 7.9 上重新为阴性）。VM 状态保留（qcow2 已含补丁与 hardening 配置），可 `vm310_boot.sh` 复查。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -576,6 +586,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/scenario_v5r.py`、`run_v5r.sh`、`c7rpm_setup.sh`、`phase10_tx/c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`、`heapdump_v5r.bin.runs.json`/`.json`：阶段 I 移植——nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx，glibc 2.17-317）上 PoolSlip×Rift worker 级 `system()` 复现（H0_OFF=0xfc030、CMD_HOLDER_OFF=0x27680 标定；2/2 成功；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/stage2/stage2c_rpm_surface_audit.sh`、`phase10_tx/c7lab/evidence/stage2c_rpm_surface_audit.txt`：阶段 II-C nginx.org EL7 RPM 默认安装面审计（构建参数、静态/运行态权限、logrotate/systemd 消费者、worker 可写面；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/vm310/{ks.cfg,vm310_install.sh,vm310_boot.sh,vm310_probe.sh,vm310_privesc.sh,privesc/{exploit_main.c,pwnkit_proof.c,bpf_probe.c}}`、`phase10_tx/c7lab/evidence/{vm310_centos7_defaults.txt,vm310_centos7_privesc.txt,vm310_install_serial.log,vm310_boot_serial.log}`：阶段 II-D 真实 CentOS 7.9 / 3.10.0-1160 KVM 虚拟机默认安全面实测与 PwnKit 本地 root 实证（2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/scripts/vm310/vm310_remediation_verify.sh`、`phase10_tx/c7lab/evidence/vm310_centos7_remediation_verify.txt`：阶段 II-E 真实 3.10 VM 修复验证（polkit-0.112-26.el7_9.1 / sudo-1.8.23-10.el7_9.3 后 PwnKit 复测失败、硬化 sysctl 生效；2026-12-18，目标零请求）。
 
 ## 5. 下一步
 
