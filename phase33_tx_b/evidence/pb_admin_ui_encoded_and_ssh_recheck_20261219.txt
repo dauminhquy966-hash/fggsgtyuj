@@ -1,0 +1,10 @@
+# PHASE33B-09 / PB 管理 UI 编码路径复测 + 目标 22 可达性复查（2026-12-19 03:00-03:05 CST）
+# 出口 VPS 104.248.156.75，curl -sk --path-as-is --resolve txzxkf.com:443:38.55.99.8，1 req/s
+
+GET /%5f/            -> 404 146 text/html  nginx 404（未绕过）
+GET /%5f/login       -> 404 146 text/html  nginx 404
+GET /_/              -> 404 146 text/html  nginx 404
+GET /%5f/index.html  -> 404 146 text/html  nginx 404
+结论：`_` 的百分号编码在 nginx 归一化后仍命中 `/_/` 拒绝规则；PB 管理 UI 不可达（且即便可达也需 superuser 登录）。
+SSH 38.55.99.8:22 从 VPS 出口 -> Connection refused（fail2ban/IPS REJECT 未解除，与 02:44 CST 一致）。
+本轮 4 次只读 GET + 1 次 TCP 连接尝试；无新增面。
