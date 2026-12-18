@@ -1,0 +1,2355 @@
+{
+ "phase": "PHASE33-TX-A",
+ "title": "TX custom RCS admin surface & server-side entry endpoint matrix",
+ "target": {
+  "domain": "txzxkf.com",
+  "ip": "38.55.99.8"
+ },
+ "generated_at_utc": "2026-12-18T15:10:00Z",
+ "target_requests_this_round": 0,
+ "sources": {
+  "frontend_chunks": {
+   "recon_panel": [
+    "AdminChatPage-CS8MYa_0.js",
+    "AdminLoginPage-Dguk3Udm.js",
+    "admin-auth-BNd2ArA-.js",
+    "admin-shell-CMpDjB45.js",
+    "index-CPFBfXs3.js"
+   ],
+   "recon_panel_all_count": 49
+  },
+  "evidence_files": [
+   "phase10_tx/evidence/panel_api_matrix_20261218.json",
+   "phase10_tx/evidence/gw_disc_20261218.json",
+   "phase10_tx/evidence/post_auth_matrix_20261218.txt",
+   "phase10_tx/evidence/edge_probe2_20261218.txt",
+   "phase10_tx/evidence/pb_route_diff_20261218.txt",
+   "phase10_tx/evidence/msg_leak_confirm_20261218.txt",
+   "phase10_tx/evidence/msg_impact_20261218.txt",
+   "phase6_tx/evidence/tx_uploads_probe.json",
+   "phase6_tx/evidence/tx_uploads_traversal.json",
+   "phase6_tx/REPORT.md",
+   "phase8_tx/REPORT.md",
+   "phase10_tx/REPORT.md",
+   "phase5/REPORT.md"
+  ],
+  "server_source_available": false,
+  "server_source_note": "no .go / go.mod / go.sum / pb_migrations / nginx vhost in workspace; endpoint semantics below are from client bundle + black-box probes only"
+ },
+ "summary": {
+  "endpoints": 61,
+  "by_surface": {
+   "gateway_auth": 3,
+   "gateway_admin": 37,
+   "gateway_public": 9,
+   "gateway_visitor": 2,
+   "pb_collection": 9,
+   "pb_files": 1
+  },
+  "by_method": {
+   "POST": 26,
+   "GET": 27,
+   "GET|POST|PATCH": 5,
+   "GET|POST": 2,
+   "GET|POST|PATCH|DELETE": 1
+  },
+  "tested_read_only": 50,
+  "not_tested_ids": [
+   "GW-AUTH-02",
+   "GW-LNK-04",
+   "GW-OPS-05",
+   "GW-OPS-06",
+   "GW-DATA-02",
+   "GW-DATA-05",
+   "GW-DATA-07",
+   "GW-DATA-08",
+   "GW-DATA-12",
+   "GW-DATA-13",
+   "GW-DATA-17"
+  ],
+  "public_200": [
+   "/api/health",
+   "/api/rcs/data/epoch",
+   "/api/rcs/app/webex",
+   "/api/rcs/netinfo",
+   "/api/rcs/block-check",
+   "/api/rcs/ref/check",
+   "/api/rcs/links/verify (400 w/o code)",
+   "/api/files/rcs_uploads/{id}/{file}"
+  ],
+  "unauth_admin_401_all": true,
+  "gw_disc_totals": {
+   "A_path": 32,
+   "B_hdr": 10,
+   "B_method": 3,
+   "C_coll": 134,
+   "D_gw": 207,
+   "total": 386
+  }
+ },
+ "auth_model_notes": [
+  "Identity for admin API = opaque x-rcs-gate header (issued by /login-submit with exp ~30d; client stores in localStorage rcs_admin_gate_v1 + cookie rcs_admin_gate max-age 30d SameSite=Lax).",
+  "Admin frontend never sends a PocketBase token: PB collection calls (H()) carry x-rcs-visitor + x-rcs-gate + x-rcs-epoch only -> gateway must translate gate into PB privileges server-side (inferred from client, needs Go source).",
+  "Visitor identity = rcs_users record id in x-rcs-visitor header (no signature); scoping is enforced server-side (TX-01 shows filter-validation flaw, not missing auth).",
+  "Role checks (super_admin vs agent) exist in client Z(); server-side 403 behavior for agent credentials UNVERIFIED (no credentials; login endpoints not called).",
+  "Client-side only: captcha (4-char), 1200ms submit throttle, UA blacklist regex, navigator.webdriver check, local fail counter rcs_admin_guard_v2, sensitive-gate sessionStorage mask."
+ ],
+ "endpoints": [
+  {
+   "id": "GW-AUTH-01",
+   "path": "/api/rcs/login-salt",
+   "method": "POST",
+   "surface": "gateway_auth",
+   "auth": {
+    "headers": [
+     "x-rcs-u"
+    ],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-u"
+    ],
+    "body": []
+   },
+   "server_action": "Return PBKDF2 parameters (algo/iterations/salt) for the given admin username; client derives digest locally",
+   "response_fields": [
+    "ok",
+    "algo",
+    "iterations",
+    "salt"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "zt() called by Bt()/Ut() (admin.login / changePassword)"
+   },
+   "observed": [
+    {
+     "status": 404,
+     "len": 53,
+     "head": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+     "evidence": "phase10_tx/evidence/edge_probe2_20261218.txt",
+     "note": "GET probe only (salt-admin, salt-nouser): route is POST-only; POST deliberately NOT called (fails=6 lock, red line)"
+    }
+   ],
+   "notes": "Server-side lock/captcha enforcement on this route UNKNOWN (cannot test without calling login endpoints)."
+  },
+  {
+   "id": "GW-AUTH-02",
+   "path": "/api/rcs/login-submit",
+   "method": "POST",
+   "surface": "gateway_auth",
+   "auth": {
+    "headers": [
+     "x-rcs-u",
+     "x-rcs-digest"
+    ],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-u",
+     "x-rcs-digest"
+    ],
+    "body": []
+   },
+   "server_action": "Verify digest (pbkdf2$sha256$<iter>$<b64 salt>$<b64 derived>, fallback sha256('rcs.admin.v2:'+password)); issue gate + exp + admin profile",
+   "response_fields": [
+    "ok",
+    "gate",
+    "exp",
+    "admin{id,username,role}",
+    "message",
+    "fails",
+    "lockedUntil"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Bt() (admin.login)"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.24/§3.26.3",
+     "note": "login endpoints off-limits: fails=6 not reset; no password guessing"
+    }
+   ],
+   "notes": "Digest is a client-computable credential; whether server accepts fallback sha256 form or is replayable (no nonce/challenge binding) is UNKNOWN without Go source."
+  },
+  {
+   "id": "GW-AUTH-03",
+   "path": "/api/rcs/lock-state",
+   "method": "POST",
+   "surface": "gateway_auth",
+   "auth": {
+    "headers": [
+     "x-rcs-u (optional)"
+    ],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-u"
+    ],
+    "body": []
+   },
+   "server_action": "Return server-side login lock state {fails, lockedUntil, enabled}",
+   "response_fields": [
+    "fails",
+    "lockedUntil",
+    "enabled"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Vt()"
+   },
+   "observed": [
+    {
+     "status": 404,
+     "len": 53,
+     "head": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "GET probe (route is POST); no x-rcs-u header"
+    }
+   ],
+   "notes": "Server-side lock exists per client contract (fails/lockedUntil); enforcement point (this route vs login-submit) UNKNOWN."
+  },
+  {
+   "id": "GW-AUTH-04",
+   "path": "/api/rcs/session",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "none (any valid gate)"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "body": []
+   },
+   "server_action": "Return current admin session {admin{id,username,role}} for the gate; used to validate/refresh stored profile",
+   "response_fields": [
+    "admin{id,username,role}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.me() -> H('/api/rcs/session')"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 27,
+     "head": "{\"message\":\"尚未登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-AUTH-05",
+   "path": "/api/rcs/me",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "none (any valid gate)"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "body": []
+   },
+   "server_action": "Return current admin profile {me{id,username,display_name,role,code}}",
+   "response_fields": [
+    "me{id,username,display_name,role,code}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.whoami(); polled by admin-shell every 60s (le=6e4)"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": "Also probed with visitor header / x-rcs-u header -> 401 (edge_probe2)."
+  },
+  {
+   "id": "GW-PUB-01",
+   "path": "/api/rcs/data/epoch",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": [],
+    "body": []
+   },
+   "server_action": "Return data epoch counter (cache invalidation / STALE_DATA_EPOCH guard)",
+   "response_fields": [
+    "epoch"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "er()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 13,
+     "head": "{\"epoch\":50}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-01",
+   "path": "/api/rcs/admins",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "List admin accounts {items[{id,username,role,created}]}",
+   "response_fields": [
+    "items[{id,username,role,created}]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Na() -> admin.accounts()/listAdmins"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": "Client maps 403 to '这是主账号才有的权限'; server-side role enforcement UNVERIFIED (no agent credential)."
+  },
+  {
+   "id": "GW-ACC-02",
+   "path": "/api/rcs/admins",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-username",
+     "x-rcs-pass"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-username",
+     "x-rcs-pass"
+    ],
+    "body": []
+   },
+   "server_action": "Create admin account; x-rcs-pass is client-side PBKDF2 digest string (E(password))",
+   "response_fields": [
+    "account{...}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.createAccount()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt",
+     "note": "POST {} without gate -> 401 (auth before validation)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-03",
+   "path": "/api/rcs/admins/update",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-id",
+     "x-rcs-pass|x-rcs-seal|x-rcs-current"
+    ],
+    "role_client_guard": "super_admin (client Z()); password change for self"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-id",
+     "x-rcs-current",
+     "x-rcs-pass",
+     "x-rcs-seal"
+    ],
+    "body": []
+   },
+   "server_action": "Update admin: change password (x-rcs-current verified via login-salt digest, x-rcs-pass new digest) or seal/unseal (x-rcs-seal:1)",
+   "response_fields": [
+    "message"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.changePassword(); admin.updateAccount(); admin.deleteAccount()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt",
+     "note": "POST {} without gate -> 401"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-04",
+   "path": "/api/rcs/agents",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "List agent accounts",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.agents()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-05",
+   "path": "/api/rcs/agents/create",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-u",
+     "x-rcs-pass",
+     "x-rcs-name"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-u",
+     "x-rcs-pass",
+     "x-rcs-name"
+    ]
+   },
+   "server_action": "Create agent account; x-rcs-pass = client PBKDF2 digest",
+   "response_fields": [
+    "account{...}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.createAgent()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-06",
+   "path": "/api/rcs/agents/update",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "body": [
+     "id",
+     "display_name",
+     "disabled",
+     "rotate_code",
+     "pass_digest"
+    ]
+   },
+   "server_action": "Update agent profile/disabled/rotate link code/password digest",
+   "response_fields": [
+    "message"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.updateAgent()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-07",
+   "path": "/api/rcs/agents/delete",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-id"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-id"
+    ]
+   },
+   "server_action": "Delete agent",
+   "response_fields": [
+    "deleted"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.deleteAgent()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-08",
+   "path": "/api/rcs/agents/notify",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "body": [
+     "forced",
+     "ids[]",
+     "id"
+    ]
+   },
+   "server_action": "Set forced notification policy for agents",
+   "response_fields": [
+    "changed",
+    "skipped"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.setAgentNotify()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-09",
+   "path": "/api/rcs/agents/notify-status",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return per-agent notification status",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.agentNotifyStatus()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-10",
+   "path": "/api/rcs/assign/options",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "query": [
+     "ticket_id"
+    ]
+   },
+   "server_action": "Return assignable agents for ticket",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.assignOptions(ticket_id)"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-11",
+   "path": "/api/rcs/tickets/transfer",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "ticket_id",
+     "to_agent"
+    ]
+   },
+   "server_action": "Transfer ticket ownership between agents",
+   "response_fields": [
+    "from_name",
+    "to_name",
+    "moved_messages",
+    "unchanged"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.transferTicket()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-12",
+   "path": "/api/rcs/customers/delete",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate (ownership-checked per client 403 text)"
+   },
+   "inputs": {
+    "body": [
+     "ticket_id"
+    ]
+   },
+   "server_action": "Delete customer/ticket record",
+   "response_fields": [
+    "deleted"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.deleteCustomer()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-13",
+   "path": "/api/rcs/notify/policy",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return notification policy",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.notifyPolicy()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-ACC-14",
+   "path": "/api/rcs/notify/report",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "client-reported notify state"
+    ]
+   },
+   "server_action": "Report notification state",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.notifyReport()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-01",
+   "path": "/api/rcs/links/overview",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return all agent share links + pending count",
+   "response_fields": [
+    "site",
+    "items[...]",
+    "pending_count"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.linkOverview()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-02",
+   "path": "/api/rcs/links/generate",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "body": [
+     "agent_id",
+     "reason"
+    ]
+   },
+   "server_action": "Generate/rotate agent link code",
+   "response_fields": [
+    "item{code,url,version,verify}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.generateLink()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-03",
+   "path": "/api/rcs/links/mine",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return own link + history",
+   "response_fields": [
+    "code",
+    "url",
+    "version",
+    "verify",
+    "history"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.myLink()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-04",
+   "path": "/api/rcs/links/request",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "note"
+    ]
+   },
+   "server_action": "Request link change (agent -> super_admin approval)",
+   "response_fields": [
+    "message"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.requestLinkChange()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round (write route); client maps 409 to duplicate request."
+  },
+  {
+   "id": "GW-LNK-05",
+   "path": "/api/rcs/links/requests",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "List pending link change requests",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.linkRequests()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-06",
+   "path": "/api/rcs/links/requests/decide",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "body": [
+     "id",
+     "approve",
+     "reply"
+    ]
+   },
+   "server_action": "Approve/reject link request",
+   "response_fields": [
+    "code",
+    "url",
+    "version"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.decideLinkRequest()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 26,
+     "head": "{\"message\":\"登录已失效，请重新登录\"} ",
+     "evidence": "phase10_tx/evidence/post_auth_matrix_20261218.txt"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-LNK-07",
+   "path": "/api/rcs/links/verify",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "query": [
+     "code"
+    ]
+   },
+   "server_action": "Verify link code exists (oracle: 200 vs 404)",
+   "response_fields": [
+    "ok",
+    "message"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.verifyLink(); verifyLink()"
+   },
+   "observed": [
+    {
+     "status": 404,
+     "len": 51,
+     "head": "{\"message\":\"这条码没有挂到任何账号上\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "no code -> 400; code=zzzzzzzz -> 404"
+    }
+   ],
+   "notes": "Code format [a-z0-9]{4,24}; existing code -> 200; oracle is by design, no practical enumeration."
+  },
+  {
+   "id": "GW-OPS-01",
+   "path": "/api/rcs/logs",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return operation logs {items[{id,action,actor_name,target,detail,created}]}",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.logs() -> AdminLogsPage"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-OPS-02",
+   "path": "/api/rcs/stats",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Team statistics",
+   "response_fields": [
+    "stats object"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.teamStats() -> AdminStatsPage"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-OPS-03",
+   "path": "/api/rcs/app/stats",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "App download statistics",
+   "response_fields": [
+    "total",
+    "today",
+    "android",
+    "ios",
+    "pc",
+    "unknown",
+    "recent"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.webexStats() -> AdminWebexPage"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-OPS-04",
+   "path": "/api/rcs/app/webex",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": []
+   },
+   "server_action": "Public Webex download config",
+   "response_fields": [
+    "config{android_url,ios_url,pc_url,app_key,app_name,desc,...}"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.webexConfig()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 872,
+     "head": "{\"config\":{\"android_url\":\"https://play.google.com/store/apps/details?id=com.cisco.wx2.android\",\"app_key\":\"webex\",\"app_na",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-OPS-05",
+   "path": "/api/rcs/app/webex",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client Z())"
+   },
+   "inputs": {
+    "body": [
+     "config object (download urls etc.)"
+    ]
+   },
+   "server_action": "Overwrite public download config (config write)",
+   "response_fields": [
+    "message"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "admin.saveWebex()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "NOT tested (write/config route). Server-side validation of URLs UNKNOWN; stored config is served publicly -> phishing surface if admin compromised."
+  },
+  {
+   "id": "GW-OPS-06",
+   "path": "/api/rcs/app/hit",
+   "method": "POST",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "body": [
+     "download hit event"
+    ]
+   },
+   "server_action": "Record app download hit",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "appHit()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round."
+  },
+  {
+   "id": "GW-DATA-01",
+   "path": "/api/rcs/data/counts",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate (403 -> '没有查看权限')"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "Return record counts {messages,tickets,visits,users,uploads}",
+   "response_fields": [
+    "messages",
+    "tickets",
+    "visits",
+    "users",
+    "uploads"
+   ],
+   "frontend_callsite": {
+    "chunk": "panels-DRnY2gnf.js",
+    "fn": "he() -> AdminMaintenancePage"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-02",
+   "path": "/api/rcs/data/purge",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "super_admin (client 403 -> '没有清空权限，请让主账号开一下')"
+   },
+   "inputs": {
+    "body": [
+     "scope",
+     "limit"
+    ]
+   },
+   "server_action": "DELETE records in scope (messages|tickets|visits|users|uploads), client loops 3000/request until done; increments epoch",
+   "response_fields": [
+    "ok",
+    "deleted",
+    "remaining",
+    "done",
+    "epoch"
+   ],
+   "frontend_callsite": {
+    "chunk": "panels-DRnY2gnf.js",
+    "fn": "ge()/_e()/ve() -> AdminMaintenancePage"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25.3",
+     "note": "DESTRUCTIVE: never called on target; gate-protected per unauth matrix"
+    }
+   ],
+   "notes": "HIGH-BLAST-RADIUS admin function; authz = gate + (assumed) super_admin; server-side role check UNVERIFIED."
+  },
+  {
+   "id": "GW-DATA-03",
+   "path": "/api/rcs/reads",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "query": [
+     "limit"
+    ]
+   },
+   "server_action": "Unread summary + rows",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "reads-DdIKXFUX.js",
+    "fn": "AdminReadsPage / AdminVisitorsPage"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-04",
+   "path": "/api/rcs/presence",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device"
+    ]
+   },
+   "server_action": "Presence/online agents + visitors",
+   "response_fields": [
+    "agents[...]",
+    "visitorsOnline",
+    "onlineCount"
+   ],
+   "frontend_callsite": {
+    "chunk": "admin-shell-CMpDjB45.js",
+    "fn": "Q() polled every 3s (Ft=3e3)"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-05",
+   "path": "/api/rcs/presence/bye",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "g"
+    ]
+   },
+   "server_action": "Presence leave beacon (sendBeacon)",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "admin-shell-CMpDjB45.js",
+    "fn": "$()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round (POST)."
+  },
+  {
+   "id": "GW-DATA-06",
+   "path": "/api/rcs/device/reads",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device"
+    ]
+   },
+   "server_action": "Device read receipts list",
+   "response_fields": [
+    "items[{id,unread_count,...}]"
+   ],
+   "frontend_callsite": {
+    "chunk": "admin-shell-CMpDjB45.js",
+    "fn": "Re()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 48,
+     "head": "{\"message\":\"登录已失效，请重新登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-07",
+   "path": "/api/rcs/device/read",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate",
+     "x-rcs-device",
+     "x-rcs-ticket",
+     "x-rcs-msg",
+     "x-rcs-ts"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-ticket",
+     "x-rcs-msg",
+     "x-rcs-ts",
+     "x-rcs-device"
+    ]
+   },
+   "server_action": "Mark message read on device (fire-and-forget)",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "admin-shell-CMpDjB45.js",
+    "fn": "Le()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round (POST)."
+  },
+  {
+   "id": "GW-DATA-08",
+   "path": "/api/rcs/meet/hit",
+   "method": "POST",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "body": [
+     "meeting hit event"
+    ]
+   },
+   "server_action": "Record meeting hit",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "chat-CRRdiUej.js",
+    "fn": "meetHit()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round."
+  },
+  {
+   "id": "GW-DATA-09",
+   "path": "/api/rcs/netinfo",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "query": [
+     "ip (ignored per edge probe)"
+    ]
+   },
+   "server_action": "Return caller IP geo/ASN info",
+   "response_fields": [
+    "ip",
+    "asn",
+    "city",
+    "country",
+    "isp",
+    "ok",
+    "source"
+   ],
+   "frontend_callsite": {
+    "chunk": "visits-Bz39YcbB.js",
+    "fn": "netinfo()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 158,
+     "head": "{\"asn\":\"AS14061\",\"city\":\"新加坡\",\"country\":\"新加坡\",\"ip\":\"104.248.156.75\",\"isp\":\"DigitalOcean, LLC\",\"ok\":true,\"province\":\"Sout",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-10",
+   "path": "/api/rcs/block-check",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": []
+   },
+   "server_action": "Return whether caller IP is blocked",
+   "response_fields": [
+    "blocked",
+    "ip"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "qa()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 40,
+     "head": "{\"blocked\":false,\"ip\":\"104.248.156.75\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-11",
+   "path": "/api/rcs/blocks",
+   "method": "GET",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "headers": [
+     "x-rcs-gate"
+    ]
+   },
+   "server_action": "List IP blocks (different envelope: {code:401,message:'未登录'})",
+   "response_fields": [
+    "items[...]"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Ja()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "len": 35,
+     "head": "{\"code\":401,\"message\":\"未登录\"}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": "Different 401 envelope (35B) vs other admin routes (48B) -> separate handler/collection."
+  },
+  {
+   "id": "GW-DATA-12",
+   "path": "/api/rcs/blocks/add",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "ip",
+     "note"
+    ]
+   },
+   "server_action": "Add IP block",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Ya()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested (write); client maps 403 to super_admin message."
+  },
+  {
+   "id": "GW-DATA-13",
+   "path": "/api/rcs/blocks/remove",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": [
+     "ip (or {ip})"
+    ]
+   },
+   "server_action": "Remove IP block",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Xa()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested (write)."
+  },
+  {
+   "id": "GW-DATA-14",
+   "path": "/api/rcs/privacy/key",
+   "method": "POST",
+   "surface": "gateway_admin",
+   "auth": {
+    "headers": [
+     "x-rcs-gate"
+    ],
+    "role_client_guard": "any valid gate"
+   },
+   "inputs": {
+    "body": []
+   },
+   "server_action": "Return privacy encryption key for e1: field decryption",
+   "response_fields": [
+    "key (bytes/b64)"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Sn()"
+   },
+   "observed": [
+    {
+     "status": 404,
+     "len": 53,
+     "head": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "GET -> 404 (POST-only)"
+    }
+   ],
+   "notes": "Anonymous POST -> 401 '请先登录' (phase8 REPORT §4.3); with visitor token no gate -> 401."
+  },
+  {
+   "id": "GW-DATA-15",
+   "path": "/api/rcs/privacy/ticket",
+   "method": "POST",
+   "surface": "gateway_visitor",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor"
+    ],
+    "role_client_guard": "visitor (own ticket)"
+   },
+   "inputs": {
+    "query": [
+     "id"
+    ],
+    "headers": [
+     "x-rcs-visitor"
+    ]
+   },
+   "server_action": "Return decrypted ticket contact fields (TX-02 leak surface)",
+   "response_fields": [
+    "ticket fields incl. plaintext contact"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "privacyTicket(id)"
+   },
+   "observed": [
+    {
+     "status": 400,
+     "len": 20,
+     "head": "{\"message\":\"缺少工单号\"}",
+     "evidence": "phase10_tx/evidence/edge_probe2_20261218.txt",
+     "note": "POST id[]=x (array) -> 400"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "GW-DATA-16",
+   "path": "/api/rcs/ref/check",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "query": [
+     "code"
+    ]
+   },
+   "server_action": "Check referral code validity",
+   "response_fields": [
+    "ok",
+    "valid",
+    "name"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "an()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 26,
+     "head": "{\"ok\":true,\"valid\":false}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": "Array param code[]=x -> 200 valid:false (edge)."
+  },
+  {
+   "id": "GW-DATA-17",
+   "path": "/api/rcs/ref/claim",
+   "method": "POST",
+   "surface": "gateway_visitor",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor"
+    ],
+    "role_client_guard": "visitor"
+   },
+   "inputs": {
+    "body": [
+     "ticket",
+     "ref code"
+    ]
+   },
+   "server_action": "Claim agent referral on ticket",
+   "response_fields": [
+    "ok"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "claimAgentRef()"
+   },
+   "observed": [
+    {
+     "status": "not_tested",
+     "evidence": "phase10_tx/REPORT.md §3.25-3.26",
+     "note": "write/beacon route; not called on target"
+    }
+   ],
+   "notes": "Not tested this round."
+  },
+  {
+   "id": "GW-PUB-02",
+   "path": "/api/health",
+   "method": "GET",
+   "surface": "gateway_public",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "headers": []
+   },
+   "server_action": "Custom health JSON (not PB standard)",
+   "response_fields": [
+    "message",
+    "code",
+    "data"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "health()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "len": 51,
+     "head": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}}",
+     "evidence": "phase10_tx/evidence/panel_api_matrix_20261218.json",
+     "note": "unauthenticated GET, 2026-12-18T06:56Z"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "PB-01",
+   "path": "/api/collections/tickets/records",
+   "method": "GET|POST|PATCH",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor",
+     "x-rcs-epoch (admin: + x-rcs-gate)"
+    ],
+    "role_client_guard": "visitor: own records (server scoping); admin: gate"
+   },
+   "inputs": {
+    "query": [
+     "filter",
+     "sort",
+     "perPage",
+     "fields",
+     "expand"
+    ],
+    "body": [
+     "ticket fields incl. user_id, contact_phone, admin_note, status, amounts"
+    ]
+   },
+   "server_action": "List/create/update tickets; visitor filter rewritten/enforced by gateway (TX-01 bypass via || 1=1)",
+   "response_fields": [
+    "items[...]",
+    "totalItems",
+    "page",
+    "perPage",
+    "totalPages"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "getMyTickets()/createTicket()/bindTicket(); admin: admin.tickets()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "head": "baseline user_id='V1' -> totalItems=2; filter ||1=1 -> totalItems=7",
+     "evidence": "phase10_tx/evidence/pb_route_diff_20261218.txt"
+    },
+    {
+     "status": 200,
+     "head": "tickets perPage=-1 -> 200 (no clamp)",
+     "evidence": "phase10_tx/evidence/edge_probe2_20261218.txt"
+    },
+    {
+     "status": 400,
+     "head": "sort=zzz_nope -> generic 400",
+     "evidence": "phase10_tx/evidence/edge_probe2_20261218.txt"
+    },
+    {
+     "status": 200,
+     "head": "fields=zzz_nope -> 200 items:[{},{}]",
+     "evidence": "phase10_tx/evidence/edge_probe2_20261218.txt"
+    }
+   ],
+   "notes": "TX-01 / TX-03 (phase5); injection still works 2026-12-18."
+  },
+  {
+   "id": "PB-02",
+   "path": "/api/collections/messages/records",
+   "method": "GET|POST|PATCH",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor",
+     "x-rcs-epoch"
+    ],
+    "role_client_guard": "visitor: own ticket messages; admin: gate"
+   },
+   "inputs": {
+    "query": [
+     "filter",
+     "sort",
+     "perPage"
+    ],
+    "body": [
+     "ticket",
+     "sender_type",
+     "sender_id",
+     "message_type",
+     "content",
+     "attachment_url",
+     "read_status"
+    ]
+   },
+   "server_action": "List/send/update messages; gateway validates ticket ownership for visitor",
+   "response_fields": [
+    "items[...]",
+    "totalItems"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "getMessages()/sendMessage()/markRead()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "head": "own ticket baseline totalItems=6; filter ||1=1 -> totalItems=9 (all test data)",
+     "evidence": "phase10_tx/evidence/msg_leak_confirm_20261218.txt"
+    },
+    {
+     "status": 401,
+     "head": "messages without filter/visitor -> 401",
+     "evidence": "phase10_tx/evidence/pb_route_diff_20261218.txt"
+    }
+   ],
+   "notes": "PH10-MSG-INJ-01 / PH10-MSG-IMPACT-01."
+  },
+  {
+   "id": "PB-03",
+   "path": "/api/collections/rcs_users/records",
+   "method": "GET|POST|PATCH",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor"
+    ],
+    "role_client_guard": "visitor: create own account / read self; others 401"
+   },
+   "inputs": {
+    "body": [
+     "nickname",
+     "login_type",
+     "session_id"
+    ]
+   },
+   "server_action": "Create/read visitor account",
+   "response_fields": [
+    "id",
+    "nickname",
+    "login_type",
+    "session_id",
+    "created"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "testLogin() POST rcs_users; me()/session() GET rcs_users/<id>"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "visitor filter=1=1 -> 401 (phase5); anonymous GET list -> 401",
+     "evidence": "phase5/REPORT.md"
+    }
+   ],
+   "notes": "Visitor identity = rcs_users record id stored in localStorage rcs_user_token, sent as x-rcs-visitor header (no signature)."
+  },
+  {
+   "id": "PB-04",
+   "path": "/api/collections/rcs_uploads/records",
+   "method": "GET|POST",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor",
+     "x-rcs-epoch"
+    ],
+    "role_client_guard": "visitor: POST create only; record GET/DELETE 401"
+   },
+   "inputs": {
+    "multipart": [
+     "file"
+    ],
+    "query": [
+     "filter"
+    ]
+   },
+   "server_action": "Store uploaded file; returns record id + file name",
+   "response_fields": [
+    "id",
+    "file",
+    "collectionId",
+    "collectionName"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "upload()/uploadFile()/uploadVideo()"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "head": "visitor uploads .png/.html/.svg/.html.png accepted; no visitor token -> 409 STALE_DATA_EPOCH",
+     "evidence": "phase6_tx/evidence/tx_uploads_probe.json"
+    },
+    {
+     "status": 401,
+     "head": "visitor/anonymous GET record + DELETE -> 401",
+     "evidence": "phase6_tx/REPORT.md §4"
+    }
+   ],
+   "notes": "TX-05: no server-side MIME/extension whitelist observed; files served at /api/files/rcs_uploads/<id>/<file>."
+  },
+  {
+   "id": "PB-05",
+   "path": "/api/collections/rcs_replies/records",
+   "method": "GET|POST|PATCH|DELETE",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-gate (admin)"
+    ],
+    "role_client_guard": "admin (quick replies); visitor 401"
+   },
+   "inputs": {
+    "body": [
+     "title",
+     "text",
+     "sort"
+    ]
+   },
+   "server_action": "CRUD quick replies",
+   "response_fields": [
+    "id",
+    "title",
+    "text",
+    "sort",
+    "created"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "quickReplies()/createQuickReply()/updateQuickReply()/removeQuickReply()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "visitor filter=1=1 -> 401",
+     "evidence": "phase5/REPORT.md"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "PB-06",
+   "path": "/api/collections/rcs_settings/records",
+   "method": "GET|POST|PATCH",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-gate (admin)"
+    ],
+    "role_client_guard": "admin (super_admin client Z()); visitor 401"
+   },
+   "inputs": {
+    "body": [
+     "key",
+     "value"
+    ]
+   },
+   "server_action": "Read/upsert key-value settings (e.g. key='login_lock')",
+   "response_fields": [
+    "id",
+    "key",
+    "value",
+    "created"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Ma() (settings write, Z() guarded); getSetting()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "visitor filter=1=1 -> 401",
+     "evidence": "phase5/REPORT.md"
+    }
+   ],
+   "notes": "Write path is direct PB PATCH/POST with x-rcs-gate (no gateway admin route); server-side rule for rcs_settings UNKNOWN."
+  },
+  {
+   "id": "PB-07",
+   "path": "/api/collections/rcs_notes/records",
+   "method": "GET|POST",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor",
+     "x-rcs-gate (admin)"
+    ],
+    "role_client_guard": "visitor: own ticket notes? / admin: gate"
+   },
+   "inputs": {
+    "body": [
+     "ticket",
+     "content",
+     "kind (note|alias|alias_off)"
+    ]
+   },
+   "server_action": "Ticket notes/aliases",
+   "response_fields": [
+    "id",
+    "ticket",
+    "admin_id",
+    "admin_name",
+    "content",
+    "kind",
+    "created"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "Ea()/Da()/Oa()/ka()"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "visitor filter=1=1 -> 401",
+     "evidence": "phase5/REPORT.md"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "PB-08",
+   "path": "/api/collections/rcs_visits/records",
+   "method": "GET|POST|PATCH",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [
+     "x-rcs-visitor"
+    ],
+    "role_client_guard": "visitor: own visit row (POST/PATCH); list 401"
+   },
+   "inputs": {
+    "body": [
+     "last_seen",
+     "user_id",
+     "contact_phone (via tickets PATCH)"
+    ]
+   },
+   "server_action": "Visit tracking (last_seen heartbeats)",
+   "response_fields": [
+    "id",
+    "last_seen"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "visits module (Fa)"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "visitor filter=1=1 -> 401",
+     "evidence": "phase5/REPORT.md"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "id": "PB-09",
+   "path": "/api/files/rcs_uploads/{id}/{file}",
+   "method": "GET",
+   "surface": "pb_files",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (public)"
+   },
+   "inputs": {
+    "path": [
+     "id",
+     "file"
+    ]
+   },
+   "server_action": "Serve uploaded file via PocketBase file handler (Content-Type sniffed, non-image -> attachment + nosniff + CSP)",
+   "response_fields": [
+    "raw bytes"
+   ],
+   "frontend_callsite": {
+    "chunk": "index-CPFBfXs3.js",
+    "fn": "fileUrl() la('rcs_uploads', id, file)"
+   },
+   "observed": [
+    {
+     "status": 200,
+     "head": "anonymous GET -> 200 for png/html/svg; html -> Content-Disposition: attachment",
+     "evidence": "phase6_tx/REPORT.md §4"
+    },
+    {
+     "status": 200,
+     "head": "encoded ../ traversal -> 200 SPA index (md5 same as /), not file read",
+     "evidence": "phase8_tx/REPORT.md §4.1"
+    },
+    {
+     "status": 403,
+     "head": "normalized ../ -> 403 nginx",
+     "evidence": "phase8_tx/REPORT.md §4.1"
+    }
+   ],
+   "notes": "No PHP/interpreter; uploads not executed (phase8 §4.2)."
+  },
+  {
+   "id": "PB-10",
+   "path": "/api/collections/{name}",
+   "method": "GET",
+   "surface": "pb_collection",
+   "auth": {
+    "headers": [],
+    "role_client_guard": "none (unauth probe)"
+   },
+   "inputs": {
+    "path": [
+     "name"
+    ]
+   },
+   "server_action": "PB collection metadata; 401 for all names incl. nonexistent (no existence oracle); _superusers -> nginx 404",
+   "response_fields": [
+    "-"
+   ],
+   "frontend_callsite": {
+    "chunk": "vendor-db-C2a2cwOk.js",
+    "fn": "PB SDK 0.28.2"
+   },
+   "observed": [
+    {
+     "status": 401,
+     "head": "117/133 collection names -> 401 (zzzznope also 401)",
+     "evidence": "phase10_tx/evidence/gw_disc_20261218.json"
+    },
+    {
+     "status": 404,
+     "head": "/api/collections/_superusers -> nginx HTML 404",
+     "evidence": "phase10_tx/evidence/gw_disc_20261218.json"
+    }
+   ],
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "phase": "PHASE33-TX-A",
+  "title": "TX custom RCS admin surface & server-side entry review",
+  "target": {"domain": "txzxkf.com", "ip": "38.55.99.8"},
+  "generated_at_utc": "2026-12-18T15:10:00Z",
+  "target_requests_this_round": 0,
+  "scope_note": "tx line only; BBR/Node/Express/Brotli material excluded",
+  "server_source_available": false,
+  "findings": [
+    {
+      "id": "PH33A-01",
+      "severity": "info",
+      "status": "negative_confirmed",
+      "title": "Unauthenticated access-control matrix re-confirmed: all 37 admin gateway routes 401, 9 public routes carry no sensitive data, no static/default gate, no hidden route",
+      "detail": "Consolidated 61-endpoint matrix built from 49 panel chunks + index chunk + phase10_tx black-box evidence. 37 gateway_admin endpoints: 36 return uniform 48B 401 envelope, /api/rcs/blocks returns 35B {code:401}. 11 POST-only routes with empty body -> 401 (auth before validation). 8 candidate gate values -> 401. 386-request discovery scan: 0 bypasses, 0 hidden endpoints, no PB collection existence oracle (zzzznope also 401), /api/collections/_superusers -> nginx HTML 404.",
+      "evidence": ["phase33_tx_a/endpoint_matrix.json", "phase10_tx/evidence/panel_api_matrix_20261218.json", "phase10_tx/evidence/post_auth_matrix_20261218.txt", "phase10_tx/evidence/gw_disc_20261218.json", "phase10_tx/evidence/edge_probe2_20261218.txt"]
+    },
+    {
+      "id": "PH33A-02",
+      "severity": "info",
+      "status": "assessment",
+      "title": "Client-side captcha / 1200ms throttle / UA blacklist / webdriver check / local fail counter / hidden admin path are not server-side boundaries; server lock-state contract exists but enforcement point is UNKNOWN",
+      "detail": "admin-auth chunk implements UA regex blacklist and navigator.webdriver check; AdminLoginPage implements 4-char captcha and submit throttle; local fail counter rcs_admin_guard_v2 merges with server fails/lockedUntil via lock-state. No evidence that bypassing client checks yields auth bypass; login-submit was not called (fails=6 lock, red line). Server-side captcha/rate-limit/lock enforcement UNKNOWN.",
+      "evidence": ["phase10_tx/evidence/recon_panel/index-CPFBfXs3.js", "phase10_tx/evidence/recon_panel_all/admin-auth-BNd2ArA-.js", "phase10_tx/evidence/recon_panel_all/AdminLoginPage-Dguk3Udm.js", "phase33_tx_a/authz_matrix.md"]
+    },
+    {
+      "id": "PH33A-03",
+      "severity": "medium",
+      "status": "assessed_no_exec_path",
+      "title": "Existing data-plane defects (TX-01, TX-02, TX-03, PH10-MSG-INJ-01, TX-05) have no proven consumer/sink into Go/PocketBase execution context",
+      "detail": "Dataflow map DF-1..DF-7: visitor filter injection, ticket takeover, mass assignment, anonymous upload all end in PB records rendered as React text nodes (auto-escaped). No dangerouslySetInnerHTML on business data, no eval/new Function, no template/command/archive-processing/background-job evidence externally. Whether Go handlers, PB hooks or background goroutines consume these fields (admin_note, content, attachment_url, logs.detail, login_lock) cannot be proven without server source.",
+      "evidence": ["phase33_tx_a/dataflow_map.md", "phase10_tx/evidence/msg_leak_confirm_20261218.txt", "phase10_tx/evidence/msg_impact_20261218.txt", "phase10_tx/REPORT.md"]
+    },
+    {
+      "id": "PH33A-04",
+      "severity": "medium",
+      "status": "confirmed_existing_tx05",
+      "title": "rcs_uploads: no server-side extension/MIME whitelist observed (html/svg/html-as-png accepted); anonymous public hosting; no inline XSS and no server-side execution",
+      "detail": "Frontend whitelist (jpg/png/webp<=10MB; pdf/docx/xls(x)/ppt(x)/txt/csv/zip/rar/7z/images<=20MB; mp4/m4v/mov/webm<=200MB) is client-only. Observed server accepts .html, .svg, .html.png; filename traversal sanitized; anonymous GET /api/files/rcs_uploads/<id>/<file> 200; non-image forced Content-Disposition: attachment + nosniff + CSP; record GET/DELETE 401; no PHP; encoded traversal returns SPA index (not file read). Storage directory and server-side size limit UNKNOWN. No uploads performed this round.",
+      "evidence": ["phase33_tx_a/upload_storage_audit.md", "phase6_tx/REPORT.md", "phase6_tx/evidence/tx_uploads_probe.json", "phase6_tx/evidence/tx_uploads_traversal.json", "phase8_tx/REPORT.md"]
+    },
+    {
+      "id": "PH33A-05",
+      "severity": "medium",
+      "status": "design_risk_unverified",
+      "title": "Admin gate is a ~30-day bearer token stored in localStorage and a non-HttpOnly cookie; no client-visible per-request binding; server TTL/binding/revocation UNKNOWN",
+      "detail": "login-submit returns gate + exp; client stores in localStorage rcs_admin_gate_v1 and cookie rcs_admin_gate (max-age 30d, SameSite=Lax, Secure on https, JS-written). Admin requests carry x-rcs-gate only. If gate leaks (localStorage/cookie/logs) replay is possible until exp. Server-side expiry enforcement, IP/UA binding, revocation and role enforcement for agent credentials are UNVERIFIED (no Go source, no credentials).",
+      "evidence": ["phase33_tx_a/authz_matrix.md", "phase10_tx/evidence/recon_panel/index-CPFBfXs3.js"]
+    },
+    {
+      "id": "PH33A-06",
+      "severity": "info",
+      "status": "negative_confirmed",
+      "title": "PocketBase superuser surfaces not reachable: /api/settings and /api/collections/_superusers -> nginx 404, /api/collections -> 401, /_/ -> nginx 404",
+      "detail": "PB JS SDK 0.28.2 bundled in vendor-db chunk exposes /api/backups, /api/crons, /api/sql, /api/settings etc. but these are PB superuser APIs; target probes show nginx blocks /api/settings and /api/collections/_superusers, and /api/collections returns 401. No PB admin exposure observed.",
+      "evidence": ["phase10_tx/REPORT.md", "phase10_tx/evidence/gw_disc_20261218.json", "phase10_tx/evidence/recon_panel_all/vendor-db-C2a2cwOk.js"]
+    },
+    {
+      "id": "PH33A-07",
+      "severity": "blocker",
+      "status": "blocked_missing_source",
+      "title": "No Go server source / PocketBase collection rules / deployment config in workspace: server-side authz, digest verification, filter rewriting and hooks cannot be audited",
+      "detail": "Workspace contains 0 .go files, no go.mod/go.sum, no pb_migrations, no nginx vhost, no unit file. Endpoint semantics in endpoint_matrix.json are derived from client bundle + black-box probes only. Missing artifacts listed in REPORT.md section 7.",
+      "evidence": ["phase33_tx_a/REPORT.md", "phase33_tx_a/endpoint_matrix.json"]
+    }
+  ],
+  "answers": {
+    "A_anonymous_remote_exec_entry": "NOT FOUND. No anonymous route reaches code/template/command/file-write execution. All anonymous 200 routes are read-only JSON (health, epoch, app/webex config, netinfo, block-check, ref/check), file read (/api/files/...), or untested POST beacons. Anonymous writes to rcs_uploads are storage-only (no execution). Anonymous admin routes all 401.",
+    "B_authenticated_remote_exec_entry": "NOT FOUND in evidence. Admin functions are CRUD/config/log/stats/counts/purge over PB records; no command exec, job scheduling, backup/restore, SQL console or template endpoint observed. /api/rcs/data/purge is destructive (mass delete) but not RCE. Role enforcement for agent credentials is UNVERIFIED.",
+    "C_app_layer_to_server_exec": "UNPROVEN (no evidence, not excluded). Data-plane defects end in PB records rendered by React text nodes; no dangerous sink in frontend; server-side hooks/background consumers unknown without Go source.",
+    "D_most_likely_stage1_entry": "No new first-stage entry. The only locally proven stage-I primitive remains nginx worker memory-corruption RCE (PoolSlip x Rift on 1.20.1 lab, worker system()), which does not hit the observed production nginx config (4 online triggers all missed). The closest app-layer route would be admin gate/credential leakage, but no leak path is evidenced (no unauth access, no data-driven XSS sink, no brute force allowed).",
+    "E_missing_key_evidence": [
+      "Go gateway source: gate validation/TTL/revocation, role checks (super_admin vs agent), digest verification (pbkdf2 fallback sha256, pass-the-hash), filter rewriting for visitor scoping, rcs_uploads handling, any background goroutines",
+      "PocketBase collection rules / pb_migrations for tickets, messages, rcs_users, rcs_admins, rcs_uploads, rcs_replies, rcs_notes, rcs_settings, rcs_visits, _superusers",
+      "nginx vhost (nginx -T) and systemd unit / process list for the Go binary",
+      "Host runtime snapshot (phase33_tx_b 9 fields: OS/kernel, getenforce, nginx worker SELinux context, launch manager, polkit/sudo/PackageKit/kernel/glibc versions, httpd_tmp_exec, worker UID/GID/caps, PackageKit state)"
+    ]
+  },
+  "summary": {
+    "endpoints_in_matrix": 61,
+    "gateway_admin_routes": 37,
+    "public_routes_no_gate": 9,
+    "pb_collections_mapped": 9,
+    "tested_read_only": 50,
+    "not_tested_routes": 11,
+    "new_exploitable_findings": 0,
+    "root_chain_count": 0
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "phase": "PHASE33-TX-B",
+  "title": "TX Stage II LPE compatibility matrix (lab results vs target unknowns)",
+  "generated_at_utc": "2026-12-18T15:55:00Z",
+  "target": {"domain": "txzxkf.com", "ip": "38.55.99.8"},
+  "target_requests_this_round": 0,
+  "snapshot_status": "NOT_PROVIDED",
+  "legend": {
+    "APPLICABLE_LAB": "proven in lab under stated conditions; target still UNKNOWN",
+    "BLOCKED_LAB": "proven blocked in lab under stated conditions",
+    "UNKNOWN": "no target snapshot field available; UNKNOWN is not secure",
+    "target_applicability": "every row is UNKNOWN until the listed target fields are collected read-only by host admin"
+  },
+  "rows": [
+    {
+      "id": "LPE-01",
+      "name": "PwnKit",
+      "cve": "CVE-2021-4034",
+      "component": "polkit pkexec (setuid root)",
+      "affected": "polkit 0.112-26.el7 and earlier RHEL7 builds before 0.112-26.el7_9.1 (lab unpatched = 0.112-26.el7; lab fixed = 0.112-26.el7_9.1)",
+      "lab_verified": true,
+      "target_fields": ["5_component_versions.polkit", "5_component_versions.polkit_pkexec_setuid", "2_selinux_state.getenforce", "3_nginx_selinux_context.worker_contexts", "6_httpd_tmp_exec.getsebool", "7_worker_uid_gid_capabilities"],
+      "target_values": {"polkit": "UNKNOWN", "pkexec_setuid": "UNKNOWN", "getenforce": "UNKNOWN", "worker_context": "UNKNOWN", "httpd_tmp_exec": "UNKNOWN"},
+      "lab_branches": [
+        {"conditions": "Enforcing + worker unconfined_t + unpatched pkexec", "result": "FULL ROOT (uid 0 unconfined_t, reads /etc/shadow)", "verdict": "APPLICABLE_LAB"},
+        {"conditions": "Enforcing + worker httpd_t + httpd_tmp_exec=off", "result": "AVC denied execute on httpd_tmp_t -> blocked", "verdict": "BLOCKED_LAB"},
+        {"conditions": "Enforcing + worker httpd_t + httpd_tmp_exec=on", "result": "uid 0 but context httpd_t; /etc/shadow denied -> confined root only, not full root", "verdict": "CONFINED_ONLY_LAB"},
+        {"conditions": "Permissive / Disabled", "result": "not tested in lab", "verdict": "UNKNOWN"},
+        {"conditions": "polkit >= 0.112-26.el7_9.1", "result": "fixed (lab re-test failed)", "verdict": "NOT_APPLICABLE"}
+      ],
+      "target_applicability": "UNKNOWN",
+      "stage1_requirement": "code execution inside the nginx worker process/domain (same UID, SELinux domain, caps)",
+      "notes": "If target worker is httpd_t + Enforcing, do not re-run this path (disproven in lab); only httpd_tmp_exec=on would give confined root, still not full root."
+    },
+    {
+      "id": "LPE-02",
+      "name": "Pack2TheRoot",
+      "cve": "CVE-2026-41651",
+      "component": "PackageKit daemon via D-Bus",
+      "affected": "PackageKit 1.0.2-1.3.4; fixed 1.3.5; distro backport status must be checked separately (rpm changelog)",
+      "lab_verified": true,
+      "target_fields": ["8_packagekit_state.installed", "8_packagekit_state.package_version", "8_packagekit_state.service_enabled", "8_packagekit_state.service_active", "8_packagekit_state.dbus_policy_present", "5_component_versions.polkit", "2_selinux_state.getenforce", "3_nginx_selinux_context.worker_contexts"],
+      "target_values": {"installed": "UNKNOWN", "version": "UNKNOWN", "service": "UNKNOWN", "getenforce": "UNKNOWN", "worker_context": "UNKNOWN"},
+      "lab_branches": [
+        {"conditions": "Enforcing (or any) + unconfined local user + PackageKit 1.1.10-2.el7.centos installed + D-Bus activatable", "result": "euid 0 root, reads /etc/shadow (2/2 in lab)", "verdict": "APPLICABLE_LAB"},
+        {"conditions": "worker httpd_t", "result": "SELinux D-Bus AccessDenied: 0 matched rules, destination packagekitd -> blocked", "verdict": "BLOCKED_LAB"},
+        {"conditions": "PackageKit not installed", "result": "no entry point (minimal CentOS 7 does not ship it)", "verdict": "NOT_APPLICABLE"},
+        {"conditions": "PackageKit >= 1.3.5 or backported fix", "result": "fixed (public advisory)", "verdict": "NOT_APPLICABLE"},
+        {"conditions": "Permissive / Disabled", "result": "not tested in lab", "verdict": "UNKNOWN"}
+      ],
+      "target_applicability": "UNKNOWN",
+      "stage1_requirement": "code execution inside the nginx worker process/domain, and worker domain must be unconfined_t (httpd_t is D-Bus blocked)",
+      "notes": "Range corrected to 1.0.2-1.3.4 (fixed 1.3.5) in phase32b docs; earlier <0.8.22 text was wrong."
+    },
+    {
+      "id": "LPE-03",
+      "name": "Baron Samedit",
+      "cve": "CVE-2021-3156",
+      "component": "sudo",
+      "affected": "sudo < 1.8.23-10.el7_9.1 on RHEL7; full-update 7.9 = 1.8.23-10.el7_9.3 (fixed)",
+      "lab_verified": "partial (fixed build + httpd_t tested; unconfined + unpatched NOT tested)",
+      "target_fields": ["5_component_versions.sudo", "5_component_versions.sudo_changelog_cve_2021_3156_entries", "2_selinux_state.getenforce", "3_nginx_selinux_context.worker_contexts"],
+      "target_values": {"sudo": "UNKNOWN", "changelog_entries": "UNKNOWN", "getenforce": "UNKNOWN", "worker_context": "UNKNOWN"},
+      "lab_branches": [
+        {"conditions": "worker httpd_t", "result": "no type_transition (execute_no_trans); /run/sudo/ts permission denied; lab build already fixed -> double not applicable", "verdict": "BLOCKED_LAB"},
+        {"conditions": "worker unconfined_t + sudo >= 1.8.23-10.el7_9.1", "result": "fixed", "verdict": "NOT_APPLICABLE"},
+        {"conditions": "worker unconfined_t + sudo < 1.8.23-10.el7_9.1", "result": "not tested in lab", "verdict": "UNKNOWN"}
+      ],
+      "target_applicability": "UNKNOWN",
+      "stage1_requirement": "worker-domain code execution; only potentially relevant if worker is unconfined_t and sudo is older than 1.8.23-10.el7_9.1",
+      "notes": "Under httpd_t even an unpatched sudo could only yield confined root; do not treat as a root chain."
+    },
+    {
+      "id": "LPE-04",
+      "name": "Kernel 3.10 crypto/net candidates (Copy Fail, Fragnesia, Dirty Wrap, Dirty Frag)",
+      "cve": "CVE-2026-31431 / CVE-2026-46300 / CVE-2026-145930 / CVE-2026-43284 / CVE-2026-43500",
+      "component": "Linux kernel (kTLS / AF_ALG / xfrm / sctp)",
+      "affected": "introduced in 4.x+ per public analysis; not present in 3.10",
+      "lab_verified": true,
+      "target_fields": ["1_os_release_and_uname.kernel_release", "5_component_versions.kernel", "9_lab_transfer_extras.kernel_modules"],
+      "target_values": {"kernel": "UNKNOWN", "modules": "UNKNOWN"},
+      "lab_branches": [
+        {"conditions": "kernel 3.10.0-1160.el7 with algif_aead/algif_skcipher/espintcp/tls ABSENT", "result": "subsystem/version absent -> closed", "verdict": "NOT_APPLICABLE_LAB"},
+        {"conditions": "kernel >= 4.10 with relevant modules/config", "result": "re-evaluate from scratch", "verdict": "UNKNOWN"}
+      ],
+      "target_applicability": "UNKNOWN",
+      "stage1_requirement": "worker-domain code execution; kernel version and module/config must match",
+      "notes": "Only applicable if target kernel matches the lab 3.10 profile; do not assume from SSH banner."
+    },
+    {
+      "id": "LPE-05",
+      "name": "glibc iconv/gettext write-primitive candidates",
+      "cve": "CVE-2026-136270 / CVE-2024-2961",
+      "component": "glibc (iconv / gettext)",
+      "affected": "lab glibc 2.17-317.el7: no %n sink / overflow absorbed by 8B slack",
+      "lab_verified": true,
+      "target_fields": ["5_component_versions.glibc"],
+      "target_values": {"glibc": "UNKNOWN"},
+      "lab_branches": [
+        {"conditions": "glibc 2.17-317.el7", "result": "no usable write primitive -> closed", "verdict": "NOT_APPLICABLE_LAB"},
+        {"conditions": "other glibc build", "result": "re-evaluate", "verdict": "UNKNOWN"}
+      ],
+      "target_applicability": "UNKNOWN",
+      "stage1_requirement": "worker-domain code execution and matching glibc build",
+      "notes": "Not a standalone LPE; a write primitive only."
+    }
+  ],
+  "summary": {
+    "rows": 5,
+    "lab_verified_rows": 4,
+    "target_rows_with_known_value": 0,
+    "target_applicable_rows": "UNKNOWN (0 confirmed)",
+    "blocked_if_httpd_t_enforcing": ["LPE-01", "LPE-02", "LPE-03"],
+    "only_lab_full_root_path": "unconfined_t worker (LPE-01 PwnKit, LPE-02 PackageKit if installed and in 1.0.2-1.3.4)",
+    "root_chain_count": 0
+  },
+  "answers": {
+    "A_worker_domain": "UNKNOWN",
+    "B_selinux_state": "UNKNOWN",
+    "C_packagekit_present_and_in_range": "UNKNOWN",
+    "D_applicable_candidate_on_real_worker": "UNKNOWN — none confirmed; PwnKit and PackageKit only have lab-proven conditions under an unconfined_t worker, which is itself UNKNOWN",
+    "E_stage1_required_context": "code execution inside the nginx worker process/domain (same UID/GID, SELinux domain, capabilities, NoNewPrivs/Seccomp); an app-layer data access or admin token does not qualify"
+  }
+}

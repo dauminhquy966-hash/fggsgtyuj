@@ -1,0 +1,133 @@
+# PHASE33-TX-B — TX 线上运行时身份与 Stage II 提权条件核验
+
+生成时间：2026-12-18T15:55:00Z（23:55 CST）
+目标：`txzxkf.com`（`38.55.99.8`，HK AS42960）
+范围：仅 tx 线；不读/不引用 BBR Node/Express/Brotli 材料，不引用 `phase33b/`（bbr 内核评估）
+本轮：目标请求 **0**；远程利用 **0**；本地提权 **0**；目标变更 **0**（无 SUID 创建、无 PoC、无策略/服务/包变更）
+
+---
+
+## 1. 结论摘要
+
+| 问题 | 结论 |
+|---|---|
+| A. 线上 worker 是 `httpd_t` 还是 `unconfined_t`？ | **UNKNOWN**（无主机快照，未推断） |
+| B. SELinux 当前状态？ | **UNKNOWN**（无 `getenforce`；`Permissive/Disabled` 也不按 `unconfined_t` 分支处理） |
+| C. PackageKit 是否存在且版本命中？ | **UNKNOWN**（无 `rpm -q PackageKit`；命中区间 `1.0.2–1.3.4`，修复 `1.3.5`，发行版回补另核） |
+| D. PwnKit、PackageKit 哪个在真实 worker 上具备条件？ | **都未确认**。lab 的完全 root 分支都要求 worker=`unconfined_t`；`httpd_t` + Enforcing 下 PwnKit 被 `httpd_tmp_exec=off` 阻断（`on` 也仅受限 root），PackageKit 被 SELinux D-Bus 拒 |
+| E. Stage II 若有候选，Stage I 需提供什么上下文？ | **nginx worker 进程/域内代码执行**（相同 UID/GID、SELinux 域、caps/NoNewPrivs/Seccomp）。应用层数据访问、admin gate、Go/PocketBase 请求处理都不满足 |
+| root 链计数 | **0**（与快照无关，未变） |
+
+**边界**：没有授权方主机只读快照，不伪造 snapshot，不把 `UNKNOWN` 写成默认安全配置；不据 SSH banner / nginx 版本 / 端口 / 证书 / 应用响应推断主机内状态。
+
+---
+
+## 2. 输入与核查
+
+### 2.1 已读来源
+
+| 文件 | 用途 |
+|---|---|
+| `phase32b/collect_host_snapshot.sh` | 只读采集脚本（9 段；sha256 `3bee0437b4face591d78c2cb5fc99016fa718392900800847ffc6f143da718c3`） |
+| `phase32b/REPORT.md` | 9 项采集命令、判定标准、决策树 |
+| `phase32b/runtime_snapshot.json` | PHASE32-B 快照模板（`status=NOT_PROVIDED`，9 项 UNKNOWN + `lab_baseline`） |
+| `phase32b/root_boundary_matrix.md` | B1–B11 迁移矩阵；PackageKit 区间已更正为 `1.0.2–1.3.4`（修复 `1.3.5`） |
+| `phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md` | 4 条端到端候选 + 10 阶段 II 候选 + T1–T5 缺口分类 |
+| `phase10_tx/REPORT.md` §3.20–§3.29 | lab VM310 PwnKit / sudo / SELinux / PackageKit 证据 |
+| `phase10_tx/CVE_GAP_HUNT_20261218.md` | PackageKit 区间更正、各服务 CVE 缺口排查 |
+| `phase33_tx_a/*` | 阶段 I 结论（应用层数据流、无 exec sink、root 链 0） |
+
+### 2.2 主机访问 / 快照核查（2026-12-18T15:54Z）
+
+- 工作区 `recon_20261217/`：`phase32b/runtime_snapshot.json` 为 `NOT_PROVIDED`；无 `host_snapshot_*.txt`。
+- 工作区 `.workbuddy/`、VPS `/root`：无授权方回传的主机只读快照。
+- `phase33b/` 存在但属于 **bbr 专线**（Debian 内核评估），不是 tx 输入，未引用。
+- 结论：**无主机访问权限、无快照** → 本报告只输出模板、兼容矩阵、判定树与最小缺失字段清单。
+
+---
+
+## 3. 必须核验的字段（对应任务要求 3）
+
+| 要求字段 | 快照项 | 当前值 | 只读命令（摘自采集脚本） |
+|---|---|---|---|
+| `/etc/os-release`、`uname -r` | #1 | UNKNOWN | `cat /etc/os-release; uname -a` |
+| nginx master/worker UID/GID/SELinux context | #3/#7 | UNKNOWN | `ps -eo pid,ppid,user,group,label,comm,args \| grep '[n]ginx'`；`/proc/<pid>/status` |
+| worker 父进程与启动管理器（systemd/PM2/面板/手工） | #4 | UNKNOWN | `systemctl cat nginx`；`systemctl show nginx -p FragmentPath -p ExecStart -p MainPID`；`pm2 list`；面板目录；`rc.local`；cron |
+| SELinux 模式 | #2 | UNKNOWN | `getenforce`；`cat /sys/fs/selinux/enforce` |
+| `httpd_tmp_exec` | #6 | UNKNOWN | `getsebool httpd_tmp_exec` |
+| polkit 精确 RPM 与补丁 | #5 | UNKNOWN | `rpm -q --qf '%{VERSION}-%{RELEASE}\n' polkit`；`ls -l /usr/bin/pkexec` |
+| sudo 精确 RPM 与补丁 | #5 | UNKNOWN | `rpm -q sudo`；`rpm -q --changelog sudo \| grep -c -i CVE-2021-3156` |
+| PackageKit 安装/版本/服务激活 | #8 | UNKNOWN | `rpm -q PackageKit`；`systemctl is-enabled/is-active packagekit`；`ls /usr/libexec/packagekitd`；D-Bus 策略文件 |
+| PackageKit D-Bus 策略 | #8 | UNKNOWN | `ls -la /etc/dbus-1/system.d/org.freedesktop.PackageKit.conf`；`ps -eo pid,user,label,comm,args \| grep '[p]ackagekitd'` |
+| worker caps / NoNewPrivs / Seccomp | #7 | UNKNOWN | `grep -E '^(Uid\|Gid\|Groups\|CapInh\|CapPrm\|CapEff\|CapBnd\|CapAmb\|NoNewPrivs\|Seccomp):' /proc/<pid>/status` |
+| 是否容器 / 受限命名空间 | #7/#9 | UNKNOWN | `/proc/<pid>/cgroup`；`readlink /proc/<pid>/ns/*`；`systemd-detect-virt` |
+| kernel 版本与模块（3.10 结论迁移） | #1/#9 | UNKNOWN | `uname -r`；`lsmod \| grep -E '^(algif_aead\|algif_skcipher\|espintcp\|tls)'` |
+
+> 全部 12 项 = **UNKNOWN**。不从 OpenSSH 7.4p1 banner 推断 CentOS 7 全环境，不从 nginx 1.20.1 推断构建包/SELinux 域。
+
+---
+
+## 4. lab 结果逐项对比（PwnKit / PackageKit / sudo / 内核 / glibc）
+
+完整机器可读矩阵见 `lpe_compatibility_matrix.json`；迁移规则见 `phase32b/root_boundary_matrix.md`。
+
+| 候选 | 修复/命中边界 | lab 已证分支（VM310，仅参考） | 目标字段 | 目标值 | 目标适用性 |
+|---|---|---|---|---|---|
+| **PwnKit** CVE-2021-4034 | RHEL7 修复 `polkit-0.112-26.el7_9.1`；lab 未修为 `0.112-26.el7` | `unconfined_t` + 未修 → **完全 root**（读 `/etc/shadow`）；`httpd_t` + `tmp_exec=off` → AVC 阻断；`httpd_t` + `on` → `httpd_t` 受限 root；修复版 → 失败 | #5 polkit/pkexec、#2、#3、#6 | UNKNOWN | **UNKNOWN** |
+| **PackageKit** CVE-2026-41651 | 影响 `1.0.2–1.3.4`，修复 `1.3.5`（发行版回补另核） | `unconfined_t` 本地用户 + `PackageKit-1.1.10-2.el7.centos` → euid 0（2/2）；`httpd_t` → D-Bus `AccessDenied`；最小化安装不带 PackageKit | #8、#5 polkit、#2、#3 | UNKNOWN | **UNKNOWN** |
+| **sudo** CVE-2021-3156 | RHEL7 修复 `1.8.23-10.el7_9.1`；全更新 7.9 = `_9.3`（已修） | `httpd_t` → 无 type_transition，`/run/sudo/ts` 拒绝，且 lab 已修（双不成立）；`unconfined_t` + 未修 → lab **未测** | #5 sudo + changelog | UNKNOWN | **UNKNOWN** |
+| 内核 3.10 候选（Copy Fail / Fragnesia / Dirty Wrap / Dirty Frag） | 引入版本 4.x+；3.10 无 kTLS/无 `algif_aead` 等 | 3.10.0-1160 模块 ABSENT → 关闭 | #1、#9 | UNKNOWN | **UNKNOWN**（同 lab 则关闭） |
+| glibc 写原语（136270 / 2961） | lab `glibc-2.17-317` 无 `%n` sink、越界被 8B 余量吸收 | 无可用写原语 → 关闭 | #5 glibc | UNKNOWN | **UNKNOWN**（同 lab 则关闭） |
+
+**不匹配说明（为何不能直接说“不适用”）**：以上所有“不适用/关闭”都只在 lab 的具体值（`httpd_t`、`Enforcing`、`httpd_tmp_exec=off`、`3.10.0-1160`、`glibc 2.17-317`、`sudo _9.3`、polkit 未修/已修）下成立；目标对应值全部缺失，所以目标侧既不能写“适用”，也不能写“不适用”，只能 `UNKNOWN`。
+
+**若快照显示 `httpd_t` + Enforcing**：PwnKit、PackageKit、sudo 三条路径已被 lab 否证，**不再复跑**；仅记录 `httpd_tmp_exec` 是否 on（on 也只是受限 root）。
+
+**若快照显示 `unconfined_t`**：PwnKit 在 polkit 未修时具备完全 root 条件；PackageKit 需已安装且版本在 `1.0.2–1.3.4` 且无回补；sudo 需 `< 1.8.23-10.el7_9.1`（未测）。
+
+---
+
+## 5. 判定逻辑与边界
+
+1. **判定顺序**：`#2 getenforce` → `#3 worker context` → `#6 httpd_tmp_exec` → `#5 polkit/sudo` → `#8 PackageKit` → `#7 caps/NoNewPrivs/Seccomp`。任一缺失则下游为 UNKNOWN。
+2. **`Permissive/Disabled` 不映射到 `unconfined_t` 分支**：lab 未测该组合，保持 UNKNOWN。
+3. **其他 SELinux 域**（如 `nginx_t`、自定义域）原样记录、单独评估，不映射到任一 lab 分支。
+4. **阶段 I → 阶段 II 的接口**：阶段 II 所有候选都要求**worker 域内**代码执行。阶段 I 若只是应用层数据读写（工单/消息过滤绕过、空绑定接管、匿名上传、admin gate 泄露等），不产生本地进程上下文，**PwnKit/PackageKit 无入口**。
+5. **当前阶段 I 状态**（来自 `phase33_tx_a`）：无匿名/已认证远程 exec 入口；唯一 lab 已证 worker 级原语为 nginx 内存破坏 RCE（PoolSlip×Rift），线上 4 个触发条件全不命中。
+6. **恒真结论**：root 链 = **0**；`unconfined_t` 即使成立也只是阶段 II 放大器，不把 root 链从 0 变 1。
+
+---
+
+## 6. 最小缺失字段清单（必须由主机管理员只读采集）
+
+| 优先级 | 字段 | 采集命令 | 判读 |
+|---|---|---|---|
+| P0 | SELinux 模式 | `getenforce` | Enforcing / Permissive / Disabled |
+| P0 | nginx master/worker context | `ps -eo pid,ppid,user,label,comm,args \| grep '[n]ginx'`；`cat /proc/<pid>/attr/current` | `httpd_t` / `unconfined_t` / 其他 |
+| P0 | 启动管理器 | `systemctl cat nginx`；`systemctl show nginx -p FragmentPath -p ExecStart`；`pm2 list`；面板目录；`rc.local`；cron | 标准 unit vs 面板/手工 |
+| P0 | `httpd_tmp_exec` | `getsebool httpd_tmp_exec` | off / on |
+| P0 | polkit 版本 + pkexec setuid | `rpm -q polkit`；`ls -l /usr/bin/pkexec` | `< 0.112-26.el7_9.1` 且 setuid |
+| P0 | PackageKit 状态 | `rpm -q PackageKit`；`systemctl is-enabled/is-active packagekit`；D-Bus 策略文件；`packagekitd` 进程 | 已装且 `1.0.2–1.3.4` |
+| P1 | sudo 版本 + changelog | `rpm -q sudo`；`rpm -q --changelog sudo \| grep -c -i CVE-2021-3156` | `< 1.8.23-10.el7_9.1` 未修 |
+| P1 | worker UID/GID/Caps/NoNewPrivs/Seccomp/容器 | `/proc/<pid>/status`、`/proc/<pid>/cgroup`、`/proc/<pid>/ns/*` | 是否受限、是否容器 |
+| P1 | OS / kernel / glibc | `cat /etc/os-release`；`uname -a`；`rpm -q kernel glibc`；`lsmod` | 是否 3.10.0-1160 / 2.17-317 |
+| P0 | 采集完整性 | 使用 `phase32b/collect_host_snapshot.sh`，确认 `BEGIN/END` 齐全，回传前去除 token | 全 9 段 |
+
+**只读约束**：采集时不得执行 `setenforce`、`systemctl start/stop/restart`、`rpm/yum install/remove`、`chmod/chown`、`semanage`、SUID 创建、PoC 运行；脚本无网络调用、无文件写入（除重定向输出）。
+
+---
+
+## 7. 交付物
+
+| 文件 | 内容 |
+|---|---|
+| `phase33_tx_b/REPORT.md` | 本报告 |
+| `phase33_tx_b/runtime_snapshot.json` | 9 项模板（全 UNKNOWN）+ `host_access` + `lab_baseline`（`LAB_VM310_NOT_TARGET`）+ `derived` |
+| `phase33_tx_b/lpe_compatibility_matrix.json` | 5 个 LPE 行：条件、lab 分支、目标字段、判定、Stage I 要求 |
+| `phase33_tx_b/root_boundary_decision.md` | A–E 回答、判定树、边界结论、最小缺失字段清单 |
+
+## 8. 红线遵守
+
+- 未对目标发起任何请求（HTTP/SSH/端口）；未尝试远程利用；未在目标上运行 PoC 或创建 SUID；未修改目标 SELinux 策略、服务或包。
+- 未伪造 snapshot；未把 `UNKNOWN` 写成安全默认配置；未从 banner/版本/端口/证书/应用响应推断主机内状态。
+- 未引用 bbr 专线材料。

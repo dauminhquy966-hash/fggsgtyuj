@@ -189,7 +189,7 @@
           "B3 httpd_t + httpd_tmp_exec=on -> PwnKit confined root only",
           "B4 httpd_t -> PackageKit D-Bus denied, sudo no transition",
           "B6 unconfined_t launch -> PwnKit full root (reads /etc/shadow)",
-          "B7 unconfined_t + PackageKit unpatched -> euid 0 (2/2 in lab)",
+          "B7 unconfined_t + PackageKit 1.0.2-1.3.4 (fixed 1.3.5, distro backport unpatched) -> euid 0 (2/2 in lab)",
           "B8 sudo version boundary 1.8.23-10.el7_9.1",
           "B9 kernel 3.10 modules absent -> Copy Fail/Fragnesia/Dirty Wrap/Dirty Frag closed",
           "B10 glibc 2.17-317 -> CVE-2026-136270 no %n, CVE-2024-2961 absorbed"

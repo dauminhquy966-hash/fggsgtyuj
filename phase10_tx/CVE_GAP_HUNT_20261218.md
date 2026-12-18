@@ -142,7 +142,7 @@
 | CVE-2026-46300 | Fragnesia（espintcp） | 引入于 4.10；espintcp 5.6+ | ❌ | 不适用 |
 | CVE-2026-31431 | Copy Fail（AF_ALG/splice 页缓存写） | 4.14+（2017） | ❌ | 不适用 |
 | CVE-2026-43499 | GhostLock（rtmutex） | el7 武器化需 root-in-namespace | — | 无特权链被结构性阻断（上轮已评） |
-| **CVE-2026-41651** | **Pack2TheRoot（PackageKit TOCTOU）** | PackageKit 0.8.1–1.3.4（引入 1.0.2，2014），修复 1.3.5 | 版本命中（CentOS 7 为 1.1.x）**若已安装** | **新候选，待本地 VM 验证**：本地非特权用户 + D-Bus 调 packagekitd 事务角色/参数覆写 → root；CVSS 8.8；公开 PoC `baph00met/CVE-2026-41651`（Python + python3-gi）。最小化 centos:7 容器实测 `package PackageKit is not installed`（c7nginx/c7rpm/c7old 均无）；完整 ISO VM 是否安装需起 VM 核对 `rpm -q PackageKit` 并跑 PoC。即便成功仍需先有本地 shell |
+| **CVE-2026-41651** | **Pack2TheRoot（PackageKit TOCTOU）** | PackageKit 1.0.2–1.3.4，修复 1.3.5（发行版回补另核） | 版本命中（CentOS 7 为 1.1.x）**若已安装** | **新候选，待本地 VM 验证**：本地非特权用户 + D-Bus 调 packagekitd 事务角色/参数覆写 → root；CVSS 8.8；公开 PoC `baph00met/CVE-2026-41651`（Python + python3-gi）。最小化 centos:7 容器实测 `package PackageKit is not installed`（c7nginx/c7rpm/c7old 均无）；完整 ISO VM 是否安装需起 VM 核对 `rpm -q PackageKit` 并跑 PoC。即便成功仍需先有本地 shell |
 | CVE-2026-104619 | PackageKit 回退提权 | Zypp 后端（SUSE/openSUSE） | ❌ | CentOS 7 yum 后端不受影响 |
 | CVE-2025-6019 | libblockdev/udisks2 + polkit `allow_active` | libblockdev 系发行版；需本地活动会话 | 未证实 | CentOS 7 基础 udisks2 2.7.3 不依赖 libblockdev（待 VM `rpm -q libblockdev` 核对）；且 SSH 无活动会话 → 大概率不适用 |
 | CVE-2025-32463 / 32462 | sudo chroot / host 选项 | sudo 1.9.14–1.9.17 等 | ❌ | CentOS 7 sudo 1.8.23 不在区间 |

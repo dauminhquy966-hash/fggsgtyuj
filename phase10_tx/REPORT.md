@@ -748,3 +748,23 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
   - 清理：恢复 `/usr/sbin/nginx` 并 `restorecon`，nginx `active`、2 worker `httpd_t`，`httpd_tmp_exec` 仍 off；删 `/tmp/wrap_out`、`/usr/sbin/nginx.real`；VM `poweroff`（qemu 0）。本轮未装/未删包；目标零请求。
 - **判定**：远程 root 链 0 条；每条缺口都属 T1/T2/T4/T5 或仅到 DoS 级。剩余不确定性只能由主机内只读命令清零（见 `ROOT_CHAIN_GAP_ANALYSIS_20261218.md` §6，需操作者授权）。
 
+
+## 3.30 自定义 RCS 管理面与服务端入口专项（PHASE33-TX-A，2026-12-18 15:10–15:50 UTC，目标零请求）
+
+完整交付：`phase33_tx_a/REPORT.md`、`endpoint_matrix.json`、`authz_matrix.md`、`upload_storage_audit.md`、`dataflow_map.md`、`findings.json`（PH33A-01..07）。
+
+- **端点矩阵**：61 条（gateway_admin 37 / gateway_public 9 / gateway_auth 3 / gateway_visitor 2 / pb_collection 9 / pb_files 1），基于 49+ 面板 chunk 与既有黑盒证据（`panel_api_matrix_20261218.json`、`gw_disc_20261218.json`、`post_auth_matrix_20261218.txt`、`edge_probe2_20261218.txt`、`pb_route_diff_20261218.txt`）；50 条已只读实测、11 条未测。
+- **认证/授权**：客户端验证码/节流/UA 黑名单/`navigator.webdriver`/本地失败计数/隐藏路径均非服务端边界；服务端锁定契约存在（`lock-state` 返回 fails/lockedUntil/enabled）但执行点 UNKNOWN。gate 由 `login-submit` 签发（含 exp），客户端存 localStorage `rcs_admin_gate_v1` + cookie `rcs_admin_gate`（30d、SameSite=Lax、非 HttpOnly），仅 `x-rcs-gate` 随请求发送；服务端 TTL/绑定/吊销、`x-rcs-digest` 校验（pbkdf2 回退 sha256 的 pass-the-hash 风险）、角色校验（super_admin vs agent）因无 Go 源码 UNVERIFIED。
+- **管理功能**：全为 PB 记录 CRUD、配置（`rcs_settings`/`app/webex`）、日志/统计/计数/已读、`data/purge`（批量删除，破坏性但非 RCE）。未见命令执行、任务调度、备份恢复、SQL 控制台、模板编辑。
+- **上传**：前端白名单仅客户端；服务端实测接受 `.html/.svg/.html.png`（无服务端扩展名/MIME 白名单），文件名随机前缀+basename 防穿越，匿名 `GET /api/files/rcs_uploads/<id>/<file>` 200，非图片强制 `Content-Disposition: attachment` + `nosniff` + CSP，无 PHP/SSI；存储目录与服务端大小限制 UNKNOWN；无服务端执行。
+- **数据流**：DF-1..DF-7（TX-01、MSG-INJ、TX-02、TX-03、TX-05、gate 流、配置写）终点均为 PB 记录经 React 文本节点渲染；无 `dangerouslySetInnerHTML`/`eval`/`new Function` 业务 sink；Go handler/PB hook/后台任务是否消费这些字段无源码不可证。
+- **判定**：A 匿名远程 exec 入口 = 未发现；B 已认证远程 exec 入口 = 证据内未发现；C 应用层缺陷到达 Go/PB 执行上下文 = 未证（不排除）；D 最可能阶段 I 入口 = 无新增（唯一 lab 已证 worker 级原语仍是 PoolSlip×Rift，线上配置不命中）；E 关键缺失证据 = Go 网关源码、PB rules/`pb_migrations`、nginx `-T`/Go 进程 unit、主机快照。root 链 0。
+
+## 3.31 线上运行时身份与 Stage II 提权条件核验（PHASE33-TX-B，2026-12-18 15:54–15:58 UTC，目标零请求）
+
+完整交付：`phase33_tx_b/REPORT.md`、`runtime_snapshot.json`、`lpe_compatibility_matrix.json`、`root_boundary_decision.md`。
+
+- **输入**：已读 `phase32b/{collect_host_snapshot.sh, REPORT.md, runtime_snapshot.json, root_boundary_matrix.md}` 与 `phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md`；工作区/`.workbuddy/`/VPS `/root` 核查仍无主机只读快照（`phase33b/` 属 bbr 专线，未引用）。
+- **12 项核验字段**（os-release/uname、getenforce、nginx master/worker context、启动管理器、polkit/sudo/PackageKit/kernel/glibc、`httpd_tmp_exec`、worker UID/GID/caps/NoNewPrivs/Seccomp/容器、PackageKit 服务与 D-Bus 策略）全部 UNKNOWN；未伪造 snapshot，未把 UNKNOWN 当默认安全。
+- **兼容矩阵**：PwnKit（polkit < `0.112-26.el7_9.1` + `unconfined_t` → lab 完全 root；`httpd_t`+`tmp_exec=off` 阻断、`on` 受限 root）；PackageKit CVE-2026-41651（`1.0.2–1.3.4`，修复 `1.3.5`，回补另核；已装 + D-Bus 可激活 + `unconfined_t` → lab euid 0；`httpd_t` D-Bus 拒）；sudo CVE-2021-3156（修复分界 `1.8.23-10.el7_9.1`；`httpd_t` 无域转换且已修，`unconfined_t` 未修未测）；kernel 3.10 候选与 glibc 写原语仅在 lab 同值下关闭。
+- **判定**：A worker 域 UNKNOWN；B SELinux 状态 UNKNOWN；C PackageKit 存在/版本 UNKNOWN；D 两候选均未确认适用；E 若 Stage II 有候选，Stage I 必须提供 **worker 进程/域内代码执行**（应用层数据访问/admin gate 不满足）。若实测 `httpd_t`+Enforcing 不再复跑已否证路径；若 Stage I 仅应用层数据访问，PwnKit/PackageKit 无入口。root 链仍 0。
