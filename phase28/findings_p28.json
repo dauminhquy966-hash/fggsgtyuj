@@ -1,0 +1,31 @@
+{
+ "phase": 28,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "verify whether target SSRF fetch client (caiji) decompresses Brotli responses (CVE-2026-111497 fetch path)",
+ "findings": [
+  {
+   "id": "P28-01",
+   "severity": "info",
+   "status": "confirmed",
+   "title": "caiji SSRF 客户端对响应做 Brotli/gzip 解压：CVE-2026-111497 fetch 路径功能可达，取决于 Node 版本",
+   "detail": "POST /api/caiji/xianyu (admin): httpbin.org/json -> 200 code 0; httpbin.org/brotli (CE: br, valid brotli) -> 200 code 0 采集成功 (1.9s); httpbin.org/response-headers?Content-Encoding=br (plain body, forged br header) -> 500 服务器内部错误; same for gzip -> 500. Client honors Content-Encoding and attempts decompression; failure surfaces as 500. So malicious Brotli response from attacker-controlled URL reaches Node's Brotli decoder. Exploitability depends on Node version (18/20/25 EOL or 22<22.23.4 / 24<24.22.1 / 26<26.12.1), unknown; no malicious stream attempted.",
+   "evidence": [
+    "phase28/evidence/p28_caiji_brotli_20261218_180333.json"
+   ]
+  }
+ ],
+ "negatives": [
+  "httpbingo.org/brotli returned 501 (server side), ignored"
+ ],
+ "side_effects": [
+  "none: 5 read-only caiji requests, no writes"
+ ],
+ "artifacts": [
+  "phase28/p28_caiji_brotli.py",
+  "phase28/REPORT_p28.md",
+  "phase28/findings_p28.json",
+  "phase28/evidence/*"
+ ]
+}

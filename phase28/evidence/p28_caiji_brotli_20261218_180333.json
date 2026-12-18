@@ -1,0 +1,96 @@
+{
+ "ts": "2026-12-18 18:03:33",
+ "proxy": "http://127.0.0.1:7897",
+ "steps": [
+  {
+   "name": "caiji_httpbin_json_control",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbin.org/json"
+   },
+   "status": 200,
+   "ms": 5606,
+   "resp": {
+    "code": 0,
+    "msg": "采集成功",
+    "data": {
+     "url": "https://httpbin.org/json",
+     "title": "",
+     "price": "",
+     "image": "",
+     "description": "",
+     "sellerName": "",
+     "source": "unknown",
+     "finalUrl": "https://httpbin.org/json",
+     "collectedAt": "2026-12-18T10:03:39.194Z"
+    }
+   }
+  },
+  {
+   "name": "caiji_httpbin_brotli",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbin.org/brotli"
+   },
+   "status": 200,
+   "ms": 1911,
+   "resp": {
+    "code": 0,
+    "msg": "采集成功",
+    "data": {
+     "url": "https://httpbin.org/brotli",
+     "title": "",
+     "price": "",
+     "image": "",
+     "description": "",
+     "sellerName": "",
+     "source": "unknown",
+     "finalUrl": "https://httpbin.org/brotli",
+     "collectedAt": "2026-12-18T10:03:42.773Z"
+    }
+   }
+  },
+  {
+   "name": "caiji_httpbingo_brotli",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbingo.org/brotli"
+   },
+   "status": 200,
+   "ms": 4817,
+   "resp": {
+    "code": 1,
+    "msg": "采集失败，目标返回状态码 501",
+    "data": null
+   }
+  },
+  {
+   "name": "caiji_ce_br_but_plain_body",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbin.org/response-headers?Content-Encoding=br"
+   },
+   "status": 500,
+   "ms": 1838,
+   "resp": {
+    "code": 1,
+    "msg": "服务器内部错误",
+    "data": null
+   }
+  },
+  {
+   "name": "caiji_ce_gzip_but_plain_body",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbin.org/response-headers?Content-Encoding=gzip"
+   },
+   "status": 500,
+   "ms": 5297,
+   "resp": {
+    "code": 1,
+    "msg": "服务器内部错误",
+    "data": null
+   }
+  }
+ ]
+}

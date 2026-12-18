@@ -130,4 +130,5 @@
 
 1. **HTTP/2 指纹**：ALPN `h2`、TLS 1.3 `TLS_AES_256_GCM_SHA384`；remote SETTINGS = nginx 默认值（`maxConcurrentStreams=128`、`initialWindowSize=65536`、`maxFrameSize=16777215`、`headerTableSize=4096`、`enablePush=true`）；响应头 `server: nginx` 无版本。**版本仍无法外部确认**，但 CVE-2026-123007/123633 的 HTTP/2+TLS 前提已确认成立。
 2. **br 请求体**：`identity`/`gzip` → 200 并解析出「账号或密码不能为空」；`br`（合法与非法 Brotli）→ **415 `unsupported content encoding "br"`**。判定 body-parser 1.x（Express 4；br 支持在 body-parser 2.0.0/Express 5 才加入）→ **CVE-2026-111497 经 body-parser 请求体路径排除**。
-3. 残留：CVE-2026-111497 的 `fetch()`/HTTP 客户端消费恶意 Brotli 响应路径，可经 SSRF 入口（`caiji/xianyu`、`caiji/jiaoyiyou`、`upload-remote-image`）指向返回 `Content-Encoding: br` 的地址验证；未执行。
+3. **SSRF 客户端 br 解压（phase28 已测）**：`POST /api/caiji/xianyu` 指向 `https://httpbin.org/brotli` → 200 `code:0 采集成功`；伪 `Content-Encoding: br`/`gzip` 头 + 明文体 → 500 `服务器内部错误`（客户端确实按头解压、失败抛错）。**CVE-2026-111497 的 fetch 路径功能可达**，但利用取决于目标 Node 版本（未知：18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1），且需自控恶意 Brotli 服务；未发恶意流。
+   - 入口侧 #3 因此从“盲 SSRF”升级为“**条件性 RCE 入口**”（Node 版本命中时），是当前除 nginx 123007 外第二条有实质动作空间的链。

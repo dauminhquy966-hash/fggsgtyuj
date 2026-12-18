@@ -108,6 +108,7 @@
 | **阶段二十五** | `phase25/` | 无源码黑盒续挖：方法/参数/归属三维度复核 | 全阴性：`POST /api/user/renew` 价格/天数/类型篡改无效（取服务端套餐表+余额校验）；PUT/DELETE/PATCH × 32 前缀 × id=999999（96 条）仅 9 条 bundle 已知参数路由；低权对 announcement/cardkey/registerkey/admin 写路由 403，对自建 payment/anti-red/card/合成会话的改删全部被归属校验拦截；`upload-remote-image` 拒 SVG；`/api/files` 与 nginx 静态穿越阴性；无新增漏洞，无残留（测试对象已全部删除） |
 | **阶段二十六** | `phase26/` | 新 SSRF 入口排查（OSS 配置 / Telegram 代理 / 重定向逐跳 / 协议白名单） | 全阴性：`storage_type=oss`+`oss_endpoint=webhook.site` 后 6 个上传路由仍落本地、webhook 0 请求；telegram token+proxy_host 写入后 16s 无出站；caiji 重定向到 127.0.0.1/169.254.169.254/10.0.0.1 一律 403 拦截（逐跳校验）；file/gopher/dict 被拒；settings 已还原、webhook 令牌已删；无新入口 |
 | **阶段二十七** | `phase27/` | HTTP/2 指纹 + body-parser br 探测 | ALPN h2/TLS1.3 确认，SETTINGS 为 nginx 默认值、版本仍隐藏；`identity`/`gzip` 200 解析成功，`br` 415 `unsupported content encoding "br"` → body-parser 1.x（Express 4），CVE-2026-111497 经请求体路径排除（残留 fetch 消费恶意 Brotli 响应的 SSRF 路径未测）；空 body 登录无副作用 |
+| **阶段二十八** | `phase28/` | SSRF 客户端 Brotli 解压验证（CVE-2026-111497 fetch 路径） | `caiji/xianyu` 指向 httpbin.org/brotli → 200 `采集成功`；伪 `Content-Encoding: br/gzip` 头 + 明文体 → 500 → 客户端确实解压；CVE-2026-111497 的 fetch 路径功能可达，利用取决于 Node 版本（未知，18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1）；未发恶意流；无写入 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 
