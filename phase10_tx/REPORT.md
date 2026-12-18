@@ -470,6 +470,31 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **对运营方的加固建议（已补入 `REMEDIATION_TX.md §3.3`）**：目标 CentOS 7 主机保持 `/etc/subuid`、`/etc/subgid` 为空且 root-only 不可写；nginx 运行账户不得拥有除日志外的任何可写目录；`/etc/ld.so.preload` 不存在、`/etc/ld.so.conf.d`、nginx 配置与二进制保持 root:root 且非组可写；如内核支持，设 `kernel.kptr_restrict=1`、`kernel.dmesg_restrict=1`、`kernel.perf_event_paranoid=3`。
 
 
+## 3.18 阶段 I 移植（PH10-RIFT-RPM-01）：nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx）上 PoolSlip×Rift worker 级 `system()` 复现（2026-12-18 02:50–02:53 UTC，目标零请求）
+
+§3.15 的阶段 I 证明基于源码编译的 nginx 1.20.1（`c7nginx`，glibc 2.17-326）。为覆盖「目标若是 nginx.org EL7 官方包构建」这一情形，新建本地容器 `c7rpm`（`centos:7` + `nginx-1.20.1-1.el7.ngx.x86_64.rpm`，gcc 4.8.5 构建，glibc 2.17-317.el7，openssl-libs 1.0.2k；`rpm -ivh --nodeps` 安装，缺 `openssl` 元包但 `libssl/libcrypto.so.10` 已由 openssl-libs 提供），沿用同一靶配置 `/lab/nginx_src.conf`（`/api/v1/(.*)` rewrite+set、`/api/upload`、`/search` PoolSlip 回显、`/healthz`），`--network host` 监听 19323，worker `uid=999(nginx) gid=998(nginx)`。脚本 `scripts/scenario_v5r.py`（= `scenario_v5.py` 容器名替换为 c7rpm）、`scripts/run_v5r.sh`、`scripts/c7rpm_setup.sh`；证据 `c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`。
+
+- **标定（SNAP=1，静态 target=0x5959）**：`S=0xfc040 H0=0xfc030`，`cmd holder off=0x27680`，`T=field-S=0x2070`，`v pool chunk=0xfe060`、`cleanup field off=0xfe0b0`；同一 64KB 块内 tiled 候选 52 个。
+- **常量对照**：
+
+| 项 | 源码编译 `c7nginx`（glibc 2.17-326） | nginx.org EL7 RPM `c7rpm`（glibc 2.17-317） |
+|---|---|---|
+| `N_PAD` / `K_ESC` / `TARGET_OFF`（field-S） | 5088 / 1072 / 0x2070 | 5088 / 1072 / 0x2070 |
+| `HOLE` / `V_OFF` | 0x1820 / 0x810 | 0x1820 / 0x810 |
+| `H0_OFF`（S-0x10，相对 heap_lo） | 0xfc0e0 | **0xfc030**（`run_v5r.sh` 在 `cd /lab` 下启动；早期手动从 `/` 启动时为 **0xfc020**） |
+| `CMD_HOLDER_OFF` | 0x27730 | **0x27680**（对应 H0=0xfc030；H0=0xfc020 时为 0x27670） |
+| `libc_base - leak[1729]` | -0x17482e0 | -0x17492e0 |
+| `leak[1489] - heap_lo` | 0x276c8 | 0x27618（H0=0xfc030 启动环境；0xfc020 时为 0x27608） |
+| `system` 偏移 | 0x432c0 | 0x432c0（libc-2.17-317 与 326 相同） |
+
+- **实弹跑（CLOSE_V=1，`RUNS_FILE` 用标定产生的 `heapdump_v5r.bin.runs.json`，运行时按 64KB 块内 tiled 记录选 `yyyy`）**：
+  - run1：`heap=0x56d3cca77000-0x56d3ccb08000`、`libc=0x759420f31000`，`yyyy=0x7128 target=2871`，`cleanup field 0xfe0b0 value 0x56d3ccb77128` → `PROOF: -rw-r--r-- 1 nginx nginx 48 ... /tmp/rce_proof`，内容 `uid=999(nginx) gid=998(nginx) groups=998(nginx)`。
+  - run2：`heap=0x5605c1a3f000-0x5605c1ad0000`、`libc=0x7a750dfd9000`，`yyyy=0x6078 target=7860` → 同样 `PROOF` 成功（2/2）。
+  - 另：更早一次实弹跑在 H0=0x27670/H0=0xfc020 启动环境下也成功（`yyyy=0x7068`），即 RPM 构建累计 3/3 成功。
+- **偏移漂移坑**：同一二进制在不同启动环境（工作目录 `/` vs `/lab`）下 `H0_OFF`/`CMD_HOLDER_OFF`/`hr-heap_lo` 会差 0x10（0xfc020/0x27670/0x27608 ↔ 0xfc030/0x27680/0x27618）；`run_v5r.sh` 固定 `cd /lab` 后连续 5 次标定稳定为 0xfc030/0x27680。**每换启动方式必须重新标定 H0_OFF 与 CMD_HOLDER_OFF，不可跨环境复用。**
+- **判定**：PoolSlip×Rift 链对 nginx 1.20.1 的 nginx.org EL7 RPM 构建同样成立（结构布局不变，仅堆起始相对常量与 libc 泄漏 delta 随构建/启动环境小幅偏移）；阶段 I 本地能力证明现覆盖源码构建与 EL7 RPM 构建两种形态。线上目标配置仍无触发形态（§3.13：`/api/*` 直达 PocketBase、无 rewrite/重叠捕获/alias/map），**不能直接移植到 `txzxkf.com`**；本轮目标零请求。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -489,6 +514,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/stage2/cve2961_probe.c`、`phase10_tx/c7lab/evidence/stage2_cve2961_glibc317_unpatched.txt`、`stage2_cve2961_glibc326_patched.txt`：CVE-2024-2961 × OUTPUT_CHARSET 组合验证（glibc 2.17-317 未修 3B 越界 vs gettext 8B 余量吸收；2.17-326 已修无越界；2026-12-18，目标零请求）。
 - `phase10_tx/REMEDIATION_TX.md`：tx 线正式整改清单（P0–P3 优先级：TX-01/TX-02/messages 注入、PH10-01 nginx 升级 1.31.11+/1.30.9+、TX-03/05、PocketBase≥0.39.7、SSH/TLS 加固；残留清理 2 访客/2 工单/9 消息/7 上传；16 条回归验收断言；阶段 I/II 状态说明；2026-12-18）。
 - `phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh`、`phase10_tx/c7lab/evidence/stage2b_worker_audit.txt`：阶段 II-B worker 视角本地提权面审计（CentOS 7.9.2009 / glibc 2.17-326；文件能力、SUID、可写面、敏感路径、cron/systemd、sysctl、newuidmap 助手；2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/scripts/scenario_v5r.py`、`run_v5r.sh`、`c7rpm_setup.sh`、`phase10_tx/c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`、`heapdump_v5r.bin.runs.json`/`.json`：阶段 I 移植——nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx，glibc 2.17-317）上 PoolSlip×Rift worker 级 `system()` 复现（H0_OFF=0xfc030、CMD_HOLDER_OFF=0x27680 标定；2/2 成功；2026-12-18，目标零请求）。
 
 ## 5. 下一步
 
