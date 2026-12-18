@@ -1,0 +1,23 @@
+{
+ "ts": "2026-12-18 03:44:33",
+ "url": "http://httpbin.org/image/png",
+ "status": 200,
+ "ms": 1338,
+ "resp": {
+  "code": 0,
+  "msg": "远程图片下载成功",
+  "data": {
+   "id": null,
+   "imagePath": "/uploads/1797536674972-cb5f0b7f.png",
+   "filename": "1797536674972-cb5f0b7f.png",
+   "size": 8090
+  }
+ },
+ "image_fetch": {
+  "status": 200,
+  "len": 8090,
+  "md5": "5cca6069f68fbf739fce37e0963f21e7",
+  "content_type": "image/png",
+  "head": "�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000d\u0000\u0000\u0000d\b\u0002\u0000\u0000\u0000��\u0002\u0003\u0000\u0000\u001faIDATx��}wXS���J#�\u0017� \u0002�\b�J\u0019\u0011E\u0010\u001c\u0011\u0014\u0010�tl(��FGGT��\\�\u000eVԱ�a�\n�\u0011\u001bEA\u0014QA�&��B\u0000EzoI \u0010���c�\u0010!�$Dw����99gg�u޳�>{���\u000e\u000e�0\u0000`��ǎ\u001dKJJ���"
+ }
+}

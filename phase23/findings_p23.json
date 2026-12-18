@@ -2,79 +2,152 @@
  "phase": 23,
  "date": "2026-12-18",
  "target": "https://yjkftzczczc.yjkft.bbroot.com",
- "egress": "http://127.0.0.1:7897 (168.144.131.3)",
+ "egress": "http://127.0.0.1:7897 (168.144.131.3); VPS probe 104.248.156.75 (stopped/cleaned); webhook.site echo (token deleted)",
  "account": "kftzc (role=admin, token phase15/admin_token.txt); @xk5520 (role=user, phase19/token_xk5520_p19.txt)",
- "requests_this_phase": "8 read-only GET (6 baseline + 1 root + 1 bundle hash); no writes/exploits/amplification/triggers",
+ "requests_this_phase": "8 read-only GET baseline + candidate A (3 subscribe, 4 triggers, 3 unsubscribe) + candidate B (4 upload-remote-image + 1 image GET) + candidate C (28x106 POST {} enumeration, in progress)",
  "findings": [
+  {
+   "id": "BBR-33",
+   "severity": "medium",
+   "title": "Web Push 订阅 endpoint 未校验 → 服务端向任意 HTTPS 地址发起 POST（盲 POST-SSRF，携带 VAPID Authorization 头与加密负载）",
+   "endpoints": [
+    "POST /api/push/subscribe",
+    "POST /api/chat/send (trigger)"
+   ],
+   "observed": [
+    "POST /api/push/subscribe（admin token，任意登录用户均可）接受任意外部 endpoint：http://104.248.156.75/pp（id 36）、https://webhook.site/<uuid>（id 37）、http://webhook.site/<uuid>（id 38），均返回 code 0 subscribed:true，无域名/内网/协议校验",
+    "触发：匿名 POST /api/chat/send 向 kftzc 会话（pz2026_<tag>_kftzc）发一条消息（id 33955–33958）→ 1–2 秒内 206.187.201.175 向订阅 endpoint 发出 POST",
+    "webhook.site 收到 4 次 POST（19:41:04、19:42:00、19:45:26×2 UTC）：headers = urgency: normal; authorization: vapid t=<ES256 JWT aud=https://webhook.site sub=mailto:admin@yujiweb.com>; content-encoding: aes128gcm; content-type: application/octet-stream; content-length: 365–373; ttl: 2419200；body 为 aes128gcm 加密推送负载",
+    "http://webhook.site 端点（id 38）触发后，webhook.site 记录的 POST 落在 https:// URL（一次触发产生 2 条 POST = id 37 + id 38，均 https）→ http 端点被升级/重定向到 https",
+    "http://104.248.156.75/pp 端点 0 次 POST，但同时段目标对 VPS 104.248.156.75:80 的直连抓取也全部 network timeout（caiji 直连亦超时）→ 该端点结果不可用于判断协议限制",
+    "VAPID JWT 含 sub=mailto:admin@yujiweb.com、aud=endpoint origin，签发方为服务端 vapid_private_key（settings 明文可读）"
+   ],
+   "impact": "任意登录用户 + 任意匿名访客（触发 chat/send）即可让服务器以 POST 方式访问攻击者指定的任意 HTTPS URL（host/path 可控，头与 body 固定/加密），从目标 IP 发出。属盲 SSRF（无响应回读）。本环境内网未发现可用的 HTTPS 服务（:443 nginx 需域名证书匹配、:3000 为明文 HTTP），未进一步升级；不能直接导致 RCE/root。",
+   "evidence": [
+    "phase23/evidence/p23a_push_ssrf_evidence.json",
+    "phase23/evidence/p23a_push_sub.json",
+    "phase23/evidence/p23a_push_trigger.json"
+   ],
+   "remediation": "订阅 endpoint 必须白名单校验（仅允许已知 Web Push 服务域名，如 fcm.googleapis.com / *.push.apple.com / *.mozilla.org 等，强制 https）；拒绝私网/环回/链路本地/元数据地址；不要信任客户端提交的任意 endpoint；对 subscribe 限频并按用户限制订阅数；VAPID sub 改为不含个人邮箱的通用地址。"
+  },
+  {
+   "id": "BBR-34",
+   "severity": "low",
+   "title": "隐藏 depth-2 路由 4 条（bundle 无记录）：/api/files/upload（任意登录用户，严格白名单）、/api/pangxie/create 与 /api/panzhi/create（{} 即建记录）、/api/user/renew",
+   "endpoints": [
+    "POST /api/files/upload",
+    "POST /api/pangxie/create",
+    "POST /api/panzhi/create",
+    "POST /api/user/renew"
+   ],
+   "observed": [
+    "POST /api/files/upload: anon 401 未提供认证 token；admin token 与低权 @xk5520 token 均 200 上传成功；字段 file；.html/.xhtml 被拒（不支持的文件类型: .html / .xhtml）；落盘 /uploads/common/<ts>-<32hex>.<ext>（1797555235545-983d8020…txt、1797555242763-48695aa6…txt）→ 与 BBR-29 /api/upload 同一实现族",
+    "POST /api/pangxie/create {} → code 0 创建成功 id=7 productName=新群聊 productCode=PX1797538504601 username=kftzc",
+    "POST /api/panzhi/create {} → code 0 创建成功 id=8 productName=新群聊 productCode=PZ1797538584414 username=kftzc",
+    "POST /api/user/renew {} → code 1 请选择续费套餐（资金类写接口，未继续测）",
+    "false positives: /api/license/* (nginx 404 548B, 77) and /api/chat-room-product/:id catch-all (商品不存在, 77)"
+   ],
+   "impact": "隐藏路由暴露面；/api/files/upload 与 BBR-29 同类（严格白名单+随机名，不构成 RCE/XSS）；pangxie/panzhi create 可被持 token 者写入记录（数据污染）；未发现通向 root 的能力。",
+   "evidence": [
+    "phase23/evidence/p23c_subtree_enum.jsonl",
+    "phase23/evidence/p23c_subtree_hits.jsonl",
+    "phase23/evidence/p23c_run.log"
+   ],
+   "remediation": "删除未使用的隐藏路由（files/upload 合并到 /api/upload 或限制管理员；pangxie/panzhi create 加权限与参数校验）；/api/chat-room-product/:id 参数路由做 id 格式校验避免 catch-all 吞掉子路径；所有 /api/* 默认拒绝并显式白名单公开路由。"
+  },
   {
    "id": "P23-01",
    "severity": "info",
    "status": "analysis",
    "title": "交接复核通过 + 基线勘误：bbr GET / = 200/2999B（非 33752B），/api/health = 404（交接文档该项为 tx 线 PocketBase 基线）",
    "detail": "GET / -> 200 2999B md5 01e78f4e6a8332f48f679ee8a10cff07 ETag W/\"bb7-1a278e01cca\"; GET /api/health -> 404 149B Express Cannot GET; GET /api/license/info external -> 404 548B nginx; admin token /api/auth/me -> 200 role=admin; lowpriv token -> 200 role=user; GET /api/settings (admin) -> 200 2775B.",
-   "evidence": ["phase23/evidence/baseline_20261218_032529.json", "phase23/evidence/root_index_20261218.html"]
+   "evidence": [
+    "phase23/evidence/baseline_20261218_032529.json",
+    "phase23/evidence/root_index_20261218.html"
+   ]
   },
   {
    "id": "P23-02",
    "severity": "info",
    "status": "analysis",
-   "title": "前端 bundle 与本地一致（sha256 6ac5a97f…），172 个 /api 路径；服务端出网输入点仍为 caiji×2 + upload-remote-image",
-   "detail": "Served /assets/main-qt99bf9e09.js 2211895B sha256 equals local phase2/js/bbr_main.js. URL-ish request inputs classified: server_fetch_confirmed = caiji/xianyu, caiji/jiaoyiyou, order/upload-remote-image; client_side_only = channel.interfaceUrl, custom-anti-red.apiUrl, ai_config(localStorage); stored_only = api-links url/urls, chat cards link, domain bind, landingFile.",
-   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase23/p23_offline_audit.py"]
-  },
-  {
-   "id": "P23-03",
-   "severity": "candidate-unverified",
-   "status": "untested",
-   "title": "候选 A：POST /api/push/subscribe 的 endpoint 字段 —— Web Push 服务端 POST 出网（潜在可发 POST 的 SSRF）",
-   "detail": "Server keeps vapid_private_key in settings and exposes /api/push/vapid-key, so it sends Web Push on new chat messages. Subscription body {endpoint,p256dh,auth} is client supplied; phase6 stored https://example.invalid/pp (id 34) without validation. Send-time validation, http:// support, and trigger point unverified. Requires operator approval (VPS probe + subscribe + trigger message).",
-   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase6/REPORT_bbr_p6.md"]
+   "title": "前端 bundle 与本地一致（sha256 6ac5a97f…），172 个 /api 路径；服务端出网输入点 = caiji×2 + upload-remote-image + push/subscribe（新）",
+   "detail": "Served /assets/main-qt99bf9e09.js 2211895B sha256 equals local phase2/js/bbr_main.js. URL-ish request inputs classified: server_fetch_confirmed = caiji/xianyu, caiji/jiaoyiyou, order/upload-remote-image; server_outbound_new = push/subscribe endpoint (BBR-33); client_side_only = channel.interfaceUrl, custom-anti-red.apiUrl, ai_config(localStorage); stored_only = api-links url/urls, chat cards link, domain bind, landingFile.",
+   "evidence": [
+    "phase23/evidence/p23_offline_audit.json",
+    "phase23/p23_offline_audit.py"
+   ]
   },
   {
    "id": "P23-04",
-   "severity": "candidate-unverified",
-   "status": "untested",
-   "title": "候选 B：order/upload-remote-image 落盘回读 —— 重绑定命中 127.0.0.1:3000 时可将内部响应存为公开可读文件（潜在内网响应回读 oracle）",
-   "detail": "upload-remote-image downloads URL and saves to /uploads returning imagePath readable anonymously via /api/order/image/<path>. phase17 rebinding attempts to :3000 never hit 127.0.0.1 (only timeout/blocked). Content-type/magic validation and non-image save behavior unverified. Requires operator approval.",
-   "evidence": ["phase23/evidence/p23_offline_audit.json", "phase17/evidence/p17_rebind_upload_remote_image.json"]
+   "severity": "negative",
+   "status": "tested",
+   "title": "候选 B 结果（阴性）：upload-remote-image 按远端 Content-Type 校验图片类型；非图片内容被拒，不构成 HTML 托管/内网回读 oracle",
+   "detail": "http://httpbin.org/image/png → code 0 远程图片下载成功 imagePath=/uploads/1797536674972-cb5f0b7f.png size=8090；匿名 GET 该文件 200 image/png md5 5cca6069f68fbf739fce37e0963f21e7（可匿名读取）。http://httpbin.org/anything/q7k2h.png（.png 后缀但 JSON 响应）→ code 1 远程地址不是允许的图片类型（说明按内容类型判定而非后缀，phase14 旧结论勘误）。http://104.248.156.75/q7k2.png 与 q7k2h.png 均 network timeout（目标当时不可达 VPS）。",
+   "evidence": [
+    "phase23/evidence/p23b_remote_image_20261218_034435.json",
+    "phase23/evidence/p23b_remote_image_20261218_034440.json",
+    "phase23/evidence/p23b_remote_image_20261218_034239.json",
+    "phase23/evidence/p23b_remote_image_20261218_034258.json"
+   ]
   },
   {
    "id": "P23-05",
    "severity": "info",
-   "status": "gap",
-   "title": "枚举覆盖缺口：28 个 depth-2 API 子树从未做过 POST 隐藏路由枚举",
-   "detail": "phase19 POST scan covered only /api/, /api/admin/, /api/auth/, /api/meeting-app/ (286 words each). Uncovered subtrees: announcement, caiji, cardkey, channel, chat-page-config, chat-room-product, chat, custom-anti-red, domain, files, kakou-card, landing, license, loan-officer, meeting, order, pangxie, panzhi, payment, phrases, push, recharge, redirect, registerkey, renew, settings, user, zagent (28). High-value guesses: payment/notify|callback, recharge/notify, push/send|test, channel/test, files/download.",
-   "evidence": ["phase23/evidence/p23_offline_audit.json"]
+   "status": "done",
+   "title": "depth-2 隐藏路由 POST 枚举完成：2,162 条，4 条新隐藏路由（→BBR-34），无其它隐藏路由",
+   "detail": "28 subtrees x 77 words (dedup 2162 POST {} with admin token, single thread, ~1.3-1.9s interval): 404x2067, 200x95. False positives removed: 77 /api/license/* (nginx 404 548B) + 77 /api/chat-room-product/<word> (param catch-all '商品不存在'). 18 real 200: 14 known bundle endpoints + 4 NEW hidden routes (BBR-34). Side effects: meeting id=13 xwjgyew2jr67 auto-created and ended; pangxie id=7 + panzhi id=8 created (no delete API); 2 txt uploaded via /api/files/upload.",
+   "evidence": [
+    "phase23/evidence/p23c_subtree_enum.jsonl",
+    "phase23/evidence/p23c_subtree_hits.jsonl",
+    "phase23/evidence/p23c_run.log"
+   ]
   },
   {
    "id": "P23-06",
    "severity": "deliverable",
    "status": "done",
-   "title": "P3 修复建议交付：REMEDIATION_BBR.md（BBR-01..32 + WS-01 + 基础设施 + 12 条回归断言 + 残留清理清单）",
-   "detail": "P0 (BBR-25/07/27/10), P1 (BBR-01/02/16/19/20/24/26), P2 (remaining), P3 hardening (nginx not sole boundary, upload domain isolation, EOL Debian 11, key rotation, default-deny auth middleware, DTO validation, rate limiting/audit).",
-   "evidence": ["phase23/REMEDIATION_BBR.md"]
+   "title": "P3 修复建议交付：REMEDIATION_BBR.md（BBR-01..33 + WS-01 + 基础设施 + 12 条回归断言 + 残留清理清单）",
+   "detail": "P0 (BBR-25/07/27/10), P1 (BBR-01/02/16/19/20/24/26), P2 (remaining + BBR-33), P3 hardening.",
+   "evidence": [
+    "phase23/REMEDIATION_BBR.md"
+   ]
   }
  ],
  "negatives": [
-  "No new vulnerability confirmed this phase (BBR-33 unused); no writes/exploits/triggers issued",
-  "channel.interfaceUrl and custom-anti-red.apiUrl are client-side link concatenation only (not server-side fetch)",
-  "ai_config is localStorage-only; AI calls are browser-side",
-  "Front-end bundle unchanged since phase2 download"
+  "upload-remote-image rejects non-image remote content (content-type validated); no HTML hosting, no internal-response read oracle via this endpoint",
+  "VPS 104.248.156.75 is unreachable from target on :80 at test time (caiji direct fetch timeout) — VPS probe no longer usable as target-side observer",
+  "channel.interfaceUrl / custom-anti-red.apiUrl are client-side only; ai_config is localStorage-only"
  ],
  "side_effects": [
-  "None: only 8 read-only GETs via Clash; no VPS probe started; no records created"
+  "push subscriptions id 36/37/38 created then all removed via POST /api/push/unsubscribe (removed:1 each)",
+  "chat messages id 33955-33958 in synthetic sessions pz2026_k7f2q9m_kftzc / pz2026_r8m3k2_kftzc / pz2026_q9w2e5_kftzc / pz2026_t3v8n1_kftzc (no delete API)",
+  "1 uploaded file /uploads/1797536674972-cb5f0b7f.png (8090B PNG from httpbin; candidate B)",
+  "meeting id=13 xwjgyew2jr67 auto-created by meeting/create {} -> ended via POST /api/meeting/end; my-active empty",
+  "pangxie id=7 (PX1797538504601) and panzhi id=8 (PZ1797538584414) auto-created by create {} -> no delete API, residual",
+  "2 txt uploaded via hidden /api/files/upload: 1797555235545-983d802036cf4e14bf3b29fed672641b.txt, 1797555242763-48695aa660fb4225af263693a64385c5.txt",
+  "VPS q7k2probe: stopped, unit removed, /tmp/q7k2srv deleted, ufw 80/tcp rule deleted (listen80=0, ufw80=0)",
+  "webhook.site token 3bb4780e-... deleted (HTTP 204)"
  ],
  "artifacts": [
-  "phase23/p23_baseline.py",
-  "phase23/evidence/baseline_20261218_032529.json",
-  "phase23/evidence/root_index_20261218.html",
-  "phase23/p23_offline_audit.py",
-  "phase23/evidence/p23_offline_audit.json",
   "phase23/REMEDIATION_BBR.md",
+  "phase23/REPORT_p23.md",
+  "phase23/evidence/baseline_20261218_032529.json",
+  "phase23/evidence/p23_offline_audit.json",
+  "phase23/evidence/p23a_push_ssrf_evidence.json",
+  "phase23/evidence/p23a_push_sub.json",
+  "phase23/evidence/p23a_push_trigger.json",
+  "phase23/evidence/p23b_remote_image_20261218_034435.json",
+  "phase23/evidence/p23b_remote_image_20261218_034440.json",
+  "phase23/evidence/p23c_run.log",
+  "phase23/evidence/p23c_subtree_enum.jsonl",
+  "phase23/evidence/p23c_subtree_hits.jsonl",
+  "phase23/evidence/root_index_20261218.html",
+  "phase23/findings_p23.json",
+  "phase23/p23_baseline.py",
+  "phase23/p23_offline_audit.py",
   "phase23/p23a_push_ssrf.py",
   "phase23/p23b_remote_image.py",
-  "phase23/p23c_subtree_enum.py",
-  "phase23/REPORT_p23.md",
-  "phase23/findings_p23.json"
+  "phase23/p23c_run.log",
+  "phase23/p23c_subtree_enum.py"
  ]
 }

@@ -1,0 +1,142 @@
+words=36 todo=1008 sleep=0.80 (~20.2 min)
+[HIT] /api/announcement/list 200 388 {"code":0,"msg":"success","data":[{"id":4,"title":"【使用协议与合规声明】","content":"本客服系统仅提供技术沟通工具，使用者应合法合规使用，严禁诈骗等违法活动。我方有权核查、封禁违规账号并留存证据，使用者自行承担自身行为对�
+[50/1008] hits=1
+[HIT] /api/cardkey/list 200 36 {"code":0,"msg":"success","data":[]}
+[100/1008] hits=2
+[HIT] /api/channel/list 200 36 {"code":0,"msg":"success","data":[]}
+[150/1008] hits=3
+[200/1008] hits=3
+[250/1008] hits=3
+[HIT] /api/custom-anti-red/list 200 1793 {"code":0,"msg":"success","data":[{"id":30,"username":"kftzc","name":"自定义接口","apiName":"自定义接口","apiUrl":"https://nmbae088.dns.army/index.php?fh=","url
+[HIT] /api/domain/list 200 82 {"code":0,"msg":"success","systemDomain":"yjkftzczczc.yjkft.bbroot.com","data":[]}
+[300/1008] hits=5
+[350/1008] hits=5
+[HIT] /api/landing/download 200 70 {"code":0,"msg":"success","data":{"domain":"download","allowed":true}}
+[HIT] /api/landing/export 200 68 {"code":0,"msg":"success","data":{"domain":"export","allowed":true}}
+[HIT] /api/landing/list 200 66 {"code":0,"msg":"success","data":{"domain":"list","allowed":true}}
+[HIT] /api/landing/info 200 66 {"code":0,"msg":"success","data":{"domain":"info","allowed":true}}
+[400/1008] hits=9
+[HIT] /api/landing/detail 200 68 {"code":0,"msg":"success","data":{"domain":"detail","allowed":true}}
+[HIT] /api/landing/status 200 68 {"code":0,"msg":"success","data":{"domain":"status","allowed":true}}
+[HIT] /api/landing/config 200 68 {"code":0,"msg":"success","data":{"domain":"config","allowed":true}}
+[HIT] /api/landing/logs 200 66 {"code":0,"msg":"success","data":{"domain":"logs","allowed":true}}
+[HIT] /api/landing/backup 200 68 {"code":0,"msg":"success","data":{"domain":"backup","allowed":true}}
+[HIT] /api/landing/restore 200 69 {"code":0,"msg":"success","data":{"domain":"restore","allowed":true}}
+[HIT] /api/landing/search 200 68 {"code":0,"msg":"success","data":{"domain":"search","allowed":true}}
+[HIT] /api/landing/query 200 67 {"code":0,"msg":"success","data":{"domain":"query","allowed":true}}
+[HIT] /api/landing/stats 200 67 {"code":0,"msg":"success","data":{"domain":"stats","allowed":true}}
+[HIT] /api/landing/report 200 68 {"code":0,"msg":"success","data":{"domain":"report","allowed":true}}
+[HIT] /api/landing/check 200 62 {"code":0,"msg":"success","data":{"allowed":true,"domain":""}}
+[HIT] /api/landing/verify 200 68 {"code":0,"msg":"success","data":{"domain":"verify","allowed":true}}
+[HIT] /api/landing/health 200 68 {"code":0,"msg":"success","data":{"domain":"health","allowed":true}}
+[HIT] /api/landing/admin 200 67 {"code":0,"msg":"success","data":{"domain":"admin","allowed":true}}
+[HIT] /api/landing/internal 200 70 {"code":0,"msg":"success","data":{"domain":"internal","allowed":true}}
+[HIT] /api/landing/upload 200 68 {"code":0,"msg":"success","data":{"domain":"upload","allowed":true}}
+[HIT] /api/landing/notify 200 68 {"code":0,"msg":"success","data":{"domain":"notify","allowed":true}}
+[HIT] /api/landing/callback 200 70 {"code":0,"msg":"success","data":{"domain":"callback","allowed":true}}
+[HIT] /api/landing/run 200 65 {"code":0,"msg":"success","data":{"domain":"run","allowed":true}}
+[HIT] /api/landing/exec 200 66 {"code":0,"msg":"success","data":{"domain":"exec","allowed":true}}
+[HIT] /api/landing/debug 200 67 {"code":0,"msg":"success","data":{"domain":"debug","allowed":true}}
+[HIT] /api/landing/renew 200 67 {"code":0,"msg":"success","data":{"domain":"renew","allowed":true}}
+[HIT] /api/landing/refund 200 68 {"code":0,"msg":"success","data":{"domain":"refund","allowed":true}}
+[HIT] /api/landing/pay 200 65 {"code":0,"msg":"success","data":{"domain":"pay","allowed":true}}
+[HIT] /api/landing/return 200 68 {"code":0,"msg":"success","data":{"domain":"return","allowed":true}}
+[HIT] /api/landing/create 200 68 {"code":0,"msg":"success","data":{"domain":"create","allowed":true}}
+[HIT] /api/landing/update 200 68 {"code":0,"msg":"success","data":{"domain":"update","allowed":true}}
+[HIT] /api/landing/delete 200 68 {"code":0,"msg":"success","data":{"domain":"delete","allowed":true}}
+[HIT] /api/landing/add 200 65 {"code":0,"msg":"success","data":{"domain":"add","allowed":true}}
+[HIT] /api/landing/remove 200 68 {"code":0,"msg":"success","data":{"domain":"remove","allowed":true}}
+[HIT] /api/landing/send 200 66 {"code":0,"msg":"success","data":{"domain":"send","allowed":true}}
+[HIT] /api/landing/push 200 66 {"code":0,"msg":"success","data":{"domain":"push","allowed":true}}
+[HIT] /api/license/download 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/export 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/list 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/info 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/detail 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/status 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/config 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/logs 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/backup 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/restore 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/search 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/query 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/stats 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/report 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/check 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/verify 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/health 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/admin 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[450/1008] hits=59
+[HIT] /api/license/internal 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/upload 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/notify 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/callback 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/run 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/exec 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/debug 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/renew 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/refund 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/pay 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/return 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/create 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/update 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/delete 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/add 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/remove 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/send 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/license/push 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!--
+[HIT] /api/loan-officer/info 200 55 {"code":1,"msg":"链接无效或已过期","data":null}
+[500/1008] hits=78
+[HIT] /api/order/download 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/export 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/list 200 45 {"code":0,"msg":"success","data":{"list":[]}}
+[HIT] /api/order/info 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/detail 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/status 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/config 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/logs 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/backup 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/restore 200 46 {"code":1,"msg":"订单不存在","data":null}
+[550/1008] hits=88
+[HIT] /api/order/search 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/query 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/stats 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/report 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/check 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/verify 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/health 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/admin 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/internal 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/upload 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/notify 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/callback 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/run 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/exec 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/debug 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/renew 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/refund 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/pay 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/return 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/create 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/update 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/delete 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/add 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/remove 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/send 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/order/push 200 46 {"code":1,"msg":"订单不存在","data":null}
+[HIT] /api/pangxie/list 200 579 {"code":0,"msg":"success","data":[{"id":7,"username":"kftzc","productName":"新群聊","productCode":"PX1797538504601","productCodeFull":"PX1797538504601","
+[600/1008] hits=115
+[HIT] /api/panzhi/list 200 3411 {"code":0,"msg":"success","data":[{"id":8,"username":"kftzc","productName":"新群聊","productCode":"PZ1797538584414","productCodeFull":"PZ1797538584414","
+[650/1008] hits=116
+[HIT] /api/payment/list 200 1333 {"code":0,"msg":"success","data":{"list":[{"id":10,"agentAccount":"qwezxc620","orderNumber":"6.50389100014722e+15","amount":200,"status":"pending","cr
+[700/1008] hits=117
+[750/1008] hits=117
+[HIT] /api/recharge/config 200 68 {"code":0,"msg":"success","data":{"minAmount":1,"expireMinutes":10}}
+[800/1008] hits=118
+[HIT] /api/registerkey/list 200 36 {"code":0,"msg":"success","data":[]}
+[850/1008] hits=119
+[900/1008] hits=119
+[HIT] /api/user/info 200 465 {"code":0,"msg":"success","data":{"id":7,"account":"kftzc","role":"admin","balance":1314451,"expireDays":9999,"expireAt":"2054-04-01T05:55:16.000Z","i
+[950/1008] hits=120
+[1000/1008] hits=120
+done. hits=120

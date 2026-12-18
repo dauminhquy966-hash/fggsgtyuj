@@ -41,14 +41,12 @@ PREFIXES = [
 ]
 
 WORDS = """
-notify notification callback callbacks webhook webhooks hook hooks return success fail error
-send send-push push broadcast test test-send test-push preview check verify validate confirm
-status info config list create update delete add remove upload download import export sync refresh
-reset reload restart cancel close open apply approve reject audit logs log detail details query
-search count stats summary report reports batch batch-delete generate create-batch restore backup
-exec run shell cmd command debug ping health heartbeat init setup enable disable toggle bind unbind
-resolve lookup dns ssl cert renew purchase refund pay payment query-status queryStatus poll
-send-message message messages batch-send broadcast-send sys system internal admin private public
+notify notification callback callbacks webhook webhooks hook return send send-push push broadcast
+test preview check verify validate confirm status info config list create update delete add remove
+upload download import export sync refresh reset reload restart cancel apply approve reject logs log
+detail query search count stats report batch restore backup exec run shell cmd debug ping health
+heartbeat init setup enable disable toggle bind resolve lookup renew purchase refund pay poll
+send-message internal admin private public
 """.split()
 
 WORDS = list(dict.fromkeys(WORDS))

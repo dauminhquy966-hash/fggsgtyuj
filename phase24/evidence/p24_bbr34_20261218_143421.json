@@ -1,0 +1,447 @@
+{
+ "ts": "2026-12-18 14:34:21",
+ "proxy": "http://127.0.0.1:7897",
+ "steps": [
+  {
+   "name": "low_user_renew_empty",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 52,
+    "ms": 584,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "请选择续费套餐",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_files_upload_nofile",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 49,
+    "ms": 617,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "未接收到文件",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_pangxie_create_empty",
+   "method": "POST",
+   "path": "/api/pangxie/create",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 584,
+    "ms": 590,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "创建成功",
+     "data": {
+      "id": 8,
+      "username": "@xk5520",
+      "productName": "新群聊",
+      "productCode": "PX1797575666072",
+      "productCodeFull": "PX1797575666072",
+      "amount": null,
+      "buyerName": null,
+      "sellerName": null,
+      "kefuName": null,
+      "kefuType": null,
+      "tradeIdentity": null,
+      "compensationType": null,
+      "contractStatus": null,
+      "status": "进行中",
+      "stepProgress": null,
+      "yujiGroupLink": null,
+      "yujiGrouplink": null,
+      "muted": false,
+      "buyerAvatar": null,
+      "sellerAvatar": null,
+      "userAvatar": null,
+      "productImage": null,
+      "gameName": null,
+      "subtitle": null,
+      "createdAt": "2026-12-18 14:34:26",
+      "updatedAt": "2026-12-18 14:34:26"
+     }
+    }
+   }
+  },
+  {
+   "name": "low_panzi_create_empty",
+   "method": "POST",
+   "path": "/api/panzhi/create",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 605,
+    "ms": 633,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "创建成功",
+     "data": {
+      "id": 9,
+      "username": "@xk5520",
+      "productName": "新群聊",
+      "productCode": "PZ1797575668119",
+      "productCodeFull": "PZ1797575668119",
+      "amount": null,
+      "buyerName": null,
+      "sellerName": null,
+      "kefuName": null,
+      "kefuType": null,
+      "tradeIdentity": null,
+      "compensationType": null,
+      "contractStatus": null,
+      "status": "进行中",
+      "stepProgress": null,
+      "yujiGroupLink": null,
+      "yujiGrouplink": null,
+      "muted": false,
+      "autoSendOrder": null,
+      "buyerAvatar": null,
+      "sellerAvatar": null,
+      "userAvatar": null,
+      "productImage": null,
+      "gameName": null,
+      "subtitle": null,
+      "createdAt": "2026-12-18 14:34:28",
+      "updatedAt": "2026-12-18 14:34:28"
+     }
+    }
+   }
+  },
+  {
+   "name": "anon_push_subscribe_empty",
+   "method": "POST",
+   "path": "/api/push/subscribe",
+   "as": "anon",
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "ms": 760,
+    "error": null,
+    "body": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_push_subscribe_empty",
+   "method": "POST",
+   "path": "/api/push/subscribe",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 46,
+    "ms": 615,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "缺少 endpoint",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_svg",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 61,
+    "ms": 629,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .svg",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_js",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 60,
+    "ms": 582,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .js",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_json",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 327,
+    "ms": 457,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "上传成功",
+     "data": {
+      "filename": "1797575678161-81a055af20e847a881feed334d70baa3.json",
+      "originalname": "p24probe.json",
+      "path": "common/1797575678161-81a055af20e847a881feed334d70baa3.json",
+      "url": "/uploads/common/1797575678161-81a055af20e847a881feed334d70baa3.json",
+      "size": 9,
+      "mimetype": "application/octet-stream"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_uploaded_json",
+   "url": "/uploads/common/1797575678161-81a055af20e847a881feed334d70baa3.json",
+   "status": 200,
+   "len": 9,
+   "content_type": "application/json; charset=UTF-8",
+   "xcto": "nosniff",
+   "csp": null,
+   "disp": null
+  },
+  {
+   "name": "upload_xml",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 61,
+    "ms": 297,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .xml",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_pdf",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 323,
+    "ms": 304,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "上传成功",
+     "data": {
+      "filename": "1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+      "originalname": "p24probe.pdf",
+      "path": "common/1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+      "url": "/uploads/common/1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+      "size": 9,
+      "mimetype": "application/octet-stream"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_uploaded_pdf",
+   "url": "/uploads/common/1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+   "status": 200,
+   "len": 9,
+   "content_type": "application/pdf",
+   "xcto": "nosniff",
+   "csp": null,
+   "disp": null
+  },
+  {
+   "name": "upload_htm",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 61,
+    "ms": 282,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .htm",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_shtml",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 63,
+    "ms": 295,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .shtml",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_css",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 61,
+    "ms": 647,
+    "error": null,
+    "body": {
+     "code": 1,
+     "msg": "不支持的文件类型: .css",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "upload_csv",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 323,
+    "ms": 350,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "上传成功",
+     "data": {
+      "filename": "1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+      "originalname": "p24probe.csv",
+      "path": "common/1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+      "url": "/uploads/common/1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+      "size": 9,
+      "mimetype": "application/octet-stream"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_uploaded_csv",
+   "url": "/uploads/common/1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+   "status": 200,
+   "len": 9,
+   "content_type": "text/csv; charset=UTF-8",
+   "xcto": "nosniff",
+   "csp": null,
+   "disp": null
+  },
+  {
+   "name": "upload_webp",
+   "method": "POST",
+   "path": "/api/files/upload",
+   "as": "low",
+   "resp": {
+    "status": 200,
+    "len": 327,
+    "ms": 317,
+    "error": null,
+    "body": {
+     "code": 0,
+     "msg": "上传成功",
+     "data": {
+      "filename": "1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+      "originalname": "p24probe.webp",
+      "path": "common/1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+      "url": "/uploads/common/1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+      "size": 9,
+      "mimetype": "application/octet-stream"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_uploaded_webp",
+   "url": "/uploads/common/1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+   "status": 200,
+   "len": 9,
+   "content_type": "image/webp",
+   "xcto": "nosniff",
+   "csp": null,
+   "disp": null
+  }
+ ],
+ "uploaded": [
+  {
+   "ext": "json",
+   "data": {
+    "filename": "1797575678161-81a055af20e847a881feed334d70baa3.json",
+    "originalname": "p24probe.json",
+    "path": "common/1797575678161-81a055af20e847a881feed334d70baa3.json",
+    "url": "/uploads/common/1797575678161-81a055af20e847a881feed334d70baa3.json",
+    "size": 9,
+    "mimetype": "application/octet-stream"
+   }
+  },
+  {
+   "ext": "pdf",
+   "data": {
+    "filename": "1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+    "originalname": "p24probe.pdf",
+    "path": "common/1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+    "url": "/uploads/common/1797575683376-304e61d9568346878decb6b6197856bc.pdf",
+    "size": 9,
+    "mimetype": "application/octet-stream"
+   }
+  },
+  {
+   "ext": "csv",
+   "data": {
+    "filename": "1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+    "originalname": "p24probe.csv",
+    "path": "common/1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+    "url": "/uploads/common/1797575692294-e129abae558e4960b2cab25cf8cd69ef.csv",
+    "size": 9,
+    "mimetype": "application/octet-stream"
+   }
+  },
+  {
+   "ext": "webp",
+   "data": {
+    "filename": "1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+    "originalname": "p24probe.webp",
+    "path": "common/1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+    "url": "/uploads/common/1797575695731-d1c0e463166e4e32a866089adcf2f0dc.webp",
+    "size": 9,
+    "mimetype": "application/octet-stream"
+   }
+  }
+ ]
+}

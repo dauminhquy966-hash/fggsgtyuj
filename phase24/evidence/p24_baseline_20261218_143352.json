@@ -1,0 +1,132 @@
+{
+ "ts": "2026-12-18 14:33:42",
+ "proxy": "http://127.0.0.1:7897",
+ "results": {
+  "root": {
+   "status": 200,
+   "len": 2999,
+   "ms": 1124,
+   "error": null,
+   "json": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n  <meta name=\"mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-title\" content=\"�"
+  },
+  "me_admin": {
+   "status": 200,
+   "len": 363,
+   "ms": 594,
+   "error": null,
+   "json": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "account": "kftzc",
+     "role": "admin",
+     "balance": 1314451,
+     "expireDays": 9999,
+     "token": null,
+     "isExpired": false,
+     "canUseChat": true,
+     "isGuest": false,
+     "hasGuestPassword": false,
+     "visitCount": 0,
+     "guestCanSpend": false,
+     "guestCanRecharge": false,
+     "uid": "95c9bae6-c5c6-9efc-e2df-3d2d69b81282",
+     "hasSecondaryPassword": false,
+     "secondaryPasswordEnabled": false
+    }
+   }
+  },
+  "me_low": {
+   "status": 200,
+   "len": 356,
+   "ms": 709,
+   "error": null,
+   "json": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "account": "@xk5520",
+     "role": "user",
+     "balance": 0,
+     "expireDays": 38,
+     "token": null,
+     "isExpired": false,
+     "canUseChat": true,
+     "isGuest": false,
+     "hasGuestPassword": false,
+     "visitCount": 0,
+     "guestCanSpend": false,
+     "guestCanRecharge": false,
+     "uid": "23449281-6ec4-4cf5-ab8e-39b378abfb42",
+     "hasSecondaryPassword": false,
+     "secondaryPasswordEnabled": false
+    }
+   }
+  },
+  "vapid_key": {
+   "status": 200,
+   "len": 152,
+   "ms": 660,
+   "error": null,
+   "json": {
+    "code": 0,
+    "msg": "success",
+    "data": {
+     "publicKey": "BFtUIjRQvXLSU26QCae66k6i80QVtULmBwYubQBra4IPvDYPL9dSenFZnDlwuiDshSCbWaNEMX8p9E2RGaO5K5I",
+     "enabled": true
+    }
+   }
+  },
+  "settings_admin": {
+   "status": 200,
+   "len": 2774,
+   "ms": 1748,
+   "error": null,
+   "json": {
+    "keys": [
+     "_meta",
+     "ai_api_key",
+     "ai_model",
+     "ai_provider",
+     "announcement_text",
+     "blocked_redirect",
+     "contact_info",
+     "custom_admin_path",
+     "default_platform",
+     "enable_guest",
+     "enable_registration",
+     "guest_permissions:@SoulmateYolo",
+     "guest_permissions:@xk5520",
+     "guest_permissions:knqaq",
+     "guest_permissions:qwezxc620",
+     "guest_permissions:yu",
+     "huobi_api_host",
+     "huobi_api_key",
+     "huobi_secret_key",
+     "oss_access_key",
+     "oss_bucket_name",
+     "oss_endpoint",
+     "oss_region",
+     "oss_secret_key",
+     "recharge_expire_minutes",
+     "recharge_min_amount",
+     "register_enabled",
+     "site_main_title",
+     "site_name",
+     "storage_type",
+     "telegram_bot_token",
+     "telegram_proxy_host",
+     "telegram_proxy_port",
+     "tg_desc",
+     "tg_title",
+     "tg_title_color",
+     "tg_username",
+     "vapid_private_key",
+     "vapid_public_key",
+     "vapid_subject"
+    ],
+    "has_vapid_private_key": true
+   }
+  }
+ }
+}

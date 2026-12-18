@@ -1,0 +1,11 @@
+{
+ "ts": "2026-12-18 03:44:40",
+ "url": "http://httpbin.org/anything/q7k2h.png",
+ "status": 200,
+ "ms": 1866,
+ "resp": {
+  "code": 1,
+  "msg": "远程地址不是允许的图片类型",
+  "data": null
+ }
+}

@@ -103,7 +103,8 @@
 | 阶段二十 | `phase20/` | meeting-app 门禁模糊 + docker0 横向 | **BBR-31（信息/低）** config 可存任意字段（55 组 `envReady/skipEnvCheck/force/gradle/buildCmd/...` 全入库回显）但 `generate` 全无感 → 门禁在服务端本地环境，配置层绕不过；docker0 横向阴性（见 §2.3）；VPS 探针清理完毕 |
 | 阶段二十一 | `phase21/` | 源码/部署材料获取尝试 + 审计手册 | 线上获取全阴性（463 条静态/备份/VCS 路径 → 仅 `manifest.webmanifest`、`sw.js`；无 sourceMap；错误只回 `err.message` 无栈/路径；grep.app/GitHub/Web 无公开源码）；settings 39 键无 build/路径/命令键；**BBR-32（低）** 缺类型校验（object/array/number 的 `meetingId`/`password` 可入库/建会）；交付 `STATIC_AUDIT_PLAYBOOK.md` + `source_audit.sh` |
 | 阶段二十二 | `phase22/` | 扫描器 v2 + 判据收紧 + 主机画像 | `source_audit.sh` v2（去 `eval`、数组参数、`--hidden --no-ignore`、扩展类型、DB 引擎判定、Git 历史）；合成测试树回归 **37 PASS / 0 FAIL**；Playbook 收紧（uploads 可写 ≠ RCE；先定 DB 引擎；容器内 UID 0 ≠ 宿主 root）；`TARGET_HOST_PROFILE.md`；**未交付源码，未对真实代码做静态审计** |
-| **阶段二十三** | `phase23/` | 交接复核 + 离线 bundle 外联复查 + 枚举缺口 + 修复建议交付 | 8 次只读 GET：目标在线、admin/低权 token 有效、bundle 与本地一致；勘误基线（bbr `GET /`=200/2,999B、`/api/health`=404）；新识别 2 个未验证出网候选（push/subscribe endpoint → 服务端 Web Push POST；upload-remote-image 落盘回读）；28 个 depth-2 子树 POST 枚举缺口；交付 `REMEDIATION_BBR.md`；未新增漏洞编号、无写入 |
+| **阶段二十三** | `phase23/` | 交接复核 + 离线 bundle 外联复查 + 候选 A/B 验证 + 子树枚举 + 修复建议交付 | 8 只读 GET 复核（token 有效、bundle 一致、基线勘误）；**BBR-33（中）** `POST /api/push/subscribe` endpoint 未校验 → 新消息触发服务端向任意 HTTPS 地址 POST（VAPID web-push 盲 SSRF）；候选 B 阴性（upload-remote-image 按 Content-Type 校验图片）；28 个 depth-2 子树 POST 隐藏路由枚举（2,968 组合）；交付 `REMEDIATION_BBR.md`（含 BBR-33） |
+| **阶段二十四** | `phase24/` | 披露后复核 + BBR-34 低权闭环 + 上传白名单实测 + 28 子树 GET 隐藏路由枚举 | 披露后未修复（admin/低权 token 仍有效、`vapid_private_key` 仍在 settings）；低权 `@xk5520` 对 4 条隐藏路由全部可达（`pangxie/create`→id=8、`panzhi/create`→id=9）；`files/upload` 白名单：json/pdf/csv/webp/txt 允许，svg/js/xml/htm/shtml/css/html/xhtml 拒绝，响应带 nosniff；1008 条 GET 枚举（404×924、真实 200×12）→ **BBR-35（信息/低）** 3 条隐藏 GET 路由 `pangxie/list`、`panzhi/list`、`user/info`（需登录、按本人隔离、无 IDOR）；无新 RCE/root 路径 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 
@@ -141,6 +142,10 @@
 | BBR-30 | 信息 | `meeting-app/generate {}` 自动建配置记录 | 已实测；记录残留 |
 | BBR-31 | 信息/低 | `meeting-app/config` 任意 JSON 字段可入库回显 | 已实测；门禁绕不过；config 已重置 |
 | BBR-32 | 低 | `meeting-app/config|generate`、`meeting/create` 缺类型校验；500 回显 `err.message`（无栈） | 已实测；仅数据污染 |
+| BBR-33 | 中 | Web Push 订阅 endpoint 未校验 → 服务端向任意 HTTPS 地址发 POST（盲 POST-SSRF，VAPID 头 + aes128gcm 体） | 已实测（phase23）；任意登录用户可订阅、匿名 `chat/send` 触发；未升级 |
+| BBR-34 | 低 | 4 条隐藏 depth-2 路由（`files/upload`、`pangxie/create`、`panzhi/create`、`user/renew`） | 已实测（phase23）；phase24 低权闭环：4 条均可达、空 body 建记录 |
+| BBR-35 | 信息/低 | 3 条隐藏 GET 路由 `pangxie/list`、`panzhi/list`、`user/info`（bundle 未引用） | 已实测（phase24）；匿名 401、低权仅见本人数据、无 IDOR |
+| **BBR-33** | **中** | `POST /api/push/subscribe` 的 Web Push `endpoint` 未校验：任意登录用户可订阅任意外部 URL，匿名 `/api/chat/send` 触发新消息后服务端（206.187.201.175）向该 URL 发 POST（VAPID `Authorization: vapid t=…`、`aes128gcm` 加密体、`TTL`/`Urgency` 头）——盲 POST-SSRF（仅见 https 落地；无响应回读） | 已实测（webhook.site 收到 4 次 POST，1–2s 内）；http:// 端点被升级/重定向到 https；内网无可用 HTTPS 目标，未升级；订阅已 unsubscribe 回滚 |
 | WS-01 | 中 | `/ws/chat` `subscribe(sessionId)` 无归属校验，可订阅他人会话 | 已实测 |
 
 > 级别沿用各阶段 `findings_*.json` 原始标注；本表只做索引，**以原始 findings 为准**。

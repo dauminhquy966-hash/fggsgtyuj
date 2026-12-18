@@ -1,0 +1,216 @@
+prefixes=28 words=77 todo=2122 sleep=0.35 (~12.4 min)
+[50/2122] hits=0
+[100/2122] hits=0
+[150/2122] hits=0
+[200/2122] hits=0
+[HIT] /api/channel/add 200 52 {"code":1,"msg":"请输入通道名称","data":null}
+[250/2122] hits=1
+[300/2122] hits=1
+[350/2122] hits=1
+[HIT] /api/chat-room-product/notify 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/notification 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/callback 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/callbacks 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/webhook 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/webhooks 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/hook 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/return 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/send 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/send-push 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/push 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/broadcast 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/test 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/preview 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/check 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/verify 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/validate 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/confirm 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/status 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/info 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/config 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/list 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/create 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/update 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/delete 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/add 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/remove 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/upload 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/download 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/import 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/export 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/sync 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/refresh 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/reset 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/reload 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/restart 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/cancel 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/apply 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/approve 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/reject 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/logs 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/log 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/detail 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/query 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/search 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/count 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/stats 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/report 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/batch 200 46 {"code":1,"msg":"商品不存在","data":null}
+[400/2122] hits=50
+[HIT] /api/chat-room-product/restore 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/backup 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/exec 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/run 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/shell 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/cmd 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/debug 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/ping 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/health 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/heartbeat 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/init 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/setup 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/enable 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/disable 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/toggle 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/bind 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/resolve 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/lookup 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/renew 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/purchase 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/refund 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/pay 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/poll 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/send-message 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/internal 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/admin 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/private 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat-room-product/public 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] /api/chat/send 200 62 {"code":1,"msg":"缺少 sessionKey 或 sessionId","data":null}
+[450/2122] hits=79
+[HIT] /api/chat/heartbeat 200 64 {"code":0,"msg":"ok","data":{"time":"2026-12-17T20:01:18.831Z"}}
+[500/2122] hits=80
+[HIT] /api/custom-anti-red/add 200 55 {"code":1,"msg":"防红名称不能为空","data":null}
+[550/2122] hits=81
+[600/2122] hits=81
+[HIT] /api/domain/bind 200 46 {"code":1,"msg":"请输入域名","data":null}
+[650/2122] hits=82
+[HIT] /api/files/upload 200 49 {"code":1,"msg":"未接收到文件","data":null}
+[700/2122] hits=83
+[750/2122] hits=83
+[800/2122] hits=83
+[850/2122] hits=83
+[HIT] /api/license/notify 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/notification 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/callback 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/callbacks 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/webhook 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/webhooks 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/hook 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/return 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/send 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/send-push 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[900/2122] hits=93
+[HIT] /api/license/push 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/broadcast 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/test 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/preview 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/check 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/verify 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/validate 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/confirm 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/status 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/info 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/config 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/list 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/create 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/update 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/delete 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/add 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/remove 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/upload 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/download 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/import 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/export 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/sync 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/refresh 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/reset 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/reload 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/restart 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/cancel 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/apply 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/approve 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/reject 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/logs 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/log 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/detail 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/query 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/search 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/count 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/stats 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/report 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/batch 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/restore 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/backup 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/exec 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/run 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/shell 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/cmd 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/debug 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/ping 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/health 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/heartbeat 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/init 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[950/2122] hits=143
+[HIT] /api/license/setup 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/enable 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/disable 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/toggle 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/bind 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/resolve 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/lookup 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/renew 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/purchase 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/refund 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/pay 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/poll 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/send-message 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/internal 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/admin 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/private 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/license/public 404 548 <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> <!-- a padding
+[HIT] /api/loan-officer/send 200 55 {"code":1,"msg":"消息内容不能为空","data":null}
+[HIT] /api/loan-officer/create 200 52 {"code":1,"msg":"请填写代理名称","data":null}
+[HIT] /api/loan-officer/update 200 46 {"code":1,"msg":"代理不存在","data":null}
+[1000/2122] hits=163
+[1050/2122] hits=163
+[HIT] /api/meeting/verify 200 46 {"code":1,"msg":"缺少会议号","data":null}
+[HIT] /api/meeting/create 200 212 {"code":0,"msg":"会议已创建","data":{"id":13,"meetingId":"xwjgyew2jr67","agentAccount":"kftzc","title":"","password":"","status":"active","username":"kftzc","created
+[1100/2122] hits=165
+[HIT] /api/order/create 200 91 {"code":1,"msg":"productName/productCode 或 title/goodsId 至少需要一个","data":null}
+[1150/2122] hits=166
+[1200/2122] hits=166
+[HIT] /api/pangxie/create 200 582 {"code":0,"msg":"创建成功","data":{"id":7,"username":"kftzc","productName":"新群聊","productCode":"PX1797538504601","productCodeFull":"PX1797538504601","amount":null,"
+[1250/2122] hits=167
+[HIT] /api/panzhi/create 200 603 {"code":0,"msg":"创建成功","data":{"id":8,"username":"kftzc","productName":"新群聊","productCode":"PZ1797538584414","productCodeFull":"PZ1797538584414","amount":null,"
+[1300/2122] hits=168
+[1350/2122] hits=168
+[HIT] /api/payment/create 200 49 {"code":1,"msg":"缺少 orderNumber","data":null}
+[1400/2122] hits=169
+[1450/2122] hits=169
+[1500/2122] hits=169
+[1550/2122] hits=169
+[1600/2122] hits=169
+[HIT] /api/recharge/create 200 56 {"code":1,"msg":"缺少或非法的 amount","data":null}
+[1650/2122] hits=170
+[1700/2122] hits=170
+[1750/2122] hits=170
+[1800/2122] hits=170
+[1850/2122] hits=170
+[HIT] /api/renew/purchase 200 47 {"code":1,"msg":"缺少 packageId","data":null}
+[1900/2122] hits=171
+[1950/2122] hits=171
+[2000/2122] hits=171
+[HIT] /api/user/renew 200 52 {"code":1,"msg":"请选择续费套餐","data":null}
+[2050/2122] hits=172
+[2100/2122] hits=172
+done. hits=172

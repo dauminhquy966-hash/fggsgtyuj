@@ -1,0 +1,12 @@
+{
+ "ts": "2026-12-18 03:45:24",
+ "sessionId": "pz2026_t3v8n1_kftzc",
+ "resp": {
+  "status": 200,
+  "len": 281,
+  "ms": 1888,
+  "error": null,
+  "body": "{\"code\":0,\"msg\":\"发送成功\",\"data\":{\"id\":33958,\"messageId\":33958,\"sessionKey\":\"pz2026_t3v8n1_kftzc\",\"sessionId\":\"pz2026_t3v8n1_kftzc\",\"sender\":\"customer\",\"speakerType\":1,\"content\":\"k7f2q9m\",\"messageType\":\"text\",\"imagePath\":null,\"isRead\":false,\"createdAt\":\"2026-12-18 03:45:25\"}}"
+ },
+ "note": "check VPS probe log for incoming POST within 30s"
+}

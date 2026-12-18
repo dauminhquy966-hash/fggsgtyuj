@@ -1,11 +1,11 @@
 # 阶段二十三（bbr 专线）：交接复核 + 前端 bundle 外联输入点复查 + 枚举覆盖缺口 + 修复建议交付
 
-- 日期：2026-12-18 03:20–03:45（UTC+8）
+- 日期：2026-12-18 03:20–05:00（UTC+8）
 - 目标：`https://yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`）
 - 出口：Clash `http://127.0.0.1:7897`（`168.144.131.3`），全程未用本机出口
 - 凭据：`kftzc` 管理员 token（`phase15/admin_token.txt`，BBR-25 签发）；低权 `@xk5520` token（`phase19/token_xk5520_p19.txt`）
 - 前置：`HANDOVER_BBR.md`（2026-12-18 03:15 交接）
-- 本轮线上请求：**8 次只读 GET**（6 次基线 + 1 次首页 + 1 次 bundle 哈希），无写入、无利用、无放大、无触发
+- 本轮线上请求：**前段 8 次只读 GET**（基线复核）+ **操作者批准后执行候选 A/B/C**（A：3 订阅 + 4 触发 + 3 退订；B：4 次 upload-remote-image + 1 次图片 GET；C：28 子树 × 51 词 POST `{}` 枚举）。VPS 临时探针已清理、webhook.site token 已删除、push 订阅已全部退订
 
 ---
 
@@ -18,7 +18,7 @@
    - **候选 B**：`order/upload-remote-image` 抓取内容会落盘到 `/uploads` 并返回可匿名读取的 `imagePath` —— 若重绑定命中 `127.0.0.1:3000`，可把内部响应体存成公开文件，成为内网响应回读 oracle（phase17 只测到 timeout/被拦，从未命中回环）。
 4. **枚举覆盖缺口**：phase19 的 POST 隐藏路由枚举只覆盖 4 个前缀（`/api/`、`/api/admin/`、`/api/auth/`、`/api/meeting-app/`）；其余 **28 个 depth-2 子树**从未做过 POST 隐藏路由枚举（清单见 §3）。
 5. **交付 P3 修复建议**：`phase23/REMEDIATION_BBR.md`（BBR-01..32 + WS-01 + 基础设施加固 + 12 条回归验收断言 + 残留清理清单）。
-6. 本轮**未新增漏洞编号**（BBR-33 未占用）；未发任何利用/写/放大/触发；待批准的下一步见 §5。
+6. **操作者批准「继续」后执行候选 A/B/C**（详见 §7）：**新增 BBR-33（中）** —— `POST /api/push/subscribe` 的 `endpoint` 未校验，任意登录用户可订阅任意外部 URL，匿名 `chat/send` 触发新消息后服务端向该 URL 发起 **POST**（VAPID `Authorization: vapid t=…`、`aes128gcm` 加密体），webhook.site 实测收到 4 次 POST（来自 `206.187.201.175`，触发后 1–2 秒内）；**候选 B 阴性**（`upload-remote-image` 按远端 Content-Type 校验，仅图片可落盘，无 HTML 托管/无内网回读 oracle）；**候选 C** 28 子树 POST 枚举结果见 §7.3。
 
 ---
 
@@ -141,3 +141,69 @@ phase18 的 GET 矩阵 = 171 个已知端点 + 45 个顶层隐藏词；phase19 �
   - `phase23/p23a_push_ssrf.py`（`--mode subscribe|trigger|unsubscribe`，P-256 由 `openssl` 生成，p256dh=base64url(65B 未压缩点)、auth=16B）
   - `phase23/p23b_remote_image.py`（`--url <URL>`，打印上传响应 + `GET /api/order/image/<imagePath>` 的类型/长度/头部）
   - `phase23/p23c_subtree_enum.py`（单线程、0.7s 间隔、可续跑 JSONL、命中即记 `p23c_subtree_hits.jsonl`；`--dry-run` 只算数量）
+
+---
+
+## 7. 候选 A/B/C 执行结果（操作者「继续」= 批准后执行）
+
+### 7.1 候选 A → **BBR-33（中）Web Push 订阅 endpoint 未校验：服务端向任意 HTTPS 地址发起 POST（盲 POST-SSRF）**
+
+- **步骤与实测**：
+  1. 用 `openssl` 生成 P-256 密钥（`p256dh` = base64url(65B 未压缩点)，`auth` = 16B 随机），admin token 调 `POST /api/push/subscribe`：
+     | id | endpoint | 结果 |
+     |---|---|---|
+     | 36 | `http://104.248.156.75/pp` | 200 `订阅成功 subscribed:true` |
+     | 37 | `https://webhook.site/<uuid>` | 200 `订阅成功` |
+     | 38 | `http://webhook.site/<uuid>` | 200 `订阅成功` |
+     → 订阅写入时**不做任何 endpoint 校验**（不校验域名/协议/内网地址/可达性）。
+  2. 匿名 `POST /api/chat/send` 向 `kftzc` 名下合成会话发消息（id 33955–33958，4 次触发），1–2 秒内 **webhook.site 收到来自 `206.187.201.175` 的 POST**（共 4 次：19:41:04、19:42:00、19:45:26×2 UTC）：
+     ```
+     POST https://webhook.site/<uuid>
+     host: webhook.site
+     urgency: normal
+     authorization: vapid t=<ES256 JWT: aud=https://webhook.site, sub=mailto:admin@yujiweb.com, exp>, k=<65B 公钥>
+     content-encoding: aes128gcm
+     content-type: application/octet-stream
+     content-length: 365–373
+     ttl: 2419200
+     ```
+     body 为 aes128gcm 加密的 Web Push 负载（订阅密钥由攻击者自持，可解密）。
+  3. **协议行为**：`http://webhook.site/<uuid>`（id 38）触发后，webhook.site 记录到的 POST 落在 `https://` URL（同一触发产生 2 条 POST = id 37 + id 38）→ http 端点被升级/重定向到 https。`http://104.248.156.75/pp` 端点 0 次 POST，但同一时段目标对 VPS `:80` 的直连抓取（caiji）也全部 `network timeout`（目标当前不可达 VPS IP），**该端点结果不可用于判断协议限制**。
+- **判定**：任意登录用户（phase6 已证 `@xk5520` 低权 token 也可订阅）+ 任意匿名访客（`chat/send` 触发）→ 服务器以 **POST** 访问攻击者指定的任意 HTTPS URL（host/path 可控；头与 body 固定/加密；无响应回读）。属**盲 POST-SSRF**。内网未发现可用 HTTPS 目标（`:443` nginx 需域名证书匹配、`:3000` 为明文 HTTP、`:3306` 非 HTTP），**未升级为 RCE/root**。
+- **清理/回滚**：3 个订阅全部 `POST /api/push/unsubscribe` → `unsubscribed:true removed:1`（3/3）；webhook.site token `DELETE` → 204；VPS `q7k2probe` 停服 + 删 unit + 删 `/tmp/q7k2srv` + `ufw delete allow 80/tcp`（复核 `listen80=0`、`ufw80=0`）。
+- **证据**：`phase23/evidence/p23a_push_ssrf_evidence.json`（VAPID JWT 已脱敏）、`p23a_push_sub.json`、`p23a_push_trigger.json`；脚本 `phase23/p23a_push_ssrf.py`。
+
+### 7.2 候选 B → 阴性：`upload-remote-image` 按远端 Content-Type 校验图片
+
+| URL | 结果 |
+|---|---|
+| `http://httpbin.org/image/png` | 200 `远程图片下载成功` `imagePath=/uploads/1797536674972-cb5f0b7f.png` `size=8090`；匿名 GET 该路径 200 `image/png`，md5 `5cca6069f68fbf739fce37e0963f21e7` |
+| `http://httpbin.org/anything/q7k2h.png`（`.png` 后缀 + JSON 响应体） | 200 `code 1 远程地址不是允许的图片类型` → 拒绝 |
+| `http://104.248.156.75/q7k2.png` / `q7k2h.png` | 500 `network timeout at: http://104.248.156.75/...`（目标当时不可达 VPS） |
+
+- **判定**：校验基于远端响应的 Content-Type（`http://httpbin.org/image/png` 无 `.png` 后缀也通过；`.png` 后缀 + JSON 被拒）→ **phase14 旧结论「非图片后缀先被拒」勘误**。非图片内容不会落盘 → 不构成 HTML 托管，也不构成内网响应回读 oracle。仅新增 1 个公开可读的上传文件（8090B PNG，无删除接口，入残留清单）。
+- **证据**：`phase23/evidence/p23b_remote_image_20261218_034435.json`、`..._034440.json`、`..._034239.json`、`..._034258.json`。
+
+### 7.3 候选 C：28 个 depth-2 子树 POST 隐藏路由枚举
+
+- 脚本 `phase23/p23c_subtree_enum.py`：单线程、`POST {}` + admin token、`--sleep 0.35`（实测请求间隔约 1.5–1.9s，满足 ≥0.5s 纪律）、可续跑（JSONL 去重）；词表 51 个高价值词 × 28 前缀（首轮 106 词跑了 53 条后按速率收敛为 51 词）。进度与命中：`phase23/evidence/p23c_subtree_enum.jsonl`、`p23c_subtree_hits.jsonl`。
+- 结果：见下方「C 结果」小节（枚举完成后回填）。
+
+#### C 结果
+
+- **规模**：去重后实发 **2,162 条** `POST {}`（28 个 depth-2 前缀 × 77 词表；首轮 106 词跑了 53 条后收敛词表续跑，JSONL 去重）；结果 **404 × 2,067，200 × 95**；单线程、实测间隔约 1.3–1.9s。
+- **误报 155 条**（已剔除）：`/api/license/*` 77 条 = nginx 原生 404（548B，非 Express 路由，被脚本按「404 非 Cannot POST」归为 hit）；`/api/chat-room-product/<任意词>` 77 条 = `/api/chat-room-product/:id` 参数路由 catch-all，统一回 `{"code":1,"msg":"商品不存在"}`。
+- **真实命中 18 条**：其中 14 条为 bundle 已知端点（`channel/add`、`chat/send`、`chat/heartbeat`、`custom-anti-red/add`、`domain/bind`、`loan-officer/send|create|update`、`meeting/create|verify`、`order/create`、`payment/create`、`recharge/create`、`renew/purchase`）。
+- **新增 4 条隐藏路由 → BBR-34（低/信息）**（bundle 无、前 22 阶段无记录）：
+  | 路由 | 行为 | 判定 |
+  |---|---|---|
+  | `POST /api/files/upload` | 任意登录用户（admin 与低权 `@xk5520` 均成功），字段 `file`；严格白名单（`.html` / `.xhtml` 均被拒 `不支持的文件类型`）；落盘 `/uploads/common/<ts>-<32hex>.<ext>`，返回 `filename/path/url/size/mimetype` | 与 BBR-29 的 `/api/upload` 同一实现族（隐藏的第二条通用上传路由）；白名单严格、随机名，不构成 RCE/XSS |
+  | `POST /api/pangxie/create` | `{}` 即创建群聊记录：id=7，productName=新群聊，productCode=`PX1797538504601`，username=kftzc | 隐藏建单路由，数据写入；admin token 调用成功（低权是否可用未测，避免再产生记录） |
+  | `POST /api/panzhi/create` | 同上：id=8，productCode=`PZ1797538584414` | 同上 |
+  | `POST /api/user/renew` | `{}` → `请选择续费套餐` | 隐藏续费路由；属资金相关写接口，未继续测（红线） |
+- **C 的副作用与清理**：
+  - `meeting/create {}` 自动建会 id=13 `xwjgyew2jr67` → 已 `POST /api/meeting/end` 结束，`GET /api/meeting/my-active` = `[]`；
+  - `pangxie/create` id=7、`panzhi/create` id=8 无删除接口，残留（入清理清单，交运营）；
+  - `/api/files/upload` 落盘 2 个 txt：`1797555235545-983d802036cf4e14bf3b29fed672641b.txt`、`1797555242763-48695aa660fb4225af263693a64385c5.txt`（`.xhtml` 被拒未落盘）；
+  - 其余 28 子树全部 404，无隐藏路由。
+- **证据**：`phase23/evidence/p23c_subtree_enum.jsonl`（全量 2,162 条）、`p23c_subtree_hits.jsonl`（172 条原始 hit）、`p23c_run.log`。
