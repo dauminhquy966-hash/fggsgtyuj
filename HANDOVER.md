@@ -90,6 +90,7 @@
 | PH10-RIFT-LAB-01 | 能力证明（本地） | 本地同构靶（CentOS 7 + nginx 1.20.1 源码 + glibc 2.17）PoolSlip×Rift 链 worker 级 `system()` 连续 2 次成功（`uid=999(nginx)`，随后 worker 在 `pool->large` 处 SIGSEGV 属预期）；目标零请求；线上配置不命中（§3.13） | 已证明，本地 `phase10_tx/REPORT.md §3.15`、`c7lab/evidence/v5f_run.log` |
 | PH10-STAGE2-01 | 阴性（本地评估） | 阶段 II（worker→root）本地评估：136270 OUTPUT_CHARSET 穷举（79 语言 / 167 .mo / 96,774 msgstr × 1,178 字符集 / 232 行为）仅 32 条转换生成 `%n`，均不在 setuid 非 FORTIFY warn/err 槽位（146 调用点 / 128 gettext 槽位 / 91 msgid）；91 个 sink msgid 转换后 `%n`=0；容器无 polkit/sudo；CVE-2024-2961 已修且转换块有 8B 余量；内核 LPE 容器内不可忠实复现 | 阴性，阶段 II 无可用链；`phase10_tx/REPORT.md §3.16`、`c7lab/evidence/stage2_*` |
 | PH10-STAGE2-02 | 阴性（本地评估） | CVE-2024-2961 × OUTPUT_CHARSET 收尾：未修 glibc 2.17-317（`c7old`）SS2 `U+4E0F`/SS3 `U+3400` 触发 3B 越界写（`written=4099`/N=4096）；gettext 转换块（4080B，`outend=freemem+freemem_size-8`）内 4072..4074 被写、块外 canary 完好，FULL_OUTPUT 后 realloc 重转成功 → 被 8B 余量吸收；已修 2.17-326 无越界；setuid 不直接 import iconv | 线索关闭，无阶段 II 写原语；`phase10_tx/REPORT.md §3.16.3`、`c7lab/evidence/stage2_cve2961_*` |
+| PH10-STAGE2-03 | 阴性（本地评估） | 阶段 II-B worker 视角本地提权面审计（`c7nginx`，CentOS 7.9.2009）：nginx uid 999 `CapEff=0`；文件能力仅 `newuidmap/newgidmap`（`newuidmap 1 0 0 1` 被属主校验拒，`/etc/subuid`/`subgid` 空且 root 0644 不可写）与 `ping/arping/clockdiff cap_net_raw`；可写路径仅 `/var/log/nginx/{access,error}.log`，无 world-writable（/tmp 外）；`/etc/shadow` 不可读、`/etc/ld.so.preload` 不存在、`/etc/ld.so.conf.d` 不可写、`/root` 不可读、无 cron/systemd/docker.sock；SUID 14 个不变、均不 import iconv；sysctl 为宿主 6.8 值仅参考 | 阶段 II 无本地路径；`phase10_tx/REPORT.md §3.17`、`c7lab/evidence/stage2b_worker_audit.txt` |
 
 #### 3.1.2 tx 当前能力与边界
 
@@ -221,6 +222,7 @@
 |---|---|---|
 | tx PoolSlip×Rift 移植到 nginx 1.20.1 / glibc 2.17 | **已完成（本地）**：`c7nginx` 上 worker 级 `system()` 连续 2 次成功（PH10-RIFT-LAB-01，REPORT §3.15）；目标零请求 | 线上配置不命中（§3.13），无线上动作；后续仅在操作者批准窗口内讨论 |
 | tx 136270 写原语 | **已穷举关闭（本地阴性）**：79 语言 167 .mo × 1,178 字符集仅 32 条转换生成 `%n`，均不达 setuid 非 FORTIFY sink；91 个 sink msgid 转换 `%n`=0（PH10-STAGE2-01，REPORT §3.16） | 阶段 II 无可用链；CVE-2024-2961 已本地验证关闭（未修 2.17-317 有 3B 越界但被 gettext 8B 余量吸收，PH10-STAGE2-02） |
+| tx worker→root 本地审计（阶段 II-B） | **已做（本地阴性）**：`c7nginx` 以 nginx 身份只读审计——`CapEff=0`、仅日志可写、无 world-writable（/tmp 外）、无 cron/systemd/docker.sock、`newuidmap/newgidmap` 被空 subuid+属主校验拦、SUID 14 个不变、setuid 不 import iconv；sysctl 为宿主 6.8 值仅参考（PH10-STAGE2-03，REPORT §3.17） | 阶段 II 无本地路径；运营侧加固见 `REMEDIATION_TX.md §3.3` |
 | tx 修复建议交付 | **已交付**：`phase10_tx/REMEDIATION_TX.md`（P0–P3 整改清单：TX-01/TX-02/messages 注入、PH10-01 nginx 升级、TX-03/05、PB≥0.39.7、SSH/TLS；残留清理清单；16 条回归断言；阶段 I/II 状态说明；2026-12-18） | 运营方按清单整改与复测；对目标无待执行动作 |
 | tx 登录面 | 已放弃爆破（`fails=6` 锁定计数不清零） | 仅运营清零后再议；默认不做 |
 | tx 残留清理 | 2 测试访客、2 测试工单、9 测试消息、7 上传文件 | 运营在管理端/DB 清理 |

@@ -932,6 +932,81 @@
         "PH10-STAGE2-02"
       ],
       "status": "DELIVERED"
+    },
+    {
+      "id": "PH10-STAGE2-03",
+      "title": "Stage II-B worker-perspective local privesc audit on c7nginx (CentOS 7.9.2009, glibc 2.17-326.el7_9.3): no writable root files/config, no cron/systemd/docker.sock, newuidmap/newgidmap blocked by empty /etc/subuid + ownership check, setuid surface unchanged (14), setuid bins do not import iconv, sysctls are host-6.8 artifacts -> no worker->root path locally",
+      "ts_utc": "2026-12-18T02:46Z",
+      "target_requests": 0,
+      "writes": "none on target; read-only audit inside local container c7nginx on VPS 104.248.156.75",
+      "container": "c7nginx (CentOS 7.9.2009, glibc 2.17-326.el7_9.3, host kernel 6.8.0-149-generic)",
+      "file_caps": {
+        "newuidmap": "cap_setuid+ep",
+        "newgidmap": "cap_setgid+ep",
+        "ping": "cap_net_admin,cap_net_raw+p",
+        "arping": "cap_net_raw+p",
+        "clockdiff": "cap_net_raw+p"
+      },
+      "suid_sgid_count": 14,
+      "nginx_user": {
+        "uid": 999,
+        "gid": 998,
+        "CapEff": "0",
+        "CapPrm": "0",
+        "CapInh": "0",
+        "CapBnd": "00000000a80c25fb",
+        "NoNewPrivs": 0,
+        "Seccomp": 0
+      },
+      "nginx_writable_paths": [
+        "/var/log/nginx/access.log",
+        "/var/log/nginx/error.log"
+      ],
+      "world_writable_outside_tmp": {
+        "files": 0,
+        "dirs_without_sticky": 0
+      },
+      "sensitive_paths": {
+        "etc_passwd": "r/-",
+        "etc_shadow": "-/-",
+        "etc_gshadow": "-/-",
+        "etc_sudoers": "absent",
+        "etc_ld_so_preload": "absent",
+        "etc_ld_so_conf_d": "r/-",
+        "root": "-/-",
+        "etc_cron": "absent",
+        "var_spool_cron": "absent",
+        "etc_ssh": "absent",
+        "etc_subuid": "r/-",
+        "etc_subgid": "r/-",
+        "lab_nginx_src_conf": "r/-",
+        "lab_nginx_bin": "r/-",
+        "proc_1_mem": "-/-",
+        "proc_sysrq_trigger": "-/-",
+        "proc_kcore": "docker-masked tmpfs"
+      },
+      "newuidmap_probe": {
+        "cmd": "runuser -u nginx -- /usr/bin/newuidmap 1 0 0 1",
+        "result": "refused: Target process 1 is owned by a different user (uid 999 vs st_uid 0); /etc/subuid and /etc/subgid empty root:root 0644"
+      },
+      "setuid_iconv_import": 0,
+      "kernel_sysctl_caveat": {
+        "unprivileged_userns_clone": 1,
+        "max_user_namespaces": 15510,
+        "perf_event_paranoid": 4,
+        "unprivileged_bpf_disabled": 2,
+        "dmesg_restrict": 1,
+        "kptr_restrict": 1,
+        "yama_ptrace_scope": 1,
+        "note": "host kernel 6.8.0-149-generic values; not representative of target 3.10 defaults"
+      },
+      "conclusion": "no usable worker->root local path on stock CentOS 7.9 container; stage II remains negative; hardening notes added to REMEDIATION_TX 3.3",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/stage2b_worker_audit.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh"
+      ]
     }
   ]
 }

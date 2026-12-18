@@ -449,6 +449,27 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **已修 2.17-326.el7_9.3**：同样输入 `written=4095`、canary 与块内 outend 后字节均未变（无越界），gettext 复刻同样干净。
 - **判定**：CVE-2024-2961 在未修 glibc 2.17 上确可经 `OUTPUT_CHARSET=ISO-2022-CN-EXT` 触发 3 字节越界写，但被 gettext 转换块 8 字节尾部余量完全吸收；setuid 二进制也不直接 import iconv → **该线索关闭，不构成阶段 II 写原语**。
 
+## 3.17 阶段 II-B（PH10-STAGE2-03）：nginx worker 视角本地提权面审计（2026-12-18 02:46 UTC，目标零请求）
+
+承接 §3.16（阶段 II 静态/穷举评估），本轮从「已经拿到 nginx worker shell」的视角，在容器 `c7nginx`（CentOS 7.9.2009、glibc 2.17-326.el7_9.3）做一次只读的本地提权面审计：脚本 `c7lab/scripts/stage2/stage2b_worker_audit.sh`，输出 `c7lab/evidence/stage2b_worker_audit.txt`（7035 B）。
+
+- **文件能力（`getcap -r /`）**：`newuidmap = cap_setuid+ep`、`newgidmap = cap_setgid+ep`、`ping = cap_net_admin,cap_net_raw+p`、`arping/clockdiff = cap_net_raw+p`。
+  - `newuidmap/newgidmap` 是 shadow-utils 4.6 自带的 user-namespace 映射助手：以 nginx 调用 `newuidmap 1 0 0 1` 被拒（`Target process 1 is owned by a different user: uid:999 ... st_uid:0`）；`/etc/subuid`、`/etc/subgid` 均为空且 `root:root 0644`（nginx 只读不可写）→ 无可用映射条目，无法借其写入 root 的 uid_map/gid_map。
+  - `ping/arping/clockdiff` 仅 `cap_net_raw`（ping 多 `cap_net_admin`），无文件写/提权面。
+- **SUID/SGID 清单（14 个，与 §3.16.2 一致）**：`utempter` 2711 root:utmp、`write` 2755 root:tty、`dbus-daemon-launch-helper` 4750 root:dbus、`chfn/chsh` 4711、`chage/gpasswd/mount/newgrp/passwd/su/umount/pam_timestamp_check/unix_chkpwd` 4755。无新增项；行为面已在 §3.16.2 逐项探测为阴性。
+- **worker 进程上下文**：以 `runuser -u nginx` 复现 worker 身份：`uid=999(nginx) gid=998(nginx)`，`CapEff=0`、`CapPrm=0`、`CapInh=0`、`CapAmb=0`（`CapBnd=0x00000000a80c25fb`，Docker 默认能力边界）；`NoNewPrivs=0`、`Seccomp=0`（该容器以宽松 seccomp 运行，属靶场设置，生产默认不同）。
+- **可写面（nginx 视角）**：
+  - 全盘（排除 `/proc /sys /dev /run /tmp /var/tmp /lab`）属于 nginx 或 nginx 组的路径仅 `/var/log/nginx/access.log`、`/var/log/nginx/error.log`；
+  - 无 world-writable 常规文件、无无 sticky 位的 world-writable 目录（`/tmp` 除外）；
+  - 敏感路径读/写测试：`/etc/passwd` 可读不可写；`/etc/shadow`、`/etc/gshadow` 不可读不可写；`/etc/sudoers` 不存在；`/etc/ld.so.preload` 不存在（`/etc/ld.so.conf.d` 不可写）；`/root` 不可读；`/etc/cron*`、`/var/spool/cron` 不存在；`/etc/ssh` 不存在；`/etc/subuid`、`/etc/subgid`、`/lab/nginx_src.conf`、`/lab/nginx-1.20.1/objs/nginx` 只读；`/proc/1/mem` 不可读；`/proc/sysrq-trigger` 不可写。
+  - `/proc/kcore` 在容器内被 Docker 以 tmpfs 遮蔽（挂载行 `tmpfs on /proc/kcore`），`[ -r ]` 命中的是遮蔽挂载点而非真实 kcore，不构成泄露。
+- **cron / systemd / 运行时面**：容器内无 cron 与 systemd 用户态（`/etc/cron*` 不存在、`/etc/systemd/system` 仅有默认 target 链接），无 docker.sock（`/var/run/docker.sock`、`/run/docker.sock` 不存在）；`/lab` 是宿主 `/dev/vda1` 的 bind mount（靶场产物，目标机无此目录）。
+- **内核 sysctl（宿主机 6.8.0-149-generic 内核，仅参考、不代表目标 3.10 默认值）**：`unprivileged_userns_clone=1`、`user.max_user_namespaces=15510`、`perf_event_paranoid=4`、`unprivileged_bpf_disabled=2`、`dmesg_restrict=1`、`kptr_restrict=1`、`yama.ptrace_scope=1`、`protected_symlinks/hardlinks/fifos=1`、`protected_regular=2`；nginx 读 `/proc/kallsyms` 地址全为 0（`kptr_restrict=1` 生效）。
+- **setuid 二进制 iconv 复核**：14 个 setuid 二进制均未 `ldd` 到 `libiconv`（与 §3.16.3 一致，CVE-2024-2961 不可经 setuid 路径触发）。
+- **判定**：在 stock CentOS 7.9.2009 的该容器内，以 nginx worker 身份（uid 999、零能力）**不存在可用的本地提权路径**：无可写 root 文件/配置/服务，无 cron/init 可劫持，无容器逃逸面（无 docker.sock），capability 助手被空 subuid 表与目标属主校验拦住，setuid 面已穷举阴性；内核 LPE 受容器共享宿主机内核限制无法在此忠实复现（§3.16.2）。阶段 II（worker→root）本地仍为阴性。
+- **对运营方的加固建议（已补入 `REMEDIATION_TX.md §3.3`）**：目标 CentOS 7 主机保持 `/etc/subuid`、`/etc/subgid` 为空且 root-only 不可写；nginx 运行账户不得拥有除日志外的任何可写目录；`/etc/ld.so.preload` 不存在、`/etc/ld.so.conf.d`、nginx 配置与二进制保持 root:root 且非组可写；如内核支持，设 `kernel.kptr_restrict=1`、`kernel.dmesg_restrict=1`、`kernel.perf_event_paranoid=3`。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -467,6 +488,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/stage2/`（`extract_mo_all.py`、`scan_iconv.py`、`warn_sites.py`、`sink_conv.py`、`xref_scan.py`、`probe_setuid.sh`、`dyn_demo.sh`）、`phase10_tx/c7lab/evidence/stage2_scan_result.json`/`.log`、`stage2_warn_sites_all.json`、`stage2_sink_stats.json`、`stage2_xref_result.json`、`stage2_setuid_probe.txt`、`stage2_dyn_demo.txt`：阶段 II 本地评估（136270 穷举阴性 + setuid/内核面复核，2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/stage2/cve2961_probe.c`、`phase10_tx/c7lab/evidence/stage2_cve2961_glibc317_unpatched.txt`、`stage2_cve2961_glibc326_patched.txt`：CVE-2024-2961 × OUTPUT_CHARSET 组合验证（glibc 2.17-317 未修 3B 越界 vs gettext 8B 余量吸收；2.17-326 已修无越界；2026-12-18，目标零请求）。
 - `phase10_tx/REMEDIATION_TX.md`：tx 线正式整改清单（P0–P3 优先级：TX-01/TX-02/messages 注入、PH10-01 nginx 升级 1.31.11+/1.30.9+、TX-03/05、PocketBase≥0.39.7、SSH/TLS 加固；残留清理 2 访客/2 工单/9 消息/7 上传；16 条回归验收断言；阶段 I/II 状态说明；2026-12-18）。
+- `phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh`、`phase10_tx/c7lab/evidence/stage2b_worker_audit.txt`：阶段 II-B worker 视角本地提权面审计（CentOS 7.9.2009 / glibc 2.17-326；文件能力、SUID、可写面、敏感路径、cron/systemd、sysctl、newuidmap 助手；2026-12-18，目标零请求）。
 
 ## 5. 下一步
 

@@ -1,0 +1,163 @@
+=== 0. environment ===
+Fri Dec 18 02:46:11 UTC 2026
+CentOS Linux release 7.9.2009 (Core)
+Linux wb-src-pentest 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+glibc-2.17-326.el7_9.3.x86_64
+uid=999(nginx) gid=998(nginx) groups=998(nginx)
+=== 1. mounts (non-cgroup) ===
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/592/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/565/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/593/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/593/work,nouserxattr)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=666)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=65536k,inode64)
+/dev/vda1 on /lab type ext4 (rw,relatime,discard,errors=remount-ro,commit=30)
+/dev/vda1 on /etc/hostname type ext4 (rw,relatime,discard,errors=remount-ro,commit=30)
+/dev/vda1 on /etc/hosts type ext4 (rw,relatime,discard,errors=remount-ro,commit=30)
+/dev/vda1 on /etc/resolv.conf type ext4 (rw,relatime,discard,errors=remount-ro,commit=30)
+proc on /proc/bus type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/fs type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/irq type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/sys type proc (ro,nosuid,nodev,noexec,relatime)
+proc on /proc/sysrq-trigger type proc (ro,nosuid,nodev,noexec,relatime)
+tmpfs on /proc/acpi type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
+tmpfs on /proc/interrupts type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/kcore type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/keys type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/latency_stats type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /proc/scsi type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
+tmpfs on /proc/timer_list type tmpfs (rw,nosuid,size=65536k,mode=755,inode64)
+tmpfs on /sys/firmware type tmpfs (ro,relatime,size=4k,nr_inodes=1,inode64)
+=== 2. file capabilities (getcap -r /) ===
+/usr/bin/newgidmap = cap_setgid+ep
+/usr/bin/newuidmap = cap_setuid+ep
+/usr/bin/ping = cap_net_admin,cap_net_raw+p
+/usr/sbin/arping = cap_net_raw+p
+/usr/sbin/clockdiff = cap_net_raw+p
+=== 3. setuid/setgid files ===
+2711 root:utmp /usr/libexec/utempter/utempter
+2755 root:tty /usr/bin/write
+4711 root:root /usr/bin/chfn
+4711 root:root /usr/bin/chsh
+4750 root:dbus /usr/libexec/dbus-1/dbus-daemon-launch-helper
+4755 root:root /usr/bin/chage
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/su
+4755 root:root /usr/bin/umount
+4755 root:root /usr/sbin/pam_timestamp_check
+4755 root:root /usr/sbin/unix_chkpwd
+=== 4. nginx user context ===
+uid=999(nginx) gid=998(nginx) groups=998(nginx)
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Uid:	999	999	999	999
+Gid:	998	998	998	998
+Groups:	998 
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80c25fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+=== 5. nginx-owned paths (outside proc/sys/dev/run/tmp/lab) ===
+/var/log/nginx/access.log
+/var/log/nginx/error.log
+--- world-writable regular files (outside tmp) ---
+--- world-writable dirs without sticky bit (outside tmp) ---
+=== 6. nginx access tests on sensitive paths ===
+/etc/passwd exists read=yes write=no
+/etc/shadow exists read=no write=no
+/etc/gshadow exists read=no write=no
+/etc/sudoers absent
+/etc/ld.so.preload absent
+/etc/ld.so.conf exists read=yes write=no
+/etc/ld.so.conf.d exists read=yes write=no
+/etc/cron.d absent
+/var/spool/cron absent
+/root exists read=no write=no
+/etc/ssh absent
+/etc/nginx exists read=yes write=no
+/etc/subuid exists read=yes write=no
+/etc/subgid exists read=yes write=no
+/lab/nginx_src.conf exists read=yes write=no
+/lab/nginx-1.20.1/objs/nginx exists read=yes write=no
+/proc/1/mem exists read=no write=no
+/proc/kcore exists read=yes write=yes
+/proc/kallsyms exists read=yes write=no
+/dev/mem absent
+=== 7. cron / timers / init ===
+ls: cannot access /etc/cron*: No such file or directory
+ls: cannot access /var/spool/cron: No such file or directory
+ls: cannot access /var/spool/cron/crontabs: No such file or directory
+ls: cannot access /etc/crontab: No such file or directory
+--- /etc/crontab ---
+absent
+default.target
+default.target.wants
+getty.target.wants
+multi-user.target.wants
+system-update.target.wants
+=== 8. kernel sysctls (host kernel caveat) ===
+kernel.unprivileged_userns_clone = 1
+user.max_user_namespaces = 15510
+kernel.perf_event_paranoid = 4
+kernel.unprivileged_bpf_disabled = 2
+kernel.dmesg_restrict = 1
+kernel.kptr_restrict = 1
+kernel.yama.ptrace_scope = 1
+fs.protected_symlinks = 1
+fs.protected_hardlinks = 1
+fs.protected_fifos = 1
+fs.protected_regular = 2
+--- /proc/kallsyms as nginx (first 2 lines) ---
+0000000000000000 A fixed_percpu_data
+0000000000000000 A __per_cpu_start
+--- /proc/sysrq-trigger writable by nginx? ---
+not-writable
+=== 9. installed packages ===
+shadow-utils-4.6-5.el7.x86_64
+util-linux-2.23.2-65.el7.x86_64
+passwd-0.79-6.el7.x86_64
+pam-1.1.8-23.el7.x86_64
+dbus-1.10.24-15.el7.x86_64
+libcap-2.22-11.el7.x86_64
+=== 10. container runtime surface ===
+ls: cannot access /var/run/docker.sock: No such file or directory
+ls: cannot access /run/docker.sock: No such file or directory
+total 31788
+drwxr-xr-x 6 root root    4096 Dec 18 01:55 .
+drwxr-xr-x 1 root root    4096 Dec 18 02:46 ..
+drwxr-xr-x 2 root root    4096 Dec 17 19:41 __pycache__
+-rw-r--r-- 1 root root    2120 Dec 18 01:19 analyze_v3.py
+-rw-r--r-- 1 root root    2840 Dec 18 01:26 analyze_v4.py
+-rw-r--r-- 1 root root    1643 Dec 17 19:37 aslr_check.py
+-rw-r--r-- 1 root root     463 Dec 17 19:47 bp1.gdb
+-rw-r--r-- 1 root root     465 Dec 17 19:47 bp2.gdb
+-rw-r--r-- 1 root root    1057 Dec 18 00:48 bp3.gdb
+-rw-r--r-- 1 root root    1132 Dec 18 01:03 bp4.gdb
+-rw-r--r-- 1 root root     848 Dec 18 01:26 bp5.gdb
+Name:	sleep
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapEff:	00000000a80c25fb
+CapBnd:	00000000a80c25fb
+NoNewPrivs:	0
+Seccomp:	0
+=== 11. nginx lab config perms ===
+644 root:root /lab/nginx_src.conf
+755 root:root /lab/nginx-1.20.1/objs/nginx
+=== 12. setuid binaries importing iconv (recheck) ===
+=== 13. newuidmap/newgidmap capability helpers ===
+--- /etc/subuid ---
+--- /etc/subgid ---
+--- newuidmap as nginx with pid 1 map request ---
+newuidmap: Target process 1 is owned by a different user: uid:999 pw_uid:999 st_uid:0, gid:998 pw_gid:998 st_gid:0
+rc=0
+--- newgidmap as nginx ---
+newgidmap: Target 1 is owned by a different user: uid:999 pw_uid:999 st_uid:0, gid:998 pw_gid:998 st_gid:0
+rc=0
+=== done ===

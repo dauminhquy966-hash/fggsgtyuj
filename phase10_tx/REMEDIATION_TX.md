@@ -127,7 +127,8 @@
 1. **CentOS 7 已于 2024-06-30 EOL**：迁移至 Rocky/Alma 8/9 或 Debian 12（与 §1.3 nginx 升级、§2 PocketBase 升级合并为一个变更窗口）；迁移前无法升级的过渡期至少把 glibc 打至 `2.17-326.1+`（CVE-2024-2961 修复）、shadow-utils/util-linux/pam 升到 7.9.2009 最新。
 2. 主机防火墙默认拒绝入站，仅放行 22（限源）、80/443（及按业务保留 2083/8443）；宝塔类面板端口（8888/888/8889/2086/2087/2095/2096/8181）已确认 closed，保持关闭；若实际装有面板，改绑 `127.0.0.1` + 安全入口 + IP 白名单。
 3. 内核 LPE：当前无已证可用链（阶段 II 阴性，§7），但 3.10 内核 EOL 后无新补丁，迁移即根治。
-4. **验收**：`nmap -sS -p- $TARGET` 仅见预期端口；非白名单源无法连 22；`uname -r`/`cat /etc/redhat-release` 为新系统；`rpm -q glibc` ≥ 2.17-326.1（过渡期）。
+4. **主机 sysctl 与本地权限面基线（对应阶段 II-B worker 视角审计，PH10-STAGE2-03）**：`/etc/subuid`、`/etc/subgid` 保持 `root:root 0644` 且为空（禁用 `newuidmap/newgidmap` 映射助手被滥用）；nginx 运行账户除 `/var/log/nginx/*` 外不得拥有任何可写目录/文件；`/etc/ld.so.preload` 不存在，`/etc/ld.so.conf.d`、nginx 配置与二进制保持 `root:root` 且组/其他不可写；如内核支持，设 `kernel.kptr_restrict=1`、`kernel.dmesg_restrict=1`、`kernel.perf_event_paranoid=3`；`/tmp`、`/var/tmp` 保持 sticky 位。
+5. **验收**：`nmap -sS -p- $TARGET` 仅见预期端口；非白名单源无法连 22；`uname -r`/`cat /etc/redhat-release` 为新系统；`rpm -q glibc` ≥ 2.17-326.1（过渡期）；`ls -la /etc/subuid /etc/subgid` 为 root 空文件；`find / -xdev \( -user nginx -o -group nginx \)` 仅日志路径。
 
 ---
 
