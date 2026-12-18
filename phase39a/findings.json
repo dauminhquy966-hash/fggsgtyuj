@@ -1,0 +1,24 @@
+{
+ "phase": "39a",
+ "title": "read-only runtime snapshot collection package for the authorizer (collector script + request doc) + target reachability status",
+ "date": "2026-12-19 02:52-03:00 +08:00",
+ "target_scope": "yjkftzczczc.yjkft.bbroot.com / 206.187.201.175 (bbr line only)",
+ "target_requests": {"count": 0, "reason": "Clash 127.0.0.1:7897 listening (pid 4632) but upstream dead: request to nodejs.org via proxy times out at 6s (000); direct egress not used per red line; last successful recheck 02:19: HTTP 502 / HTTPS 000"},
+ "deliverables": {
+  "collector_script": "collect_bbr_runtime_snapshot.sh (workspace root, 109 lines, read-only; syntax checked; smoke-tested structure locally)",
+  "request_doc": "RUNTIME_SNAPSHOT_REQUEST_BBR.md (workspace root)",
+  "sections": ["A host/kernel/packages/modules/sysctl/apparmor", "B node process location/identity/caps/seccomp/cgroup/ns/systemd", "C node binary+runtime constants/ELF/NEEDED/ldd/dpkg/sha256", "D container boundary (docker ps/inspect/socket)", "E optional package.json/lockfile node-fetch version lines only"],
+  "not_collected": ["user data/chat/orders/db", "full environment (whitelist only: UV_THREADPOOL_SIZE, NODE_ENV, NODE_OPTIONS, PORT, HOST)", "tokens/keys/private keys", "application source (only version lines, optional)"],
+  "safety": "no writes, no installs, no restarts, no network access; stdout only"
+ },
+ "decision_mapping": {
+  "node_20_19_5_to_20_20_2 + block_switch ABSENT + ET_EXEC": "version+path+build confirmed (aligns with phase37a/38a)",
+  "block_switch -17 or node >= 22.23.4/24.22.1/26.12.1": "patched; Node2Shell chain closed",
+  "uid=0 non-container": "RCE = host root",
+  "non-root non-container": "RCE = that user; kernel branch per section A (Dirty Wrap conditional; SCTPhantom only if kernel pkg < 5.10.272-1)",
+  "containerized": "RCE = container identity; escape or kernel LPE; check section D privileged/docker.sock",
+  "restart policy": "whether crash retries are possible",
+  "uname -r + kernel pkg version": "phase36b decision tree"
+ },
+ "artifacts": ["phase39a/REPORT.md", "phase39a/findings.json", "collect_bbr_runtime_snapshot.sh", "RUNTIME_SNAPSHOT_REQUEST_BBR.md"]
+}

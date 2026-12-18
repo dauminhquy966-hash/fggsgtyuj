@@ -230,3 +230,10 @@
 - **判定**：三档不变——①内存损坏（版本+路径）成立且在 win-x64 / linux-x64 官方构建均复现补丁行为差分；②代码执行 UNVERIFIED（未构造内存破坏原语/偏移）；③稳定执行不成立。**未观察到 crash/OOB/自旋/代码执行**；目标运行态（精确版本、构建来源、架构、线程池、身份、内核）仍全部 UNKNOWN。未做 arm64（该账户无 arm64 规格）。
 - **目标可达性**：02:43 计划单点复核时 Clash `127.0.0.1:7897` 连接被拒，未直连、0 请求；上一轮 02:19 复核 HTTP 502 / HTTPS 000。
 - **产物**：`phase38a/`（REPORT.md、findings.json、evidence/droplet_out/×5、evidence/teardown.json、droplet.json、do_create.py、do_poll.py、do_teardown.py、lab_linux.sh、lab/×4）。
+
+### 6.18 phase39a：只读运行态快照采集包（给授权方）（2026-12-19 02:52–03:00，目标 0 请求）
+
+- **产物**：工作区根目录 `collect_bbr_runtime_snapshot.sh`（109 行，只读：A 主机/内核/包/模块/sysctl → B Node 进程定位与身份（Uid/CapEff/Seccomp/NoNewPrivs/cgroup/ns/环境变量白名单/systemd Restart）→ C Node 二进制与运行时（`-v`、`process.versions`、`BLOCK_SWITCH`、`readelf -h` 的 ET_EXEC/ET_DYN、NEEDED、ldd、`dpkg -S`、sha256）→ D 容器边界（docker ps/inspect、docker.sock）→ E 可选：package.json/lockfile 的 node-fetch 版本行，不导源码）；`RUNTIME_SNAPSHOT_REQUEST_BBR.md`（给授权方的一页请求与判定映射）。无写操作/无安装/无重启/无网络；不采集用户数据、完整环境变量、token、源码。
+- **判定映射**：node∈20.19.5–20.20.2 且 `block_switch=ABSENT` 且 `ET_EXEC` → 版本+路径+构建坐实；`-17` 或已修版本 → 链关闭；`Uid=0` 非容器 → RCE=宿主 root；非 root 非容器 → 内核分支按 A 段（Dirty Wrap 条件候选 / SCTPhantom 视包版本）；容器内 → 看 privileged/docker.sock；`Restart`/restart policy → 能否重试。
+- **可达性**：02:54 Clash `127.0.0.1:7897` 端口在监听（pid 4632）但上游超时（经代理访问 nodejs.org 6s 000）→ 未走直连、未对目标发请求；最近成功复核仍为 02:19（HTTP 502 / HTTPS 000）。
+- **下一步**：把采集包转授权方执行回传 → 按映射出判定；Clash 恢复后每轮一次单点复核；内存破坏原语/偏移研究需操作者明确批准，本轮未做。

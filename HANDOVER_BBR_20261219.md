@@ -1,8 +1,8 @@
 # HANDOVER — BBR 线交接文档
 
-- 文档日期：2026-12-19 02:45（UTC+8；02:45 更新 phase38a Linux x64 运行时复现结果与 droplet 清理）
+- 文档日期：2026-12-19 03:00（UTC+8；03:00 更新 phase39a 快照采集包与 Clash 状态）
 - 适用范围：仅 bbr 线 `yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`，香港 bbr 线路）
-- 一句话状态：**未拿到 root，未拿到 shell；最强立足点是匿名管理员会话（BBR-25）+ 盲 SSRF（BBR-27）；唯一活跃 root 链卡在「目标路径代码执行未验证 + 运行态/内核快照缺失」；同版本同库同流式路径的隔离验证已在 win-x64 与 linux-x64 官方构建完成到「补丁行为差分」（phase37a/38a，drain23m：20.19.5 接受 / 22.23.4 -17，未复现 crash/OOB/代码执行）；目标自 2026-12-19 00:09 起经 Clash 不可达（02:19 复核 502/000；02:43 Clash 未运行，未复核）。**
+- 一句话状态：**未拿到 root，未拿到 shell；最强立足点是匿名管理员会话（BBR-25）+ 盲 SSRF（BBR-27）；唯一活跃 root 链卡在「目标路径代码执行未验证 + 运行态/内核快照缺失」；同版本同库同流式路径的隔离验证已在 win-x64 与 linux-x64 官方构建完成到「补丁行为差分」（phase37a/38a）；只读运行态快照采集包已就绪待授权方执行（phase39a）；目标自 2026-12-19 00:09 起经 Clash 不可达（02:19 复核 502/000；02:54 Clash 端口在监听但上游超时，未复核）。**
 
 ---
 
@@ -103,8 +103,8 @@ BBR-25 匿名 admin JWT
 
 | 优先级 | 事项 | 阻塞原因 | 解锁动作 |
 |---|---|---|---|
-| P0 | 目标可达性 | 自 2026-12-19 00:09 起经 Clash 不可达（HTTP :80 → 代理 502 ~10–12s；HTTPS :443 → CONNECT 200 后 TLS EOF）；无法区分目标侧 IP 封禁 vs 香港线路故障；最近成功复核 02:19 仍 HTTP 502（11.65s）/ HTTPS 000（10.32s）；02:43 计划复核时 Clash `127.0.0.1:7897` 连接被拒，未直连 | 每轮最多一次单点复核；恢复后先跑只读 oracle |
-| P0 | 运行态快照（授权方） | 未提供 | 只读命令见 `phase34b/REPORT.md` §5、`phase32a/runtime_requirements.md`、`phase36b/REPORT.md` §3.3：`node -v` / `process.versions` / `BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` / `readelf -h`（PIE）/ `ldd`（是否系统 brotli）/ 进程 UID·CapEff·Seccomp·NoNewPrivs·cgroup·uid_map / 重启策略 / `uname -r` / 内核包版本 / `CONFIG_TLS`·`CONFIG_IP_SCTP` / `modinfo tls sctp` / `lsmod` |
+| P0 | 目标可达性 | 自 2026-12-19 00:09 起经 Clash 不可达（HTTP :80 → 代理 502 ~10–12s；HTTPS :443 → CONNECT 200 后 TLS EOF）；无法区分目标侧 IP 封禁 vs 香港线路故障；最近成功复核 02:19 仍 HTTP 502（11.65s）/ HTTPS 000（10.32s）；02:54 Clash `127.0.0.1:7897` 端口在监听（pid 4632）但上游超时（nodejs.org 6s 000），未复核、未直连 | 每轮最多一次单点复核；恢复后先跑只读 oracle |
+| P0 | 运行态快照（授权方） | 未提供；**采集包已就绪**：工作区根目录 `collect_bbr_runtime_snapshot.sh` + `RUNTIME_SNAPSHOT_REQUEST_BBR.md`（phase39a） | 转授权方执行 `sudo bash collect_bbr_runtime_snapshot.sh > snapshot.txt 2>&1` 并回传；按 `RUNTIME_SNAPSHOT_REQUEST_BBR.md` 判定映射出结论（命令来源 phase34b §5 / phase36b §3.3 / phase32a A–E） |
 | P1 | 同版本同路径隔离复现（win-x64 + linux-x64 均已到补丁行为差分；代码执行层未做） | 无公开 20.x 内存破坏原语/偏移；需授权环境与操作者明确批准；arm64 未做（DO 账户无 arm64 规格） | 两平台结果见 phase37a/38a；下一步若继续：内存破坏原语/偏移研究（仅隔离环境，禁止对生产发 drain23m 或任何触发流） |
 | P1 | 目标架构（x86-64 / arm64） | 黑盒无泄露 | 快照，或隔离复现按两种架构分别评估 |
 | P2 | 目标 live 复核 | 目标不可达 | `python phase35a/p35a_version_oracle.py`（3 个只读请求：两条畸形 JSON + 一条重绑定 `:22`）；`phase34a/p34a_client_fingerprint.py`（webhook.site 抓请求头/重定向/health） |
@@ -119,7 +119,7 @@ BBR-25 匿名 admin JWT
   - 工作目录：`C:/Users/austin/WorkBuddy/spaces/2026_12_15_22-01-34/recon_20261217/`（`phase2` … `phase36b`；`HANDOVER_BBR.md` 为长日志；`phase4/bbr_client.py` 为请求封装，默认走 Clash `http://127.0.0.1:7897`）
   - 记忆：`.workbuddy-ai/memory/2026-12-18.md`、`2026-12-19.md`
 - GitHub：`dauminhquy966-hash/fggsgtyuj`（public），`main`；本地 repo `fggsgtyuj_repo/`；最新 bbr 提交 `58433ed`（phase36a/36b）。仓库历史里另有 tx 线提交（`aa13912` 等），**不要回退/改动 tx 线文件**。
-- 最新 phase 产物：`phase38a/`（REPORT.md、findings.json、evidence/droplet_out/×5、evidence/teardown.json、droplet.json、do_create.py、do_poll.py、do_teardown.py、lab_linux.sh、lab/×4）、`phase37a/`（REPORT.md、findings.json、evidence/lab_results.json、evidence/environment.json、lab/×4、syncfix_docs.py、update_docs.py）、`phase36a/`（REPORT.md、findings.json、applicability_matrix.json、evidence/×2）、`phase36b/`（REPORT.md、findings.json、kernel_candidate_audit.json、evidence/×9）、`phase35a/`（版本指纹矩阵 + `p35a_version_oracle.py`）、`phase34a/`（`p34a_client_fingerprint.py`）、`phase33a/`（结论 C + 隔离复现设计）、`phase33b/`、`phase32a/`、`phase28/`、`phase17/`。
+- 最新 phase 产物：`phase39a/`（REPORT.md、findings.json；工作区根目录另见 `collect_bbr_runtime_snapshot.sh`、`RUNTIME_SNAPSHOT_REQUEST_BBR.md`）、`phase38a/`（REPORT.md、findings.json、evidence/droplet_out/×5、evidence/teardown.json、droplet.json、do_create.py、do_poll.py、do_teardown.py、lab_linux.sh、lab/×4）、`phase37a/`（REPORT.md、findings.json、evidence/lab_results.json、evidence/environment.json、lab/×4、syncfix_docs.py、update_docs.py）、`phase36a/`（REPORT.md、findings.json、applicability_matrix.json、evidence/×2）、`phase36b/`（REPORT.md、findings.json、kernel_candidate_audit.json、evidence/×9）、`phase35a/`（版本指纹矩阵 + `p35a_version_oracle.py`）、`phase34a/`（`p34a_client_fingerprint.py`）、`phase33a/`（结论 C + 隔离复现设计）、`phase33b/`、`phase32a/`、`phase28/`、`phase17/`。
 
 ---
 
@@ -206,7 +206,7 @@ BBR-25 匿名 admin JWT
 ## 5. 下一步（按触发条件）
 
 - **目标恢复可达**：先跑 `python phase35a/p35a_version_oracle.py`（3 个只读请求，间隔 1.6s，经 Clash）复核 Node 20.19.5–20.20.2；再跑 `python phase34a/p34a_client_fingerprint.py` 抓请求头确认客户端库族。不得顺手发利用流量。
-- **授权方给快照**：按 `phase36b/REPORT.md` §3.3、`phase34b/REPORT.md` §5、`phase32a/runtime_requirements.md` 的只读命令一次采集；用 `phase36b` 判定树落内核结论，用 `phase33a` §4 设计做同版本隔离复现。
+- **授权方给快照**：把 `collect_bbr_runtime_snapshot.sh` 与 `RUNTIME_SNAPSHOT_REQUEST_BBR.md` 转给授权方，在目标上 `sudo bash collect_bbr_runtime_snapshot.sh > snapshot.txt 2>&1` 后回传；按 `RUNTIME_SNAPSHOT_REQUEST_BBR.md` 判定映射一次出结论（Node 版本/常量/PIE/构建来源、进程身份与容器边界、重启策略、内核与 tls/sctp 模块）。
 - **隔离复现（2026-12-19 02:45 更新：win-x64 与 linux-x64 均已完成到补丁行为差分，见 phase37a/38a）**：官方 Node 20.19.5（win-x64、linux-x64）+ node-fetch 2.6.7 + `caiji/xianyu` 同构流式服务：drain23m（23,068,764B）在 20.19.5 被静默接受（200/66B）、22.23.4 以 `-17` 拒绝（各 3/3），合法/伪 br 与 phase28 目标行为一致；8B/13B 短流无差分且无自旋；**未复现 crash/OOB/代码执行**。**仍未做**：arm64；内存破坏原语/偏移/ROP（需授权环境与操作者明确批准）。禁止对生产目标执行任何触发流。
 - **若要继续线上动作**：先按 §3.2 第 9 条报批（目标、payload、副作用、回滚）。
 
