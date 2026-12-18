@@ -28,7 +28,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `phase32b/collect_host_snapshot.sh` | 只读采集脚本（9 段；sha256 `69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799`） |
+| `phase32b/collect_host_snapshot.sh` | 只读采集脚本（9 段；sha256 `bc0f603617810a8c693f89d2b0c789ab7027fc224d0f0ec989fce214ab5fc543`） |
 | `phase32b/REPORT.md` | 9 项采集命令、判定标准、决策树 |
 | `phase32b/runtime_snapshot.json` | PHASE32-B 快照模板（`status=NOT_PROVIDED`，9 项 UNKNOWN + `lab_baseline`） |
 | `phase32b/root_boundary_matrix.md` | B1–B11 迁移矩阵；PackageKit 区间已更正为 `1.0.2–1.3.4`（修复 `1.3.5`） |
@@ -142,7 +142,7 @@
 
 ### 9.2 自动化链路
 
-1. `phase32b/collect_host_snapshot.sh`（v2，sha256 `69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799`）：只读 9 段；新增 `ls -l /usr/bin/pkexec`（setuid 判定）、`rpm -q --changelog PackageKit | grep -c CVE-2026-41651`（回补判定）、worker `cgroup`/`ns`、`systemd-detect-virt`、`/proc/1/cgroup`（容器/命名空间判定）；无写、无服务/包/SELinux 变更、无网络。
+1. `phase32b/collect_host_snapshot.sh`（v2，sha256 `bc0f603617810a8c693f89d2b0c789ab7027fc224d0f0ec989fce214ab5fc543`）：只读 9 段；新增 `ls -l /usr/bin/pkexec`（setuid 判定）、`rpm -q --changelog PackageKit | grep -c CVE-2026-41651`（回补判定）、worker `cgroup`/`ns`、`systemd-detect-virt`、`/proc/1/cgroup`（容器/命名空间判定）；无写、无服务/包/SELinux 变更、无网络。
 2. `phase33_tx_b/apply_host_snapshot.py`：解析 9 段 → 结构化 known 值；按判定树输出 A–E；`--label TARGET --update-target` 时回填 `phase33_tx_b/runtime_snapshot.json`（`snapshot.status=PROVIDED`、写 sha256/时间/来源、清掉对应 `unknowns`）。
    输出：`snapshot_parsed.json`、`decision_result.json`、`decision_result.md`。
 3. 用法：`python phase33_tx_b/apply_host_snapshot.py <host_snapshot.txt> --label TARGET --update-target`
@@ -181,3 +181,39 @@
 ### 9.5 下一步（唯一能让目标 UNKNOWN→KNOWN 的动作）
 
 主机管理员在目标主机只读运行 `bash collect_host_snapshot.sh > host_snapshot_$(date -u +%Y%m%dT%H%M%SZ).txt 2>&1`（回传前人工去除配置 token），回传后在本地执行 `python phase33_tx_b/apply_host_snapshot.py host_snapshot_*.txt --label TARGET --update-target`。
+
+## 10. 采集脚本 v3 补缺口 + SCTP 协议 132 外部暴露（PHASE33B-03，2026-12-19 00:55–01:20 CST，目标只读 SCTP 探测 1 次）
+
+### 10.1 脚本缺口修复（collector v3，sha256 `bc0f603617810a8c693f89d2b0c789ab7027fc224d0f0ec989fce214ab5fc543`）
+
+| 段 | 新增内容 | 用途 |
+|---|---|---|
+| [10] sctp_state | `/proc/modules` 中 sctp、`/sys/module/sctp`、`/proc/net/sctp/{eps,assocs,remaddr}`、`/proc/net/protocols`、`ss -A sctp -a`、`sysctl -a \| grep ^net.sctp.`（含 `addip_enable`、`auth_enable`） | SCTP 是否加载/监听/关联/协议能力 |
+| [11] firewall_proto132 | `iptables -S`、`ip6tables -S`、`iptables -S \| grep -iE 'sctp\|132'`、`nft list ruleset`、`firewall-cmd --state/--list-all`、`ufw status`、`/etc/sysconfig/iptables*`、`/etc/firewalld` 命中 | 外部/主机防火墙是否放行 IP 协议 132 |
+| [12] worker_net_caps | 每个 nginx pid 的 `CapEff`/`CapBnd` 位 13（`CAP_NET_RAW`）解码、`getcap`/`getpcaps`、`getsebool -a`（packet/sctp/net_raw/netlink）、`sesearch --allow -s httpd_t -c packet_socket/sctp_socket/netlink_socket`、`/proc/net/packet` | worker 是否具 `CAP_NET_RAW`、SELinux 是否允许创建 packet/sctp socket |
+| [13] userns_limits | `user.max_user_namespaces`、`kernel.unprivileged_userns_clone`、各 namespace 上限、`dmesg_restrict/kptr_restrict/perf_event_paranoid/yama.ptrace_scope`、sysctl.conf 覆盖 | 用户命名空间限制 |
+| [14] running_nginx_binary | `/proc/<master>/exe`（含 `(deleted)` 检测）、cmdline、sha256/md5、`rpm -qf` 与 `%{BUILDHOST}/%{BUILDTIME}/%{VENDOR}/%{PACKAGER}`、`rpm -Vf`、`rpm -q nginx`、changelog 头 40 行与 CVE-2026-123633/42945/9256 计数、运行中二进制 `-V`/`-v`、`which nginx` 与 `/usr/sbin/nginx` sha256 对比 | 保证版本/编译参数对应**当前运行的 master**，识别替换/手工启动/旧进程未重启 |
+| [15] nginx_effective_config | `nginx -T` 行数与过滤后的 `listen/server_name/location/proxy_pass/include/ssl/root/alias/upstream` 行、api location/proxy 行、include 文件列表 | 核实 `/api` 实际代理配置 |
+
+- 解析器 `apply_host_snapshot.py` 同步支持 10–15 段（多位数段号、worker 统计排除 master、sesearch 判定 `RULE_WITH_CREATE`/`RULE_NO_CREATE`、`v3_sections_missing`）；`--update-target` 会把 `extended_checks` 与 `stage1_priority_notes` 写入 `runtime_snapshot.json`。
+- lab VM310 v3 验证（15/15 段，`phase33_tx_b/lab_validation/v3/`）：SCTP 未加载（`addip_enable=NOT_LOADED`）；firewalld active、无 sctp 规则；worker(881/882) `CapEff=0` → `cap_net_raw_eff=false`（master 876 为 true，已排除）；`sesearch` packet_socket/sctp_socket 仅 `allow daemon init_t : ... {ioctl read write getattr getopt setopt}` 无 `create` → `RULE_NO_CREATE`；`user.max_user_namespaces=0`；运行二进制与包一致（`nginx-1.20.1-1.el7.ngx`，buildhost `ip-10-1-17-17.eu-central-1.compute.internal`，BUILDTIME 1621950035，changelog CVE 计数 0）；`nginx -T` 181 行、仅默认 server 80、无 `/api` proxy_pass。VM 已 poweroff。
+
+### 10.2 第一优先：SCTP 协议 132 外部暴露（VPS 单出口只读探测）
+
+- 命令：`nmap -sY -Pn -n -p 80,443,2083,8443,3868,2904,2905,2944,2945,36412,38412,5060,5061,8000,8080,9000,10000,3000,3001,6379 --max-rate 1 --max-retries 1 --reason 38.55.99.8`
+- 结果（`phase33_tx_b/evidence/sctp_probe_20261219.txt`）：**20/20 `filtered`，REASON 全部 `host-prohibited ttl 56`**；目标 ICMP echo reply `ttl=56` → 拒绝报文与目标同跳数，高置信来自目标主机防火墙（与 CentOS 7 firewalld 默认 `-A INPUT -j REJECT --reject-with icmp-host-prohibited` 形态一致）。
+- 判定：从 VPS 出口看，**目标未暴露可达的 SCTP 服务**（探测端口全被管理性拒绝）；无法区分「SCTP 模块未加载」与「已加载但被防火墙 REJECT」——需主机侧 v3 快照 [10][11] 才能 known。
+- 影响：SCTP 外部入口线（优先级 1）在当前外部视角下**关闭**；不能绕开 HTTP/Go/PocketBase 入口研究。
+
+### 10.3 新路线优先级与当前状态
+
+| 优先级 | 方向 | 外部已知 | 主机侧待核（v3 段） |
+|---|---|---|---|
+| P1 | SCTP 132 暴露 | 20 端口 filtered(host-prohibited, ttl 56) → 外部关闭 | [10] loaded/listeners/addip_enable；[11] 防火墙规则 |
+| P2 | nginx 1.20.1 回补 + `/api` 代理 | 外部 `Server: nginx/1.20.1`；`/api` → Go 网关（已证） | [14] rpm 包/changelog/buildhost/`-V`、运行二进制与包一致性；[15] `nginx -T` 的 `/api` location |
+| P3 | worker SCTP / packet socket | — | [12] `CapEff` bit13、sesearch `create`、`/proc/net/packet`；[13] userns |
+| P4 | PwnKit | — | [2][3][5][6]：Enforcing + `unconfined_t` + polkit < `0.112-26.el7_9.1` + pkexec setuid |
+
+### 10.4 判定未变
+
+root 链 = **0**；目标主机字段仍 `UNKNOWN`（无快照）；外部 SCTP 探测不改变 root 链计数。

@@ -1,0 +1,538 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+=== PHASE32B_SNAPSHOT_BEGIN 2026-12-18T17:10:29Z host=lab310 ===
+--- [1] os_release_and_uname
+NAME="CentOS Linux"
+VERSION="7 (Core)"
+ID="centos"
+ID_LIKE="rhel fedora"
+VERSION_ID="7"
+PRETTY_NAME="CentOS Linux 7 (Core)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:centos:centos:7"
+HOME_URL="https://www.centos.org/"
+BUG_REPORT_URL="https://bugs.centos.org/"
+
+CENTOS_MANTISBT_PROJECT="CentOS-7"
+CENTOS_MANTISBT_PROJECT_VERSION="7"
+REDHAT_SUPPORT_PRODUCT="centos"
+REDHAT_SUPPORT_PRODUCT_VERSION="7"
+
+CentOS Linux release 7.9.2009 (Core)
+CentOS Linux release 7.9.2009 (Core)
+Linux lab310 3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+--- [2] selinux_mode
+Enforcing
+1SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      31
+--- [3] nginx_process_context
+  876     1 root     root     system_u:system_r:httpd_t:s0    nginx           nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+  881   876 nginx    nginx    system_u:system_r:httpd_t:s0    nginx           nginx: worker process
+  882   876 nginx    nginx    system_u:system_r:httpd_t:s0    nginx           nginx: worker process
+(fallback without label column)
+  876     1 root     nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+  881   876 nginx    nginx: worker process
+  882   876 nginx    nginx: worker process
+pid=876 comm=nginx ctx=system_u:system_r:httpd_t:s0
+pid=881 comm=nginx ctx=system_u:system_r:httpd_t:s0
+pid=882 comm=nginx ctx=system_u:system_r:httpd_t:s0
+master=876 exe=/usr/sbin/nginx
+master_ppid=1 comm=systemd ctx=system_u:system_r:init_t:s0
+  PID  PPID USER     LABEL                           COMMAND         COMMAND
+    1     0 root     system_u:system_r:init_t:s0     systemd         /usr/lib/systemd/systemd --switched-root --system --deserialize 22
+--- [4] launch_management
+# /usr/lib/systemd/system/nginx.service
+[Unit]
+Description=nginx - high performance web server
+Documentation=http://nginx.org/en/docs/
+After=network-online.target remote-fs.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/nginx.pid
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/bin/sh -c "/bin/kill -s HUP $(/bin/cat /var/run/nginx.pid)"
+ExecStop=/bin/sh -c "/bin/kill -s TERM $(/bin/cat /var/run/nginx.pid)"
+
+[Install]
+WantedBy=multi-user.target
+Type=forking
+PIDFile=/var/run/nginx.pid
+MainPID=876
+ExecStart={ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -c /etc/nginx/nginx.conf ; ignore_errors=no ; start_time=[Fri 2026-12-18 17:09:16 UTC] ; stop_time=[Fri 2026-12-18 17:09:17 UTC] ; pid=872 ; code=exited ; status=0 }
+ExecReload={ path=/bin/sh ; argv[]=/bin/sh -c /bin/kill -s HUP $(/bin/cat /var/run/nginx.pid) ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+User=
+Group=
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/nginx.service
+DropInPaths=
+UnitFileState=enabled
+enabled
+active
+ls: cannot access /etc/systemd/system/nginx.service.d/: No such file or directory
+/etc/systemd/system/multi-user.target.wants/nginx.service
+/usr/lib/systemd/system/nginx-debug.service
+/usr/lib/systemd/system/nginx.service
+-rw-r--r--. 1 root root 473 Oct  1  2020 /etc/rc.d/rc.local
+lrwxrwxrwx. 1 root root  13 Dec 18 03:28 /etc/rc.local -> rc.d/rc.local
+(rc.local)
+#!/bin/bash
+# THIS FILE IS ADDED FOR COMPATIBILITY PURPOSES
+#
+# It is highly advisable to create own systemd services or udev rules
+# to run scripts during boot instead of using this file.
+#
+# In contrast to previous versions due to parallel execution during boot
+# this script will NOT be run after all other services.
+#
+# Please note that you must run 'chmod +x /etc/rc.d/rc.local' to ensure
+# that this script will be executed during boot.
+
+touch /var/lock/subsys/local
+#!/bin/bash
+# THIS FILE IS ADDED FOR COMPATIBILITY PURPOSES
+#
+# It is highly advisable to create own systemd services or udev rules
+# to run scripts during boot instead of using this file.
+#
+# In contrast to previous versions due to parallel execution during boot
+# this script will NOT be run after all other services.
+#
+# Please note that you must run 'chmod +x /etc/rc.d/rc.local' to ensure
+# that this script will be executed during boot.
+
+touch /var/lock/subsys/local
+(cron)
+total 16
+drwxr-xr-x.  2 root root   21 Dec 18 03:28 .
+drwxr-xr-x. 76 root root 8192 Dec 18 17:09 ..
+-rw-r--r--.  1 root root  128 Aug  8  2019 0hourly
+no crontab for root
+crontab -u root:
+no crontab for root
+crontab -u www:
+crontab:  user `www' unknown
+crontab -u nginx:
+no crontab for nginx
+(pm2)
+/root/collect_host_snapshot.sh: line 52: pm2: command not found
+(panels)
+-rwxr-xr-x. 1 root root 1373656 May 25  2021 /usr/sbin/nginx
+--- [5] versions
+polkit-0.112-26.el7.x86_64
+sudo-1.8.23-10.el7_9.3.x86_64
+PackageKit-1.1.10-2.el7.centos.x86_64
+kernel-3.10.0-1160.el7.x86_64
+glibc-2.17-326.el7_9.3.x86_64
+nginx-1.20.1-1.el7.ngx.x86_64
+openssl-1.0.2k-19.el7.x86_64
+polkit|0.112|26.el7|x86_64
+sudo|1.8.23|10.el7_9.3|x86_64
+PackageKit|1.1.10|2.el7.centos|x86_64
+kernel|3.10.0|1160.el7|x86_64
+glibc|2.17|326.el7_9.3|x86_64
+nginx|1.20.1|1.el7.ngx|x86_64
+openssl|1.0.2k|19.el7|x86_64
+pkexec version 0.112
+Sudo version 1.8.23
+sudo_changelog_CVE-2021-3156_entries=1
+packagekit_changelog_CVE-2026-41651_entries=0
+-rwsr-xr-x. 1 root root 23576 Apr  1  2020 /usr/bin/pkexec
+GNU C Library (GNU libc) stable release version 2.17, by Roland McGrath et al.
+nginx version: nginx/1.20.1
+--- [6] httpd_tmp_exec
+httpd_tmp_exec --> off
+httpd_execmem                               off
+httpd_tmp_exec                              off
+0 0--- [7] worker_uid_gid_caps
+== pid 876
+Name:	nginx
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	
+CapInh:	0000000000000000
+CapPrm:	0000001fffffffff
+CapEff:	0000001fffffffff
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:perf_event:/;10:blkio:/;9:pids:/;8:cpuacct,cpu:/;7:cpuset:/;6:memory:/;5:net_prio,net_cls:/;4:devices:/system.slice/nginx.service;3:freezer:/;2:hugetlb:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+== pid 881
+Name:	nginx
+Uid:	997	997	997	997
+Gid:	995	995	995	995
+Groups:	995 
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:perf_event:/;10:blkio:/;9:pids:/;8:cpuacct,cpu:/;7:cpuset:/;6:memory:/;5:net_prio,net_cls:/;4:devices:/system.slice/nginx.service;3:freezer:/;2:hugetlb:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+== pid 882
+Name:	nginx
+Uid:	997	997	997	997
+Gid:	995	995	995	995
+Groups:	995 
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:perf_event:/;10:blkio:/;9:pids:/;8:cpuacct,cpu:/;7:cpuset:/;6:memory:/;5:net_prio,net_cls:/;4:devices:/system.slice/nginx.service;3:freezer:/;2:hugetlb:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+2:user  nginx;
+3:worker_processes  auto;
+10:    worker_connections  1024;
+systemd_detect_virt=kvm
+pid1_cgroup=11:perf_event:/;10:blkio:/;9:pids:/;8:cpuacct,cpu:/;7:cpuset:/;6:memory:/;5:net_prio,net_cls:/;4:devices:/;3:freezer:/;2:hugetlb:/;1:name=systemd:/;
+--- [8] packagekit
+PackageKit-1.1.10-2.el7.centos.x86_64
+static
+unknown
+● packagekit.service - PackageKit Daemon
+   Loaded: loaded (/usr/lib/systemd/system/packagekit.service; static; vendor preset: disabled)
+   Active: inactive (dead)
+-rwxr-xr-x. 1 root root 300528 Apr  2  2020 /usr/libexec/packagekitd
+-rw-r--r--. 1 root root 1331 Apr  2  2020 /etc/dbus-1/system.d/org.freedesktop.PackageKit.conf
+  516 polkitd  system_u:system_r:policykit_t:s0 polkitd        /usr/lib/polkit-1/polkitd --no-debug
+--- [9] transfer_extras
+3.10.0-1160.el7.x86_64
+ls: cannot access /lib/modules/3.10.0-1160.el7.x86_64/kernel/crypto/algif_aead.ko*: No such file or directory
+1
+2
+CONFIG_CRYPTO_USER_API=y
+CONFIG_CRYPTO_USER_API_SKCIPHER=y
+--- [10] sctp_state
+sctp_module=NOT_LOADED
+lsmod: no sctp
+ls: cannot access /sys/module/sctp: No such file or directory
+ls: cannot access /proc/net/sctp: No such file or directory
+(sctp_eps)
+cat: /proc/net/sctp/eps: No such file or directory
+(sctp_assocs)
+cat: /proc/net/sctp/assocs: No such file or directory
+(sctp_remaddr)
+cat: /proc/net/sctp/remaddr: No such file or directory
+(sctp protocols)
+no sctp in /proc/net/protocols
+(ss sctp)
+State      Recv-Q Send-Q Local Address:Port               Peer Address:Port              
+(sysctl net.sctp)
+no net.sctp sysctls
+cat: /proc/sys/net/sctp/addip_enable: No such file or directory
+cat: /proc/sys/net/sctp/auth_enable: No such file or directory
+--- [11] firewall_proto132
+firewalld_active=active
+iptables_service=inactive
+nftables_service=unknown
+(iptables -S)
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-N FORWARD_IN_ZONES
+-N FORWARD_IN_ZONES_SOURCE
+-N FORWARD_OUT_ZONES
+-N FORWARD_OUT_ZONES_SOURCE
+-N FORWARD_direct
+-N FWDI_public
+-N FWDI_public_allow
+-N FWDI_public_deny
+-N FWDI_public_log
+-N FWDO_public
+-N FWDO_public_allow
+-N FWDO_public_deny
+-N FWDO_public_log
+-N INPUT_ZONES
+-N INPUT_ZONES_SOURCE
+-N INPUT_direct
+-N IN_public
+-N IN_public_allow
+-N IN_public_deny
+-N IN_public_log
+-N OUTPUT_direct
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -j INPUT_direct
+-A INPUT -j INPUT_ZONES_SOURCE
+-A INPUT -j INPUT_ZONES
+-A INPUT -m conntrack --ctstate INVALID -j DROP
+-A INPUT -j REJECT --reject-with icmp-host-prohibited
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -i lo -j ACCEPT
+-A FORWARD -j FORWARD_direct
+-A FORWARD -j FORWARD_IN_ZONES_SOURCE
+-A FORWARD -j FORWARD_IN_ZONES
+-A FORWARD -j FORWARD_OUT_ZONES_SOURCE
+-A FORWARD -j FORWARD_OUT_ZONES
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -j REJECT --reject-with icmp-host-prohibited
+-A OUTPUT -o lo -j ACCEPT
+-A OUTPUT -j OUTPUT_direct
+-A FORWARD_IN_ZONES -i eth0 -g FWDI_public
+-A FORWARD_IN_ZONES -g FWDI_public
+-A FORWARD_OUT_ZONES -o eth0 -g FWDO_public
+-A FORWARD_OUT_ZONES -g FWDO_public
+-A FWDI_public -j FWDI_public_log
+-A FWDI_public -j FWDI_public_deny
+-A FWDI_public -j FWDI_public_allow
+-A FWDI_public -p icmp -j ACCEPT
+-A FWDO_public -j FWDO_public_log
+-A FWDO_public -j FWDO_public_deny
+-A FWDO_public -j FWDO_public_allow
+-A INPUT_ZONES -i eth0 -g IN_public
+-A INPUT_ZONES -g IN_public
+-A IN_public -j IN_public_log
+-A IN_public -j IN_public_deny
+-A IN_public -j IN_public_allow
+-A IN_public -p icmp -j ACCEPT
+-A IN_public_allow -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW,UNTRACKED -j ACCEPT
+(ip6tables -S)
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-N FORWARD_IN_ZONES
+-N FORWARD_IN_ZONES_SOURCE
+-N FORWARD_OUT_ZONES
+-N FORWARD_OUT_ZONES_SOURCE
+-N FORWARD_direct
+-N FWDI_public
+-N FWDI_public_allow
+-N FWDI_public_deny
+-N FWDI_public_log
+-N FWDO_public
+-N FWDO_public_allow
+-N FWDO_public_deny
+-N FWDO_public_log
+-N INPUT_ZONES
+-N INPUT_ZONES_SOURCE
+-N INPUT_direct
+-N IN_public
+-N IN_public_allow
+-N IN_public_deny
+-N IN_public_log
+-N OUTPUT_direct
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -j INPUT_direct
+-A INPUT -j INPUT_ZONES_SOURCE
+-A INPUT -j INPUT_ZONES
+-A INPUT -m conntrack --ctstate INVALID -j DROP
+-A INPUT -j REJECT --reject-with icmp6-adm-prohibited
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -i lo -j ACCEPT
+-A FORWARD -j FORWARD_direct
+-A FORWARD -j FORWARD_IN_ZONES_SOURCE
+-A FORWARD -j FORWARD_IN_ZONES
+-A FORWARD -j FORWARD_OUT_ZONES_SOURCE
+-A FORWARD -j FORWARD_OUT_ZONES
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -j REJECT --reject-with icmp6-adm-prohibited
+-A OUTPUT -o lo -j ACCEPT
+-A OUTPUT -j OUTPUT_direct
+-A FORWARD_IN_ZONES -i eth0 -g FWDI_public
+-A FORWARD_IN_ZONES -g FWDI_public
+-A FORWARD_OUT_ZONES -o eth0 -g FWDO_public
+-A FORWARD_OUT_ZONES -g FWDO_public
+-A FWDI_public -j FWDI_public_log
+-A FWDI_public -j FWDI_public_deny
+-A FWDI_public -j FWDI_public_allow
+-A FWDI_public -p ipv6-icmp -j ACCEPT
+-A FWDO_public -j FWDO_public_log
+-A FWDO_public -j FWDO_public_deny
+-A FWDO_public -j FWDO_public_allow
+-A INPUT_ZONES -i eth0 -g IN_public
+-A INPUT_ZONES -g IN_public
+-A IN_public -j IN_public_log
+-A IN_public -j IN_public_deny
+-A IN_public -j IN_public_allow
+-A IN_public -p ipv6-icmp -j ACCEPT
+-A IN_public_allow -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW,UNTRACKED -j ACCEPT
+-A IN_public_allow -d fe80::/64 -p udp -m udp --dport 546 -m conntrack --ctstate NEW,UNTRACKED -j ACCEPT
+(iptables sctp/proto132 lines)
+none
+(nft list ruleset)
+/root/collect_host_snapshot.sh: line 124: nft: command not found
+(firewall-cmd)
+running
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: eth0
+  sources: 
+  services: dhcpv6-client ssh
+  ports: 
+  protocols: 
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+	
+(ufw)
+/root/collect_host_snapshot.sh: line 126: ufw: command not found
+(config files)
+--- [12] worker_net_caps
+pid=876 cap_eff=0000001fffffffff cap_bnd=0000001fffffffff cap_net_raw_eff=1 cap_net_raw_bnd=1
+pid=881 cap_eff=0000000000000000 cap_bnd=0000001fffffffff cap_net_raw_eff=0 cap_net_raw_bnd=1
+pid=882 cap_eff=0000000000000000 cap_bnd=0000001fffffffff cap_net_raw_eff=0 cap_net_raw_bnd=1
+master_pid=876 exe=/usr/sbin/nginx
+getcap_exe=
+getpcaps_master=Capabilities for `876': = cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_linux_immutable,cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw,cap_ipc_lock,cap_ipc_owner,cap_sys_module,cap_sys_rawio,cap_sys_chroot,cap_sys_ptrace,cap_sys_pacct,cap_sys_admin,cap_sys_boot,cap_sys_nice,cap_sys_resource,cap_sys_time,cap_sys_tty_config,cap_mknod,cap_lease,cap_audit_write,cap_audit_control,cap_setfcap,cap_mac_override,cap_mac_admin,cap_syslog,35,36+ep
+
+(selinux booleans packet/sctp)
+virt_sandbox_use_netlink --> off
+(sesearch httpd_t packet_socket)
+Found 1 semantic av rules:
+   allow daemon init_t : packet_socket { ioctl read write getattr getopt setopt } ; 
+
+(sesearch httpd_t sctp_socket)
+Found 1 semantic av rules:
+   allow daemon init_t : sctp_socket { ioctl read write getattr getopt setopt } ; 
+
+(sesearch httpd_t netlink)
+Found 1 semantic av rules:
+   allow daemon init_t : netlink_socket { ioctl read write getattr getopt setopt } ; 
+
+(proc net packet)
+sk       RefCnt Type Proto  Iface R Rmem   User   Inode
+ffff96273974e000 3      3    0003   2     1 0      0      16200 
+(sysctl raw/ping)
+net.ipv4.ping_group_range = 1	0
+net.ipv4.icmp_echo_ignore_all = 0
+--- [13] userns_limits
+user.max_user_namespaces = 0
+0
+3879
+3879
+3879
+3879
+0
+3879
+sysctl: cannot stat /proc/sys/kernel/unprivileged_userns_clone: No such file or directory
+cat: /proc/sys/kernel/unprivileged_userns_clone: No such file or directory
+user.max_pid_namespaces = 3879
+user.max_net_namespaces = 3879
+user.max_mnt_namespaces = 3879
+user.max_uts_namespaces = 3879
+user.max_ipc_namespaces = 3879
+sysctl: cannot stat /proc/sys/user/max_cgroup_namespaces: No such file or directory
+sysctl: cannot stat /proc/sys/user/max_time_namespaces: No such file or directory
+sysctl: cannot stat /proc/sys/kernel/unprivileged_bpf_disabled: No such file or directory
+kernel.dmesg_restrict = 1
+kernel.kptr_restrict = 1
+kernel.perf_event_paranoid = 3
+kernel.yama.ptrace_scope = 1
+no sysctl.conf override
+--- [14] running_nginx_binary
+master_pid=876
+exe_link=lrwxrwxrwx. 1 root root 0 Dec 18 17:09 /proc/876/exe -> /usr/sbin/nginx
+exe_real=/usr/sbin/nginx
+cmdline=nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+sha256=f90d2868b89ab4889f3174dfab562dd161276dfe237902af96b7396e41c1e612  /usr/sbin/nginx
+md5=ce55fc9ec5ff0d81ce91b0c443cb02ac  /usr/sbin/nginx
+stat /usr/sbin/nginx size=1373656 mtime=2021-05-25 13:40:35.000000000 +0000 mode=755 owner=root:root
+rpm_qf=nginx-1.20.1-1.el7.ngx.x86_64
+rpm_qf_fields=nginx|1.20.1|1.el7.ngx|x86_64|ip-10-1-17-17.eu-central-1.compute.internal|1621950035|NGINX Packaging <nginx-packaging@f5.com>|(none)
+(rpm -Vf)
+rpm_nginx=nginx-1.20.1-1.el7.ngx.x86_64
+rpm_nginx_fields=nginx|1.20.1|1.el7.ngx|x86_64|ip-10-1-17-17.eu-central-1.compute.internal|1621950035|NGINX Packaging <nginx-packaging@f5.com>|(none)
+(nginx changelog head)
+* Tue May 25 2021 Konstantin Pavlov <thresh@nginx.com> - 1.20.1-1.el7.ngx
+- 1.20.1-1
+
+* Tue Apr 20 2021 Konstantin Pavlov <thresh@nginx.com> - 1.20.0-1.el7.ngx
+- 1.20.0-1
+- Changed the default number of worker processes to auto
+- Changed the default error log level to notice
+- Dropped charset-related data from packages and default configuration
+
+* Tue Apr 13 2021 Andrei Belov <defan@nginx.com> - 1.19.10-1.el7.ngx
+- 1.19.10-1
+
+* Tue Mar 30 2021 Konstantin Pavlov <thresh@nginx.com> - 1.19.9-1.el7.ngx
+- 1.19.9-1
+
+* Tue Mar 09 2021 Konstantin Pavlov <thresh@nginx.com> - 1.19.8-1.el7.ngx
+- 1.19.8-1
+
+* Tue Feb 16 2021 Konstantin Pavlov <thresh@nginx.com> - 1.19.7-1.el7.ngx
+- 1.19.7-1
+
+* Tue Dec 15 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.6-1.el7.ngx
+- 1.19.6-1
+
+* Tue Nov 24 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.5-1.el7.ngx
+- 1.19.5-1
+
+* Tue Oct 27 2020 Andrei Belov <defan@nginx.com> - 1.19.4-1.el7.ngx
+- 1.19.4-1
+
+* Tue Sep 29 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.3-1.el7.ngx
+- 1.19.3
+
+* Tue Aug 11 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.2-1.el7.ngx
+- 1.19.2
+
+* Tue Jul 07 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.1-1.el7.ngx
+- 1.19.1
+
+* Tue May 26 2020 Konstantin Pavlov <thresh@nginx.com> - 1.19.0-1.el7.ngx
+nginx_changelog_cve123633=0
+nginx_changelog_cve42945=0
+nginx_changelog_cve9256=0
+(running exe -V)
+nginx version: nginx/1.20.1
+built by gcc 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) 
+built with OpenSSL 1.0.2k-fips  26 Jan 2017
+TLS SNI support enabled
+configure arguments: --prefix=/etc/nginx --sbin-path=/usr/sbin/nginx --modules-path=/usr/lib64/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --pid-path=/var/run/nginx.pid --lock-path=/var/run/nginx.lock --http-client-body-temp-path=/var/cache/nginx/client_temp --http-proxy-temp-path=/var/cache/nginx/proxy_temp --http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp --http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp --http-scgi-temp-path=/var/cache/nginx/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-cc-opt='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -m64 -mtune=generic -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -pie'
+(running exe -v)
+nginx version: nginx/1.20.1
+which_nginx=/usr/sbin/nginx
+which_real=/usr/sbin/nginx
+usr_sbin_sha256=f90d2868b89ab4889f3174dfab562dd161276dfe237902af96b7396e41c1e612  /usr/sbin/nginx
+path_nginx_v=nginx version: nginx/1.20.1
+path_nginx_V=nginx version: nginx/1.20.1
+built by gcc 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) 
+built with OpenSSL 1.0.2k-fips  26 Jan 2017
+TLS SNI support enabled
+configure arguments: --prefix=/etc/nginx --sbin-path=/usr/sbin/nginx --modules-path=/usr/lib64/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --pid-path=/var/run/nginx.pid --lock-path=/var/run/nginx.lock --http-client-body-temp-path=/var/cache/nginx/client_temp --http-proxy-temp-path=/var/cache/nginx/proxy_temp --http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp --http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp --http-scgi-temp-path=/var/cache/nginx/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-cc-opt='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -m64 -mtune=generic -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -pie'
+--- [15] nginx_effective_config
+nginx_T_lines=181
+(nginx -T filtered: listen/server_name/location/proxy_pass/include/ssl)
+18:    include       /etc/nginx/mime.types;
+34:    include /etc/nginx/conf.d/*.conf;
+137:server {
+138:    listen       80;
+139:    server_name  localhost;
+143:    location / {
+144:        root   /usr/share/nginx/html;
+153:    location = /50x.html {
+154:        root   /usr/share/nginx/html;
+(api location/proxy lines)
+160:    #    proxy_pass   http://127.0.0.1;
+(include files)
+ls: cannot access /etc/nginx/sites-enabled: No such file or directory
+-rw-r--r--. 1 root root 648 May 25  2021 /etc/nginx/nginx.conf
+
+/etc/nginx/conf.d:
+total 4
+drwxr-xr-x. 2 root root   26 Dec 18 03:52 .
+drwxr-xr-x. 3 root root  132 Dec 18 03:52 ..
+-rw-r--r--. 1 root root 1072 May 25  2021 default.conf
+=== PHASE32B_SNAPSHOT_END 2026-12-18T17:10:34Z ===

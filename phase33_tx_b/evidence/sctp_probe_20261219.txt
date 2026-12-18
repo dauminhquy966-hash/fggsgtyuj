@@ -1,0 +1,28 @@
+Fri Dec 18 17:11:27 UTC 2026
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-12-18 17:11 UTC
+Nmap scan report for 38.55.99.8
+Host is up, received user-set (0.032s latency).
+
+PORT       STATE    SERVICE     REASON
+80/sctp    filtered http        host-prohibited ttl 56
+443/sctp   filtered https       host-prohibited ttl 56
+2083/sctp  filtered unknown     host-prohibited ttl 56
+2904/sctp  filtered m2ua        host-prohibited ttl 56
+2905/sctp  filtered m3ua        host-prohibited ttl 56
+2944/sctp  filtered megaco-h248 host-prohibited ttl 56
+2945/sctp  filtered h248-binary host-prohibited ttl 56
+3000/sctp  filtered unknown     host-prohibited ttl 56
+3001/sctp  filtered unknown     host-prohibited ttl 56
+3868/sctp  filtered diameter    host-prohibited ttl 56
+5060/sctp  filtered sip         host-prohibited ttl 56
+5061/sctp  filtered sip-tls     host-prohibited ttl 56
+6379/sctp  filtered unknown     host-prohibited ttl 56
+8000/sctp  filtered unknown     host-prohibited ttl 56
+8080/sctp  filtered unknown     host-prohibited ttl 56
+8443/sctp  filtered unknown     host-prohibited ttl 56
+9000/sctp  filtered unknown     host-prohibited ttl 56
+10000/sctp filtered unknown     host-prohibited ttl 56
+36412/sctp filtered s1-control  host-prohibited ttl 56
+38412/sctp filtered unknown     host-prohibited ttl 56
+
+Nmap done: 1 IP address (1 host up) scanned in 19.10 seconds

@@ -34,12 +34,12 @@ def read_text(path):
 def split_sections(text):
     # some commands print without a trailing newline (e.g. cat /sys/fs/selinux/booleans/...)
     # so a section header may appear mid-line; normalise it to its own line first.
-    text = re.sub(r"--- \[(\d)\] (\S+)", r"\n--- [\1] \2\n", text)
+    text = re.sub(r"--- \[(\d+)\] (\S+)", r"\n--- [\1] \2\n", text)
     secs = {}
     cur = None
     buf = []
     for ln in text.split("\n"):
-        m = re.match(r"^--- \[(\d)\] (\S+)\s*$", ln)
+        m = re.match(r"^--- \[(\d+)\] (\S+)\s*$", ln)
         if m:
             if cur is not None:
                 secs[cur] = buf
@@ -297,7 +297,210 @@ def parse_snapshot(text):
         "randomize_va_space": nums[1] if len(nums) > 1 else UNKNOWN,
         "config": [l.strip() for l in s9 if l.startswith("CONFIG_")],
     }
+    out.update(parse_extended(secs))
     return out
+
+
+def _block(sect, name):
+    """Return lines under a '(name)' marker up to the next '(marker)' line."""
+    if ("(%s)" % name) not in sect:
+        return None
+    b = sect.split("(%s)" % name, 1)[1]
+    b = re.split(r"\n\([^)\n]+\)", b, maxsplit=1)[0]
+    return [l.rstrip() for l in b.split("\n") if l.strip()]
+
+
+def parse_extended(secs):
+    ext = {}
+
+    # [10] sctp_state (collector v3)
+    s10 = secs.get(10)
+    if s10 is not None:
+        s10t = "\n".join(s10)
+        m = re.search(r"^sctp_module=(.*)$", s10t, re.M)
+        loaded = bool(m and m.group(1).strip().startswith("sctp ") and "NOT_LOADED" not in m.group(1))
+        eps = _block(s10t, "sctp_eps") or []
+        assocs = _block(s10t, "sctp_assocs") or []
+        eps_entries = [l for l in eps if re.match(r"^\s*[0-9a-fA-F]{8,}", l)]
+        assoc_entries = [l for l in assocs if re.match(r"^\s*[0-9a-fA-F]{8,}", l)]
+        sysctls = {}
+        for l in s10:
+            mm = re.match(r"^net\.sctp\.([a-z0-9_]+) = (.+)$", l.strip())
+            if mm:
+                sysctls[mm.group(1)] = mm.group(2)
+        proto = [l for l in s10 if l.strip().startswith("sctp") and "TCP" not in l and "UDP" not in l and "RAW" not in l]
+        ss_lines = _block(s10t, "ss sctp") or []
+        ext["10_sctp_state"] = {
+            "loaded": loaded,
+            "sysfs_module_present": any("/sys/module/sctp" in l and "No such file" not in l for l in s10),
+            "proc_net_sctp_present": any("/proc/net/sctp" in l and "No such file" not in l for l in s10),
+            "endpoints": eps_entries,
+            "listeners_present": len(eps_entries) > 0,
+            "associations": assoc_entries,
+            "associations_present": len(assoc_entries) > 0,
+            "protocols_entry": bool(proto),
+            "ss_lines": [l for l in ss_lines if l.strip() and "ss not available" not in l],
+            "sysctls": sysctls,
+            "addip_enable": sysctls.get("addip_enable", UNKNOWN if loaded else "NOT_LOADED"),
+            "auth_enable": sysctls.get("auth_enable", UNKNOWN if loaded else "NOT_LOADED"),
+            "sysctls_present": bool(sysctls),
+        }
+
+    # [11] firewall_proto132
+    s11 = secs.get(11)
+    if s11 is not None:
+        s11t = "\n".join(s11)
+        def kv(key):
+            mm = re.search(r"^%s=(.*)$" % re.escape(key), s11t, re.M)
+            return mm.group(1).strip() if mm else UNKNOWN
+        ipt = _block(s11t, "iptables -S") or []
+        sctp_lines = [l for l in (_block(s11t, "iptables sctp/proto132 lines") or []) if l.strip() != "none"]
+        nft = _block(s11t, "nft list ruleset") or []
+        nft_sctp = [l for l in nft if re.search(r"\bsctp\b|protocol[^0-9]*132|\b132\b", l)]
+        cfg = [l for l in (_block(s11t, "config files") or []) if l.strip() != "none"]
+        ext["11_firewall_proto132"] = {
+            "firewalld_active": kv("firewalld_active"),
+            "iptables_service": kv("iptables_service"),
+            "nftables_service": kv("nftables_service"),
+            "iptables_policies": [l for l in ipt if l.startswith("-P ")],
+            "iptables_sctp_or_132_rules": sctp_lines,
+            "nft_sctp_or_132_rules": nft_sctp,
+            "config_hits": cfg,
+            "explicit_sctp_rule_present": bool(sctp_lines or nft_sctp or cfg),
+        }
+
+    # [12] worker_net_caps
+    s12 = secs.get(12)
+    if s12 is not None:
+        s12t = "\n".join(s12)
+        caps = []
+        for l in s12:
+            mm = re.match(r"^pid=(\d+) cap_eff=(\S+) cap_bnd=(\S+) cap_net_raw_eff=(\d) cap_net_raw_bnd=(\d)", l)
+            if mm:
+                caps.append({"pid": int(mm.group(1)), "cap_eff": mm.group(2), "cap_bnd": mm.group(3),
+                             "cap_net_raw_eff": bool(int(mm.group(4))), "cap_net_raw_bnd": bool(int(mm.group(5)))})
+        def sesearch(name):
+            b = _block(s12t, name)
+            if b is None:
+                return {"status": "SECTION_MISSING", "allow_lines": [], "has_create_perm": UNKNOWN}
+            txt = "\n".join(b)
+            if "command not found" in txt or "not found" in txt:
+                return {"status": "TOOL_ABSENT", "allow_lines": [], "has_create_perm": UNKNOWN}
+            allow = [l for l in b if "allow " in l]
+            has_create = any(re.search(r"\{[^}]*\bcreate\b[^}]*\}", l) or re.search(r"\bcreate\b", l) for l in allow) if allow else False
+            status = "NO_ALLOW_RULE_OUTPUT"
+            if allow:
+                status = "RULE_WITH_CREATE" if has_create else "RULE_NO_CREATE"
+            return {"status": status, "allow_lines": allow, "has_create_perm": has_create if allow else False}
+        booleans = [l for l in (_block(s12t, "selinux booleans packet/sctp") or []) if l.strip() != "none"]
+        packet_lines = [l for l in (_block(s12t, "proc net packet") or []) if l.strip() and not l.strip().startswith("sk ")]
+        ext["12_worker_net_caps"] = {
+            "workers": caps,
+            "any_worker_cap_net_raw_eff": any(c["cap_net_raw_eff"] for c in caps) if caps else UNKNOWN,
+            "any_worker_cap_net_raw_bnd": any(c["cap_net_raw_bnd"] for c in caps) if caps else UNKNOWN,
+            "selinux_packet_socket": sesearch("sesearch httpd_t packet_socket"),
+            "selinux_sctp_socket": sesearch("sesearch httpd_t sctp_socket"),
+            "selinux_netlink_socket": sesearch("sesearch httpd_t netlink_socket"),
+            "selinux_booleans": booleans,
+            "proc_net_packet_entries": len(packet_lines),
+            "getcap_exe": first(s12, lambda l: l.startswith("getcap_exe="), "getcap_exe=" + UNKNOWN).split("=", 1)[1],
+            "getpcaps_master": first(s12, lambda l: l.startswith("getpcaps_master="), "getpcaps_master=" + UNKNOWN).split("=", 1)[1],
+        }
+
+    # [13] userns_limits
+    s13 = secs.get(13)
+    if s13 is not None:
+        sysctls = {}
+        for l in s13:
+            mm = re.match(r"^([a-z0-9_.]+) = (.+)$", l.strip())
+            if mm:
+                sysctls[mm.group(1)] = mm.group(2)
+        nums = [l.strip() for l in s13 if re.match(r"^\d+$", l.strip())]
+        ext["13_userns_limits"] = {
+            "sysctls": sysctls,
+            "max_user_namespaces": sysctls.get("user.max_user_namespaces", nums[0] if nums else UNKNOWN),
+            "unprivileged_userns_clone": sysctls.get("kernel.unprivileged_userns_clone", UNKNOWN),
+            "max_pid_namespaces": sysctls.get("user.max_pid_namespaces", UNKNOWN),
+            "max_net_namespaces": sysctls.get("user.max_net_namespaces", UNKNOWN),
+            "dmesg_restrict": sysctls.get("kernel.dmesg_restrict", UNKNOWN),
+            "kptr_restrict": sysctls.get("kernel.kptr_restrict", UNKNOWN),
+            "perf_event_paranoid": sysctls.get("kernel.perf_event_paranoid", UNKNOWN),
+            "yama_ptrace_scope": sysctls.get("kernel.yama.ptrace_scope", UNKNOWN),
+            "sysctl_conf_override": [l for l in s13 if "max_user_namespaces" in l and l.strip().startswith("/")],
+        }
+
+    # [14] running_nginx_binary
+    s14 = secs.get(14)
+    if s14 is not None:
+        s14t = "\n".join(s14)
+        def grab(prefix):
+            mm = re.search(r"^%s=(.*)$" % re.escape(prefix), s14t, re.M)
+            return mm.group(1).strip() if mm else UNKNOWN
+        exe_link = grab("exe_link")
+        sha = grab("sha256")
+        sha_hex = sha.split()[0] if re.match(r"^[0-9a-f]{64}", sha) else UNKNOWN
+        usr_sha = grab("usr_sbin_sha256")
+        usr_hex = usr_sha.split()[0] if re.match(r"^[0-9a-f]{64}", usr_sha) else UNKNOWN
+        qf = grab("rpm_qf")
+        qf_fields = {}
+        mm = re.match(r"^([^|]+)\|([^|]+)\|([^|]+)\|([^|]+)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)$", grab("rpm_qf_fields"))
+        if mm:
+            qf_fields = {"name": mm.group(1), "version": mm.group(2), "release": mm.group(3), "arch": mm.group(4),
+                         "buildhost": mm.group(5), "buildtime": mm.group(6), "vendor": mm.group(7), "packager": mm.group(8)}
+        nf_fields = {}
+        mm2 = re.match(r"^([^|]+)\|([^|]+)\|([^|]+)\|([^|]+)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)$", grab("rpm_nginx_fields"))
+        if mm2:
+            nf_fields = {"name": mm2.group(1), "version": mm2.group(2), "release": mm2.group(3), "arch": mm2.group(4),
+                         "buildhost": mm2.group(5), "buildtime": mm2.group(6), "vendor": mm2.group(7), "packager": mm2.group(8)}
+        def intp(prefix):
+            v = grab(prefix)
+            try:
+                return int(v)
+            except Exception:
+                return UNKNOWN
+        deleted = "(deleted)" in exe_link
+        owned = ("not owned" not in qf) and (qf != UNKNOWN) and qf != ""
+        matches = bool(sha_hex != UNKNOWN and usr_hex != UNKNOWN and sha_hex == usr_hex and owned and not deleted)
+        ext["14_running_nginx_binary"] = {
+            "master_pid": grab("master_pid"),
+            "exe_link": exe_link,
+            "exe_deleted": deleted,
+            "exe_real": grab("exe_real"),
+            "cmdline": grab("cmdline"),
+            "exe_sha256": sha_hex,
+            "usr_sbin_sha256": usr_hex,
+            "rpm_qf": qf,
+            "rpm_qf_fields": qf_fields,
+            "rpm_nginx_fields": nf_fields,
+            "rpm_verify_lines": _block(s14t, "rpm -Vf") or [],
+            "rpm_nginx": grab("rpm_nginx"),
+            "changelog_cve123633": intp("nginx_changelog_cve123633"),
+            "changelog_cve42945": intp("nginx_changelog_cve42945"),
+            "changelog_cve9256": intp("nginx_changelog_cve9256"),
+            "changelog_head": _block(s14t, "nginx changelog head") or [],
+            "running_exe_V": _block(s14t, "running exe -V") or [],
+            "running_exe_v": grab("running exe -v"),
+            "path_nginx_v": grab("path_nginx_v"),
+            "which_nginx": grab("which_nginx"),
+            "running_binary_matches_package": matches,
+        }
+
+    # [15] nginx_effective_config
+    s15 = secs.get(15)
+    if s15 is not None:
+        s15t = "\n".join(s15)
+        mm = re.search(r"^nginx_T_lines=(\d+)", s15t, re.M)
+        filtered = _block(s15t, "nginx -T filtered: listen/server_name/location/proxy_pass/include/ssl") or []
+        api = _block(s15t, "api location/proxy lines") or []
+        ext["15_nginx_effective_config"] = {
+            "nginx_T_lines": int(mm.group(1)) if mm else UNKNOWN,
+            "listen_lines": [l for l in filtered if re.search(r"\blisten\b", l)],
+            "proxy_lines": [l for l in filtered if "proxy_pass" in l],
+            "api_location_or_proxy_lines": [l for l in api if l.strip()],
+            "filtered_lines": filtered,
+            "include_listing": _block(s15t, "include files") or [],
+        }
+    return ext
 
 
 def parse_ver(v):
@@ -445,6 +648,78 @@ def decide(parsed):
         ),
     }
 
+    sctp = parsed.get("10_sctp_state", {})
+    fw = parsed.get("11_firewall_proto132", {})
+    wnc = parsed.get("12_worker_net_caps", {})
+    _mpid = (p3.get("master") or {}).get("pid") if isinstance(p3.get("master"), dict) else None
+    _wcaps = [c for c in wnc.get("workers", []) if c.get("pid") != _mpid] if isinstance(wnc.get("workers"), list) else []
+    _worker_net_raw_eff = any(c.get("cap_net_raw_eff") for c in _wcaps) if _wcaps else UNKNOWN
+    _worker_net_raw_bnd = any(c.get("cap_net_raw_bnd") for c in _wcaps) if _wcaps else UNKNOWN
+    usr = parsed.get("13_userns_limits", {})
+    binv = parsed.get("14_running_nginx_binary", {})
+    cfg = parsed.get("15_nginx_effective_config", {})
+    res["extended_checks"] = {
+        "sctp": {
+            "loaded": sctp.get("loaded", "SECTION_NOT_IN_SNAPSHOT"),
+            "listeners_present": sctp.get("listeners_present", "SECTION_NOT_IN_SNAPSHOT"),
+            "associations_present": sctp.get("associations_present", "SECTION_NOT_IN_SNAPSHOT"),
+            "addip_enable": sctp.get("addip_enable", "SECTION_NOT_IN_SNAPSHOT"),
+            "auth_enable": sctp.get("auth_enable", "SECTION_NOT_IN_SNAPSHOT"),
+            "sysctls_present": sctp.get("sysctls_present", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+        "firewall_proto132": {
+            "explicit_sctp_rule_present": fw.get("explicit_sctp_rule_present", "SECTION_NOT_IN_SNAPSHOT"),
+            "firewalld_active": fw.get("firewalld_active", "SECTION_NOT_IN_SNAPSHOT"),
+            "iptables_policies": fw.get("iptables_policies", "SECTION_NOT_IN_SNAPSHOT"),
+            "rules": fw.get("iptables_sctp_or_132_rules", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+        "worker_net_caps": {
+            "any_worker_cap_net_raw_eff": _worker_net_raw_eff if _wcaps else "SECTION_NOT_IN_SNAPSHOT",
+            "any_worker_cap_net_raw_bnd": _worker_net_raw_bnd if _wcaps else "SECTION_NOT_IN_SNAPSHOT",
+            "worker_caps": _wcaps,
+            "selinux_packet_socket": wnc.get("selinux_packet_socket", "SECTION_NOT_IN_SNAPSHOT"),
+            "proc_net_packet_entries": wnc.get("proc_net_packet_entries", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+        "userns": {
+            "max_user_namespaces": usr.get("max_user_namespaces", "SECTION_NOT_IN_SNAPSHOT"),
+            "unprivileged_userns_clone": usr.get("unprivileged_userns_clone", "SECTION_NOT_IN_SNAPSHOT"),
+            "dmesg_restrict": usr.get("dmesg_restrict", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+        "running_nginx_binary": {
+            "exe_real": binv.get("exe_real", "SECTION_NOT_IN_SNAPSHOT"),
+            "exe_deleted": binv.get("exe_deleted", "SECTION_NOT_IN_SNAPSHOT"),
+            "rpm_qf": binv.get("rpm_qf", "SECTION_NOT_IN_SNAPSHOT"),
+            "rpm_nginx": binv.get("rpm_nginx", "SECTION_NOT_IN_SNAPSHOT"),
+            "running_binary_matches_package": binv.get("running_binary_matches_package", "SECTION_NOT_IN_SNAPSHOT"),
+            "changelog_cve123633": binv.get("changelog_cve123633", "SECTION_NOT_IN_SNAPSHOT"),
+            "changelog_cve42945": binv.get("changelog_cve42945", "SECTION_NOT_IN_SNAPSHOT"),
+            "changelog_cve9256": binv.get("changelog_cve9256", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+        "nginx_config": {
+            "nginx_T_lines": cfg.get("nginx_T_lines", "SECTION_NOT_IN_SNAPSHOT"),
+            "api_location_or_proxy_lines": cfg.get("api_location_or_proxy_lines", "SECTION_NOT_IN_SNAPSHOT"),
+        },
+    }
+    res["stage1_priority_notes"] = {
+        "P1_sctp_exposure": (
+            "host snapshot: sctp loaded=%s listeners=%s addip_enable=%s; external SCTP exposure is checked separately from VPS"
+            % (sctp.get("loaded", UNKNOWN), sctp.get("listeners_present", UNKNOWN), sctp.get("addip_enable", UNKNOWN))
+        ),
+        "P2_nginx_backport_and_api_proxy": (
+            "running binary matches package=%s; rpm=%s; CVE-2026-123633 changelog hits=%s; nginx -T lines=%s"
+            % (binv.get("running_binary_matches_package", UNKNOWN), binv.get("rpm_nginx", UNKNOWN),
+               binv.get("changelog_cve123633", UNKNOWN), cfg.get("nginx_T_lines", UNKNOWN))
+        ),
+        "P3_worker_sctp_packet_socket": (
+            "cap_net_raw_eff=%s; selinux packet_socket=%s; selinux sctp_socket=%s; max_user_namespaces=%s"
+            % (_worker_net_raw_eff,
+               (wnc.get("selinux_packet_socket") or {}).get("status", UNKNOWN) if isinstance(wnc.get("selinux_packet_socket"), dict) else UNKNOWN,
+               (wnc.get("selinux_sctp_socket") or {}).get("status", UNKNOWN) if isinstance(wnc.get("selinux_sctp_socket"), dict) else UNKNOWN,
+               usr.get("max_user_namespaces", UNKNOWN))
+        ),
+        "P4_pwnkit": "see candidates.pwnkit (requires Enforcing + unconfined_t + unpatched polkit + setuid pkexec)",
+    }
+
     if ge != "Enforcing":
         res["D_applicable_candidate"] = UNKNOWN
         res["D_reason"] = "SELinux state is %s: lab did not test Permissive/Disabled -> UNKNOWN (not treated as unconfined_t)" % ge
@@ -519,7 +794,8 @@ def main():
         "snapshot_host": m.group(2) if m else UNKNOWN,
         "processed_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sections_found": parsed["sections_found"],
-        "missing_sections": [i for i in range(1, 10) if i not in parsed["sections_found"]],
+        "missing_sections": [i for i in range(1, 16) if i not in parsed["sections_found"]],
+        "v3_sections_missing": [i for i in (10, 11, 12, 13, 14, 15) if i not in parsed["sections_found"]],
     }
     parsed_out = {"meta": meta, "parsed": parsed, "decision": res}
     os.makedirs(args.out_dir, exist_ok=True)
@@ -541,6 +817,17 @@ def main():
         md.append("| %s | %s |" % (k, res[k]))
     md.append("")
     md.append("- D reason: %s" % res.get("D_reason"))
+    md.append("")
+    md.append("## Extended checks (collector v3, sections 10-15)")
+    md.append("")
+    md.append("```json")
+    md.append(json.dumps(res.get("extended_checks", {}), ensure_ascii=False, indent=2))
+    md.append("```")
+    md.append("")
+    md.append("## Stage I priority notes")
+    md.append("")
+    for k, v in res.get("stage1_priority_notes", {}).items():
+        md.append("- **%s**: %s" % (k, v))
     md.append("")
     md.append("## Candidates")
     md.append("")

@@ -45,29 +45,75 @@
   },
   "collector": {
     "script": "phase32b/collect_host_snapshot.sh",
-    "sha256": "69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799",
+    "sha256": "bc0f603617810a8c693f89d2b0c789ab7027fc224d0f0ec989fce214ab5fc543",
     "readonly": true,
     "network": false,
     "mutations": "none (no writes, no service/package/SELinux/config changes)",
     "usage": "bash collect_host_snapshot.sh > host_snapshot_$(date -u +%Y%m%dT%H%M%SZ).txt 2>&1  (run by host admin; review for secrets before returning)",
-    "covers_items": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    "covers_items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "version": "v3 (2026-12-19)",
+    "v3_sections": {
+      "10": "sctp_state (loaded, endpoints, assocs, net.sctp sysctls incl addip_enable)",
+      "11": "firewall_proto132 (iptables/ip6tables/nft/firewalld/config)",
+      "12": "worker_net_caps (CAP_NET_RAW bit, getcap/getpcaps, sesearch packet_socket/sctp_socket, /proc/net/packet)",
+      "13": "userns_limits (user.max_user_namespaces etc.)",
+      "14": "running_nginx_binary (exe/sha256/rpm -qf/BUILDHOST/rpm -Vf/changelog/running -V)",
+      "15": "nginx_effective_config (nginx -T filtered, /api location/proxy_pass)"
+    },
+    "readonly_note": "v3 adds read-only sections 10-15; nginx -T output may contain tokens - review before returning"
   },
   "items": {
     "1_os_release_and_uname": {
       "status": "UNKNOWN",
       "required": true,
       "collector_section": "[1] os_release_and_uname",
-      "readonly_cmd": ["cat /etc/os-release", "cat /etc/centos-release 2>/dev/null; cat /etc/redhat-release 2>/dev/null", "uname -a"],
-      "value": {"os_release": "UNKNOWN", "uname": "UNKNOWN", "kernel_release": "UNKNOWN", "arch": "UNKNOWN"},
+      "readonly_cmd": [
+        "cat /etc/os-release",
+        "cat /etc/centos-release 2>/dev/null; cat /etc/redhat-release 2>/dev/null",
+        "uname -a"
+      ],
+      "value": {
+        "os_release": "UNKNOWN",
+        "uname": "UNKNOWN",
+        "kernel_release": "UNKNOWN",
+        "arch": "UNKNOWN"
+      },
       "why_needed": "determines whether lab kernel 3.10 module-absence conclusions and glibc 2.17 conclusions can even be considered"
     },
     "2_selinux_state": {
       "status": "UNKNOWN",
       "required": true,
       "collector_section": "[2] selinux_mode",
-      "readonly_cmd": ["getenforce", "cat /sys/fs/selinux/enforce", "sestatus | head -20"],
-      "value": {"getenforce": "UNKNOWN", "sysfs_enforce": "UNKNOWN"},
-      "accepted_values": ["Enforcing", "Permissive", "Disabled"],
+      "readonly_cmd": [
+        "getenforce",
+        "cat /sys/fs/selinux/enforce",
+        "sestatus | head -20"
+      ],
+      "value": {
+        "getenforce": "UNKNOWN",
+        "sysfs_enforce": "UNKNOWN"
+      },
+      "accepted_values": [
+        "Enforcing",
+        "Permissive",
+        "Disabled"
+      ],
       "why_needed": "Permissive/Disabled is NOT the unconfined_t branch; lab untested -> UNKNOWN"
     },
     "3_nginx_selinux_context": {
@@ -79,7 +125,12 @@
         "for p in $(pgrep -x nginx); do echo \"pid=$p ctx=$(cat /proc/$p/attr/current)\"; done",
         "mp=$(pgrep -o -x nginx); pp=$(ps -o ppid= -p $mp | tr -d ' '); cat /proc/$pp/comm; cat /proc/$pp/attr/current"
       ],
-      "value": {"master_context": "UNKNOWN", "worker_contexts": "UNKNOWN", "master_parent_comm": "UNKNOWN", "master_parent_context": "UNKNOWN"},
+      "value": {
+        "master_context": "UNKNOWN",
+        "worker_contexts": "UNKNOWN",
+        "master_parent_comm": "UNKNOWN",
+        "master_parent_context": "UNKNOWN"
+      },
       "decision_values": {
         "unconfined_t": "unconfined_u:unconfined_r:unconfined_t:* -> lab unconfined branch",
         "httpd_t": "system_u:system_r:httpd_t:s0 -> lab systemd branch (confined)",
@@ -97,7 +148,14 @@
         "which pm2; pm2 list; ls -d /www/server/panel /usr/local/bt /opt/bt /usr/local/nginx 2>/dev/null",
         "ls -la /etc/init.d/ | grep -i nginx; cat /etc/rc.local 2>/dev/null; crontab -l 2>/dev/null"
       ],
-      "value": {"unit_fragment_path": "UNKNOWN", "unit_file_state": "UNKNOWN", "exec_start": "UNKNOWN", "pm2_present": "UNKNOWN", "panel_present": "UNKNOWN", "rc_local_launch": "UNKNOWN"},
+      "value": {
+        "unit_fragment_path": "UNKNOWN",
+        "unit_file_state": "UNKNOWN",
+        "exec_start": "UNKNOWN",
+        "pm2_present": "UNKNOWN",
+        "panel_present": "UNKNOWN",
+        "rc_local_launch": "UNKNOWN"
+      },
       "why_needed": "explains how the worker acquired its domain; non-systemd launch (panel/manual/rc.local) is the only lab path to unconfined_t"
     },
     "5_component_versions": {
@@ -110,16 +168,34 @@
         "rpm -q --changelog sudo | grep -c -i CVE-2021-3156",
         "ls -l /usr/bin/pkexec"
       ],
-      "value": {"polkit": "UNKNOWN", "polkit_pkexec_setuid": "UNKNOWN", "sudo": "UNKNOWN", "packagekit": "UNKNOWN", "kernel": "UNKNOWN", "glibc": "UNKNOWN", "nginx": "UNKNOWN", "sudo_changelog_cve_2021_3156_entries": "UNKNOWN"},
+      "value": {
+        "polkit": "UNKNOWN",
+        "polkit_pkexec_setuid": "UNKNOWN",
+        "sudo": "UNKNOWN",
+        "packagekit": "UNKNOWN",
+        "kernel": "UNKNOWN",
+        "glibc": "UNKNOWN",
+        "nginx": "UNKNOWN",
+        "sudo_changelog_cve_2021_3156_entries": "UNKNOWN"
+      },
       "why_needed": "PwnKit needs unpatched pkexec; PackageKit needs 1.0.2-1.3.4; sudo needs < 1.8.23-10.el7_9.1; kernel/glibc for the other lab rows"
     },
     "6_httpd_tmp_exec": {
       "status": "UNKNOWN",
       "required": true,
       "collector_section": "[6] httpd_tmp_exec",
-      "readonly_cmd": ["getsebool httpd_tmp_exec", "sestatus -b | grep httpd_tmp_exec", "cat /sys/fs/selinux/booleans/httpd_tmp_exec 2>/dev/null"],
-      "value": {"getsebool": "UNKNOWN"},
-      "accepted_values": ["on", "off"],
+      "readonly_cmd": [
+        "getsebool httpd_tmp_exec",
+        "sestatus -b | grep httpd_tmp_exec",
+        "cat /sys/fs/selinux/booleans/httpd_tmp_exec 2>/dev/null"
+      ],
+      "value": {
+        "getsebool": "UNKNOWN"
+      },
+      "accepted_values": [
+        "on",
+        "off"
+      ],
       "why_needed": "only relevant if worker is httpd_t; off blocks PwnKit, on gives confined root only"
     },
     "7_worker_uid_gid_capabilities": {
@@ -130,7 +206,13 @@
         "for p in $(pgrep -x nginx); do grep -E '^(Name|Uid|Gid|Groups|CapInh|CapPrm|CapEff|CapBnd|CapAmb|NoNewPrivs|Seccomp):' /proc/$p/status; done",
         "grep -nE '^[[:space:]]*(user|worker_processes)' /etc/nginx/nginx.conf"
       ],
-      "value": {"worker_uid_gid": "UNKNOWN", "worker_caps": "UNKNOWN", "worker_no_new_privs": "UNKNOWN", "worker_seccomp": "UNKNOWN", "container_or_namespace": "UNKNOWN"},
+      "value": {
+        "worker_uid_gid": "UNKNOWN",
+        "worker_caps": "UNKNOWN",
+        "worker_no_new_privs": "UNKNOWN",
+        "worker_seccomp": "UNKNOWN",
+        "container_or_namespace": "UNKNOWN"
+      },
       "why_needed": "CapEff / NoNewPrivs / Seccomp / namespace can block LPEs even when the domain looks favorable"
     },
     "8_packagekit_state": {
@@ -143,15 +225,29 @@
         "ls -la /usr/libexec/packagekitd; ls -la /etc/dbus-1/system.d/org.freedesktop.PackageKit.conf",
         "ps -eo pid,user,label,comm,args | grep -E '[p]ackagekitd|[p]olkitd'"
       ],
-      "value": {"installed": "UNKNOWN", "package_version": "UNKNOWN", "service_enabled": "UNKNOWN", "service_active": "UNKNOWN", "dbus_policy_present": "UNKNOWN"},
+      "value": {
+        "installed": "UNKNOWN",
+        "package_version": "UNKNOWN",
+        "service_enabled": "UNKNOWN",
+        "service_active": "UNKNOWN",
+        "dbus_policy_present": "UNKNOWN"
+      },
       "why_needed": "minimal CentOS 7 does not ship PackageKit; if absent, CVE-2026-41651 has no entry point"
     },
     "9_lab_transfer_extras": {
       "status": "UNKNOWN",
       "required": false,
       "collector_section": "[9] transfer_extras",
-      "readonly_cmd": ["lsmod | grep -E '^(algif_aead|algif_skcipher|espintcp|tls)[[:space:]]'", "cat /proc/sys/kernel/randomize_va_space", "cat /proc/sys/kernel/kptr_restrict"],
-      "value": {"kernel_modules": "UNKNOWN", "aslr": "UNKNOWN", "kptr_restrict": "UNKNOWN"},
+      "readonly_cmd": [
+        "lsmod | grep -E '^(algif_aead|algif_skcipher|espintcp|tls)[[:space:]]'",
+        "cat /proc/sys/kernel/randomize_va_space",
+        "cat /proc/sys/kernel/kptr_restrict"
+      ],
+      "value": {
+        "kernel_modules": "UNKNOWN",
+        "aslr": "UNKNOWN",
+        "kptr_restrict": "UNKNOWN"
+      },
       "why_needed": "supports kernel-3.10 candidate closure (B9) and hardening posture"
     }
   },
