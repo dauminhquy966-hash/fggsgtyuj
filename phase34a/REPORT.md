@@ -118,3 +118,11 @@ python phase34a/p34a_client_fingerprint.py
 - 对目标：本轮**0 个完成请求**（4 次在 10s 网络层超时；未写入、未发 Brotli、未改配置）。外部：webhook.site 建 1 个空桶（7 天过期）；unpkg 读取 node-fetch 2.6.7 公开源码。
 - 产物：`phase34a/REPORT.md`、`findings.json`、`runtime_verification_matrix.json`、`p34a_client_fingerprint.py`、`evidence/p34a_fingerprint_20261219_000920.json`、`evidence/p34a_reachability_20261219.json`。
 - 同步修正：`phase32a/REPORT.md`（顶部勘误 + §0/§3.1/§3.2/§3.3）、`phase32a/runtime_requirements.md`（顶部勘误 + A5/A6/B1/B2 + §E 重写）、`phase32a/findings.json`（P32A-03）、`phase33a/REPORT.md` §2、`phase33a/runtime_profile.json`、`phase33a/client_path_matrix.md`（§2 勘误 + §5）。
+
+---
+
+## 6. 2026-12-19 01:10 更新（phase35a 指纹校准）
+
+- Node 精确版本已由黑盒指纹校准锁定：**Node 20.19.5 – 20.20.2**（V8 JSON 报错无 `(line x column y)` → Node 20；llhttp `Expected HTTP/, RTSP/ or ICE/` → ≥20.19.5；详见 `phase35a/REPORT.md`）。
+- 补丁状态：Node 20 已 EOL、无修复；`BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` 在全部 20.x 上不存在 → **版本条件满足，CVE-2026-111497 命中**。
+- 仍 `UNKNOWN`：进程身份/容器/重启策略/PIE、窗口内具体补丁号（5 选 1）。

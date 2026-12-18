@@ -14,9 +14,10 @@
    "collect": "uname -a; dpkg -l | grep -E '^ii  linux-image'"
   },
   "node_version": {
-   "value": "UNKNOWN",
-   "hint": ">= 20 inferred from V8 JSON error message set (phase31)",
-   "collect": "node -v; node -p 'JSON.stringify(process.versions)'"
+   "value": "20.19.5 - 20.20.2 (Node 20.x window; inferred by calibration, phase35a)",
+   "confidence": "high",
+   "evidence": "target JSON.parse error texts lack '(line 1 column N)' suffix (Node 20 V8 11.3 only; Node 21+ adds suffix; Node 18 old wording); target llhttp text 'Parse Error: Expected HTTP/, RTSP/ or ICE/' first appears in Node 20.19.5 (llhttp 9.3.0)",
+   "collect": "node -v (snapshot) or live oracle phase35a/p35a_version_oracle.py"
   },
   "node_brotli_version_string": {
    "value": "UNKNOWN",
@@ -24,9 +25,9 @@
    "collect": "node -p 'process.versions.brotli'"
   },
   "brotli_patch_state": {
-   "value": "UNKNOWN",
-   "collect": "node -p \"require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH || 'VULNERABLE'\"",
-   "decision": "-17 => patched; VULNERABLE => unpatched"
+   "value": "UNFIXED (inferred: Node 20 EOL, no 20.x fix; BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH absent in all 14 tested 20.x builds, present -17 only on 22.23.4)",
+   "confidence": "high",
+   "collect": "node -p \"require('zlib').constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH || 'VULNERABLE'\" (snapshot)"
   },
   "brotli_implementation": {
    "value": "UNKNOWN",
@@ -128,6 +129,6 @@
    "then": "shell identity = container root; host root requires phase33b escape"
   }
  ],
- "updated_at": "2026-12-19T00:12:00+08:00",
- "update_note": "phase34a: node-fetch v2 lead from verbatim error-string match + upstream source check; all deployment/runtime fields remain UNKNOWN"
+ "updated_at": "2026-12-19T01:10:00+08:00",
+ "update_note": "phase35a: node_version pinned to 20.19.5-20.20.2; patch state unfixed (EOL); remaining UNKNOWN = runtime identity/build/restart"
 }

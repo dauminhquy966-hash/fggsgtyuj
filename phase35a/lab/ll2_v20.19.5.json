@@ -1,0 +1,22 @@
+{
+ "version": "v20.19.5",
+ "llhttp": "9.3.0",
+ "results": {
+  "bad_header_no_colon": "Parse Error: Invalid header token",
+  "bad_content_length": "Parse Error: Invalid character in Content-Length",
+  "bad_chunk_size": "Parse Error: Invalid character in chunk size",
+  "weird_status": "OK status 999",
+  "ctl_header": "Parse Error: Invalid header value char",
+  "huge_header": "Parse Error: Header overflow",
+  "bad_version": "Parse Error: Invalid HTTP version",
+  "icy": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+  "neg_length": "Parse Error: Invalid character in Content-Length",
+  "space_header": "Parse Error: Invalid header token",
+  "double_cl": "Parse Error: Duplicate Content-Length",
+  "te_and_cl": "Parse Error: Content-Length can't be present with Transfer-Encoding",
+  "empty": "socket hang up",
+  "only_crlf": "socket hang up",
+  "bad_status_code": "Parse Error: Invalid status code",
+  "http2_preface": "Parse Error: Expected HTTP/, RTSP/ or ICE/"
+ }
+}

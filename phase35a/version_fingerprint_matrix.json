@@ -1,0 +1,370 @@
+{
+ "calibration": [
+  {
+   "version": "v18.20.8",
+   "v8": "10.2.154.26-node.39",
+   "llhttp": "6.1.1",
+   "openssl": "3.0.16",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Unexpected end of JSON input",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Unexpected token b in JSON at position 1",
+    "{\"a\":1": "Unexpected end of JSON input",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected token e in JSON at position 31",
+    "{\"a\":}": "Unexpected token } in JSON at position 5"
+   }
+  },
+  {
+   "version": "v20.0.0",
+   "v8": "11.3.244.4-node.3",
+   "llhttp": "8.1.0",
+   "openssl": "3.0.8+quic",
+   "brotli": "1.0.9",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v20.2.0",
+   "v8": "11.3.244.8-node.9",
+   "llhttp": "8.1.0",
+   "openssl": "3.0.8+quic",
+   "brotli": "1.0.9",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.4.0",
+   "v8": "11.3.244.8-node.10",
+   "llhttp": "8.1.1",
+   "openssl": "3.0.9+quic",
+   "brotli": "1.0.9",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.8.0",
+   "v8": "11.3.244.8-node.16",
+   "llhttp": "8.1.1",
+   "openssl": "3.0.10+quic",
+   "brotli": "1.0.9",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.12.0",
+   "v8": "11.3.244.8-node.19",
+   "llhttp": "8.1.1",
+   "openssl": "3.0.13+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.16.0",
+   "v8": "11.3.244.8-node.23",
+   "llhttp": "8.1.2",
+   "openssl": "3.0.13+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.18.0",
+   "v8": "11.3.244.8-node.23",
+   "llhttp": "8.1.2",
+   "openssl": "3.0.13+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.19.0",
+   "v8": "11.3.244.8-node.26",
+   "llhttp": "8.1.2",
+   "openssl": "3.0.15+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.19.3",
+   "v8": "11.3.244.8-node.29",
+   "llhttp": "9.2.1",
+   "openssl": "3.0.15+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.19.4",
+   "v8": "11.3.244.8-node.29",
+   "llhttp": "9.2.1",
+   "openssl": "3.0.15+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v20.19.5",
+   "v8": "11.3.244.8-node.30",
+   "llhttp": "9.3.0",
+   "openssl": "3.0.16",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v20.19.6",
+   "v8": "11.3.244.8-node.33",
+   "llhttp": "9.3.0",
+   "openssl": "3.0.17",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v20.20.0",
+   "v8": "11.3.244.8-node.33",
+   "llhttp": "9.3.0",
+   "openssl": "3.0.17",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v20.20.2",
+   "v8": "11.3.244.8-node.38",
+   "llhttp": "9.3.1",
+   "openssl": "3.0.19",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": false,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v21.7.3",
+   "v8": "11.8.172.17-node.20",
+   "llhttp": "9.2.1",
+   "openssl": "3.0.13+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31 (line 1 column 32)",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v22.0.0",
+   "v8": "12.4.254.14-node.10",
+   "llhttp": "9.2.1",
+   "openssl": "3.0.13+quic",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31 (line 1 column 32)",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v22.23.3",
+   "v8": "12.4.254.21-node.57",
+   "llhttp": "9.4.3",
+   "openssl": "3.5.8",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v22.23.4",
+   "v8": "12.4.254.21-node.57",
+   "llhttp": "9.4.3",
+   "openssl": "3.5.9",
+   "brotli": "1.1.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "-17",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31 (line 1 column 32)",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v24.22.0",
+   "v8": "13.6.233.17-node.57",
+   "llhttp": "9.4.3",
+   "openssl": "3.5.8",
+   "brotli": "1.2.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31 (line 1 column 32)",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  },
+  {
+   "version": "v25.9.0",
+   "v8": "14.1.146.11-node.25",
+   "llhttp": "9.3.1",
+   "openssl": "3.5.5",
+   "brotli": "1.2.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": null
+  },
+  {
+   "version": "v26.12.0",
+   "v8": "14.6.202.34-node.39",
+   "llhttp": "9.4.3",
+   "openssl": "3.5.9",
+   "brotli": "1.2.0",
+   "json_line_col_suffix": true,
+   "json_open_brace": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "llhttp_ssh_banner_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/",
+   "brotli_block_switch_const": "ABSENT",
+   "exact4": {
+    "{bad": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+    "{\"a\":1": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)",
+    "{\"account\":\"a\",\"password\":\"b\"} extra": "Unexpected non-whitespace character after JSON at position 31 (line 1 column 32)",
+    "{\"a\":}": "Unexpected token '}', \"{\"a\":}\" is not valid JSON"
+   }
+  }
+ ],
+ "target_observations": {
+  "json_phase31": [
+   {
+    "input": "{bad",
+    "target_msg": "Expected property name or '}' in JSON at position 1"
+   },
+   {
+    "input": "{\"a\":1",
+    "target_msg": "Expected ',' or '}' after property value in JSON at position 6"
+   },
+   {
+    "input": "{\"account\":\"a\",\"password\":\"b\"} extra",
+    "target_msg": "Unexpected non-whitespace character after JSON at position 31"
+   },
+   {
+    "input": "{\"a\":}",
+    "target_msg": "Unexpected token '}', \"{\\\"a\\\":}\" is not valid JSON"
+   }
+  ],
+  "json_phase21": [
+   {
+    "input": "{\"a\":}",
+    "target_msg": "Unexpected token '}', \"{\\\"a\\\":}\" is not valid JSON"
+   },
+   {
+    "input": "{bad",
+    "target_msg": "Expected property name or '}' in JSON at position 1"
+   }
+  ],
+  "llhttp_phase17": {
+   "context": "caiji fetch to non-HTTP loopback ports :22 (SSH banner) and :3306 (MySQL handshake) via DNS rebinding",
+   "target_msg": "Parse Error: Expected HTTP/, RTSP/ or ICE/"
+  }
+ },
+ "inference": {
+  "excluded": "18.x (old wording), 21.x/22.x/24.x/25.x/26.x (JSON messages carry \"(line 1 column N)\" suffix)",
+  "remaining": "Node 20.x",
+  "lower_bound": "20.19.5 (first 20.x with llhttp 9.3.0 -> long \"Expected HTTP/, RTSP/ or ICE/\" message; 20.19.4 and earlier emit \"Expected HTTP/\")",
+  "upper_bound": "20.20.2 (last Node 20.x release, 2026-03-24)",
+  "window": [
+   "20.19.5",
+   "20.19.6",
+   "20.20.0",
+   "20.20.1",
+   "20.20.2"
+  ]
+ }
+}

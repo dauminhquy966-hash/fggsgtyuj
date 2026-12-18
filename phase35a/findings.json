@@ -1,0 +1,60 @@
+{
+ "phase": "35a",
+ "date": "2026-12-19",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "mode": "black-box fingerprint calibration: recorded target responses (phase17/21/31) vs 22 local official Node builds; zero requests to target this round (target unreachable via Clash at 00:28 and 01:06: HTTP :80 -> proxy 502 ~10-12s, HTTPS :443 -> TLS EOF)",
+ "findings": [
+  {
+   "id": "P35A-01",
+   "severity": "high",
+   "status": "inferred (high confidence, calibrated); live re-confirmation pending target reachability",
+   "title": "目标 Node 版本锁定为 Node 20.x，窗口 20.19.5 – 20.20.2（5 个补丁版本）",
+   "detail": "Discriminator 1 (V8 JSON.parse error text, recorded from target POST /api/auth/login + /api/settings malformed JSON, phase31/phase21): target returns 'Expected property name or '}' in JSON at position 1', 'Expected ',' or '}' after property value in JSON at position 6', 'Unexpected non-whitespace character after JSON at position 31', 'Unexpected token '}', \"{\"a\":}\" is not valid JSON' - byte-identical to Node 20.0.0..20.20.2 and NOT to Node 21.7.3/22.x/24.x/25.x/26.x (all append ' (line 1 column N)') nor Node 18.20.8 (old wording). Node 21+ (V8 >= 11.8) adds the line/column suffix; Node 20 (V8 11.3) does not. Discriminator 2 (llhttp error text, recorded from target caiji fetch to loopback :22/:3306, phase17): 'Parse Error: Expected HTTP/, RTSP/ or ICE/'. Calibration across Node 20.x: 20.0.0-20.19.4 (llhttp 8.1.0-9.2.1) emit 'Parse Error: Expected HTTP/'; 20.19.5 (llhttp 9.3.0) is the first 20.x emitting the long message; 20.19.6/20.20.0 (9.3.0) and 20.20.2 (9.3.1) same. Upper bound = 20.20.2 (last Node 20 release, 2026-03-24). Window: 20.19.5, 20.19.6, 20.20.0, 20.20.1, 20.20.2. Within the window no further narrowing: llhttp 9.3.0 vs 9.3.1 produce identical messages on 16 malformed-response probes; changelog diffs are internal deps/CVE fixes with no remote-observable surface.",
+   "evidence": [
+    "phase31/evidence/p31_json_err_20261218_181859.json",
+    "phase21/evidence/p21b_sourcemap_error_probe.json",
+    "phase17/evidence/p17_rebind_portscan.json",
+    "phase35a/version_fingerprint_matrix.json",
+    "phase35a/lab/fp_battery.js",
+    "phase35a/lab/fp_llhttp2.js",
+    "phase35a/lab/exact4_out.txt"
+   ]
+  },
+  {
+   "id": "P35A-02",
+   "severity": "high",
+   "status": "confirmed by calibration (version gate satisfied)",
+   "title": "CVE-2026-111497（Node2Shell）版本条件满足：Node 20 已 EOL，无修复版本；目标受影响",
+   "detail": "Node 20 is end-of-life (last release 20.20.2 on 2026-03-24); per the advisory the fix landed only in Node 22.23.4 / 24.22.1 / 26.12.1 and EOL lines 18/20/25 remain affected. Local calibration: zlib.constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH is ABSENT on every Node 20.x build tested (20.0.0, 20.2.0, 20.4.0, 20.8.0, 20.12.0, 20.16.0, 20.18.0, 20.19.0, 20.19.3, 20.19.4, 20.19.5, 20.19.6, 20.20.0, 20.20.2), absent on 18.20.8/21.7.3/22.0.0/22.23.3/24.22.0/25.9.0/26.12.0, and present (-17) only on 22.23.4. Combined with phase34a (caiji client = node-fetch v2.x, streaming zlib.createBrotliDecompress on attacker-controlled response) the chain BBR-25 -> caiji/xianyu URL control -> malicious Brotli response -> CVE-2026-111497 now has its version precondition satisfied. No exploit sent to production; no RCE claimed. Remaining gates: process identity/container/restart/PIE runtime facts, isolated same-version repro (phase33a section 4) using Node 20.19.5-20.20.2 official linux-x64 build + node-fetch 2.x.",
+   "evidence": [
+    "phase35a/version_fingerprint_matrix.json",
+    "phase34a/REPORT.md",
+    "phase33a/REPORT.md",
+    "phase32a/runtime_requirements.md"
+   ]
+  },
+  {
+   "id": "P35A-03",
+   "severity": "info",
+   "status": "negative (bound reached)",
+   "title": "窗口内精确补丁号（5 选 1）与其他组件精确版本仍不可黑盒确定",
+   "detail": "Node 20.19.5-20.20.2: no remote-observable difference (llhttp 9.3.0 vs 9.3.1 messages identical; changelog only internal deps/CVE fixes). node-fetch exact 2.x version: default UA identical across 2.x, no behavior delta observable. Express/body-parser exact version: only major inferred (Express 4.x + body-parser 1.x from 415 on br). nginx exact version hidden. Kernel version UNKNOWN (phase34b). Would require snapshot (node -v) or code execution to resolve the final patch number; irrelevant to vulnerability status since all 5 are Node 20 (unfixed).",
+   "evidence": [
+    "phase35a/version_fingerprint_matrix.json",
+    "phase35a/REPORT.md"
+   ]
+  }
+ ],
+ "verdict": "Node version pinned to 20.19.5-20.20.2 (Node 20.x, EOL, unfixed). Node2Shell version gate satisfied; chain now conditional only on runtime identity/build facts and isolated repro, not on Node version.",
+ "side_effects": [
+  "target: 0 requests this round (2 reachability checks failed: proxy 502 / TLS EOF)",
+  "external: downloaded 22 official Node win-x64 builds from nodejs.org via Clash for offline calibration; binaries and zips deleted afterwards, only JSON fingerprint results kept; fetched Node 20 changelog (deleted)"
+ ],
+ "artifacts": [
+  "phase35a/REPORT.md",
+  "phase35a/findings.json",
+  "phase35a/version_fingerprint_matrix.json",
+  "phase35a/p35a_version_oracle.py",
+  "phase35a/lab/"
+ ]
+}

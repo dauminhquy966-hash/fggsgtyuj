@@ -1,25 +1,66 @@
 {
  "phase": "34a",
  "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
- "updated_at": "2026-12-19T00:16:00+08:00",
+ "updated_at": "2026-12-19T01:10:00+08:00",
  "method": "black-box evidence + upstream source review; no source code, no lockfile, no snapshot",
  "fields": {
-  "app_http_client": {"value": "node-fetch v2.x (family pinned; exact version UNKNOWN)", "confidence": "high (verbatim error-string match with 2.6.7 source)", "evidence": "phase17/20 error strings: 'network timeout at: <url>' (v2 timeout option only), 'request to <url> failed, reason: <node core error>'; 152 timeout samples min 15452ms => timeout ~15000ms; default UA expected 'node-fetch/1.0 (+https://github.com/bitinn/node-fetch)' (capture pending)"},
-  "app_decompression_api": {"value": "streaming zlib.createBrotliDecompress() inside node-fetch v2 response handling", "confidence": "high (upstream 2.6.7 source + phase28 br decode)", "evidence": "node-fetch 2.6.7 lib/index.js: if (codings == 'br' && typeof zlib.createBrotliDecompress === 'function') body = body.pipe(zlib.createBrotliDecompress()); phase28: httpbin.org/brotli 200 collected; fake CE:br + plain body 500"},
-  "app_br_accept_encoding": {"value": "gzip,deflate (node-fetch v2 default; br not advertised but server-forced br is still decoded)", "confidence": "medium-high (source; header capture pending)"},
-  "app_redirect_follow": {"value": "follow by default, max 20 (node-fetch v2 default)", "confidence": "medium (source; app-level redirect re-validation observed phase16)"},
-  "node_version": {"value": "UNKNOWN", "hint": ">= 20 only (V8 >= 11.3 JSON error texts); fixed versions 22.23.4 / 24.22.1 / 26.12.1; EOL 18/20/25 affected; not guessable remotely"},
-  "brotli_patch_state": {"value": "UNKNOWN", "note": "BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH == -17 => patched; process.versions.brotli alone is not a patch criterion"},
-  "node_binary_pie": {"value": "UNKNOWN"},
-  "node_binary_build": {"value": "UNKNOWN"},
-  "brotli_implementation": {"value": "UNKNOWN"},
-  "uv_threadpool_size": {"value": "UNKNOWN"},
-  "node_process_uid_gid": {"value": "UNKNOWN"},
-  "node_capabilities": {"value": "UNKNOWN"},
-  "node_cgroup": {"value": "UNKNOWN"},
-  "node_container": {"value": "UNKNOWN", "hint": "host has docker0 172.17.0.1 reachable, 172.17.0.2-.6 EHOSTUNREACH, 2375/2376 closed (phase20); does not prove Node runs in a container"},
-  "restart_policy": {"value": "UNKNOWN"},
-  "other_brotli_call_sites": {"value": "UNKNOWN"}
+  "app_http_client": {
+   "value": "node-fetch v2.x (family pinned; exact version UNKNOWN)",
+   "confidence": "high (verbatim error-string match with 2.6.7 source)",
+   "evidence": "phase17/20 error strings: 'network timeout at: <url>' (v2 timeout option only), 'request to <url> failed, reason: <node core error>'; 152 timeout samples min 15452ms => timeout ~15000ms; default UA expected 'node-fetch/1.0 (+https://github.com/bitinn/node-fetch)' (capture pending)"
+  },
+  "app_decompression_api": {
+   "value": "streaming zlib.createBrotliDecompress() inside node-fetch v2 response handling",
+   "confidence": "high (upstream 2.6.7 source + phase28 br decode)",
+   "evidence": "node-fetch 2.6.7 lib/index.js: if (codings == 'br' && typeof zlib.createBrotliDecompress === 'function') body = body.pipe(zlib.createBrotliDecompress()); phase28: httpbin.org/brotli 200 collected; fake CE:br + plain body 500"
+  },
+  "app_br_accept_encoding": {
+   "value": "gzip,deflate (node-fetch v2 default; br not advertised but server-forced br is still decoded)",
+   "confidence": "medium-high (source; header capture pending)"
+  },
+  "app_redirect_follow": {
+   "value": "follow by default, max 20 (node-fetch v2 default)",
+   "confidence": "medium (source; app-level redirect re-validation observed phase16)"
+  },
+  "node_version": {
+   "value": "20.19.5 - 20.20.2 (phase35a calibration; Node 20.x EOL)",
+   "confidence": "high"
+  },
+  "brotli_patch_state": {
+   "value": "UNFIXED (Node 20 EOL; constant absent in all tested 20.x)",
+   "confidence": "high"
+  },
+  "node_binary_pie": {
+   "value": "UNKNOWN"
+  },
+  "node_binary_build": {
+   "value": "UNKNOWN"
+  },
+  "brotli_implementation": {
+   "value": "UNKNOWN"
+  },
+  "uv_threadpool_size": {
+   "value": "UNKNOWN"
+  },
+  "node_process_uid_gid": {
+   "value": "UNKNOWN"
+  },
+  "node_capabilities": {
+   "value": "UNKNOWN"
+  },
+  "node_cgroup": {
+   "value": "UNKNOWN"
+  },
+  "node_container": {
+   "value": "UNKNOWN",
+   "hint": "host has docker0 172.17.0.1 reachable, 172.17.0.2-.6 EHOSTUNREACH, 2375/2376 closed (phase20); does not prove Node runs in a container"
+  },
+  "restart_policy": {
+   "value": "UNKNOWN"
+  },
+  "other_brotli_call_sites": {
+   "value": "UNKNOWN"
+  }
  },
  "blackbox_surface_audited": [
   "/api/admin/monitoring/dashboard data.server: memoryUsed/memoryMax/memoryPercent/processors/uptime/threadCount only (no version)",
