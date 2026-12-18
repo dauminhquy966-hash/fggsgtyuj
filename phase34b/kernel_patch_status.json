@@ -9,7 +9,7 @@
   "elts_start": "2026-09-01",
   "elts_provider": "Freexian (commercial)",
   "elts_end_planned": "2031-06-30",
-  "implication": "no free security updates for bullseye since 2026-09-01; bullseye 5.10 kernel branch is EOL/unfixed in ELTS tracker for both CVEs; fixes exist only in bullseye linux-6.1 backport packages via ELTS"
+  "implication": "no free security updates for bullseye since 2026-09-01; bullseye 5.10 kernel branch is EOL in ELTS tracker; after phase36b source audit: Dirty Wrap unfixed in 5.10.275-1; SCTPhantom fixed since Debian 5.10.272-1; fixes for both exist in bullseye linux-6.1 backport packages via ELTS"
  },
  "cves": [
   {
@@ -17,39 +17,101 @@
    "name": "Dirty Wrap",
    "subsystem": "kTLS send path (sk_msg ring cursor / splice page-cache write)",
    "upstream_fix": "80a141905909ae1f46938180e7fb8c7291363c9a (7.4-rc6)",
-   "fixed_upstream_versions": ["6.1.195", "6.6.165", "6.12.122", "6.18.68", "7.3.9", "7.4-rc6"],
+   "fixed_upstream_versions": [
+    "6.1.195",
+    "6.6.165",
+    "6.12.122",
+    "6.18.68",
+    "7.3.9",
+    "7.4-rc6"
+   ],
    "debian_tracker": {
     "bullseye": "not listed (LTS ended 2026-08-31)",
-    "bookworm": {"6.1.176-1": "vulnerable", "6.1.195-1 (security)": "fixed", "advisory": "DLA-4991-1"},
-    "trixie": {"6.12.117-1": "vulnerable", "6.12.122-1 (security)": "fixed"},
-    "forky_sid": {"7.3.9-1": "fixed"}
+    "bookworm": {
+     "6.1.176-1": "vulnerable",
+     "6.1.195-1 (security)": "fixed",
+     "advisory": "DLA-4991-1"
+    },
+    "trixie": {
+     "6.12.117-1": "vulnerable",
+     "6.12.122-1 (security)": "fixed"
+    },
+    "forky_sid": {
+     "7.3.9-1": "fixed"
+    }
    },
    "freexian_elts_tracker": {
-    "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
-    "linux-6.1 bullseye backport": {"version": "6.1.195-1~deb11u1", "status": "fixed", "advisory": "ELA-1946-1"}
+    "linux bullseye 5.10": {
+     "version": "5.10.275-1",
+     "status": "vulnerable",
+     "fixed": "bullseye (unfixed) end-of-life"
+    },
+    "linux-6.1 bullseye backport": {
+     "version": "6.1.195-1~deb11u1",
+     "status": "fixed",
+     "advisory": "ELA-1946-1"
+    }
    },
-   "target_assessment": "if kernel is stock bullseye 5.10 (<=5.10.275-1): VULNERABLE per ELTS tracker, 5.10 branch EOL; if bullseye linux-6.1 >= 6.1.195-1~deb11u1: fixed; actual kernel UNKNOWN",
-   "source_urls": ["https://security-tracker.debian.org/tracker/CVE-2026-145930", "https://deb.freexian.com/extended-lts/tracker/CVE-2026-145930"]
+   "target_assessment": "if kernel is stock bullseye 5.10 (<=5.10.275-1, source-confirmed unfixed in v5.10.275/v5.10.276): conditional candidate provided tls module + kTLS + splice + seccomp allow; if bullseye linux-6.1 >= 6.1.195-1~deb11u1: fixed; actual kernel UNKNOWN",
+   "source_urls": [
+    "https://security-tracker.debian.org/tracker/CVE-2026-145930",
+    "https://deb.freexian.com/extended-lts/tracker/CVE-2026-145930"
+   ],
+   "source_verified_20261219": "v5.10.275 and v5.10.276 tls_sw.c lack the cursor fix; Debian 5.10.275-1 changelog has no entry"
   },
   {
    "cve": "CVE-2026-64564",
    "name": "SCTPhantom",
    "subsystem": "SCTP ASCONF DEL-IP transport UAF",
    "upstream_fix": "9b2854f86f0b56e9027d68e7a3fc909d1a9b566f (7.2-rc5)",
-   "fixed_upstream_versions": ["6.1.187", "6.12.101", "7.1.6"],
+   "fixed_upstream_versions": [
+    "6.1.187",
+    "6.12.101",
+    "7.1.6"
+   ],
    "debian_tracker": {
     "bullseye": "not listed (LTS ended 2026-08-31)",
-    "bookworm": {"6.1.176-1": "vulnerable", "6.1.187-1": "fixed (DLA-4777-1)", "6.1.195-1 (security)": "fixed"},
-    "trixie": {"6.12.117-1": "vulnerable", "6.12.101-1": "fixed (DSA-6415-1)", "6.12.122-1 (security)": "fixed"},
-    "forky_sid": {"7.3.9-1": "fixed"},
-    "linux-6.12 bookworm security": {"6.12.121-1~deb12u1": "fixed (DLA-4745-1)"}
+    "bookworm": {
+     "6.1.176-1": "vulnerable",
+     "6.1.187-1": "fixed (DLA-4777-1)",
+     "6.1.195-1 (security)": "fixed"
+    },
+    "trixie": {
+     "6.12.117-1": "vulnerable",
+     "6.12.101-1": "fixed (DSA-6415-1)",
+     "6.12.122-1 (security)": "fixed"
+    },
+    "forky_sid": {
+     "7.3.9-1": "fixed"
+    },
+    "linux-6.12 bookworm security": {
+     "6.12.121-1~deb12u1": "fixed (DLA-4745-1)"
+    }
    },
    "freexian_elts_tracker": {
-    "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
-    "linux-6.1 bullseye backport": {"version": "6.1.187-1~deb11u1", "status": "fixed", "advisory": "ELA-1821-1"}
+    "linux bullseye 5.10": {
+     "version": "5.10.275-1",
+     "status": "vulnerable",
+     "fixed": "bullseye (unfixed) end-of-life",
+     "tracker_note": "EOL default marker; contradicted by source+changelog (phase36b)"
+    },
+    "linux-6.1 bullseye backport": {
+     "version": "6.1.187-1~deb11u1",
+     "status": "fixed",
+     "advisory": "ELA-1821-1"
+    }
    },
-   "target_assessment": "if kernel is stock bullseye 5.10 (<=5.10.275-1): VULNERABLE per ELTS tracker, 5.10 branch EOL; if bullseye linux-6.1 >= 6.1.187-1~deb11u1: fixed; actual kernel UNKNOWN",
-   "source_urls": ["https://security-tracker.debian.org/tracker/CVE-2026-64564", "https://deb.freexian.com/extended-lts/tracker/CVE-2026-64564"]
+   "target_assessment": "if bullseye kernel package < 5.10.272-1: vulnerable (provided sctp module + SCTP socket); if >= 5.10.272-1: fixed; if bullseye linux-6.1 >= 6.1.187-1~deb11u1: fixed; actual kernel UNKNOWN",
+   "source_urls": [
+    "https://security-tracker.debian.org/tracker/CVE-2026-64564",
+    "https://deb.freexian.com/extended-lts/tracker/CVE-2026-64564"
+   ],
+   "debian_bullseye_5_10_fix": {
+    "upstream_5_10_backport": "a9ce31be4cb1 (committed 2026-08-19; reachable from v5.10.275; guard at sm_make_chunk.c L3153-3157)",
+    "debian_changelog": "5.10.272-1 (2026-10-16): sctp: don't free the ASCONF's own transport in DEL-IP processing; 5.10.275-1 includes ChangeLog-5.10.273/274/275",
+    "fixed_since": "5.10.272-1",
+    "vulnerable_if": "bullseye kernel package < 5.10.272-1"
+   }
   }
  ],
  "reachability_preconditions_unverified": [
@@ -61,8 +123,14 @@
   "container identity / privileged / docker.sock - UNKNOWN (host has docker0 172.17.0.1 reachable, 172.17.0.2-.7 EHOSTUNREACH, 2375/2376 closed)"
  ],
  "notes": [
-  "No candidate marked applicable or excluded; no production LPE executed",
-  "Dirty Wrap / SCTPhantom remain conditional kernel candidates gated on kernel snapshot",
-  "Mitigations: upgrade kernel (ELTS 6.1 backport or supported distro); blacklist tls/sctp if no patch; container seccomp/privileged/docker.sock hardening; disable unprivileged userns"
- ]
+  "Errata 2026-12-19 (phase36b): SCTPhantom fix status corrected to 'fixed since Debian 5.10.272-1'; Dirty Wrap remains unfixed in 5.10.275-1",
+  "No candidate marked applicable or excluded for the target; no production LPE executed; target runtime facts UNKNOWN",
+  "Mitigations: upgrade kernel (ELTS 6.1 backport or supported distro); blacklist tls (and sctp if kernel < 5.10.272-1); container seccomp/privileged/docker.sock hardening; disable unprivileged userns"
+ ],
+ "errata_20261219": {
+  "source": "phase36b source-level audit",
+  "cve_2026_145930": "unchanged: bullseye linux 5.10.275-1 genuinely unfixed (v5.10.275/v5.10.276 tls_sw.c no fix; Debian 5.10.275-1 changelog no entry); fix only in bullseye linux-6.1 6.1.195-1~deb11u1 (ELA-1946-1)",
+  "cve_2026_64564": "CORRECTED: fixed for bullseye kernel packages >= 5.10.272-1 (5.10.y backport a9ce31be4cb1 2026-08-19, present in v5.10.275; Debian 5.10.272-1 changelog 2026-10-16 lists the fix). ELTS tracker 'vulnerable' for 5.10.275-1 is an EOL default marker, contradicted by source+changelog. Vulnerable only if kernel package < 5.10.272-1.",
+  "runtime_fact_disclaimer": "all target kernel/module/identity fields remain UNKNOWN; distro/source facts are not target runtime facts"
+ }
 }

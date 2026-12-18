@@ -54,6 +54,7 @@
    "evidence": ["phase17/REPORT_p17.md", "phase20/evidence/p20c_docker_siblings.json", "phase36a/applicability_matrix.json"]
   }
  ],
+ "runtime_fact_disclaimer": "Local ELF inspection of official nodejs.org linux-x64 builds and local runtime constant calibration are STATIC properties of official builds, NOT target runtime facts. Target runtime facts (exact Node patch within 20.19.5-20.20.2, official vs custom build, CPU arch, PIE/non-PIE, UV_THREADPOOL_SIZE, UID/GID, container, Seccomp/AppArmor, restart policy, kernel version, tls/sctp modules) are ALL UNKNOWN; 0 completed target requests this round. They require an authorized read-only runtime snapshot (process.versions, process.execPath + readelf -h/-d, /proc/<pid>/status, uid_map, cgroup, uname -r, dpkg -l 'linux-image*', lsmod).",
  "verdict": "Version and code path satisfy the precondition to reach the vulnerable Brotli decoder (memory corruption reachable in principle). Code execution on the target's exact path (node-fetch v2 streaming on Node 20.19.5-20.20.2) is UNVERIFIED and requires isolated same-version repro. Reliable execution is not established. No exploit sent to production; no RCE claimed.",
  "side_effects": [
   "target: 2 reachability probes (01:38), 0 completed requests, 0 Brotli streams, 0 exploitation, 0 writes",

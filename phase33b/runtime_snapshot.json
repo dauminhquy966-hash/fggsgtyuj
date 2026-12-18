@@ -103,7 +103,7 @@
   "docker ps -a --no-trunc",
   "ls -l /var/run/docker.sock"
  ],
- "updated_at": "2026-12-19T00:16:00+08:00",
+ "updated_at": "2026-12-19T02:30:00+08:00",
  "blackbox_verification": {
   "status": "no external leak for any kernel/host field; target unreachable via Clash 00:09-00:16 (+08)",
   "userspace_evidence": "Debian 11 (OpenSSH 8.4p1-5+deb11u7, nginx Debian-style pages)",
@@ -120,5 +120,13 @@
    "container_identity"
   ],
   "reference": "phase34b/blackbox_host_facts.json, phase34b/kernel_patch_status.json"
+ },
+ "errata_20261219": {
+  "source": "phase36b",
+  "changes": [
+   "CVE-2026-64564 SCTPhantom: fixed for bullseye kernel packages >= 5.10.272-1 (5.10.y backport a9ce31be4cb1; Debian 5.10.272-1 changelog 2026-10-16); vulnerable only if < 5.10.272-1; ELTS tracker vulnerable flag is EOL default marker",
+   "CVE-2026-145930 Dirty Wrap: unfixed in bullseye 5.10.275-1 (v5.10.275/v5.10.276 tls_sw.c source-confirmed); fix only in bullseye linux-6.1 6.1.195-1~deb11u1",
+   "all snapshot fields remain UNKNOWN - no authorized snapshot provided"
+  ]
  }
 }

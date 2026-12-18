@@ -1,8 +1,9 @@
-# bbr 线 root 链清单（截至 2026-12-18，phase26 后）
+# bbr 线 root 链清单（初版 2026-12-18 phase26 后；就地修订至 2026-12-19 phase37a）
 
 - 目标：`yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`）
 - 口径：只统计"理论终点为宿主机 root/命令执行"的链；管理员接管、存储型 XSS、license 伪造单列为"非 root 链"。
-- 结论：**候选 root 链 14 条，打通 0 条。**
+- 结论：**候选 root 链 14 条，打通 0 条**（2026-12-19 仍为 0 条；新增候选链 BBR-25 → `caiji/xianyu` → node-fetch v2 流式 br → CVE-2026-111497 三档结论见 §6.15：①内存损坏成立（未在目标执行）②代码执行 UNVERIFIED ③稳定执行不成立；同版本隔离验证见 §6.16）。
+- 文档状态（2026-12-19 修订）：第一至五节保留 phase26 时点基线；当前结论以 §6.14（Node 锁定 20.19.5–20.20.2）与 §6.15（Node2Shell 三档 + 内核 root 边界源码复核）为准。§6.3/§6.4/§6.8/§6.9/§6.10/§七 中与 §6.14/§6.15 冲突的旧表述已就地改写并标【已修订】。
 
 ## 一、入口侧（外部 → 服务端执行/写文件）：8 条
 
@@ -21,7 +22,7 @@
 
 | # | 链 | 当前卡点 | 还差什么 |
 |---|---|---|---|
-| 9 | OpenSSH 8.4p1 / Debian 11 / nginx 组件 CVE | SSHole CVE-2026-123158 实测 `AUTH_REJECTED`（glibc 不符）；CVE-2024-6387 不适用；Debian 11 LTS 2026-08-31 结束；内核版本未知；nginx 版本隐藏（推断 1.20.1） | 精确版本 + 可用未认证 RCE（当前没有） |
+| 9 | OpenSSH 8.4p1 / Debian 11 / nginx 组件 CVE | SSHole CVE-2026-123158 实测 `AUTH_REJECTED`（glibc 不符）；CVE-2024-6387 不适用；Debian 11 LTS 2026-08-31 结束；内核版本未知；nginx 版本隐藏（推断 1.20.1）。**后续（§6.9/§6.10/§七）**：CVE-2026-123007 需 AVX-512 EVEX memcpy + 单连接 ~128GB + ≥300Mbps 且无公开 PoC → 不可执行；CVE-2026-123633 仅 DoS + 版本未知；OpenSSH 无服务端未认证 RCE | 精确版本 + 可用未认证 RCE（当前没有） |
 | 10 | 本机其它服务直接利用（3306 等） | 公网只开 22/80/443；3000/3306 公网 filtered；3306 仅回环（经 SSRF 观测）；无 Docker API；无其它容器 | 3306 外部不可达，且无 SQL 客户端原语 |
 
 ## 三、后渗透提权（依赖"先有执行权"）：4 条
@@ -30,7 +31,7 @@
 |---|---|---|---|
 | 11 | Docker socket → 宿主 root | docker0 存在（172.17.0.1 网关同服务）；2375/2376 关闭；无其它容器；docker.sock 是否存在/权限未知 | 先有 node 执行权 + socket 可写 + Node 进程身份/容器边界 |
 | 12 | sudo/cron/systemd 可写点 → root | 纯黑盒不可见 | 先有 shell + `sudo -l`、可写 cron/unit 枚举 |
-| 13 | 内核提权（Dirty Pipe / PwnKit / overlayfs） | 内核版本未知（Debian 11 推断 5.10） | 先有 shell + `uname -r` |
+| 13 | 内核提权（Dirty Pipe / PwnKit / overlayfs） | 内核版本未知（Debian 11 推断 5.10）。**2026-12-19 源码级复核（§6.15）**：Dirty Wrap（CVE-2026-145930）在 bullseye 5.10.275-1 未修（需 tls 模块）；SCTPhantom（CVE-2026-64564）自 Debian 5.10.272-1 起已修（仅 < 5.10.272-1 适用）；其余 2026 公开 LPE 在 bullseye 均已修 | 先有 shell + `uname -r` / 内核包版本 |
 | 14 | 容器逃逸 → 宿主 root | Node 是否在容器内未知（docker0 存在，但 172.17.0.1 与 127.0.0.1 服务一致） | 运行态快照（`/proc/<pid>/status`、`uid_map`、`mountinfo`、`capsh --print`） |
 
 ## 四、非 root 链（看似但终点不是 root）：3 条
@@ -43,13 +44,13 @@
 
 ## 五、汇总
 
-- 14 条全部汇聚到同一个缺失环节：**一个"外部可控 → 服务端代码/命令执行"的原语**。
+- 14 条全部汇聚到同一个缺失环节：**一个"外部可控 → 服务端代码/命令执行"的原语**（2026-12-19：该原语候选 = CVE-2026-111497，版本门槛已过、代码执行 UNVERIFIED，见 §6.14/§6.15/§6.16）。
 - 最有希望但被卡住的两条：#1 meeting-app 门禁（差服务端环境条件/源码）、#3 SSRF 入口升级（差能带 Authorization 的入口）。
 - 其余 12 条已实测阴性或纯前置依赖，在当前黑盒面下没有可推进的动作。
 
 ## 六、按服务逐项查 CVE（2026-12-18）
 
-> 结论先说：**#9 不再是"无可用 CVE"。** nginx 两条未认证 RCE（CVE-2026-123007 / CVE-2026-123633）覆盖目标版本区间，且 Debian 11 已停止 LTS（2026-08-31），两条均无 bullseye 修复；入口侧另有一条 Node.js Brotli 解码 RCE（CVE-2026-111497）。后渗透内核 LPE 有 4 条已核实。
+> 结论先说（2026-12-19 修订，旧文"后渗透内核 LPE 有 4 条已核实"作废）：**#9 不再是"无可用 CVE"**，nginx 两条未认证 RCE（CVE-2026-123007 / CVE-2026-123633）覆盖目标版本区间且 bullseye 无修复，但 phase31 复核（§6.10/§七）判定 123007 需 AVX-512 + 单连接 ~128GB + ≥300Mbps 且无公开 PoC → 不可执行。入口侧 Node.js Brotli 解码 RCE（CVE-2026-111497）：phase35a 已将目标 Node 锁定为 **20.19.5–20.20.2**（EOL，无修复），版本门槛已过（§6.14）；三档结论见 §6.15。后渗透内核 LPE 经 phase36b 源码级复核：bullseye 5.10 仅 **Dirty Wrap（CVE-2026-145930）** 确认未修；**SCTPhantom（CVE-2026-64564）自 Debian 5.10.272-1 起已修**；2026 年其余公开 LPE 在 bullseye 均已修复（§6.15）。
 
 ### 6.1 nginx（版本隐藏；Debian 11 默认 1.18.0-6.1+deb11uX，或 nginx.org 1.20.x；实测 TLS1.3 + ALPN h2，直接终结 TLS，反代 127.0.0.1:3000）
 
@@ -81,17 +82,17 @@
 |---|---|---|---|---|
 | CVE-2026-31431 | copy.fail，algif_aead 内核 LPE | 本地普通用户 | 5.10.251-3（DLA-4560-1） | 已修复版本存在；目标是否更新未知 |
 | CVE-2026-43499 | GhostLock，rtmutex UAF LPE + 容器逃逸 | 本地普通用户 | 5.10.262-1（DLA-4717-1） | 同上 |
-| **CVE-2026-64564** | SCTPhantom，SCTP ASCONF UAF LPE + 容器逃逸 | 本地普通用户 + SCTP 模块（多数发行版默认可用） | **无 bullseye 修复**（bookworm 6.1.187-1 / trixie 6.12.101-1） | NGINX2Root 提权环节用的就是它 |
-| **CVE-2026-145930** | Dirty Wrap，kTLS splice UAF LPE + 条件性容器逃逸 | 本地普通用户 | **无 bullseye 修复**（bookworm DLA-4991-1） | 2026-12 中旬刚披露 |
-| CVE-2026-98432 | IPv4 TCP `inet_opt` UAF | 远程触发有争议（内核团队 9.8 / Red Hat 5.9） | 无 bullseye 修复 | 需进一步确认可利用性 |
+| **CVE-2026-64564** | SCTPhantom，SCTP ASCONF UAF LPE + 容器逃逸 | 本地普通用户 + SCTP 模块（多数发行版默认可用） | **自 5.10.272-1 起已修**（5.10.y 回移 `a9ce31be4cb1` 2026-08-19；Debian `5.10.272-1` changelog 2026-10-16 已列入）；仅内核包 **< 5.10.272-1** 适用。ELTS tracker 仍标 5.10.275-1 vulnerable 属 EOL 默认标记（§6.15 源码+changelog 核实）。其它分支：bookworm 6.1.187-1 / trixie 6.12.101-1 / bullseye linux-6.1 6.1.187-1~deb11u1 | NGINX2Root 提权环节用的就是它，但仅对停在 5.10.272-1 之前的主机成立 |
+| **CVE-2026-145930** | Dirty Wrap，kTLS splice UAF LPE + 条件性容器逃逸 | 本地普通用户 + `tls` 模块 + kTLS + `splice()` + seccomp 允许 | **5.10.275-1 未修（源码核实：v5.10.275/v5.10.276 `tls_sw.c` 无修复，Debian 5.10.275-1 changelog 无）**；修复只在 bullseye `linux-6.1` 6.1.195-1~deb11u1（ELA-1946-1）/ bookworm 6.1.195-1（DLA-4991-1）/ trixie 6.12.122-1 / sid 7.3.9-1 | 2026-12 中旬披露；**bullseye 5.10 唯一源码级确认未修的公开 LPE 候选**；缓解 `blacklist tls` |
+| CVE-2026-98432 | IPv4 TCP `inet_opt` UAF | 远程触发有争议（内核团队 9.8 / Red Hat 5.9） | **已修**（phase36b ELTS 全量审计列为 fixed） | 不再列为候选 |
 
-**结论**：拿到任意本地执行权（例如 nginx worker）后，有多条公开 LPE 可冲 root；Debian 11 对 2026-09 之后的 CVE 不再提供免费修复。
+**结论（2026-12-19 修订）**：拿到任意本地执行权后，bullseye 5.10 上经源码核实的可用公开 LPE 只剩 Dirty Wrap（CVE-2026-145930，需 `tls` 模块）；SCTPhantom 仅当内核包 < 5.10.272-1 时适用；2026 年其它公开 LPE 在 bullseye 均已修复（§6.15）。Debian 11 自 2026-09-01 起无免费安全更新；ELTS 仍把 5.10 的 6,374 条 CVE 标为 vulnerable，但 tracker 标记 ≠ 代码缺失，必须源码级核对。
 
-### 6.4 Node.js / Express（版本未知；`Server`/`X-Powered-By` 无泄露）
+### 6.4 Node.js / Express（phase35a 已锁定 **Node 20.19.5–20.20.2**，§6.14；代码执行 UNVERIFIED，§6.15；`Server`/`X-Powered-By` 无泄露）
 
 | CVE | 类型 | 影响范围 | 前提 | 说明 |
 |---|---|---|---|---|
-| **CVE-2026-111497**（Node2Shell / Broccoli2Shell，CVSS 4.0 9.2） | Brotli 解码器越界写 → 未认证 RCE | Node 22.x <22.23.4、24.x <24.22.1、26.x <26.12.1；**18.x / 20.x / 25.x 已 EOL，无修复** | 服务端对攻击者可控数据做 Brotli 解码：Imperva 验证了 `fetch()` 消费恶意 Brotli 响应与 **Express 5 + body-parser 解码传入 `Content-Encoding: br` 请求体**两条路径 | 若目标跑 Node 18/20（Debian 11 常见）或未升级的 22/24 → 潜在入口侧 RCE；需先确认 Node 版本与 body-parser 是否解 br |
+| **CVE-2026-111497**（Node2Shell / Broccoli2Shell，CVSS 4.0 9.2） | Brotli 解码器越界写 → 未认证 RCE | Node 22.x <22.23.4、24.x <24.22.1、26.x <26.12.1；**18.x / 20.x / 25.x 已 EOL，无修复** | 服务端对攻击者可控数据做 Brotli 解码：Imperva 验证了 `fetch()` 消费恶意 Brotli 响应与 Express 5 + body-parser 解码传入 `Content-Encoding: br` 请求体 | **版本已锁定 20.19.5–20.20.2（EOL Node 20，无修复；官方构建常量探测 `BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` 全部 ABSENT）→ 版本条件已满足**。入站 br 请求体 415 排除（Express 4 + body-parser 1.x）；出站 node-fetch v2 流式 `createBrotliDecompress()` 可达（phase28/36a）。三档：①内存损坏成立（未在目标执行）②代码执行 UNVERIFIED（公开复现仅 24.22.0 其它宿主/路径，不覆盖 node-fetch v2）③稳定执行不成立（§6.15）；同版本隔离验证见 §6.16 |
 | CVE-2026-143945 | V8 `JSON.parse` 内存破坏 → RCE | Node 26.x <26.15.1 | 处理恶意 JSON | 2026-12 刚披露；22/24 不受影响 |
 | CVE-2024-43796 / 45590 / 45296 | Express/body-parser/path-to-regexp：XSS、DoS、ReDoS | 旧版 Express/body-parser | — | 非 RCE，仅作版本指纹 |
 | CVE-2022-23540 / 23539 / 23541 | jsonwebtoken ≤8.5.1：未指定 algorithms 时 alg:none 绕过等 | 旧版 jsonwebtoken | `jwt.verify()` 未显式指定 algorithms | 仅伪造 token；已有 admin token，无增量 |
@@ -121,8 +122,8 @@
 | 链 | CVE 前缺口 | CVE 后状态 |
 |---|---|---|
 | #9 主机侧 nginx | 无未认证 RCE | **有候选**：CVE-2026-123007（默认配置，HTTP/2 已开，Debian 11 无修复）+ CVE-2026-123633（若 1.20.x）；待确认 CPU/带宽/build |
-| #11–#14 后渗透 | 需先有 shell | 补齐 4 条内核 LPE（31431/43499/64564/145930）+ Docker 3 类 CVE；仍需先拿 worker shell |
-| 入口侧 #1–#8 | 缺执行原语 | 新增候选：Node CVE-2026-111497（若 Node 18/20 或未修 22/24 且解 br） |
+| #11–#14 后渗透 | 需先有 shell | phase36b 审计后：bullseye 5.10 仅 Dirty Wrap（145930）源码级确认未修；SCTPhantom 自 5.10.272-1 已修；其余 2026 公开 LPE（31431/43499/43503/46300/46331/98432/99999/99362/23209）在 bullseye 均 fixed；Docker 3 类 CVE 仍需先有执行权 |
+| 入口侧 #1–#8 | 缺执行原语 | 新增候选：Node CVE-2026-111497 —— 版本已锁定 20.19.5–20.20.2（命中未修区间，§6.14），路径 node-fetch v2 流式 br 可达；代码执行 UNVERIFIED（§6.15） |
 | #10 3306 | 不可达 | 不变（MariaDB RCE 需认证） |
 | #1/#2/#3/#4/#5/#6/#7/#8 原有 | — | 不变（均为自定义代码逻辑，无 CVE 可套） |
 
@@ -130,31 +131,31 @@
 
 1. **HTTP/2 指纹**：ALPN `h2`、TLS 1.3 `TLS_AES_256_GCM_SHA384`；remote SETTINGS = nginx 默认值（`maxConcurrentStreams=128`、`initialWindowSize=65536`、`maxFrameSize=16777215`、`headerTableSize=4096`、`enablePush=true`）；响应头 `server: nginx` 无版本。**版本仍无法外部确认**，但 CVE-2026-123007/123633 的 HTTP/2+TLS 前提已确认成立。
 2. **br 请求体**：`identity`/`gzip` → 200 并解析出「账号或密码不能为空」；`br`（合法与非法 Brotli）→ **415 `unsupported content encoding "br"`**。判定 body-parser 1.x（Express 4；br 支持在 body-parser 2.0.0/Express 5 才加入）→ **CVE-2026-111497 经 body-parser 请求体路径排除**。
-3. **SSRF 客户端 br 解压（phase28 已测）**：`POST /api/caiji/xianyu` 指向 `https://httpbin.org/brotli` → 200 `code:0 采集成功`；伪 `Content-Encoding: br`/`gzip` 头 + 明文体 → 500 `服务器内部错误`（客户端确实按头解压、失败抛错）。**CVE-2026-111497 的 fetch 路径功能可达**，但利用取决于目标 Node 版本（未知：18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1），且需自控恶意 Brotli 服务；未发恶意流。
-   - 入口侧 #3 因此从“盲 SSRF”升级为“**条件性 RCE 入口**”（Node 版本命中时），是当前除 nginx 123007 外第二条有实质动作空间的链。→ **phase31 复核后下调为「仅 DoS/crash，不是 root」**（见 §6.10）。
+3. **SSRF 客户端 br 解压（phase28 已测）**：`POST /api/caiji/xianyu` 指向 `https://httpbin.org/brotli` → 200 `code:0 采集成功`；伪 `Content-Encoding: br`/`gzip` 头 + 明文体 → 500 `服务器内部错误`（客户端确实按头解压、失败抛错）。**CVE-2026-111497 的 fetch 路径功能可达**，但利用取决于目标 Node 版本（未知：18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1），且需自控恶意 Brotli 服务；未发恶意流。【已修订：Node 已锁定 20.19.5–20.20.2（§6.14）；三档结论见 §6.15】
+   - 入口侧 #3 因此从“盲 SSRF”升级为“**条件性 RCE 入口**”（Node 版本命中时），是当前除 nginx 123007 外第二条有实质动作空间的链。→ phase31 复核后曾下调为「仅 DoS/crash，不是 root」（见 §6.10）【已修订：§6.12/§6.15 反证——流式响应解压同样可 RCE（Imperva/ELLIO），BBR 路径三档 = 内存损坏成立 / 代码执行 UNVERIFIED / 稳定执行不成立；入站 415 仍排除】。
 
 
-### 6.10 phase31 复核：Node2Shell 原理与适用性（2026-12-18 18:18–18:35）
+### 6.10 phase31 复核：Node2Shell 原理与适用性（2026-12-18 18:18–18:35）【历史结论，部分已被 §6.12/§6.14/§6.15 取代】
 
 1. **原理**：Brotli `DecodeBlockTypeAndLength()` 在 `max_block_type<=1` 时 `return BROTLI_FALSE`(0) == `SUCCESS`；safe（流式）路径把它当 `NEEDS_MORE_INPUT` → 状态机死循环（state 7/20，100% CPU）；非 safe（批量）路径丢弃返回值 → `block_length[1]` 下溢 `0xFFFFFFFF` → 越界解码/内存破坏。修复（v1.2.1/1.1.1/1.0.10，上游 `0ed4268a`；Node 22.23.4/24.22.1/26.12.1）新增 `-17 ERROR_FORMAT_BLOCK_SWITCH` 并用 `BROTLI_SAFE_WITH_STATUS` 终止。触发需在单 meta-block 内耗尽 `2^24` 的 `block_length`（公开耗尽流约 23MB；另有 8 字节 DoS / 13 字节条件触发）。
-2. **公开 PoC 结果矩阵**：RCE 只在 3 个固定实验室 profile 成立（Node v24.22.0 + Express 5.3.0/body-parser 2.4.0 请求体；v24.9.0 fetch worker；v24.9.0 worker record transform），前提为 **non-PIE Node 二进制 + bookworm + `UV_THREADPOOL_SIZE=1` + 单 libuv worker + fd 19 + 精确 app 序列 + supervisor 重启 + ASLR 猜中**。所有 HTTP 客户端解压场景（fetch/Undici/Axios/node-fetch/Got/SuperAgent/decompress-response/Next.js）与 stock async zlib 在 v20.19.5/22.23.3/24.9.0/24.22.0/26.12.0 上**只到 crash/DoS**。独立 C 级复现（lesterlam/node2shell）测得流式输入缓冲 OOB 写只到 state 偏移 99（`ringbuffer` 指针在 136 未被改写）→ 该路径无指针控制。
+2. **公开 PoC 结果矩阵**：RCE 只在 3 个固定实验室 profile 成立（Node v24.22.0 + Express 5.3.0/body-parser 2.4.0 请求体；v24.9.0 fetch worker；v24.9.0 worker record transform），前提为 **non-PIE Node 二进制 + bookworm + `UV_THREADPOOL_SIZE=1` + 单 libuv worker + fd 19 + 精确 app 序列 + supervisor 重启 + ASLR 猜中**。所有 HTTP 客户端解压场景（fetch/Undici/Axios/node-fetch/Got/SuperAgent/decompress-response/Next.js）与 stock async zlib 在 v20.19.5/22.23.3/24.9.0/24.22.0/26.12.0 上**只到 crash/DoS**。【已修订（§6.12/§6.15）：该"只到 crash/DoS"作废——流式响应解压同样可 RCE（Imperva 24.22.0 arm64 fetch；ELLIO 24.22.0 x86-64 fetch/axios/got/SuperAgent），但均不覆盖 node-fetch v2；BBR 路径代码执行 UNVERIFIED】独立 C 级复现（lesterlam/node2shell）测得流式输入缓冲 OOB 写只到 state 偏移 99（`ringbuffer` 指针在 136 未被改写）→ 该路径无指针控制。
 3. **对目标**：
    - 请求体路径：`415 unsupported content encoding "br"`（body-parser 1.x / Express 4，无 br 解压代码）→ **不可达，且外部不可造**（需服务端升 Express 5/body-parser 2.x）。
    - 响应体路径：`caiji/xianyu` 解 br 功能可达（phase28），但 RCE 前提（上列 7 项）**全部不可造**；且缺"目标可达、能返回任意字节 + `Content-Encoding: br`"的交付宿主（自有 VPS `104.248.156.75` 目标侧不可达；httpbin 不能同时给任意 body 与 CE 头）→ **最多 crash/DoS，不是 root**。
-   - 版本：V8 ≥ 11.3 JSON 报错消息集 → **Node ≥ 20**；精确小版本不可远程锁定；命中未修区间也只到 DoS。
+   - 版本：V8 ≥ 11.3 JSON 报错消息集 → **Node ≥ 20**；精确小版本不可远程锁定；命中未修区间也只到 DoS。【已修订：phase35a 已锁定 20.19.5–20.20.2（§6.14）；"只到 DoS"作废（§6.15）】
 4. **修正**：`POST /api/caiji/jiaoyiyou` 后端不存在（404 `Cannot POST`，2 次）→ br 解压 SSRF 入口只有 `/api/caiji/xianyu`；phase17 把 jiaoyiyou 列为受影响入口系误记。
 5. 未发任何 8 字节/13 字节/23MB 触发流（命中即自旋/崩溃不可回滚，且不是 root）。
 
 ---
 
-## 七、逐链缺口 → CVE → 前提可造性总表（phase31，2026-12-18）
+## 七、逐链缺口 → CVE → 前提可造性总表（phase31，2026-12-18）【历史表，phase31 时点；#3b/#9/#13 的结论已被 §6.14/§6.15 修订】
 
 | 链 | 精确缺口 | CVE/技术 | 前提现状 | 前提能否创造 | 结论 |
 |---|---|---|---|---|---|
 | #1 meeting-app 打包 | 环境就绪 + 拼接点 | 无 CVE（自定义代码） | 恒"打包环境未就绪"，55 组配置无感 | 否 | 关 |
 | #2 上传→路径/覆盖 | 可控文件名/路径原语 | 无 | 随机名、穿越全 404/400 | 否 | 关 |
 | #3 SSRF→内网 | 带 Authorization/可控 body 的入口 或 内网未授权 RCE | 无 | 仅 GET、无头、只回显 title 等 | 否 | 关 |
-| #3b SSRF 客户端 br 解压 | 交付宿主 + RCE 固定条件 | **CVE-2026-111497** | 功能可达；交付 ✗；RCE 前提 ✗ | 否 | 仅 DoS，不是 root |
+| #3b SSRF 客户端 br 解压 | 交付宿主 + RCE 固定条件 | **CVE-2026-111497** | 功能可达（版本已锁定 20.19.5–20.20.2，§6.14）；交付宿主 ✗；公开 RCE 前提不覆盖 node-fetch v2 | 否（交付宿主不可造；同版本隔离验证见 §6.16） | phase31：仅 DoS（已修订）→ §6.15 三档：内存损坏成立 / 代码执行 UNVERIFIED / 稳定执行不成立；不是 root |
 | #4 Web Push 盲 SSRF | 内网 HTTPS + 回读 | 无 | 盲、仅 HTTPS | 否 | 关 |
 | #5 SQLi→写文件 | 注入点 | MariaDB QVD-2026-48306（需 DB 凭据） | 9 端点×7 类全阴；3306 仅回环 | 否 | 关 |
 | #6 命令注入 | 执行类参数点 | 无 | 枚举 2000+ 无命中 | 否 | 关 |
@@ -167,10 +168,10 @@
 | #10 本机服务 | 3306 不可达 | MariaDB RCE | 公网只 22/80/443 | 否 | 关 |
 | #11 docker.sock | 先有 node 执行权 | 34040/17106/runc | 2375/2376 关闭；无其它容器 | 否（循环） | 关 |
 | #12 sudo/cron/systemd | 先有 shell | sudo 32463（1.9.5p2 不适用） | 黑盒不可见 | 否（循环） | 关 |
-| #13 内核 LPE | 先有本地执行 | 31431（已修 5.10.251-3）/43499（已修 5.10.262-1）/64564/145930/98432 | 无本地执行权 | 否（循环） | 关 |
+| #13 内核 LPE | 先有本地执行 | 31431/43499/98432 等均已在 bullseye 修复；SCTPhantom 64564 自 5.10.272-1 已修；仅 Dirty Wrap 145930 在 5.10.275-1 未修（需 tls 模块）（§6.15） | 无本地执行权 | 否（循环） | 关（条件候选：Dirty Wrap） |
 | #14 容器逃逸 | 先有容器内执行 | 同 #11/#13 | 运行态未知 | 否（循环） | 关 |
 
-**总判定**：14 条链 0 条可在当前黑盒面推进到 root；唯一外部可达且有公开 CVE 的两条（#9、#3b）都卡在**不可造前提**（CPU/带宽/无 PoC；415 + 交付宿主 + non-PIE/UV_THREADPOOL_SIZE=1/supervisor）。下一步只能等授权方给源码/运行态快照。
+**总判定（2026-12-19 更新：Node 已锁定 20.19.5–20.20.2，§6.14；Node2Shell 三档与内核审计见 §6.15；14 条链仍 0 条打通；新增候选链 BBR-25→caiji/xianyu→node-fetch v2 br→CVE-2026-111497，未执行、代码执行 UNVERIFIED）**：14 条链 0 条可在当前黑盒面推进到 root；唯一外部可达且有公开 CVE 的两条（#9、#3b）都卡在**不可造前提**（CPU/带宽/无 PoC；415 + 交付宿主 + non-PIE/UV_THREADPOOL_SIZE=1/supervisor）。下一步只能等授权方给源码/运行态快照。
 
 
 ### 6.11 phase32a 复核（2026-12-18 22:35–23:05，零生产请求）
@@ -215,3 +216,8 @@
   - 矩阵审计：ELTS `source-package/linux` Open issues 12,594 行；bullseye vulnerable **6,374** / fixed 6,202 / no DSA ignored 16 / unknown 2。CISA KEV（2026-12-17，1,853 条）2026 年新增 10 条 Linux 内核 CVE 在 bullseye 全部 fixed（或早已修复）；2026 公开 LPE（Copy Fail 31431、Dirty Frag 43284/43500、GhostLock 43499、DirtyClone 43503、Fragnesia 46300、act_pedit 46331、MPTCP 98432、PwnEscape 99999、NFS2ROOT 99362、macvlan 23209）在 bullseye 均 fixed。补充候选：KVM **Januscape**（CVE-2026-53359 + 46113，5.10 vulnerable，但 VM guest→host 威胁模型，不同链）；**排除** CVE-2026-23111（nf_tables UAF，ELTS 标 vulnerable，但引入于 6.4/6.5（Fixes 628bd3e49cba，2023-06-20），5.10.275 无 `nft_map_catchall_activate()` → tracker 假阳性）。结论：phase33b 未漏掉其它「应用进程→宿主 root」且实际可用的公开 LPE 候选；漏的是全量计数与 KVM 类候选；tracker vulnerable 必须源码级核对。
   - 目标内核版本仍 UNKNOWN；0 提权；不把公开/实验机结果写成 BBR 成功。
 - 产物：`phase36a/`（REPORT.md、findings.json、applicability_matrix.json、evidence/×2）、`phase36b/`（REPORT.md、findings.json、kernel_candidate_audit.json、evidence/×9）；已同步 `phase33b/kernel_matrix.json`（勘误 + audit_20261219 + excluded_candidates）、HANDOVER 阶段三十六A/B、本节。
+
+### 6.16 phase37a 修订收口 + Node2Shell 同版本隔离验证（2026-12-19）
+
+- **文档同步修订（就地改写，非追加）**：`ROOT_CHAIN_INVENTORY_BBR.md` §6 导语、§6.3（SCTPhantom 自 5.10.272-1 已修；Dirty Wrap 5.10.275-1 未修；98432 已修）、§6.4（Node 锁定 20.19.5–20.20.2）、§6.8、§6.9/§6.10（标历史）、§七（#3b/#9/#13）；`HANDOVER_BBR.md` 阶段三十三B/三十四A/三十四B 标历史结论并修正 SCTPhantom 表述；`phase34b/kernel_patch_status.json`、`phase34b/REPORT.md`、`phase33b/runtime_snapshot.json` 同步勘误；`phase36a/36b` 的 REPORT/findings 加入「运行态事实声明」（本地 ELF / 发行版源码结论 ≠ 目标运行事实，目标运行态全部 UNKNOWN）。
+- **同版本隔离验证（phase37a/lab，仅本机回环，零生产流量）**：官方 Node 20.19.5 x64 构建 + node-fetch 2.6.7 原始源码 + 最小 HTTP 服务 `body.pipe(zlib.createBrotliDecompress())` 流式路径（与目标 `caiji/xianyu` 同构）；本机恶意 Brotli 回环服务只发三类负载：合法 br（对照 200）、伪 br 头 + 明文（流错误 500，与 phase28 目标行为一致）、8 字节触发流（观察自旋/崩溃）。22.23.4 作已修对照。结果与限制见 `phase37a/REPORT.md`：验证的是「同版本 + 同客户端库 + 同流式 API」在官方 x64 构建上的解码器行为；目标架构/构建类型/补丁号/线程池/进程身份仍 UNKNOWN，不把本机结果写成目标成功。

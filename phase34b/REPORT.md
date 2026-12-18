@@ -3,6 +3,8 @@
 - 日期：2026-12-19 00:06–00:16（UTC+8）
 - 目标：`yjkftzczczc.yjkft.bbroot.com` / `206.187.201.175`（仅 bbr 线）
 - 约束：**零生产请求（本轮目标不可达，0 个完成请求）、零提权、零写操作**；无授权方快照 → 主机字段保持 `UNKNOWN`；本报告只做「外部可观测事实 + 发行版补丁状态 + 判定树」，**不写成已适用/已提权**。
+
+> **勘误（2026-12-19，phase36b 源码级复核）**：① SCTPhantom（CVE-2026-64564）**并非"无 5.10 修复"**——5.10.y 回移 `a9ce31be4cb1`（2026-08-19）已在 v5.10.275 中，Debian bullseye-security `5.10.272-1`（2026-10-16）changelog 已列入，**≥ 5.10.272-1 已修，仅 < 5.10.272-1 适用**；本报告引用的 ELTS tracker「5.10.275-1 vulnerable」是 5.10 分支 EOL 后的默认标记，不等于代码缺失。② Dirty Wrap（CVE-2026-145930）结论不变：v5.10.275/v5.10.276 `tls_sw.c` 无修复、Debian 5.10.275-1 changelog 无 → 5.10 确实未修。③ 本报告结论均为发行版/源码层面，**不是目标运行事实**，目标内核版本/模块/身份全部 UNKNOWN。以 `phase36b/REPORT.md` 与 `phase37a/REPORT.md` 为准。
 - 输入：`phase33b/`（kernel_matrix.json、runtime_snapshot.json、root_boundary_matrix.md）、`phase20`（docker0 探测）、`phase22/TARGET_HOST_PROFILE.md`、Freexian ELTS tracker 与 Debian security tracker（2026-12-19 抓取）。
 
 ---
@@ -12,10 +14,10 @@
 1. **Debian 11（bullseye）已于 2026-08-31 结束 LTS**；自 2026-09-01 起只有 Freexian 的**付费 ELTS**（至 2031-06-30）还会出补丁。免费渠道的 bullseye 不再有新的内核安全更新。
 2. **按 Freexian ELTS tracker（2026-12-19 抓取）**：
    - **CVE-2026-145930（Dirty Wrap，kTLS）**：`linux` 源码包 **bullseye 5.10.275-1 = vulnerable**，5.10 分支标记 `end-of-life`（**无 5.10 修复**）；**仅** bullseye 的 `linux-6.1` 回移包 `6.1.195-1~deb11u1` 已修（ELA-1946-1）。
-   - **CVE-2026-64564（SCTPhantom，SCTP ASCONF UAF）**：`linux` 源码包 **bullseye 5.10.275-1 = vulnerable**，5.10 分支 `end-of-life`（**无 5.10 修复**）；**仅** bullseye 的 `linux-6.1` 回移包 `6.1.187-1~deb11u1` 已修（ELA-1821-1）。
+   - **CVE-2026-64564（SCTPhantom，SCTP ASCONF UAF）**：`linux` 源码包 bullseye 5.10.275-1 = vulnerable（ELTS 记录）——**【已勘误，见顶部与 phase36b】5.10.y 回移 `a9ce31be4cb1` 在 v5.10.275 中、Debian `5.10.272-1` changelog 已列入 → ≥ 5.10.272-1 已修，仅 < 5.10.272-1 适用**；bullseye `linux-6.1` 回移包 `6.1.187-1~deb11u1` 已修（ELA-1821-1）。
    - Debian 官方 security-tracker 已不列 bullseye（LTS 结束），只列 bookworm/trixie/sid 的修复版本。
 3. **目标实际内核版本仍 `UNKNOWN`**：黑盒面（SSH banner、nginx、TLS、错误页、HTTP 头、SSRF 回环探测）**没有任何内核版本泄露**。能证实的只有 **Debian 11 用户态**（OpenSSH `8.4p1-5+deb11u7` = bullseye 最终 LTS 包，DLA-4584-1，2026-05-15；nginx Debian 风格页面）。
-4. **因此两条候选仍是「条件候选」**：若目标跑的是默认 bullseye 5.10 内核（最可能），按 ELTS 记录对两 CVE 均 **vulnerable 且 5.10 分支 EOL 无修复**；若目标装了 bullseye 的 `linux-6.1` 回移包并已升级到上述固定版本（需付费 ELTS 订阅），则分别已修。**在拿到 `uname -r` + 内核包版本前不下「适用/不适用」结论。**
+4. **因此两条候选仍是「条件候选」**（2026-12-19 修订）：Dirty Wrap —— 若目标跑默认 bullseye 5.10（≤ 5.10.275-1，源码确认未修）且 `tls` 模块可用 → 条件候选；SCTPhantom —— 仅当内核包 **< 5.10.272-1** 且 `sctp` 模块可用 → 条件候选；若装了 bullseye `linux-6.1` 回移包并已升级到固定版本（需付费 ELTS 订阅）则均已修。**在拿到 `uname -r` + 内核包版本前不下「适用/不适用」结论。**
 5. **身份矩阵不变**（`phase33b/root_boundary_matrix.md`）：宿主普通用户 / 容器普通用户 / 容器 UID 0 / 宿主 UID 0 四档全部 `UNKNOWN`；容器内 UID 0 ≠ 宿主 root。宿主存在 Docker（docker0 `172.17.0.1` 可达；`172.17.0.2–.7` EHOSTUNREACH；2375/2376 关闭），但**不能证明** Node 跑在容器里。
 
 ---
@@ -56,7 +58,7 @@
 
 | 来源 | 发行版/包 | 版本 | 状态 |
 |---|---|---|---|
-| Freexian ELTS | bullseye `linux` (5.10) | 5.10.275-1 | **vulnerable**（fixed version 栏：`bullseye (unfixed) end-of-life`） |
+| Freexian ELTS | bullseye `linux` (5.10) | 5.10.275-1 | 页面标 vulnerable（`bullseye (unfixed) end-of-life`）——**EOL 默认标记，已由源码/changelog 反证**：5.10.y 回移 `a9ce31be4cb1` 在 v5.10.275、Debian `5.10.272-1` changelog 已列入 → **≥ 5.10.272-1 已修，仅 < 5.10.272-1 适用** |
 | Freexian ELTS | bullseye `linux-6.1` 回移 | 6.1.187-1~deb11u1 | **fixed**（ELA-1821-1） |
 | Debian tracker | bookworm `linux` | 6.1.176-1 → 6.1.187-1 (DLA-4777-1) / 6.1.195-1 (security) | vulnerable → **fixed** |
 | Debian tracker | trixie `linux` | 6.12.117-1 → 6.12.101-1 (DSA-6415-1) / 6.12.122-1 (security) | vulnerable → **fixed** |
@@ -70,7 +72,7 @@
 
 - bullseye LTS 于 **2026-08-31** 结束（2026-09-01 起不再有免费安全更新）。
 - 2026-09-01 起 Freexian 提供 **ELTS**（付费，至 2031-06-30）；ELTS tracker 显示 bullseye 的 5.10 分支对两 CVE 均 `unfixed / end-of-life`，修复只存在于 bullseye `linux-6.1` 回移包（ELA-1946-1 / ELA-1821-1）。
-- 推论：**没有 ELTS 订阅的 Debian 11 主机，内核停在 5.10.275-1 或更早 → 对两 CVE 均处于 vulnerable 状态**（按 tracker 记录，截至 2026-12-19）。
+- 推论（2026-12-19 修订）：**没有 ELTS 订阅的 Debian 11 主机，内核停在 5.10.275-1 或更早** → Dirty Wrap 仍 vulnerable（5.10.275-1 未修，源码确认）；SCTPhantom 仅当内核包 < 5.10.272-1 时 vulnerable，≥ 5.10.272-1 已修。
 
 ---
 
@@ -78,8 +80,8 @@
 
 ```
 uname -r / dpkg -l 'linux-image*' / apt changelog linux-image-$(uname -r)
- ├─ 5.10.x（bullseye 默认，≤ 5.10.275-1，5.10 分支 EOL 无修复）
- │    → CVE-2026-145930 vulnerable；CVE-2026-64564 vulnerable（按 ELTS tracker 2026-12-19）
+ ├─ 5.10.x（bullseye 默认，≤ 5.10.275-1，5.10 分支 EOL）
+ │    → CVE-2026-145930 vulnerable（源码确认 5.10.275-1 未修）；CVE-2026-64564：包版本 < 5.10.272-1 → vulnerable，≥ 5.10.272-1 → fixed（phase36b）
  ├─ 6.1.x bullseye 回移（linux-6.1 包，需 ELTS 才能拿到新版本）
  │    ├─ 包版本 ≥ 6.1.195-1~deb11u1 → 145930 fixed
  │    ├─ 包版本 ≥ 6.1.187-1~deb11u1 → 64564 fixed
@@ -157,7 +159,7 @@ systemctl show <node-service> -p User,MainPID,Restart 2>/dev/null
 
 | 问题 | 回答 |
 |---|---|
-| 两候选在目标上是否适用？ | **待定**（无内核快照）。按 ELTS tracker：默认 bullseye 5.10（≤5.10.275-1）→ 两者均 vulnerable 且 5.10 EOL 无修复；若为 bullseye `linux-6.1` ≥ 6.1.195-1~deb11u1（145930）/ ≥ 6.1.187-1~deb11u1（64564）→ 已修 |
+| 两候选在目标上是否适用？ | **待定**（无内核快照，目标运行态 UNKNOWN）。发行版层面（phase36b）：Dirty Wrap 在 bullseye 5.10 ≤ 5.10.275-1 未修（需 tls 模块）；SCTPhantom 仅内核包 < 5.10.272-1 适用（≥ 5.10.272-1 已修）；bullseye `linux-6.1` ≥ 6.1.195-1~deb11u1（145930）/ ≥ 6.1.187-1~deb11u1（64564）已修 |
 | 哪些条件会让候选不可达？ | `tls` / `sctp` 模块缺失或被 blacklist；Seccomp/AppArmor 阻断 `splice`/`setsockopt(SOL_TLS)`/SCTP socket；无本地执行权（循环前提） |
 | 是否已提权？ | **否**。本轮 0 提权、0 生产利用；两候选均未在目标执行 |
 | 缓解 | ① 升级到受支持发行版或购买 ELTS 并把内核升到上述固定版本；② 若无补丁：`blacklist tls`、`blacklist sctp`（会禁用 kTLS/SCTP，先确认业务不依赖）；③ 容器加 seccomp 限制、禁 privileged、不挂 docker.sock；④ 关 `kernel.unprivileged_userns_clone`；⑤ 限制 egress |
@@ -168,4 +170,4 @@ systemctl show <node-service> -p User,MainPID,Restart 2>/dev/null
 
 - 对目标：本轮 **0 个完成请求**（目标经 Clash 不可达，见 `phase34a/evidence/p34a_reachability_20261219.json`）；0 提权、0 写操作。
 - 外部：只读抓取 Freexian ELTS tracker 与 Debian security tracker（CVE-2026-145930 / CVE-2026-64564）及 Debian 11 LTS 结束时间公开资料。
-- 产物：`phase34b/REPORT.md`、`kernel_patch_status.json`、`blackbox_host_facts.json`；并同步更新 `phase33b/kernel_matrix.json`、`phase33b/runtime_snapshot.json`。
+- 产物：`phase34b/REPORT.md`、`kernel_patch_status.json`、`blackbox_host_facts.json`；并同步更新 `phase33b/kernel_matrix.json`、`phase33b/runtime_snapshot.json`。2026-12-19 勘误同步：本报告顶部勘误块、§0/§2.2/§2.3/§3/§6、`kernel_patch_status.json`。

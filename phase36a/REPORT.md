@@ -3,6 +3,8 @@
 - 日期：2026-12-19 01:17–01:55（UTC+8）
 - 目标：`yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`）——仅 bbr 线
 - 约束：本轮对目标仅 2 次可达性探测（01:38：HTTP :80 → 代理 **502** 10.49s；HTTPS :443 → **000** 10.13s），**0 个完成请求**；未向目标发送任何 Brotli 数据、未执行任何利用、无写操作。
+
+> **运行态事实声明（2026-12-19 修订）**：本报告中关于「Node 20.19.5–20.20.2 未修、非 PIE、静态内嵌 brotli、无 `FORMAT_BLOCK_SWITCH`」的结论来自 **nodejs.org 官方 linux-x64 构建的本地 ELF 解析**与 **本地运行时常量校准**，属于「官方构建的静态属性」，**不是目标主机的运行事实**。目标实际 Node 精确版本（仅黑盒锁定在 20.19.5–20.20.2 窗口）、是否官方构建、CPU 架构、构建类型（PIE/非 PIE）、`UV_THREADPOOL_SIZE`、进程 UID/GID、是否在容器内、Seccomp/AppArmor、崩溃后重启策略**全部 UNKNOWN**；目标内核版本、`tls`/`sctp` 模块状态同样 **UNKNOWN**（见 phase36b）。本轮 0 个完成请求。这些 UNKNOWN 只能由授权方提供只读运行态快照（`process.versions`、`process.execPath` + `readelf -h`/`-d`、`/proc/<pid>/status`、`uid_map`、`cgroup`、`uname -r`、`dpkg -l 'linux-image*'`、`lsmod`）确认，不得由本地 ELF / Debian 5.10 源码结论外推。
 - 输入：`phase35a/`（Node 版本窗口）、`phase34a/`（node-fetch v2 客户端判定）、`phase33a/`、`phase33b/`、`phase28/`、`phase31/`、`phase27/`、`phase17/`、`phase21/` 证据；Imperva 原文（Ron Masas，2026-10-22）、ELLIO x86-64 复现（FreeBuf 2026-10-28 转述 + 在野流量报道）、Node.js 官方公告；node-fetch 2.6.7 源码（unpkg，已存 `evidence/`）；nodejs.org 官方 linux-x64 构建 20.19.5 / 20.20.2 / 22.23.4（只取 ELF 头，二进制已删）。
 
 ---

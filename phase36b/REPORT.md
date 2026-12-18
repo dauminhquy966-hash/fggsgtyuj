@@ -3,6 +3,8 @@
 - 日期：2026-12-19 01:17–02:05（UTC+8）
 - 目标：`yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`）——仅 bbr 线
 - 约束：**0 生产利用、0 提权**；本轮对目标仅 2 次可达性探测（01:38，HTTP :80 → 代理 502 10.49s；HTTPS :443 → 000 10.13s），**0 个完成请求**。本报告只做发行版记录 + 上游/发行版源码核对 + 判定树；**不把实验机/公开复现的成功写成 BBR 目标成功**。
+
+> **运行态事实声明（2026-12-19 修订）**：本报告关于 Dirty Wrap / SCTPhantom 的结论来自 **Freexian ELTS tracker、Debian changelog、上游与 Debian 5.10.275/5.10.276 源码**，属于「发行版/源码层面」的核实，**不是目标主机的运行事实**。目标实际内核版本、内核包版本（是否 ≥ 5.10.272-1 或停在更早）、是否使用 bullseye `linux-6.1` 回移内核、`tls`/`sctp` 模块是否加载、unprivileged userns、Seccomp/AppArmor、是否在容器内、Node 进程 UID/能力**全部 UNKNOWN**；本轮 0 个完成请求。UNKNOWN 只能由授权方只读快照（`uname -r`、`dpkg-query -W 'linux-image*'`、`grep -E 'CONFIG_TLS|CONFIG_IP_SCTP' /boot/config-$(uname -r)`、`lsmod`、`/proc/self/status`、`uid_map`、`mountinfo`）确认，不得由源码结论外推为「目标已适用/未修」。
 - 输入：`phase33b/kernel_matrix.json`、`phase34b/`、Freexian ELTS tracker（CVE 页 + `source-package/linux` 全量 open issues + ELTS pool）、Debian security tracker、kernel.org / GitHub 上游 commit、Debian `linux 5.10.275-1` 的 `.dsc` / `.debian.tar.xz` changelog、`gregkh/linux` v5.10.275 / v5.10.276 源码文件、CISA KEV JSON（2026-12-17 版）。
 
 ---
