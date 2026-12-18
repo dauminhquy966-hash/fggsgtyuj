@@ -1,0 +1,11 @@
+{
+ "droplet_id": 631477940,
+ "name": "wb-r147",
+ "delete_http_status": 202,
+ "get_404": true,
+ "get_status": 404,
+ "same_name_remaining": 0,
+ "total_droplets_after": 9,
+ "verified_at": "2026-12-19 02:43:04",
+ "note": "teardown script was interrupted by user after DELETE; deletion verified independently afterwards"
+}

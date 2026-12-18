@@ -1,0 +1,38 @@
+{
+ "ts": "2026-12-18 18:41:42",
+ "scope": "DO throwaway droplet (wb-r147) loopback lab; zero requests to the bbr target",
+ "host": {
+  "uname": "Linux wb-r147 5.15.0-208-generic #218-Ubuntu SMP Wed Dec 2 18:48:38 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "id": "uid=0(root) gid=0(root) groups=0(root)",
+  "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"",
+  "ldd": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35",
+  "aslr": "2",
+  "nproc": "1"
+ },
+ "node_builds": {
+  "20.19.5-linux-x64": {
+   "tarball_sha256": "315046739a513a70e03a4a55a8afda8cf979f30852e576075c340084e3f8ac0f",
+   "elf_type_of_bin_node": "ET_EXEC",
+   "bin_node_sha256": "8d01d4c50e7a9047d70196f8fc6f1b165069065b44bd9402491544bd70586c7d"
+  },
+  "22.23.4-linux-x64": {
+   "tarball_sha256": "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce",
+   "elf_type_of_bin_node": "ET_EXEC",
+   "bin_node_sha256": "94efd062ed066c1a0b332e18249859c905e920eeada5df55d24c99b919629a90"
+  }
+ },
+ "shasums256_lines": {
+  "20.19.5": "315046739a513a70e03a4a55a8afda8cf979f30852e576075c340084e3f8ac0f  node-v20.19.5-linux-x64.tar.xz",
+  "22.23.4": "1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce  node-v22.23.4-linux-x64.tar.xz"
+ },
+ "client_library": {
+  "name": "node-fetch",
+  "version": "2.6.7",
+  "lib_index_js_sha256": "5010821fbd9a88136517267b28c6346aa66994cded5fc66b17d7357304c05d68"
+ },
+ "payloads_hex": {
+  "trigger8": "4200800801002082",
+  "trigger13": "90004004010040040501014000",
+  "drain23m_bytes": 23068764
+ }
+}
