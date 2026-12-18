@@ -1,0 +1,20 @@
+# PHASE33-TX-B / PB superuser surface via nginx percent-encoding bypass (2026-12-19 02:14-02:18 CST)
+# VPS 104.248.156.75 single egress, https, --resolve txzxkf.com:443:38.55.99.8, 1 req/s
+
+/api/%63ollections                                    -> 401 92  {"data":{},"message":"The request requires valid record authorization token.","status":401}
+/api/%62ackups                                        -> 401 92  same
+/api/%63ollections/_superusers                        -> 401 92  same
+/api/%63ollections/_superusers/auth-methods           -> 200     {"password":{"identityFields":["email"],"enabled":true},"oauth2":{"providers":[],"enabled":false},"mfa":{"enabled":false,...},"otp":{"enabled":false,...},...}
+/api/%63ollections/_superusers/auth-with-password     -> 400 61  {"data":{},"message":"Failed to authenticate.","status":400}  (POST {"identity":"admin","password":"x"})
+/api/%72ealtime                                       -> 200 123 SSE PB_CONNECT (public realtime connect)
+/api/%73ettings                                       -> 401 92  superuser token required
+/api/%63rons  /api/%6cogs                             -> 401 92  superuser token required
+/api/collections/%5f%5fsuperusers/...                 -> 404 "Missing or invalid collection context." (gateway/PB collection parser rejects encoded collection segment in this route shape)
+
+Notes:
+- nginx blocks only the literal paths (/api/settings, /api/collections/_superusers -> 404 146 nginx HTML);
+  percent-encoding the first character of the first segment (%63ollections, %73ettings, %62ackups, %63rons, %6cogs)
+  or the collection segment in the /api/collections/... shape bypasses the location filter and reaches PocketBase.
+- Superuser auth uses email identity (identityFields=["email"]), password enabled, oauth2 disabled, MFA/OTP disabled.
+- All data endpoints still require a valid _superusers token; auth-with-password returns generic 400 (no identity oracle observed).
+- Local PB binaries on VPS: /root/pb_bin/{0.23.0,0.35.0,0.40.6}/pocketbase (0.35.0 verified: `pocketbase version 0.35.0`).

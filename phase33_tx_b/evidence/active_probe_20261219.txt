@@ -1,0 +1,63 @@
+# PHASE33-TX-B / active probe 2026-12-19 01:25–01:35 CST (VPS 104.248.156.75 single egress)
+# All requests read-only; 1 req/s spacing; no auth attempts, no destructive payloads.
+
+## 1. UDP top-100 (nmap -sU --top-100 --max-rate 20 --max-retries 1 --reason)
+# 17 ports explicit host-prohibited ttl 56; 83 open|filtered (no-response, ICMP rate-limit artifact)
+9/udp filtered host-prohibited ttl 56
+17/udp filtered host-prohibited ttl 56
+53/udp filtered host-prohibited ttl 56
+...
+32771/udp filtered host-prohibited ttl 56
+32815/udp filtered host-prohibited ttl 56
+49185/udp filtered host-prohibited ttl 56
+
+## 2. UDP focused retry (--max-rate 1 --max-retries 1)
+53/udp filtered host-prohibited ttl 56
+123/udp filtered host-prohibited ttl 56
+161/udp filtered host-prohibited ttl 56
+500/udp filtered host-prohibited ttl 56
+1194/udp filtered host-prohibited ttl 56
+3478/udp filtered host-prohibited ttl 56
+4500/udp filtered host-prohibited ttl 56
+5060/udp filtered host-prohibited ttl 56
+11211/udp open|filtered no-response
+51820/udp filtered host-prohibited ttl 56
+
+## 3. TCP full range (prior, phase10_tx vps scan, 2026-12-17)
+open: 22, 80, 443, 2083, 8443; 65394 filtered no-response; 136 filtered host-prohibited
+
+## 4. Host header / vhost (http://38.55.99.8/)
+Host: txzxkf.com        -> 301 169
+Host: www.txzxkf.com    -> 301 169
+Host: localhost         -> 000 (connection dropped, default_server drop)
+Host: 127.0.0.1         -> 000
+Host: mgr.txzxkf.com    -> 000
+Host: api.txzxkf.com    -> 000
+Host: admin.txzxkf.com  -> 000
+
+## 5. TLS cert
+subject=CN=txzxkf.com issuer=Let's Encrypt YR1
+SAN: DNS:txzxkf.com, DNS:www.txzxkf.com
+
+## 6. SSH from VPS
+38.55.99.8:22 -> Connection refused (fail2ban/IPS REJECT for VPS IP still active)
+
+## 7. RCS lock-state (POST https://txzxkf.com/api/rcs/lock-state, x-rcs-u)
+admin                 -> {"enabled":true,"fails":0,"lockedUntil":0} HTTP 200 len 43
+zz_no_such_user_9x    -> {"enabled":true,"fails":0,"lockedUntil":0} HTTP 200 len 43
+(identical; no username oracle; lock enabled; fails=0 at this moment)
+
+## 8. CL.TE smuggling probe
+POST /api/health  Content-Length: 4 + Transfer-Encoding: chunked  body "0\r\n\r\n"
+-> HTTP 400 len 150 (Go gateway rejects conflicting framing; no desync)
+
+## 9. Hidden Go debug/metrics paths (https, Host txzxkf.com)
+/metrics               200 33752 text/html (SPA fallback)
+/debug/pprof/          200 33752 text/html (SPA fallback)
+/healthz               200 33752 text/html (SPA fallback)
+/nginx_status          200 33752 text/html (SPA fallback)
+/api/rcs/debug         404 53 application/json
+/api/rcs/metrics       404 53 application/json
+/api/rcs/pprof         404 53 application/json
+/api/rcs/status        404 53 application/json
+/.git/config           404 146 text/html (nginx)

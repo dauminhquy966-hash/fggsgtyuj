@@ -442,6 +442,8 @@ def parse_extended(secs):
         usr_sha = grab("usr_sbin_sha256")
         usr_hex = usr_sha.split()[0] if re.match(r"^[0-9a-f]{64}", usr_sha) else UNKNOWN
         qf = grab("rpm_qf")
+        if qf == UNKNOWN:
+            qf = grab("rpm_qf_usr_sbin")
         qf_fields = {}
         mm = re.match(r"^([^|]+)\|([^|]+)\|([^|]+)\|([^|]+)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)$", grab("rpm_qf_fields"))
         if mm:
@@ -460,7 +462,10 @@ def parse_extended(secs):
                 return UNKNOWN
         deleted = "(deleted)" in exe_link
         owned = ("not owned" not in qf) and (qf != UNKNOWN) and qf != ""
-        matches = bool(sha_hex != UNKNOWN and usr_hex != UNKNOWN and sha_hex == usr_hex and owned and not deleted)
+        if sha_hex == UNKNOWN:
+            matches = UNKNOWN if (usr_hex != UNKNOWN or qf != UNKNOWN) else UNKNOWN
+        else:
+            matches = bool(usr_hex != UNKNOWN and sha_hex == usr_hex and owned and not deleted)
         ext["14_running_nginx_binary"] = {
             "master_pid": grab("master_pid"),
             "exe_link": exe_link,
