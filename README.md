@@ -336,6 +336,7 @@ recon_20261217/
 - **PHASE33B-08（users auth-methods 复核 + 指纹监视基线，2026-12-19 02:53–03:05 CST，16 只读 GET）**：`users` 集合 oauth2 关、MFA/OTP 关、仅 email+password → CVE-2026-44166 不适用；`rcs_users` 非 auth 集合（404）。新增 `tx_fingerprint_watch.py`（7 探针只读指纹，`--baseline` 比对）与基线 `tx_baseline_20261219.json`，复跑 `TOTAL_CHANGED=0`。tx 线维持收口，root 链 0。
 - **PHASE33B-09（PB 管理 UI 编码复测 + SSH 复查，2026-12-19 03:00–03:05 CST）**：`/%5f/`、`/%5f/login`、`/%5f/index.html`、`/_/` 全 nginx 404（编码不绕过）；目标 22 从 VPS 仍 refused。tx 线无新增面，root 链 0。
 - **PHASE33B-10（归一化/OSINT/公开情报复核，2026-12-19 03:04–03:25 CST，只读）**：DNS 无子域/通配符；80 确认 `nginx/1.20.1`；网关归一化 `%61dmins`→401、`//admins`/`./admins`→301、其余 404，无绕过；PB JWT/id 作 `x-rcs-gate`→401；Wayback 2026-12-09 旧构建 26 个 /api 路径为现矩阵子集、旧 admin 分片未归档；grep.app/GitHub 0；NGINX2Root 条件与 gap map 一致，无新原语。
+- **PHASE33B-11（既有结论反证审计，2026-12-19 03:18–03:35 CST）**：复核 11 组核心结论——Stage I 0 / root 链 0 / PB 版本区间 / 编码绕过 / PB superuser 无写执行（补测 0.27.0 下界）/ TX-01 / nginx 2026 公告（31 条命中、无默认配置 RCE）等全部成立；修正 3 处表述（编码 tickets 匿名 404、users 自删明文路径 204、443 不吐版本）；补 6 个漏测点。详见 `phase33_tx_b/AUDIT_RECONCLUSIONS_20261219.md`。
 
 ## 21. 阶段十四（bbr 专线）：应用层 RCE 面深挖（meeting-app 图标任意扩展名上传 + 上传/管理面复核，见 `phase14/`）
 

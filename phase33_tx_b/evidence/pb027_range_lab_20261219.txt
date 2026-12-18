@@ -1,0 +1,27 @@
+# PB 0.27.0 隔离 lab 复核（PHASE33B-05 结论的下界验证）2026-12-19 03:19-03:22 CST
+# VPS 104.248.156.75，本地 127.0.0.1:8091，dir=/root/pb_lab27/pb_data，superuser lab27@pb.local
+# 脚本：phase33_tx_b/pb_range_lab_check.py；目标零请求
+
+auth                         [200] tok_len=223
+A_auth_refresh               [200] 新 token 返回
+B_settings_patch             [200] meta.appName 写入成功；readback appName=p33probe27（已还原）
+C1_backup_create             [204] p33lab27.zip 生成
+C2_name_../p33trav           [400] validation_match_invalid
+C2_name_../../tmp/p33trav    [400] validation_match_invalid
+C2_name_a/b                  [400] validation_match_invalid
+C2_name_len>150              [400] validation_length_out_of_range (1..150)
+C4_backup_download           [403] Insufficient permissions（带 superuser 头也 403）
+C5_backup_restore            [204]
+C6_zip_members               ["auxiliary.db","auxiliary.db-shm","auxiliary.db-wal","data.db","data.db-shm","data.db-wal","types.d.ts"]
+D0_create_collection         [200] p33_files (file 字段)
+D2_upload_traversal          [200] 落盘名 p33_escape27_xk0riqjm1v.txt（basename 化）
+D4_tmp_escape_exists         [404] tmp_hits=0
+D5_records_list              [200] 记录存在，文件名已净化
+D6_del_collection            [204]
+E_view_SELECT 1 AS x; ATTACH [400] validation_invalid_view_query
+E_view_SELECT 1 AS x; DROP   [400] validation_invalid_view_query
+E_view_SELECT name FROM sqlite_master [400] validation_missing_primary_key + invalid_view_query
+（E_attach_exists 因脚本 %b 格式化报错未打印；ATTACH 已被 400 拒绝且 collection 未创建）
+lab 进程已 kill，pgrep 无残留。
+
+结论：0.27.0 与 0.35.0 行为一致——superuser 仍拿不到任意文件写/命令执行/SQL 任意语句。
