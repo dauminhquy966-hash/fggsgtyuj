@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "label": "LAB_VM310_NOT_TARGET",
+    "source_file": "lab310_host_snapshot_20261219.txt",
+    "source_sha256": "8609cc8697da15a8166969c2c52f0c17ee0500d82b7c4bbc61660eb44c679f3c",
+    "snapshot_begin_utc": "2026-12-18T16:08:09Z",
+    "snapshot_host": "lab310",
+    "processed_at_utc": "2026-12-18T16:09:11Z",
+    "sections_found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "missing_sections": []
+  },
+  "parsed": {
+    "sections_found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "unknowns": [],
+    "1_os_release_and_uname": {
+      "os_release": "CentOS Linux release 7.9.2009 (Core)",
+      "uname": "Linux lab310 3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux",
+      "kernel_release": "3.10.0-1160.el7.x86_64",
+      "arch": "x86_64"
+    },
+    "2_selinux_state": {
+      "getenforce": "Enforcing",
+      "sysfs_enforce": "Enforcing",
+      "sestatus_current_mode": "Enforcing"
+    },
+    "3_nginx_selinux_context": {
+      "master": {
+        "pid": 884,
+        "ppid": 1,
+        "user": "root",
+        "group": "root",
+        "label": "system_u:system_r:httpd_t:s0"
+      },
+      "master_context": "system_u:system_r:httpd_t:s0",
+      "workers": [
+        {
+          "pid": 886,
+          "ppid": 884,
+          "user": "nginx",
+          "group": "nginx",
+          "label": "system_u:system_r:httpd_t:s0"
+        },
+        {
+          "pid": 887,
+          "ppid": 884,
+          "user": "nginx",
+          "group": "nginx",
+          "label": "system_u:system_r:httpd_t:s0"
+        }
+      ],
+      "worker_contexts": [
+        "system_u:system_r:httpd_t:s0",
+        "system_u:system_r:httpd_t:s0"
+      ],
+      "master_parent": {
+        "pid": 1,
+        "comm": "systemd",
+        "context": "system_u:system_r:init_t:s0"
+      }
+    },
+    "4_nginx_launch_management": {
+      "fragment_path": "/usr/lib/systemd/system/nginx.service",
+      "unit_file_state": "enabled",
+      "active_state": "active",
+      "type": "forking",
+      "main_pid": "884",
+      "exec_start": "/usr/sbin/nginx",
+      "pm2_present": false,
+      "panel_paths": [],
+      "rc_local_nginx_launch": false
+    },
+    "5_component_versions": {
+      "packages": {
+        "polkit": {
+          "version": "0.112",
+          "release": "26.el7",
+          "arch": "x86_64",
+          "evr": "0.112-26.el7.x86_64"
+        },
+        "sudo": {
+          "version": "1.8.23",
+          "release": "10.el7_9.3",
+          "arch": "x86_64",
+          "evr": "1.8.23-10.el7_9.3.x86_64"
+        },
+        "PackageKit": {
+          "version": "1.1.10",
+          "release": "2.el7.centos",
+          "arch": "x86_64",
+          "evr": "1.1.10-2.el7.centos.x86_64"
+        },
+        "kernel": {
+          "version": "3.10.0",
+          "release": "1160.el7",
+          "arch": "x86_64",
+          "evr": "3.10.0-1160.el7.x86_64"
+        },
+        "glibc": {
+          "version": "2.17",
+          "release": "326.el7_9.3",
+          "arch": "x86_64",
+          "evr": "2.17-326.el7_9.3.x86_64"
+        },
+        "nginx": {
+          "version": "1.20.1",
+          "release": "1.el7.ngx",
+          "arch": "x86_64",
+          "evr": "1.20.1-1.el7.ngx.x86_64"
+        },
+        "openssl": {
+          "version": "1.0.2k",
+          "release": "19.el7",
+          "arch": "x86_64",
+          "evr": "1.0.2k-19.el7.x86_64"
+        }
+      },
+      "polkit": "0.112-26.el7.x86_64",
+      "sudo": "1.8.23-10.el7_9.3.x86_64",
+      "packagekit": "1.1.10-2.el7.centos.x86_64",
+      "kernel": "3.10.0-1160.el7.x86_64",
+      "glibc": "2.17-326.el7_9.3.x86_64",
+      "nginx": "1.20.1-1.el7.ngx.x86_64",
+      "openssl": "1.0.2k-19.el7.x86_64",
+      "pkexec_setuid": true,
+      "sudo_changelog_cve_2021_3156_entries": 1,
+      "packagekit_changelog_cve_2026_41651_entries": 0
+    },
+    "6_httpd_tmp_exec": {
+      "getsebool": "off"
+    },
+    "7_worker_uid_gid_capabilities": {
+      "worker_pids": [
+        886,
+        887
+      ],
+      "worker_uid_gid": "997\t997\t997\t997 / 995\t995\t995\t995",
+      "worker_uid": "997\t997\t997\t997",
+      "worker_gid": "995\t995\t995\t995",
+      "worker_groups": "995",
+      "worker_cap_inh": "0000000000000000",
+      "worker_cap_prm": "0000000000000000",
+      "worker_cap_eff": "0000000000000000",
+      "worker_cap_bnd": "0000001fffffffff",
+      "worker_cap_amb": "0000000000000000",
+      "worker_no_new_privs": "0",
+      "worker_seccomp": "0",
+      "worker_cgroup": "11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/system.slice/nginx.service;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/system.slice/nginx.service;",
+      "worker_ns": "mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837]",
+      "nginx_conf_user": "nginx",
+      "systemd_detect_virt": "kvm",
+      "pid1_cgroup": "pid1_cgroup=11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/;",
+      "in_container": false
+    },
+    "8_packagekit_state": {
+      "installed": true,
+      "rpm": "PackageKit-1.1.10-2.el7.centos.x86_64",
+      "package_version": "1.1.10-2.el7.centos",
+      "service_enabled": "static",
+      "service_active": "unknown",
+      "daemon_path": "/usr/libexec/packagekitd",
+      "dbus_policy_present": true,
+      "packagekitd_process": true
+    },
+    "9_lab_transfer_extras": {
+      "uname_r": "3.10.0-1160.el7.x86_64",
+      "modules": {
+        "algif_aead": "absent",
+        "algif_skcipher": "absent",
+        "espintcp": "absent",
+        "tls": "absent",
+        "sctp": "absent",
+        "esp4": "absent",
+        "esp6": "absent"
+      },
+      "kptr_restrict": "1",
+      "randomize_va_space": "2",
+      "config": [
+        "CONFIG_CRYPTO_USER_API=y",
+        "CONFIG_CRYPTO_USER_API_SKCIPHER=y"
+      ]
+    }
+  },
+  "decision": {
+    "A_worker_domain": "httpd_t",
+    "B_selinux_state": "Enforcing",
+    "C_packagekit_present_and_in_range": "YES",
+    "C_packagekit_detail": {
+      "present": true,
+      "version": "1.1.10-2.el7.centos",
+      "in_range": true,
+      "backport_patched": false,
+      "verdict": "VULNERABLE_RANGE"
+    },
+    "polkit_detail": {
+      "version": "0.112-26.el7",
+      "pwnkit_vulnerable": true,
+      "pkexec_setuid": true
+    },
+    "sudo_detail": {
+      "version": "1.8.23-10.el7_9.3",
+      "cve_2021_3156_fixed": true
+    },
+    "kernel_detail": {
+      "kernel": "3.10.0-1160.el7.x86_64",
+      "lab_3_10_profile": true,
+      "crypto_candidates_closed": true
+    },
+    "glibc_detail": {
+      "glibc": "2.17-326.el7_9.3.x86_64",
+      "lab_2_17_profile": true
+    },
+    "httpd_tmp_exec": "off",
+    "launch_manager": {
+      "fragment_path": "/usr/lib/systemd/system/nginx.service",
+      "exec_start": "/usr/sbin/nginx",
+      "pm2_present": false,
+      "panel_paths": [],
+      "rc_local_nginx_launch": false
+    },
+    "worker_runtime": {
+      "uid_gid": "997\t997\t997\t997 / 995\t995\t995\t995",
+      "cap_eff": "0000000000000000",
+      "no_new_privs": "0",
+      "seccomp": "0",
+      "in_container": false,
+      "systemd_detect_virt": "kvm"
+    },
+    "candidates": {
+      "pwnkit": {
+        "verdict": "BLOCKED_AVC",
+        "detail": "worker httpd_t; httpd_tmp_exec=off; polkit=0.112-26.el7 vulnerable=True"
+      },
+      "packagekit": {
+        "verdict": "BLOCKED_SELINUX_DBUS",
+        "detail": "httpd_t -> packagekitd D-Bus denied in lab; installed=True in_range=True"
+      },
+      "sudo": {
+        "verdict": "NOT_APPLICABLE_HTTPD_T",
+        "detail": "no type_transition under httpd_t; cve_2021_3156_fixed=True"
+      }
+    },
+    "D_applicable_candidate": "NONE_IN_WORKER_DOMAIN",
+    "E_stage1_required_context": "Code execution INSIDE the nginx worker process/domain (same UID/GID, same SELinux domain, same capabilities/NoNewPrivs/Seccomp). App-layer data access, admin gate token, or a Go/PocketBase request handler does NOT satisfy this.",
+    "D_reason": "Enforcing + httpd_t: lab-proven blocked (PwnKit AVC with tmp_exec=off; PackageKit D-Bus denied; sudo no transition). Do not re-run these paths."
+  }
+}

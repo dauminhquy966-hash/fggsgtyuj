@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "label": "LAB_VM310_NOT_TARGET",
+    "source_file": "lab310_host_snapshot_20261219.txt",
+    "source_sha256": "8609cc8697da15a8166969c2c52f0c17ee0500d82b7c4bbc61660eb44c679f3c",
+    "snapshot_begin_utc": "2026-12-18T16:08:09Z",
+    "snapshot_host": "lab310",
+    "processed_at_utc": "2026-12-18T16:09:11Z",
+    "sections_found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "missing_sections": []
+  },
+  "answers": {
+    "A_worker_domain": "httpd_t",
+    "B_selinux_state": "Enforcing",
+    "C_packagekit_present_and_in_range": "YES",
+    "C_packagekit_detail": {
+      "present": true,
+      "version": "1.1.10-2.el7.centos",
+      "in_range": true,
+      "backport_patched": false,
+      "verdict": "VULNERABLE_RANGE"
+    },
+    "polkit_detail": {
+      "version": "0.112-26.el7",
+      "pwnkit_vulnerable": true,
+      "pkexec_setuid": true
+    },
+    "sudo_detail": {
+      "version": "1.8.23-10.el7_9.3",
+      "cve_2021_3156_fixed": true
+    },
+    "kernel_detail": {
+      "kernel": "3.10.0-1160.el7.x86_64",
+      "lab_3_10_profile": true,
+      "crypto_candidates_closed": true
+    },
+    "glibc_detail": {
+      "glibc": "2.17-326.el7_9.3.x86_64",
+      "lab_2_17_profile": true
+    },
+    "httpd_tmp_exec": "off",
+    "launch_manager": {
+      "fragment_path": "/usr/lib/systemd/system/nginx.service",
+      "exec_start": "/usr/sbin/nginx",
+      "pm2_present": false,
+      "panel_paths": [],
+      "rc_local_nginx_launch": false
+    },
+    "worker_runtime": {
+      "uid_gid": "997\t997\t997\t997 / 995\t995\t995\t995",
+      "cap_eff": "0000000000000000",
+      "no_new_privs": "0",
+      "seccomp": "0",
+      "in_container": false,
+      "systemd_detect_virt": "kvm"
+    },
+    "candidates": {
+      "pwnkit": {
+        "verdict": "BLOCKED_AVC",
+        "detail": "worker httpd_t; httpd_tmp_exec=off; polkit=0.112-26.el7 vulnerable=True"
+      },
+      "packagekit": {
+        "verdict": "BLOCKED_SELINUX_DBUS",
+        "detail": "httpd_t -> packagekitd D-Bus denied in lab; installed=True in_range=True"
+      },
+      "sudo": {
+        "verdict": "NOT_APPLICABLE_HTTPD_T",
+        "detail": "no type_transition under httpd_t; cve_2021_3156_fixed=True"
+      }
+    },
+    "D_applicable_candidate": "NONE_IN_WORKER_DOMAIN",
+    "E_stage1_required_context": "Code execution INSIDE the nginx worker process/domain (same UID/GID, same SELinux domain, same capabilities/NoNewPrivs/Seccomp). App-layer data access, admin gate token, or a Go/PocketBase request handler does NOT satisfy this.",
+    "D_reason": "Enforcing + httpd_t: lab-proven blocked (PwnKit AVC with tmp_exec=off; PackageKit D-Bus denied; sudo no transition). Do not re-run these paths."
+  }
+}

@@ -28,7 +28,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `phase32b/collect_host_snapshot.sh` | 只读采集脚本（9 段；sha256 `3bee0437b4face591d78c2cb5fc99016fa718392900800847ffc6f143da718c3`） |
+| `phase32b/collect_host_snapshot.sh` | 只读采集脚本（9 段；sha256 `69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799`） |
 | `phase32b/REPORT.md` | 9 项采集命令、判定标准、决策树 |
 | `phase32b/runtime_snapshot.json` | PHASE32-B 快照模板（`status=NOT_PROVIDED`，9 项 UNKNOWN + `lab_baseline`） |
 | `phase32b/root_boundary_matrix.md` | B1–B11 迁移矩阵；PackageKit 区间已更正为 `1.0.2–1.3.4`（修复 `1.3.5`） |
@@ -131,3 +131,53 @@
 - 未对目标发起任何请求（HTTP/SSH/端口）；未尝试远程利用；未在目标上运行 PoC 或创建 SUID；未修改目标 SELinux 策略、服务或包。
 - 未伪造 snapshot；未把 `UNKNOWN` 写成安全默认配置；未从 banner/版本/端口/证书/应用响应推断主机内状态。
 - 未引用 bbr 专线材料。
+
+## 9. UNKNOWN→KNOWN 自动化与验证（PHASE33B-02，2026-12-19 00:03–00:12 CST，目标零请求）
+
+### 9.1 目标侧结论：仍为 UNKNOWN（原因）
+
+- 穷尽核查目标访问材料：工作区无目标 SSH key/口令/快照（`~/.ssh/config`、`known_hosts`、`recon_20261217/**`）；VPS `/root`、`/root/.ssh`、`/tmp` 无目标凭据或快照；VPS `known_hosts` 不含 `38.55.99.8`。
+- 12 项主机字段（SELinux 模式、worker 域、`httpd_tmp_exec`、polkit/sudo/PackageKit/kernel/glibc 版本、worker caps、启动方式、容器）在无主机访问时**无法从公网观测**；SSH banner / nginx 版本 / 端口 / 证书 / 应用响应均不能推出，按规则禁止推断。
+- 因此目标侧不填任何伪造值；以下自动化保证“拿到快照即全部 known”。
+
+### 9.2 自动化链路
+
+1. `phase32b/collect_host_snapshot.sh`（v2，sha256 `69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799`）：只读 9 段；新增 `ls -l /usr/bin/pkexec`（setuid 判定）、`rpm -q --changelog PackageKit | grep -c CVE-2026-41651`（回补判定）、worker `cgroup`/`ns`、`systemd-detect-virt`、`/proc/1/cgroup`（容器/命名空间判定）；无写、无服务/包/SELinux 变更、无网络。
+2. `phase33_tx_b/apply_host_snapshot.py`：解析 9 段 → 结构化 known 值；按判定树输出 A–E；`--label TARGET --update-target` 时回填 `phase33_tx_b/runtime_snapshot.json`（`snapshot.status=PROVIDED`、写 sha256/时间/来源、清掉对应 `unknowns`）。
+   输出：`snapshot_parsed.json`、`decision_result.json`、`decision_result.md`。
+3. 用法：`python phase33_tx_b/apply_host_snapshot.py <host_snapshot.txt> --label TARGET --update-target`
+
+### 9.3 端到端验证（VPS 本地 lab VM310，LAB_VM310_NOT_TARGET，非目标）
+
+在 VPS 上启动 PH10 的 CentOS 7.9 / 3.10.0-1160 VM310（SELinux Enforcing），把 v2 采集脚本拷入以 root 运行，输出 `phase33_tx_b/lab_validation/lab310_host_snapshot_20261219.txt`（sha256 `8609cc8697da15a8…`），再由 `apply_host_snapshot.py` 解析：
+
+| 字段 | 解析结果（lab，非目标） |
+|---|---|
+| 段完整性 | 1–9 全部命中，missing=[] |
+| OS / 内核 | `CentOS Linux release 7.9.2009 (Core)` / `3.10.0-1160.el7.x86_64` |
+| SELinux | `Enforcing`（getenforce + sysfs + sestatus 三处一致） |
+| master/worker 域 | master `system_u:system_r:httpd_t:s0`；worker×2 同；父进程 `systemd`（`init_t`） |
+| 启动 | `FragmentPath=/usr/lib/systemd/system/nginx.service`，`UnitFileState=enabled`，`pm2_present=false`，无面板路径，rc.local 无 nginx |
+| 组件 | polkit `0.112-26.el7`（pkexec setuid=True，vulnerable=True）、sudo `1.8.23-10.el7_9.3`（fixed）、PackageKit `1.1.10-2.el7.centos`（in_range=True，changelog CVE-2026-41651=0）、glibc `2.17-326.el7_9.3`、nginx `1.20.1-1.el7.ngx` |
+| `httpd_tmp_exec` | `off` |
+| worker 运行时 | uid/gid 997/995，`CapEff=0`，NoNewPrivs=0，Seccomp=0，in_container=false，virt=kvm |
+| PackageKit 服务 | enabled=`static`，active=`unknown`（inactive/dead），daemon 与 D-Bus 策略文件存在 |
+| **判定** | **A=httpd_t，B=Enforcing，C=YES(1.1.10 命中区间)，D=NONE_IN_WORKER_DOMAIN**（PwnKit `BLOCKED_AVC`、PackageKit `BLOCKED_SELINUX_DBUS`、sudo `NOT_APPLICABLE_HTTPD_T`） |
+
+与 lab 实证（PH10-VM310-03/04、PH10-VM310-HTTPD-01）逐条一致，证明“采集→解析→判定”链路可用。
+
+### 9.4 合成自测（验证未走到的分支）
+
+以 lab 快照为底稿构造 3 个合成快照（`phase33_tx_b/selftest/`，明确标 `SYNTHETIC_NOT_TARGET`）：
+
+| 合成条件 | 预期 | 实际 |
+|---|---|---|
+| worker=`unconfined_t` + 其余同 lab | PwnKit/PackageKit 候选 | `CANDIDATES:pwnkit,packagekit` |
+| `httpd_t` + `httpd_tmp_exec=on` | 仅受限 root | `CONFINED_ROOT_ONLY` |
+| `Permissive` | 不按 unconfined 分支，UNKNOWN | `UNKNOWN` |
+
+全部符合预期。lab VM 验证后已 `poweroff`，qemu 进程退出。
+
+### 9.5 下一步（唯一能让目标 UNKNOWN→KNOWN 的动作）
+
+主机管理员在目标主机只读运行 `bash collect_host_snapshot.sh > host_snapshot_$(date -u +%Y%m%dT%H%M%SZ).txt 2>&1`（回传前人工去除配置 token），回传后在本地执行 `python phase33_tx_b/apply_host_snapshot.py host_snapshot_*.txt --label TARGET --update-target`。

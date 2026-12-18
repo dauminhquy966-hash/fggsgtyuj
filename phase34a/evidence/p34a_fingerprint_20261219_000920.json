@@ -1,0 +1,54 @@
+{
+ "ts": "2026-12-19 00:09:20",
+ "proxy": "http://127.0.0.1:7897",
+ "steps": [
+  {
+   "name": "auth_me",
+   "method": "GET",
+   "path": "/api/auth/me",
+   "body": null,
+   "status": -1,
+   "ms": 10625,
+   "resp": ""
+  },
+  {
+   "name": "caiji_webhook_bin",
+   "method": "POST",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://webhook.site/b01a7732-00db-404c-b7a2-f6ca24f2bee4"
+   },
+   "status": -1,
+   "ms": 10101,
+   "resp": ""
+  },
+  {
+   "name": "caiji_redirect_to_json",
+   "method": "POST",
+   "path": "/api/caiji/xianyu",
+   "body": {
+    "url": "https://httpbin.org/redirect-to?url=https%3A%2F%2Fhttpbin.org%2Fjson"
+   },
+   "status": -1,
+   "ms": 10411,
+   "resp": ""
+  }
+ ],
+ "webhook_bin": {
+  "uuid": "b01a7732-00db-404c-b7a2-f6ca24f2bee4",
+  "url": "https://webhook.site/b01a7732-00db-404c-b7a2-f6ca24f2bee4",
+  "create_status": 201
+ },
+ "webhook_capture": {
+  "status": 200,
+  "data": {
+   "data": [],
+   "total": 0,
+   "per_page": 50,
+   "current_page": 1,
+   "is_last_page": true,
+   "from": 1,
+   "to": 0
+  }
+ }
+}

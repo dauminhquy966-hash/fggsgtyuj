@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "label": "SYNTHETIC_NOT_TARGET",
+    "source_file": "synthetic_permissive.txt",
+    "source_sha256": "85dcfcc8f468c3623694d0eeb984e1cf4b68d8ac593f1cdbf1a515e56176f74a",
+    "snapshot_begin_utc": "2026-12-18T16:08:09Z",
+    "snapshot_host": "SYNTHETIC_PERMISSIVE",
+    "processed_at_utc": "2026-12-18T16:09:24Z",
+    "sections_found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "missing_sections": []
+  },
+  "answers": {
+    "A_worker_domain": "httpd_t",
+    "B_selinux_state": "Permissive",
+    "C_packagekit_present_and_in_range": "YES",
+    "C_packagekit_detail": {
+      "present": true,
+      "version": "1.1.10-2.el7.centos",
+      "in_range": true,
+      "backport_patched": false,
+      "verdict": "VULNERABLE_RANGE"
+    },
+    "polkit_detail": {
+      "version": "0.112-26.el7",
+      "pwnkit_vulnerable": true,
+      "pkexec_setuid": true
+    },
+    "sudo_detail": {
+      "version": "1.8.23-10.el7_9.3",
+      "cve_2021_3156_fixed": true
+    },
+    "kernel_detail": {
+      "kernel": "3.10.0-1160.el7.x86_64",
+      "lab_3_10_profile": true,
+      "crypto_candidates_closed": true
+    },
+    "glibc_detail": {
+      "glibc": "2.17-326.el7_9.3.x86_64",
+      "lab_2_17_profile": true
+    },
+    "httpd_tmp_exec": "off",
+    "launch_manager": {
+      "fragment_path": "/usr/lib/systemd/system/nginx.service",
+      "exec_start": "/usr/sbin/nginx",
+      "pm2_present": false,
+      "panel_paths": [],
+      "rc_local_nginx_launch": false
+    },
+    "worker_runtime": {
+      "uid_gid": "997\t997\t997\t997 / 995\t995\t995\t995",
+      "cap_eff": "0000000000000000",
+      "no_new_privs": "0",
+      "seccomp": "0",
+      "in_container": false,
+      "systemd_detect_virt": "kvm"
+    },
+    "candidates": {
+      "pwnkit": "UNKNOWN",
+      "packagekit": "UNKNOWN",
+      "sudo": "UNKNOWN"
+    },
+    "D_applicable_candidate": "UNKNOWN",
+    "E_stage1_required_context": "Code execution INSIDE the nginx worker process/domain (same UID/GID, same SELinux domain, same capabilities/NoNewPrivs/Seccomp). App-layer data access, admin gate token, or a Go/PocketBase request handler does NOT satisfy this.",
+    "D_reason": "SELinux state is Permissive: lab did not test Permissive/Disabled -> UNKNOWN (not treated as unconfined_t)"
+  }
+}

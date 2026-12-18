@@ -1,0 +1,220 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+=== PHASE32B_SNAPSHOT_BEGIN 2026-12-18T16:08:09Z host=SYNTHETIC_UNCONFINED ===
+--- [1] os_release_and_uname
+NAME="CentOS Linux"
+VERSION="7 (Core)"
+ID="centos"
+ID_LIKE="rhel fedora"
+VERSION_ID="7"
+PRETTY_NAME="CentOS Linux 7 (Core)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:centos:centos:7"
+HOME_URL="https://www.centos.org/"
+BUG_REPORT_URL="https://bugs.centos.org/"
+
+CENTOS_MANTISBT_PROJECT="CentOS-7"
+CENTOS_MANTISBT_PROJECT_VERSION="7"
+REDHAT_SUPPORT_PRODUCT="centos"
+REDHAT_SUPPORT_PRODUCT_VERSION="7"
+
+CentOS Linux release 7.9.2009 (Core)
+CentOS Linux release 7.9.2009 (Core)
+Linux lab310 3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+--- [2] selinux_mode
+Enforcing
+1SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      31
+--- [3] nginx_process_context
+  884     1 root     root     unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023    nginx           nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+  886   884 nginx    nginx    unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023    nginx           nginx: worker process
+  887   884 nginx    nginx    unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023    nginx           nginx: worker process
+(fallback without label column)
+  884     1 root     nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+  886   884 nginx    nginx: worker process
+  887   884 nginx    nginx: worker process
+pid=884 comm=nginx ctx=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+pid=886 comm=nginx ctx=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+pid=887 comm=nginx ctx=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+master=884 exe=/usr/sbin/nginx
+master_ppid=1 comm=systemd ctx=system_u:system_r:init_t:s0
+  PID  PPID USER     LABEL                           COMMAND         COMMAND
+    1     0 root     system_u:system_r:init_t:s0     systemd         /usr/lib/systemd/systemd --switched-root --system --deserialize 21
+--- [4] launch_management
+# /usr/lib/systemd/system/nginx.service
+[Unit]
+Description=nginx - high performance web server
+Documentation=http://nginx.org/en/docs/
+After=network-online.target remote-fs.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/nginx.pid
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/bin/sh -c "/bin/kill -s HUP $(/bin/cat /var/run/nginx.pid)"
+ExecStop=/bin/sh -c "/bin/kill -s TERM $(/bin/cat /var/run/nginx.pid)"
+
+[Install]
+WantedBy=multi-user.target
+Type=forking
+PIDFile=/var/run/nginx.pid
+MainPID=884
+ExecStart={ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -c /etc/nginx/nginx.conf ; ignore_errors=no ; start_time=[Fri 2026-12-18 16:05:38 UTC] ; stop_time=[Fri 2026-12-18 16:05:38 UTC] ; pid=872 ; code=exited ; status=0 }
+ExecReload={ path=/bin/sh ; argv[]=/bin/sh -c /bin/kill -s HUP $(/bin/cat /var/run/nginx.pid) ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+User=
+Group=
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/nginx.service
+DropInPaths=
+UnitFileState=enabled
+enabled
+active
+ls: cannot access /etc/systemd/system/nginx.service.d/: No such file or directory
+/etc/systemd/system/multi-user.target.wants/nginx.service
+/usr/lib/systemd/system/nginx-debug.service
+/usr/lib/systemd/system/nginx.service
+-rw-r--r--. 1 root root 473 Oct  1  2020 /etc/rc.d/rc.local
+lrwxrwxrwx. 1 root root  13 Dec 18 03:28 /etc/rc.local -> rc.d/rc.local
+(rc.local)
+#!/bin/bash
+# THIS FILE IS ADDED FOR COMPATIBILITY PURPOSES
+#
+# It is highly advisable to create own systemd services or udev rules
+# to run scripts during boot instead of using this file.
+#
+# In contrast to previous versions due to parallel execution during boot
+# this script will NOT be run after all other services.
+#
+# Please note that you must run 'chmod +x /etc/rc.d/rc.local' to ensure
+# that this script will be executed during boot.
+
+touch /var/lock/subsys/local
+#!/bin/bash
+# THIS FILE IS ADDED FOR COMPATIBILITY PURPOSES
+#
+# It is highly advisable to create own systemd services or udev rules
+# to run scripts during boot instead of using this file.
+#
+# In contrast to previous versions due to parallel execution during boot
+# this script will NOT be run after all other services.
+#
+# Please note that you must run 'chmod +x /etc/rc.d/rc.local' to ensure
+# that this script will be executed during boot.
+
+touch /var/lock/subsys/local
+(cron)
+total 16
+drwxr-xr-x.  2 root root   21 Dec 18 03:28 .
+drwxr-xr-x. 76 root root 8192 Dec 18 16:05 ..
+-rw-r--r--.  1 root root  128 Aug  8  2019 0hourly
+no crontab for root
+crontab -u root:
+no crontab for root
+crontab -u www:
+crontab:  user `www' unknown
+crontab -u nginx:
+no crontab for nginx
+(pm2)
+/root/collect_host_snapshot.sh: line 50: pm2: command not found
+(panels)
+-rwxr-xr-x. 1 root root 1373656 May 25  2021 /usr/sbin/nginx
+--- [5] versions
+polkit-0.112-26.el7.x86_64
+sudo-1.8.23-10.el7_9.3.x86_64
+PackageKit-1.1.10-2.el7.centos.x86_64
+kernel-3.10.0-1160.el7.x86_64
+glibc-2.17-326.el7_9.3.x86_64
+nginx-1.20.1-1.el7.ngx.x86_64
+openssl-1.0.2k-19.el7.x86_64
+polkit|0.112|26.el7|x86_64
+sudo|1.8.23|10.el7_9.3|x86_64
+PackageKit|1.1.10|2.el7.centos|x86_64
+kernel|3.10.0|1160.el7|x86_64
+glibc|2.17|326.el7_9.3|x86_64
+nginx|1.20.1|1.el7.ngx|x86_64
+openssl|1.0.2k|19.el7|x86_64
+pkexec version 0.112
+Sudo version 1.8.23
+sudo_changelog_CVE-2021-3156_entries=1
+packagekit_changelog_CVE-2026-41651_entries=0
+-rwsr-xr-x. 1 root root 23576 Apr  1  2020 /usr/bin/pkexec
+GNU C Library (GNU libc) stable release version 2.17, by Roland McGrath et al.
+nginx version: nginx/1.20.1
+--- [6] httpd_tmp_exec
+httpd_tmp_exec --> off
+httpd_execmem                               off
+httpd_tmp_exec                              off
+0 0--- [7] worker_uid_gid_caps
+== pid 884
+Name:	nginx
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	
+CapInh:	0000000000000000
+CapPrm:	0000001fffffffff
+CapEff:	0000001fffffffff
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/system.slice/nginx.service;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+== pid 886
+Name:	nginx
+Uid:	997	997	997	997
+Gid:	995	995	995	995
+Groups:	995 
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/system.slice/nginx.service;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+== pid 887
+Name:	nginx
+Uid:	997	997	997	997
+Gid:	995	995	995	995
+Groups:	995 
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+cgroup=11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/system.slice/nginx.service;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/system.slice/nginx.service;
+ns=mnt:mnt:[4026531840] pid:pid:[4026531836] net:net:[4026531956] ipc:ipc:[4026531839] uts:uts:[4026531838] user:user:[4026531837] 
+2:user  nginx;
+3:worker_processes  auto;
+10:    worker_connections  1024;
+systemd_detect_virt=kvm
+pid1_cgroup=11:hugetlb:/;10:memory:/;9:net_prio,net_cls:/;8:devices:/;7:pids:/;6:cpuset:/;5:blkio:/;4:perf_event:/;3:cpuacct,cpu:/;2:freezer:/;1:name=systemd:/;
+--- [8] packagekit
+PackageKit-1.1.10-2.el7.centos.x86_64
+static
+unknown
+● packagekit.service - PackageKit Daemon
+   Loaded: loaded (/usr/lib/systemd/system/packagekit.service; static; vendor preset: disabled)
+   Active: inactive (dead)
+-rwxr-xr-x. 1 root root 300528 Apr  2  2020 /usr/libexec/packagekitd
+-rw-r--r--. 1 root root 1331 Apr  2  2020 /etc/dbus-1/system.d/org.freedesktop.PackageKit.conf
+  517 polkitd  system_u:system_r:policykit_t:s0 polkitd        /usr/lib/polkit-1/polkitd --no-debug
+--- [9] transfer_extras
+3.10.0-1160.el7.x86_64
+ls: cannot access /lib/modules/3.10.0-1160.el7.x86_64/kernel/crypto/algif_aead.ko*: No such file or directory
+1
+2
+CONFIG_CRYPTO_USER_API=y
+CONFIG_CRYPTO_USER_API_SKCIPHER=y
+=== PHASE32B_SNAPSHOT_END 2026-12-18T16:08:10Z ===

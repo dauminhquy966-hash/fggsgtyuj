@@ -60,7 +60,7 @@
 
 ## 5. 最小缺失字段清单（必须由主机管理员只读采集）
 
-采集脚本：`phase32b/collect_host_snapshot.sh`（sha256 `3bee0437…da718c3`，纯只读、无网络、无写入/无服务/包/SELinux 变更）。
+采集脚本：`phase32b/collect_host_snapshot.sh`（sha256 `69c9036e…ca0b799`，纯只读、无网络、无写入/无服务/包/SELinux 变更）。
 
 | # | 字段 | 只读命令 | 判读关键值 | 优先级 |
 |---|---|---|---|---|
@@ -84,3 +84,10 @@
 - `phase33_tx_b/lpe_compatibility_matrix.json` — PwnKit / PackageKit / sudo / kernel / glibc 兼容矩阵
 - `phase32b/collect_host_snapshot.sh`、`phase32b/REPORT.md`、`phase32b/root_boundary_matrix.md` — 只读采集脚本与 PHASE32-B 基线
 - `phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md`、`phase10_tx/CVE_GAP_HUNT_20261218.md`、`phase10_tx/REPORT.md` §3.22–§3.29 — lab 证据来源
+
+## 7. UNKNOWN→KNOWN 自动化（PHASE33B-02，2026-12-19）
+
+- 目标 12 项仍为 `UNKNOWN`：工作区/VPS 无目标凭据或快照（已穷尽核查），公网不可观测。
+- 新增 `apply_host_snapshot.py`：`python apply_host_snapshot.py <host_snapshot.txt> --label TARGET --update-target` 会把本文件的 A–E 由 UNKNOWN 变为快照实测值并回填 `runtime_snapshot.json`。
+- 采集脚本 v2（sha256 `69c9036e…ca0b799`）新增 pkexec setuid、PackageKit changelog、worker cgroup/ns/容器探测。
+- 已在 VPS 本地 lab VM310 上端到端验证：9/9 段解析 → A=`httpd_t`、B=`Enforcing`、C=`YES`(1.1.10)、D=`NONE_IN_WORKER_DOMAIN`；合成自测 unconfined_t→`CANDIDATES:pwnkit,packagekit`、httpd_t+`tmp_exec=on`→`CONFINED_ROOT_ONLY`、Permissive→`UNKNOWN`（见 `lab_validation/`、`selftest/`，均标 LAB/SYNTHETIC，非目标）。

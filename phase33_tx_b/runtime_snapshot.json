@@ -45,7 +45,7 @@
   },
   "collector": {
     "script": "phase32b/collect_host_snapshot.sh",
-    "sha256": "3bee0437b4face591d78c2cb5fc99016fa718392900800847ffc6f143da718c3",
+    "sha256": "69c9036e5c8867f919fc282409a8411521d858fb393973b3827727daaca0b799",
     "readonly": true,
     "network": false,
     "mutations": "none (no writes, no service/package/SELinux/config changes)",

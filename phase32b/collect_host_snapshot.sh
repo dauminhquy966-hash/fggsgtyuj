@@ -57,6 +57,8 @@ rpm -q --qf '%{NAME}|%{VERSION}|%{RELEASE}|%{ARCH}\n' polkit sudo PackageKit ker
 pkexec --version 2>&1 | head -1
 sudo -V 2>&1 | head -1
 echo -n "sudo_changelog_CVE-2021-3156_entries="; rpm -q --changelog sudo 2>/dev/null | grep -c -i 'CVE-2021-3156'
+echo -n "packagekit_changelog_CVE-2026-41651_entries="; rpm -q --changelog PackageKit 2>/dev/null | grep -c -i 'CVE-2026-41651'
+ls -l /usr/bin/pkexec 2>&1
 /lib64/libc.so.6 2>/dev/null | head -1
 nginx -v 2>&1
 
@@ -69,8 +71,12 @@ echo "--- [7] worker_uid_gid_caps"
 for p in $(pgrep -x nginx 2>/dev/null); do
   echo "== pid $p"
   grep -E '^(Name|Uid|Gid|Groups|CapInh|CapPrm|CapEff|CapBnd|CapAmb|NoNewPrivs|Seccomp):' /proc/$p/status 2>/dev/null
+  echo -n "cgroup="; cat /proc/$p/cgroup 2>/dev/null | tr '\n' ';'; echo
+  echo -n "ns="; for n in mnt pid net ipc uts user; do echo -n "$n:$(readlink /proc/$p/ns/$n 2>/dev/null) "; done; echo
 done
 grep -nE '^[[:space:]]*(user|worker_processes|worker_connections|worker_rlimit_nofile)' /etc/nginx/nginx.conf 2>/dev/null
+echo -n "systemd_detect_virt="; systemd-detect-virt 2>/dev/null || echo none
+echo -n "pid1_cgroup="; cat /proc/1/cgroup 2>/dev/null | tr '\n' ';'; echo
 
 echo "--- [8] packagekit"
 rpm -q PackageKit 2>&1
