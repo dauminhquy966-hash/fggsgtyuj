@@ -1,0 +1,93 @@
+{
+ "phase": "37a",
+ "title": "doc sync-fix closeout + Node2Shell same-version/same-library/same-streaming-path isolated verification (Node 20.19.5 win-x64 official + node-fetch 2.6.7)",
+ "date": "2026-12-19 02:05-02:35 +08:00",
+ "target_scope": "yjkftzczczc.yjkft.bbroot.com / 206.187.201.175 (bbr line only)",
+ "target_requests": {
+  "reachability_recheck_0219_via_clash": {
+   "http80": {"status": 502, "time_s": 11.65},
+   "https443": {"status": "000 (TLS EOF)", "time_s": 10.32}
+  },
+  "completed_requests": 0,
+  "payloads_sent": 0,
+  "note": "single-point recheck only; no retries"
+ },
+ "isolated_lab": {
+  "scope": "loopback 127.0.0.1 only; zero external target traffic",
+  "node_tested": {
+   "version": "20.19.5",
+   "build": "official win-x64 (nodejs.org/dist/v20.19.5/node-v20.19.5-win-x64.zip)",
+   "zip_bytes": 29893678,
+   "zip_sha256": "c48159529572a5a947eef2d55d6485dfdc4ce8e67216402e2f6de52ad5d95695",
+   "shasums256_match": true,
+   "node_exe_sha256": "e6ff5f7fefa7a94fb97ed86a9578dcf65df1bd5d0ab3117e6cb9b9c0bc74e17a",
+   "brotli": "1.1.0",
+   "zlib": "1.3.1-470d3a2",
+   "v8": "11.3",
+   "arch": "x64",
+   "platform": "win32",
+   "BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH": "ABSENT"
+  },
+  "control_fixed": {
+   "version": "22.23.4",
+   "build": "system win-x64",
+   "brotli": "1.1.0",
+   "BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH": -17
+  },
+  "client_library": {
+   "name": "node-fetch",
+   "version": "2.6.7",
+   "lib_index_js_sha256": "5010821fbd9a88136517267b28c6346aa66994cded5fc66b17d7357304c05d68",
+   "matches_phase36a_evidence": true,
+   "whatwg_url": "5.0.0"
+  },
+  "path": "POST /api/caiji/xianyu {url} -> node-fetch 2.6.7 fetch(url,{timeout:15000}) -> body.pipe(zlib.createBrotliDecompress()) -> consume body -> 200 {code:0} / 500 on stream error",
+  "results": {
+   "valid_br": {"20.19.5": "200, 2816 bytes decoded, sha256 ffd24a79...2d12", "22.23.4": "same", "differential": false},
+   "fake_br_plaintext": {"20.19.5": "FetchError Decompression failed -> 500", "22.23.4": "same", "differential": false},
+   "trigger8_short": {"20.19.5": "FetchError unexpected end of file (Z_BUF_ERROR -5)", "22.23.4": "same", "differential": false},
+   "trigger13_short": {"20.19.5": "FetchError unexpected end of file (Z_BUF_ERROR -5)", "22.23.4": "same", "differential": false},
+   "trigger8_hold_open": {"20.19.5": "15.0s body-timeout, CPU 0.33s", "22.23.4": "15.0s body-timeout, CPU 0.23s", "differential": false, "spin_observed": false},
+   "trigger13_hold_open": {"20.19.5": "15.0s body-timeout, CPU 0.48s", "22.23.4": "15.0s body-timeout, CPU 0.23s", "differential": false, "spin_observed": false},
+   "drain23m_block_length_exhaustion": {
+    "payload_bytes": 23068764,
+    "repeats": 3,
+    "20.19.5": "3/3 HTTP 200 ok, 66 bytes decoded ('{}' + spaces), sha256 e2144b54471f9d778b17d4a029f2fc84e2e296643560505e1028c8de65d76519, ~0.69s, CPU ~1.03-1.09s",
+    "22.23.4": "3/3 FetchError Decompression failed, errno -17 ERR__ERROR_FORMAT_BLOCK_SWITCH, ~0.65s",
+    "differential": true
+   },
+   "direct_zlib_drain23m": {
+    "20.19.5": "sync ok 66 bytes; stream ok 66 bytes",
+    "22.23.4": "sync errno -17; stream errno -17"
+   },
+   "direct_zlib_trigger8_trigger13": {"20.19.5": "Z_BUF_ERROR -5", "22.23.4": "Z_BUF_ERROR -5", "differential": false}
+  }
+ },
+ "verdicts": {
+  "memory_corruption_version_and_path": "CONFIRMED at version+library+streaming-API level: vulnerable build accepts the illegal block-switch stream that fixed build rejects with -17 (3/3). No crash/OOB observed in this lab.",
+  "code_execution": "UNVERIFIED - not attempted, not demonstrated; offsets/ROP not built; linux-x64 runtime not executed.",
+  "reliable_execution": "NOT ESTABLISHED - unchanged.",
+  "target_runtime_facts": "ALL UNKNOWN - no runtime snapshot; local win-x64 lab result is not a target runtime fact."
+ },
+ "corrections": [
+  "phase31 short triggers (8-byte 4200800801002082, 13-byte 90004004010040040501014000) show NO version differential on Node zlib paths (both Z_BUF_ERROR); they cannot serve as a patch oracle.",
+  "The 23MB block-length drain stream (drain23m) is the only locally verified same-path oracle (vulnerable: 200 + 66 bytes; fixed: -17). Sending it to production is an exploit-adjacent action and is prohibited.",
+  "No DoS spin reproduced with the short triggers in this build (CPU 0.33-0.48s over 15s hold)."
+ ],
+ "limitations": [
+  "Executed on official win-x64 PE build, not linux-x64 ELF; offsets/fd/heap layout not transferable.",
+  "No Linux runtime in this environment (no Docker/VirtualBox, WSL blocked by sandbox policy, no qemu); linux-x64 ELF facts from phase36a remain static attributes.",
+  "Target architecture/build type/exact patch/UV_THREADPOOL_SIZE/UID/container/restart policy/kernel remain UNKNOWN."
+ ],
+ "artifacts": [
+  "phase37a/REPORT.md",
+  "phase37a/findings.json",
+  "phase37a/evidence/lab_results.json",
+  "phase37a/evidence/environment.json",
+  "phase37a/lab/nf_attacker.js",
+  "phase37a/lab/nf_victim.js",
+  "phase37a/lab/nf_direct.js",
+  "phase37a/lab/run_lab.py",
+  "phase37a/syncfix_docs.py"
+ ]
+}

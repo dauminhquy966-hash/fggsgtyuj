@@ -1,0 +1,43 @@
+{
+ "ts": "2026-12-19 02:20:09",
+ "scope": "isolated loopback lab; 127.0.0.1 only; zero requests to the bbr target from the lab",
+ "downloads": {
+  "node-v20.19.5-win-x64.zip": {
+   "url": "https://nodejs.org/dist/v20.19.5/node-v20.19.5-win-x64.zip",
+   "bytes": 29893678,
+   "sha256": "c48159529572a5a947eef2d55d6485dfdc4ce8e67216402e2f6de52ad5d95695",
+   "shasums256_line": "c48159529572a5a947eef2d55d6485dfdc4ce8e67216402e2f6de52ad5d95695"
+  },
+  "node.exe (extracted)": {
+   "bytes": 71127248,
+   "sha256": "e6ff5f7fefa7a94fb97ed86a9578dcf65df1bd5d0ab3117e6cb9b9c0bc74e17a"
+  },
+  "node-fetch@2.6.7 lib/index.js": {
+   "sha256": "5010821fbd9a88136517267b28c6346aa66994cded5fc66b17d7357304c05d68",
+   "matches_phase36a_evidence": true
+  },
+  "whatwg-url": {
+   "version": "5.0.0"
+  }
+ },
+ "system_node": "v22.23.4",
+ "payloads_hex": {
+  "trigger8": "4200800801002082",
+  "trigger13": "90004004010040040501014000",
+  "drain23m": "PREFIX 8b000046a440861f6aaf2f0409414a104902a57a74f8fdaf473dea518f7ad4a31e + 2097151 x f5a8473dea518f7ad4a31e + SUFFIX 528fe207 + 20x65 + 03",
+  "drain23m_bytes": 23068764
+ },
+ "reachability_recheck_20261219_0219": {
+  "via": "Clash http://127.0.0.1:7897",
+  "http80": {
+   "status": 502,
+   "time_s": 11.65
+  },
+  "https443": {
+   "status": "000 (TLS EOF)",
+   "time_s": 10.32
+  },
+  "completed_requests": 0,
+  "note": "single-point recheck only; no retries, no payloads sent"
+ }
+}

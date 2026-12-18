@@ -1,8 +1,8 @@
 # HANDOVER — BBR 线交接文档
 
-- 文档日期：2026-12-19 02:05（UTC+8）
+- 文档日期：2026-12-19 02:35（UTC+8；02:35 更新 phase37a 隔离验证结果与 02:19 可达性复核）
 - 适用范围：仅 bbr 线 `yjkftzczczc.yjkft.bbroot.com`（`206.187.201.175`，香港 bbr 线路）
-- 一句话状态：**未拿到 root，未拿到 shell；最强立足点是匿名管理员会话（BBR-25）+ 盲 SSRF（BBR-27）；唯一活跃 root 链卡在「目标路径代码执行未验证 + 运行态/内核快照缺失」；目标自 2026-12-19 00:09 起经 Clash 不可达。**
+- 一句话状态：**未拿到 root，未拿到 shell；最强立足点是匿名管理员会话（BBR-25）+ 盲 SSRF（BBR-27）；唯一活跃 root 链卡在「目标路径代码执行未验证 + 运行态/内核快照缺失」；同版本同库同流式路径的隔离验证已在 win-x64 完成到「补丁行为差分」（phase37a，drain23m：20.19.5 接受 / 22.23.4 -17，未复现 crash/OOB/代码执行）；目标自 2026-12-19 00:09 起经 Clash 不可达（02:19 复核仍 502/000）。**
 
 ---
 
@@ -73,7 +73,7 @@ BBR-25 匿名 admin JWT
 | caiji URL 可控（BBR-27） | 已证 | phase17/28 |
 | node-fetch v2 解压 `Content-Encoding: br` 响应 | 已证 | phase28（httpbin `/brotli` 200 采集成功；伪 `br` 头 + 明文体 → 500）+ phase34a/36a 源码 |
 | Node 20.19.5–20.20.2 未修 CVE-2026-111497 | 已证（校准 + ELF 辅助） | phase35a：22 个官方构建，`BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` 在全部 20.x ABSENT、仅 22.23.4 为 -17；phase36a：官方 linux-x64 20.19.5/20.20.2 为 `ET_EXEC` 非 PIE、静态内嵌 brotli、无 `FORMAT_BLOCK_SWITCH` 字符串（22.23.4 有） |
-| 同版本 + 同库隔离复现（20.19.5–20.20.2 linux-x64 + node-fetch 2.6.7） | **未做** | 需先确认目标架构（x86-64 / arm64）；设计见 phase33a §4 |
+| 同版本 + 同库 + 同流式路径隔离复现 | **已完成到「补丁行为差分」**（2026-12-19 02:35，phase37a；仅本机回环） | 官方 Node **20.19.5 win-x64** + **node-fetch 2.6.7** + `caiji/xianyu` 同构服务（`fetch → body.pipe(createBrotliDecompress())`）：合法 br 200（2816B）一致；伪 br 500 一致；**drain23m（23,068,764B）20.19.5 3/3 静默接受（200/66B），22.23.4 3/3 `-17` 拒绝**；8B/13B 短流无差分（均 `Z_BUF_ERROR`，无自旋）；**未观察到 crash/OOB/代码执行**；执行平台 win-x64 PE，linux-x64 官方构建仅静态 ELF（本机无 Docker/WSL/QEMU），目标架构/构建类型仍 UNKNOWN。详见 `phase37a/REPORT.md` |
 | 目标上内存损坏/崩溃 | **未执行** | 目标不可达；且禁止向生产发触发流 |
 | 目标上代码执行 | **UNVERIFIED** | Imperva 只在 24.22.0 arm64 的内置 `fetch()` + Express 5/body-parser 2 上成功；ELLIO 只在 24.22.0 x86-64 的 `node:http`/`node:24.22.0-slim`/Express 5.3.0/Koa 3 + fetch/axios/got/SuperAgent/body-parser 2 上成功；**都不覆盖 node-fetch v2** |
 | 稳定执行 | **不成立** | ELLIO：ASLR 开平均 5 次、关 60 次失败、24.22.0 偏移在 22.23.3/26.12.0 上 10000 次全败、在野 ROP 干净环境 50/50 失败、Express 400 次多崩溃；目标另有：20.x 无公开偏移、架构未知、出站 socket fd/线程池堆布局未知、重启策略未知、每次尝试一次 caiji 请求（单线程 ≥1.6s） |
@@ -103,9 +103,9 @@ BBR-25 匿名 admin JWT
 
 | 优先级 | 事项 | 阻塞原因 | 解锁动作 |
 |---|---|---|---|
-| P0 | 目标可达性 | 自 2026-12-19 00:09 起经 Clash 不可达（HTTP :80 → 代理 502 ~10–12s；HTTPS :443 → CONNECT 200 后 TLS EOF）；无法区分目标侧 IP 封禁 vs 香港线路故障；最近复核 01:38 仍 502/000 | 每轮最多一次单点复核；恢复后先跑只读 oracle |
+| P0 | 目标可达性 | 自 2026-12-19 00:09 起经 Clash 不可达（HTTP :80 → 代理 502 ~10–12s；HTTPS :443 → CONNECT 200 后 TLS EOF）；无法区分目标侧 IP 封禁 vs 香港线路故障；最近复核 02:19 仍 HTTP 502（11.65s）/ HTTPS 000（10.32s） | 每轮最多一次单点复核；恢复后先跑只读 oracle |
 | P0 | 运行态快照（授权方） | 未提供 | 只读命令见 `phase34b/REPORT.md` §5、`phase32a/runtime_requirements.md`、`phase36b/REPORT.md` §3.3：`node -v` / `process.versions` / `BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH` / `readelf -h`（PIE）/ `ldd`（是否系统 brotli）/ 进程 UID·CapEff·Seccomp·NoNewPrivs·cgroup·uid_map / 重启策略 / `uname -r` / 内核包版本 / `CONFIG_TLS`·`CONFIG_IP_SCTP` / `modinfo tls sctp` / `lsmod` |
-| P1 | 同版本同路径隔离复现 | 缺目标架构确认；未建隔离环境 | Node 20.19.5–20.20.2 官方 linux-x64 + node-fetch 2.6.7 + 本地恶意 Brotli 服务器；只回环、只 `id`/本地标记；对照 22.23.4 已修；记录命中率/fd/身份（phase33a §4 设计） |
+| P1 | 同版本同路径隔离复现（win-x64 已完成；linux-x64 运行时未做） | 本机无 Docker/VirtualBox、WSL 被策略拦截、无 qemu；目标架构 UNKNOWN | 已在 win-x64 官方 20.19.5 + node-fetch 2.6.7 上复现补丁行为差分（drain23m：200/66B vs -17，合法/伪 br 与 phase28 一致；未复现 crash/OOB）；剩余：linux-x64 运行时复现、内存破坏原语/偏移（需授权环境与明确批准） |
 | P1 | 目标架构（x86-64 / arm64） | 黑盒无泄露 | 快照，或隔离复现按两种架构分别评估 |
 | P2 | 目标 live 复核 | 目标不可达 | `python phase35a/p35a_version_oracle.py`（3 个只读请求：两条畸形 JSON + 一条重绑定 `:22`）；`phase34a/p34a_client_fingerprint.py`（webhook.site 抓请求头/重定向/health） |
 | P2 | 内核判定 | 无 `uname -r` / 内核包版本 | 快照后按 phase36b 判定树：5.10.275-1 → 仅 Dirty Wrap；<5.10.272-1 → 两者；linux-6.1 ≥ 6.1.195-1~deb11u1 → 均排除 |
@@ -119,7 +119,7 @@ BBR-25 匿名 admin JWT
   - 工作目录：`C:/Users/austin/WorkBuddy/spaces/2026_12_15_22-01-34/recon_20261217/`（`phase2` … `phase36b`；`HANDOVER_BBR.md` 为长日志；`phase4/bbr_client.py` 为请求封装，默认走 Clash `http://127.0.0.1:7897`）
   - 记忆：`.workbuddy-ai/memory/2026-12-18.md`、`2026-12-19.md`
 - GitHub：`dauminhquy966-hash/fggsgtyuj`（public），`main`；本地 repo `fggsgtyuj_repo/`；最新 bbr 提交 `58433ed`（phase36a/36b）。仓库历史里另有 tx 线提交（`aa13912` 等），**不要回退/改动 tx 线文件**。
-- 最新 phase 产物：`phase36a/`（REPORT.md、findings.json、applicability_matrix.json、evidence/×2）、`phase36b/`（REPORT.md、findings.json、kernel_candidate_audit.json、evidence/×9）、`phase35a/`（版本指纹矩阵 + `p35a_version_oracle.py`）、`phase34a/`（`p34a_client_fingerprint.py`）、`phase33a/`（结论 C + 隔离复现设计）、`phase33b/`、`phase32a/`、`phase28/`、`phase17/`。
+- 最新 phase 产物：`phase37a/`（REPORT.md、findings.json、evidence/lab_results.json、evidence/environment.json、lab/×4、syncfix_docs.py）、`phase36a/`（REPORT.md、findings.json、applicability_matrix.json、evidence/×2）、`phase36b/`（REPORT.md、findings.json、kernel_candidate_audit.json、evidence/×9）、`phase35a/`（版本指纹矩阵 + `p35a_version_oracle.py`）、`phase34a/`（`p34a_client_fingerprint.py`）、`phase33a/`（结论 C + 隔离复现设计）、`phase33b/`、`phase32a/`、`phase28/`、`phase17/`。
 
 ---
 
@@ -207,7 +207,7 @@ BBR-25 匿名 admin JWT
 
 - **目标恢复可达**：先跑 `python phase35a/p35a_version_oracle.py`（3 个只读请求，间隔 1.6s，经 Clash）复核 Node 20.19.5–20.20.2；再跑 `python phase34a/p34a_client_fingerprint.py` 抓请求头确认客户端库族。不得顺手发利用流量。
 - **授权方给快照**：按 `phase36b/REPORT.md` §3.3、`phase34b/REPORT.md` §5、`phase32a/runtime_requirements.md` 的只读命令一次采集；用 `phase36b` 判定树落内核结论，用 `phase33a` §4 设计做同版本隔离复现。
-- **隔离复现**：Node 20.19.5–20.20.2 官方 linux-x64（若目标为 arm64 则对应 arm64）+ node-fetch 2.6.7 + 本地恶意 Brotli 服务器；只回环、只执行 `id`/写本地标记；对照 22.23.4 已修；记录命中率、fd 依赖、进程身份、重启需求。禁止对生产目标执行。
+- **隔离复现（2026-12-19 02:35 更新：win-x64 部分已完成，见 phase37a）**：已在本机回环用官方 Node 20.19.5 win-x64 + node-fetch 2.6.7 + `caiji/xianyu` 同构流式服务验证——drain23m（23,068,764B）在 20.19.5 被静默接受（200/66B）、22.23.4 以 `-17` 拒绝（3/3），合法/伪 br 与 phase28 目标行为一致；8B/13B 短流无差分且无自旋；**未复现 crash/OOB/代码执行**。**仍未做**：linux-x64 / arm64 官方构建的运行时复现（本机无 Linux 运行时），以及内存破坏/偏移/ROP 层（需授权环境与操作者明确批准）。禁止对生产目标执行。
 - **若要继续线上动作**：先按 §3.2 第 9 条报批（目标、payload、副作用、回滚）。
 
 ---
