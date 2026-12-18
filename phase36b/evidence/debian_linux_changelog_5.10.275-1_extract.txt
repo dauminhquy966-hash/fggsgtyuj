@@ -1,0 +1,17 @@
+linux (5.10.275-1) bullseye-security; urgency=medium
+ -- Emilio Pozuelo Monfort <pochu@debian.org>  Fri, 27 Nov 2026 12:13:53 +0100
+
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.273
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.274
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.275
+
+linux (5.10.272-1) bullseye-security; urgency=medium
+ -- Emilio Pozuelo Monfort <pochu@debian.org>  Fri, 16 Oct 2026 16:43:55 +0200
+
+  - sctp: don't free the ASCONF's own transport in DEL-IP processing
+    (context) updates"
+    (context) - sctp: don't free the ASCONF's own transport in DEL-IP processing
+    (context) - ceph: fix pre-auth out-of-bounds read on snaptrace in
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.270
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.271
+  https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.10.272

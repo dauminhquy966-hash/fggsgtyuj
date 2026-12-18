@@ -1,0 +1,80 @@
+{
+ "phase": "36a",
+ "date": "2026-12-19",
+ "subject": "Node2Shell (CVE-2026-111497) applicability to BBR target chain",
+ "node_build_check": {
+  "window": ["20.19.5", "20.19.6", "20.20.0", "20.20.1", "20.20.2"],
+  "patch_state": "all unfixed (Node 20 EOL; fix only in 22.23.4 / 24.22.1 / 26.12.1)",
+  "runtime_probe_phase35a": "zlib.constants.BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH ABSENT on all 20.x; -17 only on 22.23.4",
+  "official_linux_x64_elf": {
+   "20.19.5": {"e_type": "ET_EXEC", "pie": false, "bind_now": true, "nx_stack": true, "libbrotli_dt_needed": false, "FORMAT_BLOCK_SWITCH_string": false},
+   "20.20.2": {"e_type": "ET_EXEC", "pie": false, "bind_now": true, "nx_stack": true, "libbrotli_dt_needed": false, "FORMAT_BLOCK_SWITCH_string": false},
+   "22.23.4": {"e_type": "ET_EXEC", "pie": false, "bind_now": true, "nx_stack": true, "libbrotli_dt_needed": false, "FORMAT_BLOCK_SWITCH_string": true}
+  },
+  "target_build": "UNKNOWN (official vs NodeSource vs custom vs container image)"
+ },
+ "client_path_check": {
+  "library": "node-fetch v2.x (2.6.7 source checked)",
+  "accept_encoding_default": "gzip,deflate",
+  "br_trigger": "response header Content-Encoding exactly 'br' (independent of Accept-Encoding)",
+  "decompression": "body.pipe(zlib.createBrotliDecompress()) - streaming Transform, no zlibOptions, async zlib in libuv threadpool",
+  "target_timeout_ms": "~15000 (phase17: 'network timeout at: <url>', min sample 15452ms)",
+  "inbound_br_body": "excluded: Express 4 + body-parser 1.x returns 415 unsupported content encoding \"br\" (phase27)"
+ },
+ "public_repro_sources": {
+  "imperva": {
+   "date": "2026-10-22",
+   "researcher": "Ron Masas",
+   "environment": "official Node.js 24.22.0 Linux arm64 image (fresh containers)",
+   "paths": ["built-in fetch() consuming malicious Brotli response", "Express 5.0.0-5.3.0 + body-parser 2.0.0-2.3.0 raw()/json() incoming request body"],
+   "result": "code carried in Brotli data ran (marker file created); multiple attempts needed; 24.22.1 rejected same input",
+   "limitations": "did not test every Node.js build or application"
+  },
+  "ellio": {
+   "environment": "x86-64: bare node:http, official node:24.22.0-slim (running as root), Express 5.3.0, Koa 3",
+   "paths": ["inbound Content-Encoding: br body via express.json()/express.raw()/body-parser 2/@koa/bodyparser", "outbound fetch-class clients: built-in fetch(), axios, got, SuperAgent", "direct node:zlib"],
+   "result": "shell obtained on all four hosts; shell identity = service account",
+   "quant": {
+    "official_builds_pie": false,
+    "aslr_on_avg_attempts": 5,
+    "aslr_off_attempts_failed": 60,
+    "offsets_24_22_0_failed_on_22_23_3_and_26_12_0": 10000,
+    "in_the_wild_payload_bytes": 23069983,
+    "in_the_wild_clean_lab_attempts_failed": 50,
+    "express_attempts_mostly_crashed": 400
+   }
+  },
+  "datadog": {
+   "status": "not found",
+   "note": "No Datadog-branded or Datadog Security Labs Node2Shell reproduction/analysis located on 2026-12-19 (multiple search queries; securitylabs.datadoghq.com site search and CVE page return 404). Excluded from matrix; not fabricated."
+  }
+ },
+ "transfer_matrix": [
+  {"precondition": "affected Node version", "imperva": "24.22.0", "ellio": "24.22.0", "bbr": "20.19.5-20.20.2 (inferred)", "transfer": "yes (same unfixed decoder family)"},
+  {"precondition": "architecture", "imperva": "arm64", "ellio": "x86-64", "bbr": "UNKNOWN", "transfer": "needs snapshot; offsets arch-specific"},
+  {"precondition": "official build non-PIE", "imperva": "official image", "ellio": "yes", "bbr": "official linux-x64 builds verified ET_EXEC; target build UNKNOWN", "transfer": "partial"},
+  {"precondition": "trigger direction", "imperva": "outbound response + inbound body", "ellio": "inbound body / outbound fetch-class / direct zlib", "bbr": "outbound only (caiji fetch)", "transfer": "outbound yes; inbound excluded (415)"},
+  {"precondition": "client library / decompression API", "imperva": "built-in fetch() / body-parser 2", "ellio": "fetch/axios/got/SuperAgent / body-parser 2 / Koa", "bbr": "node-fetch v2.x streaming createBrotliDecompress()", "transfer": "NO - not covered by public repros"},
+  {"precondition": "attacker controls response headers+body", "imperva": "yes", "ellio": "yes", "bbr": "yes (external server + BBR-27 URL control via caiji/xianyu)", "transfer": "yes"},
+  {"precondition": "auth to reach trigger", "imperva": "body path pre-auth; response path needs URL fetch", "ellio": "same", "bbr": "BBR-25 anonymous admin JWT -> caiji/xianyu (held)", "transfer": "yes"},
+  {"precondition": "multiple attempts", "imperva": "multiple attempts", "ellio": "avg 5 with ASLR on", "bbr": "unverified; one caiji request per attempt; rate/alert/crash-restart unknown", "transfer": "NO"},
+  {"precondition": "version-specific offsets", "imperva": "24.22.0", "ellio": "24.22.0; cross-version 10000 failed", "bbr": "no public offsets for 20.19.5-20.20.2", "transfer": "NO - must build per version"},
+  {"precondition": "socket fd", "imperva": "-", "ellio": "depends on accepted socket fd", "bbr": "outbound socket fd created by node-fetch; plus inbound nginx->3000 and MySQL pool fds", "transfer": "NO"},
+  {"precondition": "threadpool / worker model", "imperva": "not stated", "ellio": "public PoC mentions UV_THREADPOOL_SIZE=1 / single worker conditions", "bbr": "libuv threadpool default 4 for async zlib; UV_THREADPOOL_SIZE UNKNOWN", "transfer": "needs isolated repro"},
+  {"precondition": "process identity", "imperva": "fresh official containers (default root)", "ellio": "node:24.22.0-slim root; shell = service account", "bbr": "UNKNOWN", "transfer": "NO - see identity matrix"},
+  {"precondition": "restart semantics", "imperva": "container", "ellio": "supervisor/reconnect related", "bbr": "restart policy UNKNOWN", "transfer": "NO"}
+ ],
+ "identity_matrix": [
+  {"node_identity": "host non-root user", "after_rce": "that user", "to_host_root": "kernel LPE (Dirty Wrap / SCTPhantom per phase36b) or other privesc", "evidence": "ELLIO shells = service account"},
+  {"node_identity": "host root", "after_rce": "host root", "to_host_root": "none", "evidence": "no public repro defaults to host root"},
+  {"node_identity": "container UID 0 (default caps, non-privileged)", "after_rce": "container namespace root", "to_host_root": "container escape: kernel LPE (SCTPhantom verified Docker->host root; Dirty Wrap under specific conditions) or privileged / docker.sock / host mounts", "evidence": "ELLIO node:24.22.0-slim runs as root; shell is container root only"},
+  {"node_identity": "container non-root user", "after_rce": "container user", "to_host_root": "container privesc or direct kernel LPE escape", "evidence": "-"},
+  {"node_identity": "privileged container / docker.sock mounted", "after_rce": "container root -> host root", "to_host_root": "none", "evidence": "target mount/socket state UNKNOWN"}
+ ],
+ "target_identity_facts": {
+  "node_listens": "127.0.0.1:3000",
+  "ssrf_loopback_reach": "host SSH 22, nginx 80/443, Express 3000, MySQL 3306 (phase17) -> shares host loopback/netns; host process or --network host container more likely than bridge container",
+  "docker0": "172.17.0.1 reachable; 172.17.0.2-.7 EHOSTUNREACH; 2375/2376 closed (phase20) -> Docker installed, no live containers at that time",
+  "uid_gid_caps_seccomp_cgroup_restart": "UNKNOWN"
+ }
+}

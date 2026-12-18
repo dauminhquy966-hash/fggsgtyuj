@@ -1,0 +1,46 @@
+{
+ "phase": "36b",
+ "date": "2026-12-19",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "mode": "kernel root boundary review: independent verification of Debian bullseye fix status for Dirty Wrap and SCTPhantom, upstream-vs-Debian backport comparison, Linux 5.10 applicability conditions, audit of phase33b matrix for missed Debian 11 kernel candidates; zero LPE executed; 0 completed target requests",
+ "verdict": "Dirty Wrap: bullseye 5.10.275-1 genuinely unfixed (ELTS record + upstream v5.10.275/v5.10.276 source + Debian 5.10.275-1 changelog all agree) -> conditional candidate if target kernel is bullseye 5.10 with tls module. SCTPhantom: ELTS tracker says bullseye 5.10.275-1 vulnerable, but upstream 5.10.y backport a9ce31be4cb1 (2026-08-19) is in v5.10.275 and Debian 5.10.272-1 changelog (2026-10-16) already lists the fix -> fixed for kernel packages >= 5.10.272-1; vulnerable only if target kernel package < 5.10.272-1. Target kernel version remains UNKNOWN; not rooted.",
+ "findings": [
+  {
+   "id": "P36B-01",
+   "severity": "high",
+   "status": "confirmed by tracker + source + changelog",
+   "title": "Dirty Wrap (CVE-2026-145930)：Debian bullseye 5.10 未修，独立核实成立",
+   "detail": "ELTS tracker (2026-12-19): bullseye linux 5.10.275-1 vulnerable, fixed column 'bullseye (unfixed) end-of-life'; fix only in bullseye linux-6.1 6.1.195-1~deb11u1 (ELA-1946-1); Debian tracker no longer lists bullseye (bookworm 6.1.195-1 DLA-4991-1; trixie 6.12.122-1; sid 7.3.9-1). Upstream commit 80a141905909ae1f46938180e7fb8c7291363c9a (Juan Agustin Niccolini, authored 2026-11-23, committed 2026-11-30; Fixes d829e9c4112b and c5a595000e26; net/tls/tls_sw.c +11) sets sg.curr/copybreak in tls_clone_plaintext_msg() before sk_msg_clone(). Source check: gregkh/linux v5.10.275 and v5.10.276 tls_sw.c have no cursor setting in tls_clone_plaintext_msg() (L305-326 return sk_msg_clone directly) while tls_sw_do_sendpage() still sets copybreak=0, curr=sg.end after sk_msg_page_add() -> vulnerable pattern present. Debian linux 5.10.275-1 changelog (2026-11-27) contains no 'copy cursor' / CVE-2026-145930 entry. Applicability on 5.10: needs tls module (module tls), kTLS socket + splice(), seccomp allows; mitigation blacklist tls.",
+   "evidence": ["phase36b/evidence/elts_cve_pages_extract_20261219.txt", "phase36b/evidence/v5.10.275_tls_sw.c", "phase36b/evidence/v5.10.276_tls_sw.c", "phase36b/evidence/debian_linux_changelog_5.10.275-1_extract.txt"]
+  },
+  {
+   "id": "P36B-02",
+   "severity": "high",
+   "status": "confirmed discrepancy (tracker vs source)",
+   "title": "SCTPhantom (CVE-2026-64564)：ELTS 标 bullseye vulnerable，但 Debian 5.10.272-1 起已修（tracker 保守/未回填）",
+   "detail": "Upstream commit 9b2854f86f0b56e9027d68e7a3fc909d1a9b566f (Jun Yang, Tencent; committed 2026-07-23; Fixes 42e30bf3463c; net/sctp/sm_make_chunk.c +6) adds 'if (peer == asconf->transport) return SCTP_ERROR_REQ_REFUSED;'. 5.10.y backport a9ce31be4cb1 committed 2026-08-19 is reachable from v5.10.275; v5.10.275 source contains the guard at L3153-3157. Debian bullseye-security linux 5.10.272-1 changelog (2026-10-16) lists \"sctp: don't free the ASCONF's own transport in DEL-IP processing\"; 5.10.275-1 (2026-11-27) includes ChangeLog-5.10.273/274/275. ELTS CVE page still shows bullseye 5.10.275-1 vulnerable with fixed 'bullseye (unfixed) end-of-life' -> tracker marks unfixed by default for EOL 5.10, not proof of missing code. Conclusion: kernel package >= 5.10.272-1 fixed; < 5.10.272-1 vulnerable. bullseye linux-6.1 6.1.187-1~deb11u1 fixed (ELA-1821-1); bookworm 6.1.187-1 (DLA-4777-1); trixie 6.12.101-1 (DSA-6415-1); linux-6.12 bookworm 6.12.101-1~deb12u1 (DLA-4745-1); sid 7.1.6-1.",
+   "evidence": ["phase36b/evidence/elts_cve_pages_extract_20261219.txt", "phase36b/evidence/v5.10.275_sm_make_chunk.c", "phase36b/evidence/v5.10.276_sm_make_chunk.c", "phase36b/evidence/debian_linux_changelog_5.10.275-1_extract.txt"]
+  },
+  {
+   "id": "P36B-03",
+   "severity": "medium",
+   "status": "confirmed by audit",
+   "title": "phase33b 矩阵审计：ELTS 对 bullseye 5.10 有 6,374 条未修 CVE；未漏掉其它实际可用的应用进程 LPE 候选，但漏了 KVM Januscape（不同威胁模型）与全量计数",
+   "detail": "ELTS source-package/linux Open issues table: 12,594 rows; bullseye vulnerable 6,374 (2025: 208, 2026: 6,166), fixed 6,202, vulnerable (no DSA, ignored) 16, unknown 2. CISA KEV 2026-12-17 (1,853 entries): 10 Linux-kernel-related entries added in 2026, all fixed in bullseye (CVE-2026-52910, 46300, 2025-39964, 2026-53266, 2025-39682, 2026-53362, 2026-31431 fixed; 2022-0995, 2022-0492, 2018-14634 not in open list). 2026 high-profile LPEs all fixed in bullseye: CVE-2026-31431 Copy Fail, CVE-2026-43284/43500 Dirty Frag, CVE-2026-43499 GhostLock, CVE-2026-43503 DirtyClone, CVE-2026-46300 Fragnesia, CVE-2026-46331 act_pedit, CVE-2026-98432 MPTCP, CVE-2026-99999 PwnEscape, CVE-2026-99362 NFS2ROOT, CVE-2026-23209 macvlan, CVE-2025-38352. Additional bullseye-vulnerable candidates: (a) CVE-2026-53359 + CVE-2026-46113 KVM Januscape shadow-MMU UAF (introduced 2.6.36; guest->host escape, requires nested virtualization; different threat model); (b) CVE-2026-23111 nf_tables inverted genmask UAF (360 reproduced LPE; ELTS marks bullseye vulnerable) but Fixes 628bd3e49cba committed 2023-06-20 (6.4/6.5 era) and nft_map_catchall_activate() is absent in v5.10.275 nf_tables_api.c -> NOT applicable to 5.10 (tracker false positive). Methodological rule: tracker vulnerable != code present; verify Fixes/introduction version + function presence + Debian changelog.",
+   "evidence": ["phase36b/evidence/elts_linux_open_issues_20261219.json", "phase36b/evidence/cisa_kev_2026_linux_extract.json", "phase36b/evidence/v5.10.275_nf_tables_api.c"]
+  },
+  {
+   "id": "P36B-04",
+   "severity": "info",
+   "status": "open question",
+   "title": "目标内核仍 UNKNOWN；不把公开/实验机成功写成 BBR 成功",
+   "detail": "No kernel version leak on any external surface (SSH banner is userspace OpenSSH 8.4p1-5+deb11u7, DLA-4584-1 2026-05-15). Weak signal only: if host stopped updating around May 2026, kernel package predates 5.10.272-1 (Oct 2026) -> both candidates would apply; not proof. Snapshot commands (uname -r, dpkg-query linux-image*, changelog grep, /boot/config CONFIG_TLS/IP_SCTP, modinfo tls sctp) are listed in REPORT section 3.3. Zero LPE executed on target; public lab results only establish conditional paths.",
+   "evidence": ["phase36b/REPORT.md", "phase34b/REPORT.md", "phase34b/blackbox_host_facts.json"]
+  }
+ ],
+ "side_effects": [
+  "target: 2 reachability probes at 01:38 (HTTP :80 proxy 502 10.49s; HTTPS :443 000 10.13s), 0 completed requests, 0 LPE, 0 writes",
+  "external: fetched Freexian ELTS tracker pages + Debian security tracker + kernel.org/GitHub commits + gregkh/linux v5.10.274/275/276 source files + Debian linux 5.10.275-1 .dsc/.debian.tar.xz + CISA KEV JSON (all saved under phase36b/evidence)"
+ ],
+ "artifacts": ["phase36b/REPORT.md", "phase36b/findings.json", "phase36b/kernel_candidate_audit.json", "phase36b/evidence/"]
+}

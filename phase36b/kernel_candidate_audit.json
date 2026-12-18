@@ -1,0 +1,121 @@
+{
+ "phase": "36b",
+ "date": "2026-12-19",
+ "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "target_kernel_status": "UNKNOWN (no external leak; no snapshot)",
+ "sources_fetched_2026_12_19": [
+  "https://deb.freexian.com/extended-lts/tracker/CVE-2026-145930",
+  "https://deb.freexian.com/extended-lts/tracker/CVE-2026-64564",
+  "https://deb.freexian.com/extended-lts/tracker/CVE-2026-23111",
+  "https://deb.freexian.com/extended-lts/tracker/source-package/linux",
+  "https://deb.freexian.com/extended-lts/tracker/ELA-1946-1",
+  "https://deb.freexian.com/extended-lts/tracker/ELA-1821-1",
+  "https://security-tracker.debian.org/tracker/CVE-2026-145930",
+  "https://security-tracker.debian.org/tracker/CVE-2026-64564",
+  "https://security-tracker.debian.org/tracker/CVE-2026-23111",
+  "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=80a141905909ae1f46938180e7fb8c7291363c9a",
+  "https://github.com/torvalds/linux/commit/9b2854f86f0b56e9027d68e7a3fc909d1a9b566f",
+  "https://github.com/torvalds/linux/commit/628bd3e49cba1c066228e23d71a852c23e26da73",
+  "https://github.com/torvalds/linux/commit/f41c5d151078c5348271ffaf8e7410d96f2d82f8",
+  "https://raw.githubusercontent.com/gregkh/linux/v5.10.275/{net/tls/tls_sw.c,net/sctp/sm_make_chunk.c,net/netfilter/nf_tables_api.c}",
+  "https://raw.githubusercontent.com/gregkh/linux/v5.10.276/{net/tls/tls_sw.c,net/sctp/sm_make_chunk.c}",
+  "https://deb.freexian.com/extended-lts/pool/main/l/linux/linux_5.10.275-1.dsc",
+  "https://deb.freexian.com/extended-lts/pool/main/l/linux/linux_5.10.275-1.debian.tar.xz",
+  "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+ ],
+ "dirty_wrap": {
+  "cve": "CVE-2026-145930",
+  "name": "Dirty Wrap",
+  "subsystem": "kTLS send path (sk_msg ring cursor / splice page-cache write)",
+  "upstream_fix": "80a141905909ae1f46938180e7fb8c7291363c9a (authored 2026-11-23, committed 2026-11-30; Fixes d829e9c4112b and c5a595000e26; net/tls/tls_sw.c +11)",
+  "fixed_upstream_versions": ["6.1.195", "6.6.165", "6.12.122", "6.18.68", "7.3.9", "7.4-rc6"],
+  "debian_tracker": {
+   "bullseye": "not listed (LTS ended 2026-08-31)",
+   "bookworm": {"6.1.176-1": "vulnerable", "6.1.195-1 (security)": "fixed", "advisory": "DLA-4991-1"},
+   "trixie": {"6.12.117-1": "vulnerable", "6.12.122-1 (security)": "fixed"},
+   "forky_sid": {"7.3.9-1": "fixed"}
+  },
+  "freexian_elts_tracker": {
+   "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
+   "linux-6.1 bullseye backport": {"version": "6.1.195-1~deb11u1", "status": "fixed", "advisory": "ELA-1946-1"}
+  },
+  "source_verification": {
+   "v5.10.275_tls_sw.c": "tls_clone_plaintext_msg() L305-326 does NOT set sg.curr/copybreak before sk_msg_clone() -> no fix; tls_sw_do_sendpage() sets copybreak=0, curr=sg.end after sk_msg_page_add() (c5a595000e26 present) -> vulnerable pattern present",
+   "v5.10.276_tls_sw.c": "no fix (no cursor-setting lines in tls_clone_plaintext_msg)",
+   "debian_5.10.275-1_changelog": "no 'copy cursor' / CVE-2026-145930 entry (changelog dated 2026-11-27, includes ChangeLog-5.10.273/274/275)"
+  },
+  "verdict": "bullseye 5.10.275-1 (and upstream v5.10.275/v5.10.276) genuinely unfixed -> conditional candidate if target kernel is bullseye 5.10 and tls module is usable"
+ },
+ "sctphantom": {
+  "cve": "CVE-2026-64564",
+  "name": "SCTPhantom",
+  "subsystem": "SCTP ASCONF DEL-IP transport UAF",
+  "upstream_fix": "9b2854f86f0b56e9027d68e7a3fc909d1a9b566f (Jun Yang, Tencent; committed 2026-07-23; Fixes 42e30bf3463c; net/sctp/sm_make_chunk.c +6: if (peer == asconf->transport) return SCTP_ERROR_REQ_REFUSED)",
+  "stable_5_10_backport": {"sha": "a9ce31be4cb1", "committed": "2026-08-19T15:12:02Z", "subject": "sctp: don't free the ASCONF's own transport in DEL-IP processing", "reachable_from": ["v5.10.275", "v5.10.276"]},
+  "fixed_upstream_versions": ["6.1.187", "6.12.101", "7.1.6"],
+  "debian_tracker": {
+   "bullseye": "not listed (LTS ended 2026-08-31)",
+   "bookworm": {"6.1.176-1": "vulnerable", "6.1.187-1": "fixed (DLA-4777-1)", "6.1.195-1 (security)": "fixed"},
+   "trixie": {"6.12.117-1": "fixed", "6.12.122-1 (security)": "fixed", "fix_advisory": "DSA-6415-1 (6.12.101-1)"},
+   "forky_sid": {"7.3.9-1": "fixed", "unstable_fix": "7.1.6-1"},
+   "linux-6.12 bookworm security": {"6.12.121-1~deb12u1": "fixed (DLA-4745-1; fix 6.12.101-1~deb12u1)"}
+  },
+  "freexian_elts_tracker": {
+   "linux bullseye 5.10": {"version": "5.10.275-1", "status": "vulnerable", "fixed": "bullseye (unfixed) end-of-life"},
+   "linux-6.1 bullseye backport": {"version": "6.1.187-1~deb11u1", "status": "fixed", "advisory": "ELA-1821-1"}
+  },
+  "source_verification": {
+   "v5.10.275_sm_make_chunk.c": "guard present at L3153-3157 ('Don't free asconf->transport; a later wildcard DEL-IP parameter reuses it.' / if (peer == asconf->transport) return SCTP_ERROR_REQ_REFUSED;)",
+   "v5.10.276_sm_make_chunk.c": "different code form: wildcard branch looks up peer by asconf->source and sets asconf->transport = peer; DEL-IP branch sets asconf->transport = asoc->peer.primary_path when equal -> also no vulnerable pattern",
+   "debian_changelog": "linux 5.10.272-1 (bullseye-security, 2026-10-16) lists \"sctp: don't free the ASCONF's own transport in DEL-IP processing\"; 5.10.275-1 (2026-11-27) includes ChangeLog-5.10.273/274/275"
+  },
+  "discrepancy": "ELTS tracker CVE page still marks bullseye linux 5.10.275-1 vulnerable, contradicting upstream source and Debian changelog; tracker's vulnerable flag for EOL 5.10 means 'no separately marked fixed 5.10 package', not missing code",
+  "verdict": "fixed for bullseye kernel package >= 5.10.272-1; vulnerable only if target kernel package < 5.10.272-1 (e.g., host frozen around May 2026 - weak signal only)"
+ },
+ "linux_5_10_applicability": {
+  "dirty_wrap": {
+   "vulnerable_code_present": true,
+   "module": "tls (CONFIG_TLS=m in Debian 5.10)",
+   "needs": ["tls module loadable/autoloadable", "kTLS socket (setsockopt TCP_ULP tls + SOL_TLS)", "splice() from read-only file fd into kTLS socket", "seccomp allows splice/setsockopt/socket"],
+   "userns": "public note: restricting unprivileged userns can block attacker path to load tls, but not for systems that autoload tls",
+   "mitigation": "upgrade to bullseye linux-6.1 >= 6.1.195-1~deb11u1 (ELA-1946-1) or supported distro; else blacklist tls (also disables bonding/kTLS users)"
+  },
+  "sctphantom": {
+   "vulnerable_code_present": "only in 5.10 packages < 5.10.272-1",
+   "module": "sctp (CONFIG_IP_SCTP=m in Debian 5.10)",
+   "needs": ["kernel package < 5.10.272-1", "sctp module loadable/autoloadable", "socket(AF_INET, SOCK_STREAM, IPPROTO_SCTP) allowed", "local SCTP association with ASCONF (Address Parameter + DEL-IP + wildcard DEL-IP)"],
+   "userns": "needed for container escape / heap techniques",
+   "mitigation": "upgrade kernel package (>= 5.10.272-1); else blacklist sctp; seccomp block SCTP socket"
+  }
+ },
+ "elts_open_issues_audit": {
+  "total_rows": 12594,
+  "bullseye_status_counts": {"vulnerable": 6374, "fixed": 6202, "vulnerable (no DSA, ignored)": 16, "unknown": 2},
+  "bullseye_vulnerable_by_year": {"2025": 208, "2026": 6166},
+  "phase33b_matrix_candidates": 2,
+  "kev_2026_linux_entries": [
+   {"cve": "CVE-2026-52910", "dateAdded": "2026-12-09", "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability", "bullseye": "fixed"},
+   {"cve": "CVE-2026-46300", "dateAdded": "2026-10-28", "name": "Linux Kernel Missing Initialization of a Variable Vulnerability (Fragnesia)", "bullseye": "fixed"},
+   {"cve": "CVE-2025-39964", "dateAdded": "2026-09-18", "name": "Linux Kernel Race Condition Vulnerability", "bullseye": "fixed"},
+   {"cve": "CVE-2026-53266", "dateAdded": "2026-09-18", "name": "Linux Kernel Out-of-Bounds Write Vulnerability", "bullseye": "fixed"},
+   {"cve": "CVE-2025-39682", "dateAdded": "2026-09-18", "name": "Linux Kernel Improper Check for Unusual or Exceptional Conditions Vulnerability", "bullseye": "fixed"},
+   {"cve": "CVE-2026-53362", "dateAdded": "2026-08-27", "name": "Linux Kernel Unspecified Vulnerability", "bullseye": "fixed"},
+   {"cve": "CVE-2022-0995", "dateAdded": "2026-08-26", "name": "Linux Kernel Out-of-Bounds Write Vulnerability", "bullseye": "not in open list (fixed earlier)"},
+   {"cve": "CVE-2022-0492", "dateAdded": "2026-06-02", "name": "Linux Kernel Improper Authentication Vulnerability", "bullseye": "not in open list (fixed earlier)"},
+   {"cve": "CVE-2026-31431", "dateAdded": "2026-05-01", "name": "Linux Kernel Incorrect Resource Transfer Between Spheres Vulnerability (Copy Fail)", "bullseye": "fixed"},
+   {"cve": "CVE-2018-14634", "dateAdded": "2026-01-26", "name": "Linux Kernel Integer Overflow Vulnerability", "bullseye": "not in open list (fixed earlier)"}
+  ],
+  "kev_catalog": {"catalogVersion": "2026.12.17", "count": 1853, "dateReleased": "2026-12-17"},
+  "notable_2026_lpe_bullseye_status": {
+   "CVE-2026-31431": "fixed", "CVE-2026-43284": "fixed", "CVE-2026-43500": "fixed", "CVE-2026-43499": "fixed",
+   "CVE-2026-43503": "fixed", "CVE-2026-46300": "fixed", "CVE-2026-46331": "fixed", "CVE-2026-98432": "fixed",
+   "CVE-2026-99999": "fixed", "CVE-2026-99362": "fixed", "CVE-2026-23209": "fixed", "CVE-2025-38352": "fixed",
+   "CVE-2026-145930": "vulnerable (source-confirmed)",
+   "CVE-2026-64564": "tracker vulnerable; source/changelog fixed since 5.10.272-1",
+   "CVE-2026-53359": "vulnerable (KVM shadow MMU UAF, introduced 2.6.36; guest->host escape, nested virt; different threat model)",
+   "CVE-2026-46113": "vulnerable (Januscape companion; same KVM threat model)",
+   "CVE-2026-23111": "tracker vulnerable but NOT applicable to 5.10 (Fixes 628bd3e49cba committed 2023-06-20; nft_map_catchall_activate() absent in v5.10.275)"
+  },
+  "audit_conclusion": "phase33b matrix is a curated shortlist (2 of 6,374 unfixed bullseye CVEs). No additional publicly-exploitable app-process->host-root LPE candidate actually present in 5.10.275 was missed. Additional true 5.10-applicable candidate: KVM Januscape (CVE-2026-53359 + CVE-2026-46113) but for the VM-guest threat model. Tracker 'vulnerable' must be code-verified (SCTPhantom = fixed in code; CVE-2026-23111 = false positive)."
+ }
+}

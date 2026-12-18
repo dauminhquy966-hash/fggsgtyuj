@@ -11,7 +11,7 @@
    "mechanism": "kTLS send path sk_msg ring-buffer cursor management flaw; splice() feeds page cache of a read-only-opened file into a kTLS socket -> page-cache write (Dirty Pipe class primitive) -> root",
    "affected_range": "Linux >= 4.20 (vulnerable code traces to 2018-12); fixed first in 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9 / 7.4-rc6",
    "target_kernel_in_range": "LIKELY (Debian 11 = 5.10.x) but exact kernel UNKNOWN",
-   "debian_bullseye_status": "2026-12-19 ELTS tracker: bullseye linux 5.10.275-1 = VULNERABLE, 5.10 branch unfixed/end-of-life; bullseye linux-6.1 backport 6.1.195-1~deb11u1 = FIXED (ELA-1946-1). Debian tracker no longer lists bullseye (LTS ended 2026-08-31).",
+   "debian_bullseye_status": "2026-12-19 ELTS tracker: bullseye linux 5.10.275-1 = VULNERABLE, 5.10 branch unfixed/end-of-life; source-verified (phase36b): gregkh/linux v5.10.275 and v5.10.276 tls_sw.c lack the fix (tls_clone_plaintext_msg sets no sg.curr/copybreak) while tls_sw_do_sendpage still sets copybreak=0/curr=sg.end -> vulnerable pattern present; Debian 5.10.275-1 changelog has no fix. bullseye linux-6.1 backport 6.1.195-1~deb11u1 = FIXED (ELA-1946-1).",
    "public_exploit": "public exploit by Juan Agustin Niccolini; reported <1s root on default config across Ubuntu/Debian/RHEL/Fedora/SLES/Amazon Linux; container escape reported under specific conditions",
    "preconditions_to_verify": [
     "kernel package has no backport fix (apt changelog linux-image-$(uname -r) | grep -i CVE-2026-145930)",
@@ -30,7 +30,7 @@
    },
    "verdict": "conditional candidate - not assessed (no snapshot)",
    "elts_status": {
-    "bullseye_5.10": "vulnerable (unfixed, end-of-life)",
+    "bullseye_5.10": "vulnerable (unfixed, end-of-life) - source-confirmed",
     "bullseye_linux_6.1": "fixed 6.1.195-1~deb11u1 (ELA-1946-1)"
    }
   },
@@ -41,7 +41,7 @@
    "mechanism": "use-after-free in SCTP dynamic address reconfiguration; local low-privilege trigger",
    "affected_range": "Linux since 2.6.25; upstream fix 9b2854f86f0b",
    "target_kernel_in_range": "LIKELY (5.10.x) but exact kernel UNKNOWN",
-   "debian_bullseye_status": "2026-12-19 ELTS tracker: bullseye linux 5.10.275-1 = VULNERABLE, 5.10 branch unfixed/end-of-life; bullseye linux-6.1 backport 6.1.187-1~deb11u1 = FIXED (ELA-1821-1). Debian tracker no longer lists bullseye (LTS ended 2026-08-31).",
+   "debian_bullseye_status": "2026-12-19 ELTS tracker CVE page: bullseye linux 5.10.275-1 = vulnerable (fixed column: 'bullseye (unfixed) end-of-life'); CORRECTION 2026-12-19 (phase36b source verification): upstream 5.10.y backport a9ce31be4cb1 (committed 2026-08-19) is in v5.10.275 and the Debian bullseye-security 5.10.272-1 changelog (2026-10-16) already lists \"sctp: don't free the ASCONF's own transport in DEL-IP processing\" -> FIXED in bullseye kernel packages >= 5.10.272-1; vulnerable only if target kernel package < 5.10.272-1. Tracker flag is the EOL default, not proof of missing code. bullseye linux-6.1 backport 6.1.187-1~deb11u1 fixed (ELA-1821-1).",
    "public_exploit": "Tencent Zhuque Lab verified LPE on TencentOS, Debian, Ubuntu, RHEL (RHEL needed SCTP module preloaded); Docker container escape to host root verified",
    "preconditions_to_verify": [
     "kernel package has no backport fix",
@@ -61,18 +61,56 @@
    },
    "verdict": "conditional candidate - not assessed (no snapshot)",
    "elts_status": {
-    "bullseye_5.10": "vulnerable (unfixed, end-of-life)",
+    "bullseye_5.10": "tracker: vulnerable (unfixed end-of-life); source/changelog: fixed since 5.10.272-1 (a9ce31be4cb1)",
     "bullseye_linux_6.1": "fixed 6.1.187-1~deb11u1 (ELA-1821-1)"
    }
   }
  ],
- "excluded_candidates": [],
+ "excluded_candidates": [
+  {
+   "cve": "CVE-2026-23111",
+   "name": "nf_tables nft_map_catchall_activate inverted genmask UAF",
+   "why": "ELTS lists bullseye 5.10 vulnerable, but introduced in 6.4/6.5 era (Fixes 628bd3e49cba committed 2023-06-20) and nft_map_catchall_activate() absent in v5.10.275 source -> not applicable to 5.10 (tracker false positive)"
+  },
+  {
+   "cve": "CVE-2026-53359",
+   "name": "Januscape (KVM shadow MMU UAF) + CVE-2026-46113",
+   "why": "true 5.10 vulnerability (introduced 2.6.36) but requires malicious KVM guest with nested virtualization (guest->host escape); different threat model from app-process->host-root; noted as additional candidate, not applicable to current chain"
+  }
+ ],
  "notes": [
   "No candidate is marked applicable or excluded; all fields UNKNOWN without snapshot",
   "Do not treat Debian 11 old kernel as automatic applicability",
   "Do not write candidate CVEs as achieved privilege escalation",
-  "2026-12-19 (phase34b): Freexian ELTS tracker confirms bullseye 5.10.275-1 vulnerable + 5.10 branch EOL for both CVEs; fixes only via bullseye linux-6.1 backport (ELTS). Target kernel still UNKNOWN (no black-box leak)."
+  "2026-12-19 (phase34b): Freexian ELTS tracker confirms bullseye 5.10.275-1 vulnerable + 5.10 branch EOL for both CVEs; fixes only via bullseye linux-6.1 backport (ELTS). Target kernel still UNKNOWN (no black-box leak).",
+  "2026-12-19 (phase36b): ELTS open-issues audit (12,594 rows; bullseye vulnerable 6,374 / fixed 6,202). Dirty Wrap source-confirmed unfixed in 5.10.275/5.10.276 + Debian 5.10.275-1. SCTPhantom tracker says vulnerable but source/changelog fixed since Debian 5.10.272-1 (5.10.y a9ce31be4cb1, 2026-08-19). KVM Januscape (CVE-2026-53359/46113) added as different-threat-model candidate; CVE-2026-23111 excluded as 5.10 false positive."
  ],
- "updated_at": "2026-12-19T00:16:00+08:00",
- "update_source": "phase34b: Freexian ELTS tracker + Debian security tracker fetched 2026-12-19"
+ "updated_at": "2026-12-19T02:05:00+08:00",
+ "update_source": "phase36b: ELTS tracker CVE pages + source-package/linux open issues + Debian linux 5.10.275-1 changelog + gregkh/linux v5.10.275/276 source + CISA KEV 2026-12-17",
+ "audit_20261219": {
+  "elts_linux_open_issues_total": 12594,
+  "bullseye_status_counts": {
+   "vulnerable": 6374,
+   "fixed": 6202,
+   "vulnerable (no DSA, ignored)": 16,
+   "unknown": 2
+  },
+  "kev_2026_linux_entries": 10,
+  "kev_2026_linux_all_fixed_in_bullseye": true,
+  "notable_2026_lpe_all_fixed_in_bullseye": [
+   "CVE-2026-31431",
+   "CVE-2026-43284",
+   "CVE-2026-43500",
+   "CVE-2026-43499",
+   "CVE-2026-43503",
+   "CVE-2026-46300",
+   "CVE-2026-46331",
+   "CVE-2026-98432",
+   "CVE-2026-99999",
+   "CVE-2026-99362",
+   "CVE-2026-23209",
+   "CVE-2025-38352"
+  ],
+  "conclusion": "phase33b matrix is a 2-of-6374 curated shortlist; no additional publicly-exploitable app-process->host-root LPE actually present in 5.10.275 was missed; KVM Januscape added as different-threat-model candidate; tracker vulnerable must be code-verified (SCTPhantom fixed in code; CVE-2026-23111 false positive)."
+ }
 }

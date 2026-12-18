@@ -1,0 +1,63 @@
+{
+ "phase": "36a",
+ "date": "2026-12-19",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "mode": "target applicability review of CVE-2026-111497 (Node2Shell) for the BBR chain; zero exploit traffic to target; 2 reachability probes at 01:38 both failed (HTTP :80 -> proxy 502 10.49s; HTTPS :443 -> 000 10.13s); 0 completed requests",
+ "three_tier_conclusion": {
+  "memory_corruption": {
+   "verdict": "established (version + path level); NOT executed on target",
+   "basis": "Node 20.19.5-20.20.2 are all EOL Node 20 builds without the CVE-2026-111497 fix (phase35a: BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH absent on every 20.x tested, present -17 only on 22.23.4). ELF re-check this round: official linux-x64 20.19.5 and 20.20.2 are ET_EXEC (non-PIE), statically link brotli (no libbrotli in DT_NEEDED), and contain no FORMAT_BLOCK_SWITCH string; 22.23.4 does. Path: caiji/xianyu -> node-fetch v2 -> zlib.createBrotliDecompress() on Content-Encoding: br response confirmed by phase28 (httpbin /brotli 200, fake br header + plaintext 500).",
+   "gap": "no trigger stream sent to target; target unreachable; no crash observed on target"
+  },
+  "code_execution": {
+   "verdict": "UNVERIFIED on target path; publicly established only on Node 24.22.0 with different hosts/paths",
+   "basis": "Imperva (Ron Masas, 2026-10-22): official Node 24.22.0 Linux arm64 image, built-in fetch() response + Express 5.0.0-5.3.0 / body-parser 2.0.0-2.3.0 raw()/json() request body, marker file created, multiple attempts, 24.22.1 rejected. ELLIO x86-64: bare node:http, node:24.22.0-slim (root), Express 5.3.0, Koa 3 all got a shell = service account. BBR path is Express 4 + body-parser 1.x (br body -> 415, inbound excluded) + node-fetch v2 streaming createBrotliDecompress(); node-fetch v2 is not in ELLIO's public outbound list (built-in fetch/axios/got/SuperAgent) and Imperva's outbound is built-in fetch() (undici).",
+   "gap": "same-version same-client isolated repro (Node 20.19.5-20.20.2 official linux-x64 + node-fetch 2.6.7 + local malicious Brotli server) not done; target architecture UNKNOWN"
+  },
+  "reliable_execution": {
+   "verdict": "not established (not in public repro; even less on target)",
+   "basis": "Imperva: needed multiple attempts. ELLIO: ASLR on avg 5 attempts, ASLR off 60 attempts failed, 24.22.0 offsets failed 10000 attempts on 22.23.3/26.12.0, in-the-wild ROP chain 50/50 failed on clean lab env, Express 400 attempts mostly crashed workers. Target adds: no public offsets for 20.19.5-20.20.2; architecture UNKNOWN; outbound socket fd + libuv threadpool heap layout unknown; restart policy UNKNOWN; each attempt costs one caiji request (single-threaded >=1.6s spacing, possible rate limit/alert).",
+   "gap": "version-specific offsets, fd distribution, heap grooming, restart behavior"
+  }
+ },
+ "findings": [
+  {
+   "id": "P36A-01",
+   "severity": "high",
+   "status": "confirmed by calibration + ELF inspection",
+   "title": "Node 20.19.5-20.20.2 官方 linux-x64 构建：未修（无 -17 常量/字符串）、非 PIE、静态内嵌 brotli",
+   "detail": "Official nodejs.org linux-x64 builds 20.19.5 and 20.20.2: ELF e_type=ET_EXEC (fixed load base, non-PIE), BIND_NOW, NX stack, DT_NEEDED = libdl/libstdc++/libm/libgcc_s/libpthread/libc/ld-linux (no libbrotli -> brotli compiled in), no FORMAT_BLOCK_SWITCH string. 22.23.4 (fixed reference): same ELF layout but contains FORMAT_BLOCK_SWITCH string. Combined with phase35a runtime constant probe (-17 absent on all 20.x), all 5 window versions are unfixed. Caveat: target binary may not be an official build (UNKNOWN).",
+   "evidence": ["phase36a/evidence/node_linux_x64_elf.json", "phase35a/version_fingerprint_matrix.json"]
+  },
+  {
+   "id": "P36A-02",
+   "severity": "medium",
+   "status": "confirmed by source",
+   "title": "node-fetch v2 的 br 解压是流式 createBrotliDecompress()，不依赖 Accept-Encoding，不传 zlibOptions",
+   "detail": "node-fetch 2.6.7 lib/index.js: compress default true; default Accept-Encoding 'gzip,deflate' (no br); codings = headers.get('Content-Encoding'); only exact codings == 'br' enters body.pipe(zlib.createBrotliDecompress()) (no zlibOptions; Z_SYNC_FLUSH zlibOptions applies to gzip/deflate only); async zlib runs in libuv threadpool; stream error -> fetch reject 'request to <url> failed, reason: ...'; decoder SIGSEGV kills the whole Node process. Streaming still triggers the bug (8-byte internal buffer accumulates across chunks; 8-byte DoS and 13-byte trigger exist; ~16MB big trigger can be streamed within the ~15s target timeout).",
+   "evidence": ["phase36a/evidence/node_fetch_2.6.7_index.js", "phase34a/REPORT.md", "phase28/REPORT_p28.md"]
+  },
+  {
+   "id": "P36A-03",
+   "severity": "high",
+   "status": "verified against public sources",
+   "title": "公开复现（Imperva / ELLIO）的代码执行前提不能直接迁移到 BBR 的 node-fetch v2 出站路径",
+   "detail": "Imperva: official Node 24.22.0 linux-arm64, fetch() response + Express 5/body-parser 2 request body, marker file, multiple attempts, 24.22.1 rejects. ELLIO: x86-64, node:http / node:24.22.0-slim (root) / Express 5.3.0 / Koa 3 -> shell = service account; non-PIE official builds; ASLR on avg 5 attempts; socket fd + version-specific offsets; 24.22.0 offsets failed 10000 attempts on 22.23.3/26.12.0. BBR uses Express 4 + body-parser 1.x (inbound excluded, 415) and node-fetch v2 streaming decompression on outbound responses; neither public repro covers node-fetch v2. Datadog: no public Node2Shell reproduction located (multiple searches; securitylabs.datadoghq.com site search and CVE page 404) - excluded from matrix.",
+   "evidence": ["phase36a/REPORT.md", "phase36a/applicability_matrix.json"]
+  },
+  {
+   "id": "P36A-04",
+   "severity": "info",
+   "status": "open question",
+   "title": "进程身份与容器边界决定最终权限；目标全部 UNKNOWN",
+   "detail": "RCE = service account only (ELLIO: shell identity equals service account, incl. root-run node:24.22.0-slim container). Container UID 0 != host root. Target: Node shares host loopback (SSRF reached host SSH/nginx/MySQL on 127.0.0.1, phase17) -> host process or --network host container more likely than bridge container, but no proof of UID/container. docker0 present, no live containers at phase20. UID/GID/CapEff/Seccomp/cgroup/restart policy UNKNOWN. If host non-root -> kernel LPE needed (phase36b); if container root -> escape needed; if host root -> already root.",
+   "evidence": ["phase17/REPORT_p17.md", "phase20/evidence/p20c_docker_siblings.json", "phase36a/applicability_matrix.json"]
+  }
+ ],
+ "verdict": "Version and code path satisfy the precondition to reach the vulnerable Brotli decoder (memory corruption reachable in principle). Code execution on the target's exact path (node-fetch v2 streaming on Node 20.19.5-20.20.2) is UNVERIFIED and requires isolated same-version repro. Reliable execution is not established. No exploit sent to production; no RCE claimed.",
+ "side_effects": [
+  "target: 2 reachability probes (01:38), 0 completed requests, 0 Brotli streams, 0 exploitation, 0 writes",
+  "external: downloaded 3 official nodejs.org linux-x64 tarballs (20.19.5, 20.20.2, 22.23.4; ~150MB) via Clash for ELF inspection; binaries deleted after parsing, only JSON kept; unpkg node-fetch 2.6.7 source saved; public articles fetched"
+ ],
+ "artifacts": ["phase36a/REPORT.md", "phase36a/findings.json", "phase36a/applicability_matrix.json", "phase36a/evidence/node_fetch_2.6.7_index.js", "phase36a/evidence/node_linux_x64_elf.json"]
+}

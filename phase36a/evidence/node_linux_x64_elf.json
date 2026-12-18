@@ -1,0 +1,81 @@
+{
+ "source": "nodejs.org/dist official linux-x64 tarballs; ELF header parsed with Python struct",
+ "fetched_at": "2026-12-19T01:35:00+08:00",
+ "builds": [
+  {
+   "node_version": "20.19.5",
+   "file_size": 97607264,
+   "e_type": 2,
+   "e_type_name": "ET_EXEC (fixed load base, non-PIE)",
+   "e_machine": 62,
+   "has_PT_INTERP": true,
+   "has_PT_GNU_RELRO": true,
+   "gnu_stack_exec": false,
+   "dt_flags_1": 1,
+   "bind_now": true,
+   "pie_flag": false,
+   "dt_needed": [
+    "libdl.so.2",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+   ],
+   "links_libbrotli": false,
+   "has_BrotliDecoderDecompress_str": true,
+   "has_FORMAT_BLOCK_SWITCH_str": false
+  },
+  {
+   "node_version": "20.20.2",
+   "file_size": 98932688,
+   "e_type": 2,
+   "e_type_name": "ET_EXEC (fixed load base, non-PIE)",
+   "e_machine": 62,
+   "has_PT_INTERP": true,
+   "has_PT_GNU_RELRO": true,
+   "gnu_stack_exec": false,
+   "dt_flags_1": 1,
+   "bind_now": true,
+   "pie_flag": false,
+   "dt_needed": [
+    "libdl.so.2",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+   ],
+   "links_libbrotli": false,
+   "has_BrotliDecoderDecompress_str": true,
+   "has_FORMAT_BLOCK_SWITCH_str": false
+  },
+  {
+   "node_version": "22.23.4",
+   "file_size": 124902584,
+   "e_type": 2,
+   "e_type_name": "ET_EXEC (fixed load base, non-PIE)",
+   "e_machine": 62,
+   "has_PT_INTERP": true,
+   "has_PT_GNU_RELRO": true,
+   "gnu_stack_exec": false,
+   "dt_flags_1": 1,
+   "bind_now": true,
+   "pie_flag": false,
+   "dt_needed": [
+    "libdl.so.2",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+   ],
+   "links_libbrotli": false,
+   "has_BrotliDecoderDecompress_str": true,
+   "has_FORMAT_BLOCK_SWITCH_str": true
+  }
+ ]
+}
