@@ -1,0 +1,183 @@
+{
+ "ts": "2026-12-17T18:54:30.037791+00:00",
+ "target": "38.55.99.8",
+ "via": "VPS 104.248.156.75 single egress",
+ "health_pre": {
+  "tag": "pre",
+  "api_health": {
+   "ok": true,
+   "status": 200,
+   "status_line": "HTTP/1.1 200 OK",
+   "len": 1188,
+   "body_len": 51,
+   "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+   "dt": 0.158,
+   "closed_by_peer": true
+  },
+  "root": {
+   "ok": true,
+   "status": 200,
+   "status_line": "HTTP/1.1 200 OK",
+   "len": 34915,
+   "body_len": 33752,
+   "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+   "dt": 0.188,
+   "closed_by_peer": true
+  }
+ },
+ "triggers": [
+  {
+   "name": "42945_rift",
+   "path_len": 1323,
+   "header_len": 0,
+   "result": {
+    "ok": true,
+    "status": 404,
+    "status_line": "HTTP/1.1 404 Not Found",
+    "len": 1197,
+    "body_len": 53,
+    "snippet": "{\"data\":{},\"message\":\"File not found.\",\"status\":404} ",
+    "dt": 0.143,
+    "closed_by_peer": true
+   },
+   "health_post": {
+    "tag": "post_42945_rift",
+    "api_health": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 1188,
+     "body_len": 51,
+     "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+     "dt": 0.142,
+     "closed_by_peer": true
+    },
+    "root": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 34915,
+     "body_len": 33752,
+     "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+     "dt": 0.182,
+     "closed_by_peer": true
+    }
+   }
+  },
+  {
+   "name": "9256_poolslip",
+   "path_len": 2003,
+   "header_len": 0,
+   "result": {
+    "ok": true,
+    "status": 200,
+    "status_line": "HTTP/1.1 200 OK",
+    "len": 34915,
+    "body_len": 33752,
+    "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+    "dt": 0.179,
+    "closed_by_peer": true
+   },
+   "health_post": {
+    "tag": "post_9256_poolslip",
+    "api_health": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 1188,
+     "body_len": 51,
+     "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+     "dt": 0.142,
+     "closed_by_peer": true
+    },
+    "root": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 34915,
+     "body_len": 33752,
+     "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+     "dt": 0.182,
+     "closed_by_peer": true
+    }
+   }
+  },
+  {
+   "name": "15176_alias",
+   "path_len": 4004,
+   "header_len": 0,
+   "result": {
+    "ok": true,
+    "status": 200,
+    "status_line": "HTTP/1.1 200 OK",
+    "len": 34915,
+    "body_len": 33752,
+    "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+    "dt": 0.184,
+    "closed_by_peer": true
+   },
+   "health_post": {
+    "tag": "post_15176_alias",
+    "api_health": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 1188,
+     "body_len": 51,
+     "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+     "dt": 0.14,
+     "closed_by_peer": true
+    },
+    "root": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 34915,
+     "body_len": 33752,
+     "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+     "dt": 0.18,
+     "closed_by_peer": true
+    }
+   }
+  },
+  {
+   "name": "42533_map",
+   "path_len": 17,
+   "header_len": 16396,
+   "result": {
+    "ok": true,
+    "status": 400,
+    "status_line": "HTTP/1.1 400 Bad Request",
+    "len": 1257,
+    "body_len": 226,
+    "snippet": "<html>\r <head><title>400 Request Header Or Cookie Too Large</title></head>\r <body>\r <center><h1>400 Bad Request</h1></center>\r <center>Request Header Or Cookie ",
+    "dt": 0.135,
+    "closed_by_peer": true
+   },
+   "health_post": {
+    "tag": "post_42533_map",
+    "api_health": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 1188,
+     "body_len": 51,
+     "snippet": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}} ",
+     "dt": 0.139,
+     "closed_by_peer": true
+    },
+    "root": {
+     "ok": true,
+     "status": 200,
+     "status_line": "HTTP/1.1 200 OK",
+     "len": 34915,
+     "body_len": 33752,
+     "snippet": "<!doctype html> <html lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" /><script>(function(){var t=[[\"/mgr-k7v3q9x2tn8w/chat\",[\"/assets/admin-shell-CMpDjB45.js\"",
+     "dt": 0.184,
+     "closed_by_peer": true
+    }
+   }
+  }
+ ],
+ "ts_end": "2026-12-17T18:54:38.652322+00:00"
+}

@@ -1,0 +1,18 @@
+# 2026-12-18 02:58-03:01 CST PH10-MSG-INJ-01 完整影响面只读评估（经 VPS 104.248.156.75 单出口；GET only；仅计数/元数据，不存 content/attachment_url 值）
+visitor: x-rcs-visitor wvnj5nfobf3u6j2 (phase5 test visitor) ; own test ticket gupwc8nxd7y87t1
+messages:
+  baseline filter=ticket='gupwc8nxd7y87t1' (perPage=100, fields=id,ticket,created) -> 200 totalItems=6 (all own)
+  injection ticket='gupwc8nxd7y87t1' || 1=1 -> 200 totalItems=9, 9 unique ids, tickets {own:6, 93gfmexo7i1099s:3}
+  injection ticket='gupwc8nxd7y87t1' || id!='' -> 200 totalItems=9, same distribution (non-numeric tautology also works)
+  control ticket='gupwc8nxd7y87t1' AND 1=2 -> 400 "Something went wrong while processing your request." (invalid filter syntax, not a fix)
+  lowercase 'or 1=1' -> 400 (PB filter grammar needs || / &&; uppercase AND invalid)
+  metadata fields=id,ticket,created,message_type,sender_type,attachment_url: 9 items -> message_type {text:9}, sender_type {agent:9}, attachment_nonempty=0
+  pagination perPage=5&page=2 (injected) -> 4 items (total 9), page 2 works -> full enumeration via paging
+tickets (metadata only fields=id,status,created):
+  baseline filter=user_id='wvnj5nfobf3u6j2' -> 200 totalItems=2 (rejected:2)
+  injection user_id='wvnj5nfobf3u6j2' || 1=1 -> 200 totalItems=7 (pending:5, rejected:2)  [existing TX-01]
+other collections filter=1=1 fields=id perPage=1:
+  rcs_uploads/rcs_visits/rcs_replies/rcs_notes/rcs_settings/rcs_users -> 401 登录已失效，请重新登录
+  rcs_admins -> 403 forbidden
+# Current messages DB = 9 rows total, all belonging to our two phase5 test tickets (6 + 3), message_type text / sender_type agent / 0 attachments.
+# No real customer message content was read or stored; all 9 rows are our own test data.

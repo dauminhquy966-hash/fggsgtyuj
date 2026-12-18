@@ -1,0 +1,2482 @@
+{
+ "mo_files": 167,
+ "entries": 96774,
+ "charsets_total": 1178,
+ "unique_behaviors": 232,
+ "charsets": {
+  "1026": {
+   "aliases": [
+    "1026",
+    "CP1026",
+    "CSIBM1026",
+    "IBM1026",
+    "OSF10020402"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 15608,
+   "dir_counts": {
+    "a": 10,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "1047": {
+   "aliases": [
+    "1047",
+    "CP1047",
+    "IBM-1047",
+    "IBM1047",
+    "OSF10020417"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "500": {
+   "aliases": [
+    "500",
+    "500V1",
+    "CP500",
+    "CP1084",
+    "CP1148",
+    "CSIBM500",
+    "CSIBM1148",
+    "EBCDIC-CP-BE",
+    "EBCDIC-CP-CH",
+    "IBM-1148",
+    "IBM500",
+    "IBM1148",
+    "OSF100201F4"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP037": {
+   "aliases": [
+    "CP037",
+    "CP282",
+    "CP1070",
+    "CP1140",
+    "CSIBM037",
+    "CSIBM1140",
+    "EBCDIC-CP-CA",
+    "EBCDIC-CP-NL",
+    "EBCDIC-CP-US",
+    "EBCDIC-CP-WT",
+    "IBM-1140",
+    "IBM037",
+    "IBM1140",
+    "OSF10020025"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP038": {
+   "aliases": [
+    "CP038",
+    "CSIBM038",
+    "EBCDIC-INT",
+    "IBM038"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23092,
+   "dir_counts": {
+    "a": 2
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1025": {
+   "aliases": [
+    "CP1025",
+    "CP1154",
+    "CSIBM1025",
+    "CSIBM1154",
+    "IBM-1025",
+    "IBM-1154",
+    "IBM1025",
+    "IBM1154"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 20372,
+   "dir_counts": {
+    "a": 4,
+    "f": 4,
+    "x": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1097": {
+   "aliases": [
+    "CP1097",
+    "CSIBM1097",
+    "IBM-1097",
+    "IBM1097"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22306,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1112": {
+   "aliases": [
+    "CP1112",
+    "CP1156",
+    "CSIBM1112",
+    "CSIBM1156",
+    "IBM-1112",
+    "IBM-1156",
+    "IBM1112",
+    "IBM1156"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 17103,
+   "dir_counts": {
+    "a": 8,
+    "i": 1,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1122": {
+   "aliases": [
+    "CP1122",
+    "CP1157",
+    "CSIBM1122",
+    "CSIBM1157",
+    "IBM-1122",
+    "IBM-1157",
+    "IBM1122",
+    "IBM1157"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 15838,
+   "dir_counts": {
+    "a": 9,
+    "c": 5
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1123": {
+   "aliases": [
+    "CP1123",
+    "CP1158",
+    "CSIBM1123",
+    "CSIBM1158",
+    "IBM-1123",
+    "IBM-1158",
+    "IBM1123",
+    "IBM1158"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 20371,
+   "dir_counts": {
+    "a": 4,
+    "f": 4,
+    "x": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1130": {
+   "aliases": [
+    "CP1130",
+    "CP1164",
+    "CSIBM1130",
+    "CSIBM1164",
+    "IBM-1130",
+    "IBM-1164",
+    "IBM1130",
+    "IBM1164"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16658,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1132": {
+   "aliases": [
+    "CP1132",
+    "CP1160",
+    "CP9030",
+    "CSIBM1132",
+    "CSIBM1160",
+    "CSIBM9030",
+    "IBM-1132",
+    "IBM-1160",
+    "IBM-9030",
+    "IBM1132",
+    "IBM1160",
+    "IBM9030"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22697,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1137": {
+   "aliases": [
+    "CP1137",
+    "CSIBM1137",
+    "IBM-1137",
+    "IBM1137"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22554,
+   "dir_counts": {
+    "a": 3,
+    "E": 2,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1142": {
+   "aliases": [
+    "CP1142",
+    "CSIBM277",
+    "CSIBM1142",
+    "EBCDIC-CP-DK",
+    "EBCDIC-CP-NO",
+    "IBM-1142",
+    "IBM277",
+    "IBM1142",
+    "OSF10020115"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1143": {
+   "aliases": [
+    "CP1143",
+    "CSIBM1143",
+    "IBM-1143",
+    "IBM1143"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "c": 5
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1153": {
+   "aliases": [
+    "CP1153",
+    "CSIBM1153",
+    "IBM-1153",
+    "IBM1153"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 15733,
+   "dir_counts": {
+    "a": 8,
+    "g": 4,
+    "e": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1155": {
+   "aliases": [
+    "CP1155",
+    "CSIBM1155",
+    "IBM-1155",
+    "IBM1155"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 15637,
+   "dir_counts": {
+    "a": 10,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1166": {
+   "aliases": [
+    "CP1166",
+    "CSIBM1166",
+    "IBM-1166",
+    "IBM1166"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 20048,
+   "dir_counts": {
+    "a": 4,
+    "f": 2
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP12712": {
+   "aliases": [
+    "CP12712",
+    "CSIBM12712",
+    "IBM-12712",
+    "IBM12712"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22275,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1364": {
+   "aliases": [
+    "CP1364",
+    "CSIBM1364",
+    "IBM-1364",
+    "IBM1364"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 19405,
+   "dir_counts": {
+    "p": 68,
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1371": {
+   "aliases": [
+    "CP1371",
+    "CSIBM1371",
+    "IBM-1371",
+    "IBM1371"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12808,
+   "dir_counts": {
+    "a": 10
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1388": {
+   "aliases": [
+    "CP1388",
+    "CSIBM1388",
+    "IBM-1388",
+    "IBM1388"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 10744,
+   "dir_counts": {
+    "a": 11
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1390": {
+   "aliases": [
+    "CP1390",
+    "CSIBM1390",
+    "IBM-1390",
+    "IBM1390"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 5984,
+   "dir_counts": {
+    "e": 124,
+    "p": 113,
+    "f": 79,
+    "x": 69,
+    "g": 47,
+    "d": 42,
+    "u": 40,
+    "c": 31,
+    "s": 26,
+    "i": 23,
+    "a": 15
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP1399": {
+   "aliases": [
+    "CP1399",
+    "CSIBM1399",
+    "IBM-1399",
+    "IBM1399"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 5984,
+   "dir_counts": {
+    "a": 15
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP16804": {
+   "aliases": [
+    "CP16804",
+    "CSIBM16804",
+    "IBM-16804",
+    "IBM16804"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23382,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP273": {
+   "aliases": [
+    "CP273",
+    "CP1141",
+    "CSIBM273",
+    "CSIBM1141",
+    "IBM-1141",
+    "IBM273",
+    "IBM1141",
+    "OSF10020111"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "c": 73,
+    "a": 9,
+    "g": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP274": {
+   "aliases": [
+    "CP274",
+    "CSIBM274",
+    "EBCDIC-BE",
+    "IBM274"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22210,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP275": {
+   "aliases": [
+    "CP275",
+    "CSIBM275",
+    "EBCDIC-BR",
+    "IBM275"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23136,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP278": {
+   "aliases": [
+    "CP278",
+    "CSIBM278",
+    "EBCDIC-CP-FI",
+    "EBCDIC-CP-SE",
+    "IBM278",
+    "OSF10020116"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "c": 5
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP280": {
+   "aliases": [
+    "CP280",
+    "CP1144",
+    "CSIBM280",
+    "CSIBM1144",
+    "EBCDIC-CP-IT",
+    "IBM-1144",
+    "IBM280",
+    "IBM1144",
+    "OSF10020118"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP281": {
+   "aliases": [
+    "CP281",
+    "CSIBM281",
+    "EBCDIC-JP-E",
+    "IBM281"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23486,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP284": {
+   "aliases": [
+    "CP284",
+    "CP1079",
+    "CP1145",
+    "CSIBM284",
+    "CSIBM1145",
+    "EBCDIC-CP-ES",
+    "IBM-1145",
+    "IBM284",
+    "IBM1145",
+    "OSF1002011C"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "i": 5,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP285": {
+   "aliases": [
+    "CP285",
+    "CP1146",
+    "CSIBM285",
+    "CSIBM1146",
+    "EBCDIC-CP-GB",
+    "IBM-1146",
+    "IBM285",
+    "IBM1146",
+    "OSF1002011D"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP290": {
+   "aliases": [
+    "CP290",
+    "CSIBM290",
+    "EBCDIC-JP-KANA",
+    "IBM290",
+    "OSF10020122"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 32451,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP297": {
+   "aliases": [
+    "CP297",
+    "CP1081",
+    "CP1147",
+    "CSIBM297",
+    "CSIBM1147",
+    "EBCDIC-CP-FR",
+    "IBM-1147",
+    "IBM297",
+    "IBM1147",
+    "OSF10020129"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP420": {
+   "aliases": [
+    "CP420",
+    "CSIBM420",
+    "EBCDIC-CP-AR1",
+    "IBM420",
+    "OSF100201A4"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23384,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP423": {
+   "aliases": [
+    "CP423",
+    "CSIBM423",
+    "EBCDIC-CP-GR",
+    "IBM423"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 20483,
+   "dir_counts": {
+    "a": 4,
+    "G": 1,
+    "E": 1,
+    "u": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP424": {
+   "aliases": [
+    "CP424",
+    "CSIBM424",
+    "EBCDIC-CP-HE",
+    "IBM424",
+    "OSF100201A8"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22273,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP4517": {
+   "aliases": [
+    "CP4517",
+    "CSIBM4517",
+    "IBM-4517",
+    "IBM4517"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22325,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP4899": {
+   "aliases": [
+    "CP4899",
+    "CSIBM4899",
+    "IBM-4899",
+    "IBM4899"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 32450,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP4971": {
+   "aliases": [
+    "CP4971",
+    "CSIBM4971",
+    "IBM-4971",
+    "IBM4971"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 21839,
+   "dir_counts": {
+    "a": 3,
+    "G": 1,
+    "E": 1,
+    "u": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP803": {
+   "aliases": [
+    "CP803",
+    "CSIBM803",
+    "IBM-803",
+    "IBM803"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 32450,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP870": {
+   "aliases": [
+    "CP870",
+    "CSIBM870",
+    "EBCDIC-CP-ROECE",
+    "EBCDIC-CP-YU",
+    "IBM870",
+    "OSF10020366"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 15728,
+   "dir_counts": {
+    "a": 8,
+    "g": 4,
+    "e": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP871": {
+   "aliases": [
+    "CP871",
+    "CP1149",
+    "CSIBM871",
+    "CSIBM1149",
+    "EBCDIC-CP-IS",
+    "IBM-1149",
+    "IBM871",
+    "IBM1149",
+    "OSF10020367"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16153,
+   "dir_counts": {
+    "a": 9,
+    "g": 1,
+    "c": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP875": {
+   "aliases": [
+    "CP875",
+    "EBCDIC-GREEK",
+    "IBM875",
+    "OSF1002036B"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22257,
+   "dir_counts": {
+    "a": 2,
+    "G": 1,
+    "E": 1,
+    "u": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP880": {
+   "aliases": [
+    "CP880",
+    "CSIBM880",
+    "EBCDIC-CYRILLIC",
+    "IBM880",
+    "OSF10020370"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 21136,
+   "dir_counts": {
+    "a": 3,
+    "f": 2
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP905": {
+   "aliases": [
+    "CP905",
+    "CSIBM905",
+    "EBCDIC-CP-TR",
+    "IBM905"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 18126,
+   "dir_counts": {
+    "a": 8
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP918": {
+   "aliases": [
+    "CP918",
+    "CSIBM918",
+    "EBCDIC-CP-AR2",
+    "IBM918",
+    "OSF10020396"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22696,
+   "dir_counts": {
+    "a": 3
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP930": {
+   "aliases": [
+    "CP930",
+    "CSIBM930",
+    "IBM-930",
+    "IBM930"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12619,
+   "dir_counts": {
+    "e": 94,
+    "p": 91,
+    "f": 63,
+    "x": 43,
+    "u": 34,
+    "g": 33,
+    "d": 26,
+    "c": 17,
+    "s": 13,
+    "i": 12,
+    "a": 10
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP933": {
+   "aliases": [
+    "CP933",
+    "CSIBM933",
+    "IBM-933",
+    "IBM933"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12610,
+   "dir_counts": {
+    "p": 92,
+    "a": 9
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP935": {
+   "aliases": [
+    "CP935",
+    "CSIBM935",
+    "IBM-935",
+    "IBM935"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12335,
+   "dir_counts": {
+    "a": 9
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP937": {
+   "aliases": [
+    "CP937",
+    "CSIBM937",
+    "IBM-937",
+    "IBM937"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12808,
+   "dir_counts": {
+    "a": 10
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CP939": {
+   "aliases": [
+    "CP939",
+    "CSIBM939",
+    "IBM-939",
+    "IBM939"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 12619,
+   "dir_counts": {
+    "a": 10
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICATDE": {
+   "aliases": [
+    "CSEBCDICATDE",
+    "EBCDIC-AT-DE",
+    "EBCDICATDE"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22335,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICATDEA": {
+   "aliases": [
+    "CSEBCDICATDEA",
+    "EBCDIC-AT-DE-A",
+    "EBCDICATDEA"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22752,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICCAFR": {
+   "aliases": [
+    "CSEBCDICCAFR",
+    "EBCDIC-CA-FR",
+    "EBCDICCAFR"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22446,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICDKNO": {
+   "aliases": [
+    "CSEBCDICDKNO",
+    "EBCDIC-DK-NO",
+    "EBCDICDKNO"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22789,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICDKNOA": {
+   "aliases": [
+    "CSEBCDICDKNOA",
+    "EBCDIC-DK-NO-A",
+    "EBCDICDKNOA"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23236,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICES": {
+   "aliases": [
+    "CSEBCDICES",
+    "EBCDIC-ES",
+    "EBCDICES"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23566,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICESA": {
+   "aliases": [
+    "CSEBCDICESA",
+    "EBCDIC-ES-A",
+    "EBCDICESA"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23785,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICESS": {
+   "aliases": [
+    "CSEBCDICESS",
+    "EBCDIC-ES-S",
+    "EBCDICESS"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23546,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICFISE": {
+   "aliases": [
+    "CSEBCDICFISE",
+    "EBCDIC-FI-SE",
+    "EBCDICFISE"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 21711,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICFISEA": {
+   "aliases": [
+    "CSEBCDICFISEA",
+    "EBCDIC-FI-SE-A",
+    "EBCDICFISEA"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22631,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICFR": {
+   "aliases": [
+    "CSEBCDICFR",
+    "EBCDIC-FR",
+    "EBCDICFR"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22872,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICIT": {
+   "aliases": [
+    "CSEBCDICIT",
+    "EBCDIC-IT",
+    "EBCDICIT"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 22904,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICPT": {
+   "aliases": [
+    "CSEBCDICPT",
+    "EBCDIC-PT",
+    "EBCDICPT"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23034,
+   "dir_counts": {
+    "a": 2
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICUK": {
+   "aliases": [
+    "CSEBCDICUK",
+    "EBCDIC-UK",
+    "EBCDICUK"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23485,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSEBCDICUS": {
+   "aliases": [
+    "CSEBCDICUS",
+    "EBCDIC-US",
+    "EBCDICUS"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 23485,
+   "dir_counts": {},
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "CSISO2022CN": {
+   "aliases": [
+    "CSISO2022CN",
+    "ISO-2022-CN",
+    "ISO2022CN"
+   ],
+   "out25_chars": [
+    "U+0395",
+    "U+0414",
+    "U+30A1",
+    "U+30A2",
+    "U+30A3",
+    "U+30A4",
+    "U+30A6",
+    "U+30A7",
+    "U+30A8",
+    "U+30A9",
+    "U+30AA",
+    "U+30AB",
+    "U+30AD",
+    "U+30AE",
+    "U+30AF",
+    "U+30B0",
+    "U+30B1",
+    "U+30B2",
+    "U+30B3",
+    "U+30B4",
+    "U+30B5",
+    "U+30B6",
+    "U+30B7",
+    "U+30B8",
+    "U+30B9",
+    "U+30BA",
+    "U+30BB",
+    "U+30BC",
+    "U+30BD",
+    "U+30BE",
+    "U+30BF",
+    "U+30C0",
+    "U+30C1",
+    "U+30C3",
+    "U+30C4",
+    "U+30C6",
+    "U+30C7",
+    "U+30C8",
+    "U+30C9",
+    "U+30CA"
+   ],
+   "out25_count": 88,
+   "filtered_entries": 2809,
+   "conv_err": 1630,
+   "dir_counts": {
+    "%": 1013,
+    "s": 835,
+    "G": 141,
+    "i": 101,
+    "d": 99,
+    "F": 49,
+    "a": 44,
+    "u": 38,
+    "E": 32,
+    "x": 21,
+    "X": 20,
+    "A": 16,
+    "f": 9,
+    "c": 6,
+    "g": 3,
+    "n": 2
+   },
+   "n_hits_total": 2,
+   "n_created": 2,
+   "n_preexisting": 0,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "shadow.mo",
+     "charset": "CSISO2022CN",
+     "msgid": "%s: error removing directory %s\n",
+     "msgstr": "%s: \u30e1\u30e2\u30ea\u5272\u5f53\u306b\u5931\u6557\u3057\u307e\u3057\u305f: %s\n",
+     "directive": "%j8n",
+     "offset": 10,
+     "created": true,
+     "converted_hex": "0f25733a200e25612562256a386e3531244b4a271b2429475a751b2429412437245e2437243f0f3a2025730a"
+    },
+    {
+     "lang": "ja",
+     "dom": "shadow.mo",
+     "charset": "CSISO2022CN",
+     "msgid": "duplicate shadow password entry",
+     "msgstr": "\u30e1\u30e2\u30ea\u5272\u5f53\u306b\u5931\u6557\u3057\u307e\u3057\u305f",
+     "directive": "%j8n",
+     "offset": 4,
+     "created": true,
+     "converted_hex": "25612562256a386e3531244b4a271b2429475a751b2429412437245e2437243f0f"
+    }
+   ]
+  },
+  "CSISO2022JP": {
+   "aliases": [
+    "CSISO2022JP",
+    "ISO-2022-JP",
+    "ISO2022JP"
+   ],
+   "out25_chars": [
+    "U+0395",
+    "U+0414",
+    "U+30A1",
+    "U+30A2",
+    "U+30A3",
+    "U+30A4",
+    "U+30A6",
+    "U+30A7",
+    "U+30A8",
+    "U+30A9",
+    "U+30AA",
+    "U+30AB",
+    "U+30AD",
+    "U+30AE",
+    "U+30AF",
+    "U+30B0",
+    "U+30B1",
+    "U+30B2",
+    "U+30B3",
+    "U+30B4",
+    "U+30B5",
+    "U+30B6",
+    "U+30B7",
+    "U+30B8",
+    "U+30B9",
+    "U+30BA",
+    "U+30BB",
+    "U+30BC",
+    "U+30BD",
+    "U+30BE",
+    "U+30BF",
+    "U+30C0",
+    "U+30C1",
+    "U+30C3",
+    "U+30C4",
+    "U+30C6",
+    "U+30C7",
+    "U+30C8",
+    "U+30C9",
+    "U+30CA"
+   ],
+   "out25_count": 80,
+   "filtered_entries": 2644,
+   "conv_err": 159,
+   "dir_counts": {
+    "%": 2578,
+    "s": 1813,
+    "G": 393,
+    "i": 346,
+    "F": 255,
+    "d": 246,
+    "a": 151,
+    "f": 133,
+    "g": 105,
+    "u": 101,
+    "X": 47,
+    "A": 33,
+    "o": 21,
+    "c": 16,
+    "e": 14,
+    "x": 10,
+    "n": 1,
+    "E": 1
+   },
+   "n_hits_total": 1,
+   "n_created": 0,
+   "n_preexisting": 1,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "libc.mo",
+     "charset": "CSISO2022JP",
+     "msgid": "%s is not an ELF file - it has the wrong magic bytes at the start.\n",
+     "msgstr": "%s%s%s:%u: %s%s\u30a2\u30b5\u30fc\u30b7\u30e7\u30f3 `%s' \u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\n%n",
+     "directive": "%n",
+     "offset": 62,
+     "created": false,
+     "converted_hex": "2573257325733a25753a20257325731b244225222535213c2537256725731b28422060257327201b2442244b3c3a47542437245e2437243f21231b28420a256e"
+    }
+   ]
+  },
+  "CSISO2022JP2": {
+   "aliases": [
+    "CSISO2022JP2",
+    "ISO-2022-JP-2",
+    "ISO2022JP2"
+   ],
+   "out25_chars": [
+    "U+0102",
+    "U+0103",
+    "U+0395",
+    "U+0414",
+    "U+30A1",
+    "U+30A2",
+    "U+30A3",
+    "U+30A4",
+    "U+30A6",
+    "U+30A7",
+    "U+30A8",
+    "U+30A9",
+    "U+30AA",
+    "U+30AB",
+    "U+30AD",
+    "U+30AE",
+    "U+30AF",
+    "U+30B0",
+    "U+30B1",
+    "U+30B2",
+    "U+30B3",
+    "U+30B4",
+    "U+30B5",
+    "U+30B6",
+    "U+30B7",
+    "U+30B8",
+    "U+30B9",
+    "U+30BA",
+    "U+30BB",
+    "U+30BC",
+    "U+30BD",
+    "U+30BE",
+    "U+30BF",
+    "U+30C0",
+    "U+30C1",
+    "U+30C3",
+    "U+30C4",
+    "U+30C6",
+    "U+30C7",
+    "U+30C8"
+   ],
+   "out25_count": 94,
+   "filtered_entries": 3185,
+   "conv_err": 213,
+   "dir_counts": {
+    "%": 2579,
+    "s": 2050,
+    "G": 395,
+    "i": 346,
+    "d": 308,
+    "F": 256,
+    "a": 151,
+    "f": 133,
+    "u": 132,
+    "g": 105,
+    "X": 48,
+    "A": 47,
+    "o": 23,
+    "c": 16,
+    "x": 15,
+    "e": 14,
+    "n": 1,
+    "E": 1
+   },
+   "n_hits_total": 1,
+   "n_created": 0,
+   "n_preexisting": 1,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "libc.mo",
+     "charset": "CSISO2022JP2",
+     "msgid": "%s is not an ELF file - it has the wrong magic bytes at the start.\n",
+     "msgstr": "%s%s%s:%u: %s%s\u30a2\u30b5\u30fc\u30b7\u30e7\u30f3 `%s' \u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\n%n",
+     "directive": "%n",
+     "offset": 62,
+     "created": false,
+     "converted_hex": "2573257325733a25753a20257325731b244225222535213c2537256725731b28422060257327201b2442244b3c3a47542437245e2437243f21231b28420a256e"
+    }
+   ]
+  },
+  "CSISO2022KR": {
+   "aliases": [
+    "CSISO2022KR",
+    "ISO-2022-KR",
+    "ISO2022KR"
+   ],
+   "out25_chars": [
+    "U+00B4",
+    "U+0131",
+    "U+0391",
+    "U+0392",
+    "U+0393",
+    "U+0394",
+    "U+0395",
+    "U+0397",
+    "U+0398",
+    "U+0399",
+    "U+039A",
+    "U+039B",
+    "U+039C",
+    "U+039D",
+    "U+039E",
+    "U+039F",
+    "U+03A0",
+    "U+03A1",
+    "U+03A3",
+    "U+03A4",
+    "U+03A5",
+    "U+03A6",
+    "U+03A7",
+    "U+03A9",
+    "U+03B1",
+    "U+03B2",
+    "U+03B3",
+    "U+03B4",
+    "U+03B5",
+    "U+03B6",
+    "U+03B7",
+    "U+03B8",
+    "U+03B9",
+    "U+03BA",
+    "U+03BB",
+    "U+03BC",
+    "U+03BD",
+    "U+03BE",
+    "U+03BF",
+    "U+03C0"
+   ],
+   "out25_count": 70,
+   "filtered_entries": 3055,
+   "conv_err": 2178,
+   "dir_counts": {
+    "s": 371,
+    "d": 81,
+    "u": 27,
+    "n": 24,
+    "A": 15,
+    "c": 14,
+    "x": 9,
+    "f": 7,
+    "G": 5,
+    "F": 2,
+    "X": 2,
+    "o": 1,
+    "a": 1
+   },
+   "n_hits_total": 24,
+   "n_created": 24,
+   "n_preexisting": 0,
+   "n_hits": [
+    {
+     "lang": "zh_CN",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Address already in use",
+     "msgstr": "\u4e0d\u652f\u6301\u7684\u4e3b\u673a\u540d\u5730\u5740\u65cf",
+     "directive": "%n",
+     "offset": 10,
+     "created": true,
+     "converted_hex": "1b2429430e5c74722872256e5c712b4f7559237222722370690f"
+    },
+    {
+     "lang": "zh_CN",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Operation not permitted",
+     "msgstr": "\u4e0d\u652f\u6301\u7684\u64cd\u4f5c",
+     "directive": "%n",
+     "offset": 10,
+     "created": true,
+     "converted_hex": "1b2429430e5c74722872256e5c70436d420f"
+    },
+    {
+     "lang": "zh_CN",
+     "dom": "shadow.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "%s: unlocking the user's password would result in a passwordless account.\nYou should set a password with usermod -p to unlock this user's password.\n",
+     "msgstr": "%s\uff1a\u4e0d\u652f\u6301\u7684\u52a0\u5bc6\u65b9\u6cd5\uff1a%s\n",
+     "directive": "%n",
+     "offset": 11,
+     "created": true,
+     "converted_hex": "0f25730e233a5c74722872256e5c4a255a4b5b305b76233a0f25730a"
+    },
+    {
+     "lang": "zh_CN",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "     --directisa      access the ISA bus directly instead of %s\n     --badyear        ignore RTC's year because the BIOS is broken\n     --date <time>    specifies the time to which to set the hardware",
+     "msgstr": "     --erase-chars <\u5b57\u7b26\u4e32> \u9644\u52a0\u7684\u9000\u683c\u5b57\u7b26\n",
+     "directive": "%n",
+     "offset": 35,
+     "created": true,
+     "converted_hex": "0f20202020202d2d65726173652d6368617273203c0e6d2e5d2c4d7a0f3e200e5d3e4a256e5c775c4c2b6d2e5d2c0f0a"
+    },
+    {
+     "lang": "zh_CN",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unsupported argument: %s",
+     "msgstr": "\u4e0d\u652f\u6301\u7684\u547d\u4ee4",
+     "directive": "%n",
+     "offset": 5,
+     "created": true,
+     "converted_hex": "5c74722872256e5c592456350f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "%s: %s; why = %s\n",
+     "msgstr": "%s: %s; \u539f\u56e0 = (\u4e0d\u660e\u7684\u8a8d\u8b49\u932f\u8aa4 - %d)\n",
+     "directive": "%n",
+     "offset": 26,
+     "created": true,
+     "converted_hex": "1b24294325733a2025733b200e6a2b6c570f203d20280e5c7459256e5c6c63717b733968260f202d202564290a"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "%s: unknown character in field `%s'",
+     "msgstr": "%s: \u4e0d\u660e\u7684\u7bc0\u6bb5\u540d\u7a31\u300c%.*s\u300d",
+     "directive": "%n",
+     "offset": 12,
+     "created": true,
+     "converted_hex": "1b24294325733a200e5c7459256e5c6f3d532b5923766021380f252e2a730e21390f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Unknown OS",
+     "msgstr": "\u4e0d\u660e\u7684\u8cc7\u6599\u5eab\u540d\u7a31",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c6d4056794d37592376600f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Unknown server error",
+     "msgstr": "\u4e0d\u660e\u7684\u4fe1\u865f",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c63617b5c0f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "executable \\`$program' not found\\n",
+     "msgstr": "\u96e2\u958b\u7684\u8207\u4e0d\u660e\u7684\u96e2\u958b\u4ee3\u78bc",
+     "directive": "%n",
+     "offset": 16,
+     "created": true,
+     "converted_hex": "1b2429430e576e4b526e5c66285c7459256e5c576e4b52535b58270f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "rpcgen: too many defines\n",
+     "msgstr": "rpcinfo: %s \u662f\u4e0d\u660e\u7684\u4e3b\u6a5f\n",
+     "directive": "%n",
+     "offset": 22,
+     "created": true,
+     "converted_hex": "1b242943727063696e666f3a202573200e63405c7459256e5c712b51260f0a"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "rpcinfo: %s is unknown host\n",
+     "msgstr": "rpcinfo: %s \u662f\u4e0d\u660e\u7684\u670d\u52d9\n",
+     "directive": "%n",
+     "offset": 22,
+     "created": true,
+     "converted_hex": "1b242943727063696e666f3a202573200e63405c7459256e5c5c5759620f0a"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown",
+     "msgstr": "\u4e0d\u660e\u7684\u5b57\u5143 `%s'",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c6d2e6a2a0f2060257327"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown character `%s'",
+     "msgstr": "\u4e0d\u660e\u7684\u6307\u4ee4 `%s': \u6b64\u5217\u5ffd\u7565",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c722656350f20602573273a200e732e562a7b6c55540f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown directive `%s': line ignored",
+     "msgstr": "\u4e0d\u660e\u7684 iconv() \u932f\u8aa4 %d",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c0f2069636f6e762829200e733968260f202564"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown name \"%s\"",
+     "msgstr": "\u4e0d\u660e\u7684\u96c6\u5408 `%s'",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c7322796a0f2060257327"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "libc.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown set `%s'",
+     "msgstr": "\u4e0d\u660e\u7684\u898f\u683c \"%s\"",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c502e4c2b0f2022257322"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "%6ld zones used (%ld%%)\n",
+     "msgstr": "%c: \u4e0d\u660e\u7684\u547d\u4ee4\n",
+     "directive": "%n",
+     "offset": 12,
+     "created": true,
+     "converted_hex": "1b24294325633a200e5c7459256e5c592456350f0a"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Are you sure you want to write the partition table to disk? (yes or no): ",
+     "msgstr": "\u5047\u8a2d\u786c\u9ad4\u6642\u9418\u88ab\u4fdd\u6301\u5728 %s \u6642\u9593\u3002\n",
+     "directive": "%n",
+     "offset": 22,
+     "created": true,
+     "converted_hex": "1b2429430e4a2360624c63747763417124792c5c4172256e240f202573200e63414a6021230f0a"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Unknown (%02X)",
+     "msgstr": "\u4e0d\u660e\u7684\u5206\u5272\u8868\u985e\u578b",
+     "directive": "%n",
+     "offset": 3,
+     "created": true,
+     "converted_hex": "5c7459256e5c5d42795c787a573e7a7e0f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "Unknown partition table type",
+     "msgstr": "\u4e0d\u660e\u7684\u4f7f\u7528\u8005\u76f8\u95dc\u74b0\u5883",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c5e4569446d3a5f534e3c7c3b4c510f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "mount: %s: more filesystems detected. This should not happen,\n       use -t <type> to explicitly specify the filesystem type or\n       use wipefs(8) to clean up the device.\n",
+     "msgstr": "mount\uff1a%s: \u4e0d\u660e\u7684\u88dd\u7f6e",
+     "directive": "%n",
+     "offset": 18,
+     "created": true,
+     "converted_hex": "0f6d6f756e740e233a0f25733a200e5c7459256e5c6d7b76470f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unimplemented format - using %s\n",
+     "msgstr": "\u4e0d\u660e\u7684",
+     "directive": "%n",
+     "offset": 8,
+     "created": true,
+     "converted_hex": "1b2429430e5c7459256e5c0f"
+    },
+    {
+     "lang": "zh_TW",
+     "dom": "util-linux.mo",
+     "charset": "CSISO2022KR",
+     "msgid": "unknown direction '%s'",
+     "msgstr": "-s \u6216 --shell \u5f15\u6578\u4e4b\u5f8c\u51fa\u73fe\u4e0d\u660e\u7684\u547d\u4ee4\u6bbc\u540d\u7a31",
+     "directive": "%n",
+     "offset": 36,
+     "created": true,
+     "converted_hex": "1b2429432d73200e7b640f202d2d7368656c6c200e6c5a6226717d7d2d75737a5e5c7459256e5c592456354a43592376600f"
+    }
+   ]
+  },
+  "CSUNICODE": {
+   "aliases": [
+    "CSUNICODE",
+    "ISO-10646-UCS-2",
+    "UNICODE",
+    "UTF-16",
+    "UTF16"
+   ],
+   "out25_chars": [
+    "U+0425",
+    "U+0625",
+    "U+0925",
+    "U+0A25",
+    "U+0B25",
+    "U+0C25",
+    "U+0D25",
+    "U+2025",
+    "U+4E25",
+    "U+5225",
+    "U+6025",
+    "U+8D25",
+    "U+B825"
+   ],
+   "out25_count": 13,
+   "filtered_entries": 678,
+   "conv_err": 0,
+   "dir_counts": {
+    "p": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "EBCDIC-INT1": {
+   "aliases": [
+    "EBCDIC-INT1",
+    "IBM256"
+   ],
+   "out25_chars": [
+    "U+000A"
+   ],
+   "out25_count": 1,
+   "filtered_entries": 32690,
+   "conv_err": 16176,
+   "dir_counts": {
+    "a": 9,
+    "g": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "ISO-10646/UCS2/": {
+   "aliases": [
+    "ISO-10646/UCS2/",
+    "OSF00010100",
+    "OSF00010101",
+    "OSF00010102",
+    "UCS-2",
+    "UCS-2LE",
+    "UCS-4LE",
+    "UCS2",
+    "UNICODELITTLE",
+    "UTF-16LE",
+    "UTF-32LE",
+    "UTF16LE",
+    "UTF32LE",
+    "WCHAR_T"
+   ],
+   "out25_chars": [
+    "U+0425",
+    "U+0625",
+    "U+0925",
+    "U+0A25",
+    "U+0B25",
+    "U+0C25",
+    "U+0D25",
+    "U+2025",
+    "U+4E25",
+    "U+5225",
+    "U+6025",
+    "U+8D25",
+    "U+B825"
+   ],
+   "out25_count": 13,
+   "filtered_entries": 678,
+   "conv_err": 0,
+   "dir_counts": {
+    "p": 1
+   },
+   "n_hits_total": 0,
+   "n_created": 0,
+   "n_preexisting": 0,
+   "n_hits": []
+  },
+  "ISO-2022-CN-EXT": {
+   "aliases": [
+    "ISO-2022-CN-EXT",
+    "ISO2022CNEXT"
+   ],
+   "out25_chars": [
+    "U+0395",
+    "U+0414",
+    "U+30A1",
+    "U+30A2",
+    "U+30A3",
+    "U+30A4",
+    "U+30A6",
+    "U+30A7",
+    "U+30A8",
+    "U+30A9",
+    "U+30AA",
+    "U+30AB",
+    "U+30AD",
+    "U+30AE",
+    "U+30AF",
+    "U+30B0",
+    "U+30B1",
+    "U+30B2",
+    "U+30B3",
+    "U+30B4",
+    "U+30B5",
+    "U+30B6",
+    "U+30B7",
+    "U+30B8",
+    "U+30B9",
+    "U+30BA",
+    "U+30BB",
+    "U+30BC",
+    "U+30BD",
+    "U+30BE",
+    "U+30BF",
+    "U+30C0",
+    "U+30C1",
+    "U+30C3",
+    "U+30C4",
+    "U+30C6",
+    "U+30C7",
+    "U+30C8",
+    "U+30C9",
+    "U+30CA"
+   ],
+   "out25_count": 92,
+   "filtered_entries": 2826,
+   "conv_err": 1445,
+   "dir_counts": {
+    "%": 1216,
+    "s": 965,
+    "G": 165,
+    "i": 121,
+    "d": 111,
+    "F": 73,
+    "a": 60,
+    "u": 56,
+    "E": 32,
+    "X": 26,
+    "x": 22,
+    "A": 20,
+    "f": 14,
+    "c": 8,
+    "g": 3,
+    "o": 2,
+    "n": 2
+   },
+   "n_hits_total": 2,
+   "n_created": 2,
+   "n_preexisting": 0,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "shadow.mo",
+     "charset": "ISO-2022-CN-EXT",
+     "msgid": "%s: error removing directory %s\n",
+     "msgstr": "%s: \u30e1\u30e2\u30ea\u5272\u5f53\u306b\u5931\u6557\u3057\u307e\u3057\u305f: %s\n",
+     "directive": "%j8n",
+     "offset": 10,
+     "created": true,
+     "converted_hex": "0f25733a200e25612562256a386e3531244b4a271b2429475a751b2429412437245e2437243f0f3a2025730a"
+    },
+    {
+     "lang": "ja",
+     "dom": "shadow.mo",
+     "charset": "ISO-2022-CN-EXT",
+     "msgid": "duplicate shadow password entry",
+     "msgstr": "\u30e1\u30e2\u30ea\u5272\u5f53\u306b\u5931\u6557\u3057\u307e\u3057\u305f",
+     "directive": "%j8n",
+     "offset": 4,
+     "created": true,
+     "converted_hex": "25612562256a386e3531244b4a271b2429475a751b2429412437245e2437243f0f"
+    }
+   ]
+  },
+  "ISO-2022-JP-3": {
+   "aliases": [
+    "ISO-2022-JP-3"
+   ],
+   "out25_chars": [
+    "U+015A",
+    "U+0395",
+    "U+0414",
+    "U+30A1",
+    "U+30A2",
+    "U+30A3",
+    "U+30A4",
+    "U+30A6",
+    "U+30A7",
+    "U+30A8",
+    "U+30A9",
+    "U+30AA",
+    "U+30AB",
+    "U+30AD",
+    "U+30AE",
+    "U+30AF",
+    "U+30B0",
+    "U+30B1",
+    "U+30B2",
+    "U+30B3",
+    "U+30B4",
+    "U+30B5",
+    "U+30B6",
+    "U+30B7",
+    "U+30B8",
+    "U+30B9",
+    "U+30BA",
+    "U+30BB",
+    "U+30BC",
+    "U+30BD",
+    "U+30BE",
+    "U+30BF",
+    "U+30C0",
+    "U+30C1",
+    "U+30C3",
+    "U+30C4",
+    "U+30C6",
+    "U+30C7",
+    "U+30C8",
+    "U+30C9"
+   ],
+   "out25_count": 82,
+   "filtered_entries": 2705,
+   "conv_err": 187,
+   "dir_counts": {
+    "%": 2578,
+    "s": 1829,
+    "G": 393,
+    "i": 346,
+    "F": 255,
+    "d": 251,
+    "a": 151,
+    "f": 133,
+    "g": 105,
+    "u": 101,
+    "X": 47,
+    "A": 33,
+    "o": 21,
+    "c": 16,
+    "e": 14,
+    "x": 11,
+    "n": 1,
+    "E": 1
+   },
+   "n_hits_total": 1,
+   "n_created": 0,
+   "n_preexisting": 1,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "libc.mo",
+     "charset": "ISO-2022-JP-3",
+     "msgid": "%s is not an ELF file - it has the wrong magic bytes at the start.\n",
+     "msgstr": "%s%s%s:%u: %s%s\u30a2\u30b5\u30fc\u30b7\u30e7\u30f3 `%s' \u306b\u5931\u6557\u3057\u307e\u3057\u305f\u3002\n%n",
+     "directive": "%n",
+     "offset": 62,
+     "created": false,
+     "converted_hex": "2573257325733a25753a20257325731b244225222535213c2537256725731b28422060257327201b2442244b3c3a47542437245e2437243f21231b28420a256e"
+    }
+   ]
+  },
+  "UCS-2BE": {
+   "aliases": [
+    "UCS-2BE",
+    "UNICODEBIG",
+    "UTF-16BE",
+    "UTF16BE"
+   ],
+   "out25_chars": [
+    "U+0425",
+    "U+0625",
+    "U+0925",
+    "U+0A25",
+    "U+0B25",
+    "U+0C25",
+    "U+0D25",
+    "U+2025",
+    "U+4E25",
+    "U+5225",
+    "U+6025",
+    "U+8D25",
+    "U+B825"
+   ],
+   "out25_count": 13,
+   "filtered_entries": 678,
+   "conv_err": 0,
+   "dir_counts": {
+    "x": 3,
+    "n": 1,
+    "g": 1
+   },
+   "n_hits_total": 1,
+   "n_created": 1,
+   "n_preexisting": 0,
+   "n_hits": [
+    {
+     "lang": "ja",
+     "dom": "libc.mo",
+     "charset": "UCS-2BE",
+     "msgid": "Continued",
+     "msgstr": "\u4e0e\u3048\u3089\u308c\u305f\u30d5\u30a1\u30a4\u30eb\u306e\u30a8\u30f3\u30b3\u30fc\u30c7\u30a3\u30f3\u30b0\u3092\u3042\u308b\u30a8\u30f3\u30b3\u30fc\u30c7\u30a3\u30f3\u30b0\u304b\u3089\u5225\u306e\u30a8\u30f3\u30b3\u30fc\u30c7\u30a3\u30f3\u30b0\u306b\u5909\u63db\u3057\u307e\u3059\u3002",
+     "directive": "%0n",
+     "offset": 63,
+     "created": true,
+     "converted_hex": "4e0e30483089308c305f30d530a130a430eb306e30a830f330b330fc30c730a330f330b030923042308b30a830f330b330fc30c730a330f330b0304b30895225306e30a830f330b330fc30c730a330f330b0306b590963db3057307e30593002"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1152 @@
+[
+ {
+  "bin": "c7_chfn",
+  "site": "0x2504",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3a10",
+  "msgid": "%s is not authorized to change the finger info of %s"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x265f",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x37be",
+  "msgid": "you (user %d) don't exist."
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2704",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x37d9",
+  "msgid": "user \"%s\" does not exist."
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2731",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3a70",
+  "msgid": "running UID doesn't match UID of user we're altering, change denied"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x275a",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3a48",
+  "msgid": "can't set default context for %s"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x298f",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3888",
+  "msgid": "%s: control characters are not allowed"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x29cc",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3681",
+  "msgid": "field is too long"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2a02",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3693",
+  "msgid": "%s: '%c' is not allowed"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2a38",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3697",
+  "msgid": "'%c' is not allowed"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2cae",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2ce4",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2e42",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3738",
+  "msgid": "Aborted."
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2f17",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3746",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x2f71",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3746",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x3076",
+  "kind": "warnx",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x3203",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3b68",
+  "msgid": "Couldn't drop group privileges"
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x323a",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3b40",
+  "msgid": "libuser initialization failed: %s."
+ },
+ {
+  "bin": "c7_chfn",
+  "site": "0x32ab",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x37d9",
+  "msgid": "user \"%s\" does not exist."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2350",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x34cf",
+  "msgid": "'%c' is not allowed"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2374",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x36f8",
+  "msgid": "control characters are not allowed"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x23f4",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x342c",
+  "msgid": "you (user %d) don't exist."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2428",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3720",
+  "msgid": "Warning: \"%s\" is not listed in %s."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2452",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x34a4",
+  "msgid": "\"%s\" does not exist"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x24a6",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3447",
+  "msgid": "user \"%s\" does not exist."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x24cf",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3630",
+  "msgid": "can't set default context for %s"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2503",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x36a8",
+  "msgid": "your shell is not in %s, shell change denied"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2530",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3658",
+  "msgid": "running UID doesn't match UID of user we're altering, shell change denied"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2575",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3600",
+  "msgid": "%s is not authorized to change the shell of %s"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2594",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x34e3",
+  "msgid": "Shell not changed."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x25d9",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3780",
+  "msgid": "Shell *NOT* changed.  Try again later."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2612",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3748",
+  "msgid": "\"%s\" is not listed in %s.\nUse %s -l to see list."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x29ba",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3399",
+  "msgid": "No known shells."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2aff",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x33b4",
+  "msgid": "Aborted."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2b1a",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x33b4",
+  "msgid": "Aborted."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2be7",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x33d7",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2c41",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x33d7",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2d46",
+  "kind": "warnx",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2ed3",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x37d8",
+  "msgid": "Couldn't drop group privileges"
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2f0a",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x37b0",
+  "msgid": "libuser initialization failed: %s."
+ },
+ {
+  "bin": "c7_chsh",
+  "site": "0x2f7b",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x3447",
+  "msgid": "user \"%s\" does not exist."
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x38e6",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x71d0",
+  "msgid": "only root can use \"--%s\" option (effective UID is %u)"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x3905",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7208",
+  "msgid": "only root can do that (effective UID is %u)"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x392a",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7238",
+  "msgid": "only root can use \"--%s\" option"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x3947",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7b5f",
+  "msgid": "only root can do that"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x3de6",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7a28",
+  "msgid": "--pass-fd is no longer supported"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x3ff8",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7e44",
+  "msgid": "%s: failed to parse"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x480b",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7a00",
+  "msgid": "libmount context allocation failed"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4897",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7a98",
+  "msgid": "failed to initialize libmount iterator"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x492b",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7f0b",
+  "msgid": "%s: %s mounted on %s.\n"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4b6d",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x6748",
+  "msgid": "%s: parse error: ignore entry at line %d."
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4edb",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4f91",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4fb8",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x4fc8",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x50f2",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d13",
+  "msgid": "no medium found on %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5152",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x75b8",
+  "msgid": "must be superuser to use mount"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5258",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x79d0",
+  "msgid": "%s is write-protected, mounting read-only"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5348",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x75d8",
+  "msgid": "%s is already mounted or %s busy"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x53f3",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7cc2",
+  "msgid": "unknown filesystem type '%s'"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x547d",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7c52",
+  "msgid": "mount(2) failed"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x557d",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7750",
+  "msgid": "wrong fs type, bad option, bad superblock on %s,\n       missing codepage or helper program, or other error"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x560a",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d29",
+  "msgid": "mount %s on %s failed"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5642",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7590",
+  "msgid": "mount point %s is not a directory"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5668",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7c29",
+  "msgid": "%s is busy"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x568c",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x76c8",
+  "msgid": "%s is not mountpoint or bad option"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x57a1",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7b7a",
+  "msgid": "only root can mount %s on %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5946",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7428",
+  "msgid": "%s: more filesystems detected. This should not happen,\n       use -t <type> to explicitly specify the filesystem type or\n       use wipefs(8) to clean up the device."
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5968",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7258",
+  "msgid": "WARNING: failed to apply propagation flags"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x59a0",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7bc1",
+  "msgid": "can't find %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x59da",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7518",
+  "msgid": "you must specify the filesystem type"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5a36",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7540",
+  "msgid": "%s: failed to setup loop device"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5a6e",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7be8",
+  "msgid": "failed to parse mount options"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5ac1",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x73e0",
+  "msgid": "can't find mountpoint %s in %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5b66",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x76f0",
+  "msgid": "bad option. Note that moving a mount residing under a shared\n       mount is unsupported."
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5bae",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7bad",
+  "msgid": "can't find %s in %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5c3a",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7400",
+  "msgid": "can't find mount source %s in %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5ca4",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d3f",
+  "msgid": "unsupported option format: %s"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5cc9",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d5d",
+  "msgid": "failed to append option '%s'"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5d97",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d7a",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_mount",
+  "site": "0x5df1",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x7d7a",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2837",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2e1a",
+  "kind": "errx",
+  "gettext_call": "dcngettext@plt",
+  "msgid_addr": "0x5960",
+  "msgid": "specifying more than %d supplemental group is not possible"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2e33",
+  "kind": "err",
+  "gettext_call": "dcngettext@plt",
+  "msgid_addr": "0x5960",
+  "msgid": "specifying more than %d supplemental group is not possible"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2e58",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5143",
+  "msgid": "group %s does not exist"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2e87",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5143",
+  "msgid": "group %s does not exist"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2eb4",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2f3d",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51cb",
+  "msgid": "failed to set PATH"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x2f75",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51cb",
+  "msgid": "failed to set PATH"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3047",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51de",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x30a1",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51de",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x333e",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5a10",
+  "msgid": "ignore --preserve-environment, it's mutually exclusive to --login."
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x373a",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x376d",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5a58",
+  "msgid": "options --{shell,fast,command,session-command,login} and --user are mutually exclusive."
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3792",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x528e",
+  "msgid": "user %s does not exist"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3a4c",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52c9",
+  "msgid": "incorrect password"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3b33",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5405",
+  "msgid": "failed to execute %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3c08",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5b30",
+  "msgid": "warning: cannot change directory to %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3dac",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5405",
+  "msgid": "failed to execute %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3dff",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52fc",
+  "msgid": "cannot set groups"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3e19",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52fc",
+  "msgid": "cannot set groups"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3e57",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x530e",
+  "msgid": "cannot open session: %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3e8b",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5342",
+  "msgid": "cannot change directory to %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x3ec8",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5360",
+  "msgid": "cannot block signals"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x412b",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5375",
+  "msgid": "cannot set signal handler"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x41a1",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52e2",
+  "msgid": "using restricted shell %s"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x4219",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5375",
+  "msgid": "cannot set signal handler"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x4256",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5375",
+  "msgid": "cannot set signal handler"
+ },
+ {
+  "bin": "c7_su",
+  "site": "0x460f",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x2ed4",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52f2",
+  "msgid": "failed to set options pattern"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x327e",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51a4",
+  "msgid": "%s: not mounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x335e",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5110",
+  "msgid": "only root can do that (effective UID is %u)"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x339d",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x50d8",
+  "msgid": "only root can use \"--%s\" option (effective UID is %u)"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x33c2",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5070",
+  "msgid": "only root can use \"--%s\" option"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x33e4",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x52b7",
+  "msgid": "only root can do that"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3430",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x50b8",
+  "msgid": "%s: failed to determine source"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3452",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5090",
+  "msgid": "failed to initialize libmount iterator"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3485",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51a4",
+  "msgid": "%s: not mounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x34a4",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51a4",
+  "msgid": "%s: not mounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x360d",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x49e8",
+  "msgid": "%s: parse error: ignore entry at line %d."
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3991",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x39b8",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x39c8",
+  "kind": "vwarn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3ae4",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51a4",
+  "msgid": "%s: not mounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3b60",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x51e8",
+  "msgid": "undefined mountpoint"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3baf",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5222",
+  "msgid": "%s"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3c57",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5212",
+  "msgid": "failed to parse %s"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3c85",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x4fb8",
+  "msgid": "libmount table allocation failed"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3d53",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5241",
+  "msgid": "%s (%s) unmounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3d73",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5253",
+  "msgid": "%s unmounted"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3d9a",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5225",
+  "msgid": "failed to set umount target"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3ee0",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x5260",
+  "msgid": "failed to get child fs of %s"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x3f57",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x4fe0",
+  "msgid": "libmount iterator allocation failed"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x4027",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x527d",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_umount",
+  "site": "0x4081",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x527d",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x1919",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2880",
+  "msgid": "%s has messages disabled on %s"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x1940",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2858",
+  "msgid": "you have write permission turned off"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x1c1e",
+  "kind": "warn",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x1cf7",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x25fd",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x1d51",
+  "kind": "warn",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x25fd",
+  "msgid": "write error"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x2067",
+  "kind": "warnx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x27d0",
+  "msgid": "%s is logged in more than once; writing to %s"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x20be",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2617",
+  "msgid": "%s is not logged in"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x2235",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2649",
+  "msgid": "carefulputc failed"
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x24cf",
+  "kind": "err",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2830",
+  "msgid": "Message from %s@%s on %s at %s ..."
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x24e3",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x24f9",
+  "kind": "err",
+  "gettext_call": null,
+  "msgid_addr": null
+ },
+ {
+  "bin": "c7_write",
+  "site": "0x251e",
+  "kind": "errx",
+  "gettext_call": "dcgettext@plt",
+  "msgid_addr": "0x2660",
+  "msgid": "tty path %s too long"
+ }
+]

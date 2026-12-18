@@ -1,0 +1,47 @@
+## static_scan (CentOS7 setuid gettext->format call sites)
+c7_setuid_chage {'__fprintf_chk': 32, '__printf_chk': 5}
+c7_setuid_chsh {'__printf_chk': 4, 'warnx': 6, '__fprintf_chk': 2, 'warn': 1}
+c7_setuid_gpasswd {'__fprintf_chk': 36, '__printf_chk': 4}
+c7_setuid_groups {'__fprintf_chk': 5, '__printf_chk': 6}
+c7_setuid_mount {'__fprintf_chk': 17, 'warnx': 20, '__printf_chk': 6, 'warn': 6}
+c7_setuid_newgrp {'__fprintf_chk': 16, '__printf_chk': 1}
+c7_setuid_passwd {'__printf_chk': 10, '__fprintf_chk': 10}
+c7_setuid_su {'__printf_chk': 5, 'warnx': 3, 'warn': 8, '__fprintf_chk': 2}
+c7_setuid_umount {'__fprintf_chk': 4, '__printf_chk': 2, 'warnx': 9, 'warn': 4}
+c7_setuid_unix_chkpwd {}
+
+## mo_stats
+util-linux entries 1213 katakana_translated 1061 with_%n 0
+   ex (b'', b'\t\t\x1b$B=*E@\x1b(B: (c,h,s) \x1b$B4|BTCM\x1b(B (%ld,%ld,%ld)  (%ld,%ld,%ld) \x1b$B$rH')
+   ex (b'\t\tend: (c,h,s) expected (%ld,%ld,%ld) found (%ld,%', b'\t\t\x1b$B3+;O\x1b(B: (c,h,s) \x1b$B4|BTCM\x1b(B (%ld,%ld,%ld)  (%ld,%ld,%ld) \x1b$B$rH')
+shadow-utils entries 555 katakana_translated 541 with_%n 0
+   ex (b'\n%s login: ', b'\n\x1b$B$"$H\x1b(B %u \x1b$BIC$G%m%0%$%s$O%?%$%`%"%&%H$7$^$9!#\x1b(B\n')
+   ex (b'\nLogin timed out after %u seconds.\n', b'\n\x1b$B%7%9%F%`$ODj4|%a%s%F%J%s%9$N$?$aMxMQ$G$-$^$;$s\x1b(B')
+top directives: [('s', 1325), ('9', 411), ('/', 407), ('H', 376), ('$', 365), ('k', 350), ('7', 316), ('#', 258), ('C', 257), ('W', 244), ('Q', 229), ('j', 225), ('F', 218), ('I', 215), ('G', 213), ('U', 212), ('l', 199), ('0', 181)]
+has n? 0 s: 1325 d: 105
+
+## libc.mo %n scan
+== /tmp/glibc-common.rpm
+   ./usr/share/locale/ja/LC_MESSAGES/libc.mo entries 1403 converted 1360 %n_hits 1
+     %n: (b'%s is not an ELF file - it has the wrong magic bytes at the start.\n', "%s%s%s:%u: %s%sアサーション `%s' に失敗しました。\n%n")
+
+## dynamic chsh as nobody (centos:7, glibc 2.17, shadow-utils 4.6-5.el7)
+=== chsh as nobody
+/usr/bin/chsh: invalid option -- 'x'
+
+Usage:
+ chsh [options] [username]
+
+^[$B%*%W%7%g%s^[(B:
+ -s, --shell <shell>  specify login shell
+ -l, --list-shells    print list of shells and exit
+
+ -u, --help     display this help and exit
+ -v, --version  output version information and exit
+
+=== su as nobody
+Password: su: Authentication failure
+rc=1
+write /dev/stdout: broken pipe
+
+NOTE(libc.mo): the single %n match above is NOT conversion-generated; it is the pre-existing '%n' in glibc's own assertion format msgid (%s%s%s:%u: %s%sAssertion `%s' failed.\n%n) / parse pair-shift artifact. Conversion-generated %n = 0 in all three catalogs.

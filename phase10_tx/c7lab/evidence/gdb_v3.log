@@ -1,0 +1,89 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x00007f58eb94a0c3 in __epoll_wait_nocancel () from /lib64/libc.so.6
+Breakpoint 1 at 0x642e9d8b0360: file src/http/modules/ngx_http_rewrite_module.c, line 138.
+Breakpoint 2 at 0x642e9d8aa1f5: file src/http/modules/ngx_http_limit_conn_module.c, line 304.
+Breakpoint 3 at 0x642e9d87b7e4: file src/http/ngx_http_script.c, line 1746.
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158eea0 cdata=0x642ed158eeb8 method=2 urilen=7
+LIMIT req=0x642ed158e040 pool=0x642ed158dff0 cleanup=0x642ed158edb0 cdata=0x642ed158edc8 method=8 urilen=11
+LIMIT req=0x642ed1583f80 pool=0x642ed1583f30 cleanup=0x642ed1584cf0 cdata=0x642ed1584d08 method=8 urilen=11
+LIMIT req=0x642ed15e4f50 pool=0x642ed15e4f00 cleanup=0x642ed15e5cc0 cdata=0x642ed15e5cd8 method=8 urilen=11
+LIMIT req=0x642ed15e8790 pool=0x642ed15e8740 cleanup=0x642ed15e9500 cdata=0x642ed15e9518 method=8 urilen=11
+LIMIT req=0x642ed15ebfd0 pool=0x642ed15ebf80 cleanup=0x642ed15ecd40 cdata=0x642ed15ecd58 method=8 urilen=11
+LIMIT req=0x642ed15ef810 pool=0x642ed15ef7c0 cleanup=0x642ed15f0580 cdata=0x642ed15f0598 method=8 urilen=11
+LIMIT req=0x642ed15f3260 pool=0x642ed15f3210 cleanup=0x642ed15f3fd0 cdata=0x642ed15f3fe8 method=8 urilen=11
+LIMIT req=0x642ed15f6aa0 pool=0x642ed15f6a50 cleanup=0x642ed15f7810 cdata=0x642ed15f7828 method=8 urilen=11
+LIMIT req=0x642ed15fef40 pool=0x642ed15feef0 cleanup=0x642ed15ffcb0 cdata=0x642ed15ffcc8 method=8 urilen=11
+LIMIT req=0x642ed1602ba0 pool=0x642ed1602b50 cleanup=0x642ed1603910 cdata=0x642ed1603928 method=8 urilen=11
+LIMIT req=0x642ed16065f0 pool=0x642ed16065a0 cleanup=0x642ed1607360 cdata=0x642ed1607378 method=8 urilen=11
+LIMIT req=0x642ed160a040 pool=0x642ed1609ff0 cleanup=0x642ed160adb0 cdata=0x642ed160adc8 method=8 urilen=11
+LIMIT req=0x642ed160da90 pool=0x642ed160da40 cleanup=0x642ed160e800 cdata=0x642ed160e818 method=8 urilen=11
+LIMIT req=0x642ed16114e0 pool=0x642ed1611490 cleanup=0x642ed1612250 cdata=0x642ed1612268 method=8 urilen=11
+LIMIT req=0x642ed1614f30 pool=0x642ed1614ee0 cleanup=0x642ed1615ca0 cdata=0x642ed1615cb8 method=8 urilen=11
+LIMIT req=0x642ed1618980 pool=0x642ed1618930 cleanup=0x642ed16196f0 cdata=0x642ed1619708 method=8 urilen=11
+LIMIT req=0x642ed161c3d0 pool=0x642ed161c380 cleanup=0x642ed161d140 cdata=0x642ed161d158 method=8 urilen=11
+LIMIT req=0x642ed161fe20 pool=0x642ed161fdd0 cleanup=0x642ed1620b90 cdata=0x642ed1620ba8 method=8 urilen=11
+LIMIT req=0x642ed1623870 pool=0x642ed1623820 cleanup=0x642ed16245e0 cdata=0x642ed16245f8 method=8 urilen=11
+LIMIT req=0x642ed16272c0 pool=0x642ed1627270 cleanup=0x642ed1628030 cdata=0x642ed1628048 method=8 urilen=11
+LIMIT req=0x642ed162ad10 pool=0x642ed162acc0 cleanup=0x642ed162ba80 cdata=0x642ed162ba98 method=8 urilen=11
+LIMIT req=0x642ed162e760 pool=0x642ed162e710 cleanup=0x642ed162f4d0 cdata=0x642ed162f4e8 method=8 urilen=11
+LIMIT req=0x642ed16321b0 pool=0x642ed1632160 cleanup=0x642ed1632f20 cdata=0x642ed1632f38 method=8 urilen=11
+LIMIT req=0x642ed1635c00 pool=0x642ed1635bb0 cleanup=0x642ed1636970 cdata=0x642ed1636988 method=8 urilen=11
+LIMIT req=0x642ed1639650 pool=0x642ed1639600 cleanup=0x642ed163a3c0 cdata=0x642ed163a3d8 method=8 urilen=11
+LIMIT req=0x642ed163d0a0 pool=0x642ed163d050 cleanup=0x642ed163de10 cdata=0x642ed163de28 method=8 urilen=11
+LIMIT req=0x642ed1640af0 pool=0x642ed1640aa0 cleanup=0x642ed1641860 cdata=0x642ed1641878 method=8 urilen=11
+LIMIT req=0x642ed1644540 pool=0x642ed16444f0 cleanup=0x642ed16452b0 cdata=0x642ed16452c8 method=8 urilen=11
+LIMIT req=0x642ed1647f90 pool=0x642ed1647f40 cleanup=0x642ed1648d00 cdata=0x642ed1648d18 method=8 urilen=11
+LIMIT req=0x642ed164b9e0 pool=0x642ed164b990 cleanup=0x642ed164c750 cdata=0x642ed164c768 method=8 urilen=11
+LIMIT req=0x642ed164f430 pool=0x642ed164f3e0 cleanup=0x642ed16501a0 cdata=0x642ed16501b8 method=8 urilen=11
+LIMIT req=0x642ed1652e80 pool=0x642ed1652e30 cleanup=0x642ed1653bf0 cdata=0x642ed1653c08 method=8 urilen=11
+LIMIT req=0x642ed1659310 pool=0x642ed16592c0 cleanup=0x642ed165a080 cdata=0x642ed165a098 method=8 urilen=11
+RH req=0x642ed15fa4f0 pool=0x642ed15fa4a0 cur=0x642ed15fa4a0 last=0x642ed15fb22d end=0x642ed15fb4a0 uri_len=2144
+RH req=0x642ed15fa4f0 pool=0x642ed15fa4a0 cur=0x642ed15fa4a0 last=0x642ed15fb254 end=0x642ed15fb4a0 uri_len=2144
+SCRIPT S=0x642ed15fd8a0 len=2136 req=0x642ed15fa4f0 pool=0x642ed15fa4a0 cur=0x642ed15fa4a0 last=0x642ed15fb360 end=0x642ed15fb4a0
+LIMIT req=0x642ed15fa4f0 pool=0x642ed15fa4a0 cleanup=0x642ed15fb368 cdata=0x642ed15fb380 method=2 urilen=2146
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000642e9d86c776 in ngx_http_request_handler (ev=0x642ed15b3ae0) at src/http/ngx_http_request.c:2379
+2379	    ngx_http_set_log_request(c->log, r);
+[Inferior 1 (process 4547) detached]

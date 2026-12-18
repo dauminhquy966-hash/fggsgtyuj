@@ -1,0 +1,59 @@
+{
+ "ts": "2026-12-17T16:50:24.095782+00:00",
+ "target": "38.55.99.8:443",
+ "sni": "txzxkf.com",
+ "total_bytes_planned": 67108864,
+ "frame_payload": 16384,
+ "frame_type": 250,
+ "batch_frames": 16,
+ "script_sha256": "c5c60e7b8e9680cfe310c007479e69b80533b14ddf681752eb065c9dd981c5e0",
+ "alpn": "h2",
+ "tls": "TLSv1.3",
+ "connect_s": 0.08,
+ "bytes_sent": 67108864,
+ "send_elapsed_s": 27.98,
+ "send_rate_mb_s": 2.4,
+ "ack_after_send_s": null,
+ "end_to_end_s": null,
+ "end_to_end_mb_s": null,
+ "ping_ack": false,
+ "closed": true,
+ "goaway": [
+  {
+   "kind": "GOAWAY",
+   "flags": 0,
+   "stream": 0,
+   "len": 8,
+   "last_stream": 0,
+   "err": 0
+  }
+ ],
+ "frames_seen": [
+  {
+   "kind": "SETTINGS",
+   "flags": 0,
+   "stream": 0,
+   "len": 18
+  },
+  {
+   "kind": "WINDOW_UPDATE",
+   "flags": 0,
+   "stream": 0,
+   "len": 4
+  },
+  {
+   "kind": "SETTINGS",
+   "flags": 1,
+   "stream": 0,
+   "len": 0
+  },
+  {
+   "kind": "GOAWAY",
+   "flags": 0,
+   "stream": 0,
+   "len": 8,
+   "last_stream": 0,
+   "err": 0
+  }
+ ]
+}

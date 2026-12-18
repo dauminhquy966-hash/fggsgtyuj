@@ -1,0 +1,84 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x000070e177c920c3 in __epoll_wait_nocancel () from /lib64/libc.so.6
+Breakpoint 1 at 0x5b83302b0360: file src/http/modules/ngx_http_rewrite_module.c, line 138.
+Breakpoint 2 at 0x5b83302aa1f5: file src/http/modules/ngx_http_limit_conn_module.c, line 304.
+Breakpoint 3 at 0x5b833027b7e4: file src/http/ngx_http_script.c, line 1746.
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005ea0 cdata=0x5b836d005eb8
+LIMIT req=0x5b836d005040 pool=0x5b836d004ff0 cleanup=0x5b836d005db0 cdata=0x5b836d005dc8
+LIMIT req=0x5b836cffaf80 pool=0x5b836cffaf30 cleanup=0x5b836cffbcf0 cdata=0x5b836cffbd08
+LIMIT req=0x5b836d05bf50 pool=0x5b836d05bf00 cleanup=0x5b836d05ccc0 cdata=0x5b836d05ccd8
+LIMIT req=0x5b836d05f790 pool=0x5b836d05f740 cleanup=0x5b836d060500 cdata=0x5b836d060518
+LIMIT req=0x5b836d062fd0 pool=0x5b836d062f80 cleanup=0x5b836d063d40 cdata=0x5b836d063d58
+LIMIT req=0x5b836d066810 pool=0x5b836d0667c0 cleanup=0x5b836d067580 cdata=0x5b836d067598
+LIMIT req=0x5b836d06a260 pool=0x5b836d06a210 cleanup=0x5b836d06afd0 cdata=0x5b836d06afe8
+LIMIT req=0x5b836d06daa0 pool=0x5b836d06da50 cleanup=0x5b836d06e810 cdata=0x5b836d06e828
+LIMIT req=0x5b836d073f30 pool=0x5b836d073ee0 cleanup=0x5b836d074ca0 cdata=0x5b836d074cb8
+LIMIT req=0x5b836d077b90 pool=0x5b836d077b40 cleanup=0x5b836d078900 cdata=0x5b836d078918
+LIMIT req=0x5b836d07b5e0 pool=0x5b836d07b590 cleanup=0x5b836d07c350 cdata=0x5b836d07c368
+LIMIT req=0x5b836d07f030 pool=0x5b836d07efe0 cleanup=0x5b836d07fda0 cdata=0x5b836d07fdb8
+LIMIT req=0x5b836d082a80 pool=0x5b836d082a30 cleanup=0x5b836d0837f0 cdata=0x5b836d083808
+LIMIT req=0x5b836d0864d0 pool=0x5b836d086480 cleanup=0x5b836d087240 cdata=0x5b836d087258
+LIMIT req=0x5b836d089f20 pool=0x5b836d089ed0 cleanup=0x5b836d08ac90 cdata=0x5b836d08aca8
+LIMIT req=0x5b836d08d970 pool=0x5b836d08d920 cleanup=0x5b836d08e6e0 cdata=0x5b836d08e6f8
+LIMIT req=0x5b836d0913c0 pool=0x5b836d091370 cleanup=0x5b836d092130 cdata=0x5b836d092148
+LIMIT req=0x5b836d094e10 pool=0x5b836d094dc0 cleanup=0x5b836d095b80 cdata=0x5b836d095b98
+LIMIT req=0x5b836d098860 pool=0x5b836d098810 cleanup=0x5b836d0995d0 cdata=0x5b836d0995e8
+LIMIT req=0x5b836d09c2b0 pool=0x5b836d09c260 cleanup=0x5b836d09d020 cdata=0x5b836d09d038
+LIMIT req=0x5b836d09fd00 pool=0x5b836d09fcb0 cleanup=0x5b836d0a0a70 cdata=0x5b836d0a0a88
+LIMIT req=0x5b836d0a3750 pool=0x5b836d0a3700 cleanup=0x5b836d0a44c0 cdata=0x5b836d0a44d8
+LIMIT req=0x5b836d0a71a0 pool=0x5b836d0a7150 cleanup=0x5b836d0a7f10 cdata=0x5b836d0a7f28
+LIMIT req=0x5b836d0aabf0 pool=0x5b836d0aaba0 cleanup=0x5b836d0ab960 cdata=0x5b836d0ab978
+LIMIT req=0x5b836d0ae640 pool=0x5b836d0ae5f0 cleanup=0x5b836d0af3b0 cdata=0x5b836d0af3c8
+LIMIT req=0x5b836d0b2090 pool=0x5b836d0b2040 cleanup=0x5b836d0b2e00 cdata=0x5b836d0b2e18
+RH req=0x5b836d0714f0 pool=0x5b836d0714a0 cur=0x5b836d0714a0 last=0x5b836d07222d end=0x5b836d0724a0 uri_len=1024
+RH req=0x5b836d0714f0 pool=0x5b836d0714a0 cur=0x5b836d0714a0 last=0x5b836d072254 end=0x5b836d0724a0 uri_len=1024
+SCRIPT S=0x5b836d0b5090 len=1016 req=0x5b836d0714f0 pool=0x5b836d0714a0 cur=0x5b836d0714a0 last=0x5b836d072350 end=0x5b836d0724a0
+LIMIT req=0x5b836d0714f0 pool=0x5b836d0714a0 cleanup=0x5b836d072358 cdata=0x5b836d072370
+LIMIT req=0x5b836d0b6af0 pool=0x5b836d0b6aa0 cleanup=0x5b836d0b7860 cdata=0x5b836d0b7878
+LIMIT req=0x5b836d0ba540 pool=0x5b836d0ba4f0 cleanup=0x5b836d0bb2b0 cdata=0x5b836d0bb2c8
+LIMIT req=0x5b836d0bdf90 pool=0x5b836d0bdf40 cleanup=0x5b836d0bed00 cdata=0x5b836d0bed18
+LIMIT req=0x5b836d0c19e0 pool=0x5b836d0c1990 cleanup=0x5b836d0c2750 cdata=0x5b836d0c2768
+LIMIT req=0x5b836d0c5430 pool=0x5b836d0c53e0 cleanup=0x5b836d0c61a0 cdata=0x5b836d0c61b8
+LIMIT req=0x5b836d0c8e80 pool=0x5b836d0c8e30 cleanup=0x5b836d0c9bf0 cdata=0x5b836d0c9c08
+LIMIT req=0x5b836d0cc8d0 pool=0x5b836d0cc880 cleanup=0x5b836d0cd640 cdata=0x5b836d0cd658

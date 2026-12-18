@@ -1,0 +1,83 @@
+mo_files=167 entries=96774 distinct_chars=3279
+charsets_total=1178 probe_chars=3278
+unique_charset_behaviors=232
+REP 1026 aliases=5 out25=1 filtered=32690 conv_err=15608 n_hits=0 created=0 pre=0 dirs={'a': 10, 'g': 1, 'c': 1}
+REP 1047 aliases=5 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP 500 aliases=13 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP037 aliases=14 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP038 aliases=4 out25=1 filtered=32690 conv_err=23092 n_hits=0 created=0 pre=0 dirs={'a': 2}
+REP CP1025 aliases=8 out25=1 filtered=32690 conv_err=20372 n_hits=0 created=0 pre=0 dirs={'a': 4, 'f': 4, 'x': 1}
+REP CP1097 aliases=4 out25=1 filtered=32690 conv_err=22306 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP1112 aliases=8 out25=1 filtered=32690 conv_err=17103 n_hits=0 created=0 pre=0 dirs={'a': 8, 'i': 1, 'g': 1, 'c': 1}
+REP CP1122 aliases=8 out25=1 filtered=32690 conv_err=15838 n_hits=0 created=0 pre=0 dirs={'a': 9, 'c': 5}
+REP CP1123 aliases=8 out25=1 filtered=32690 conv_err=20371 n_hits=0 created=0 pre=0 dirs={'a': 4, 'f': 4, 'x': 1}
+REP CP1130 aliases=8 out25=1 filtered=32690 conv_err=16658 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP1132 aliases=12 out25=1 filtered=32690 conv_err=22697 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP1137 aliases=4 out25=1 filtered=32690 conv_err=22554 n_hits=0 created=0 pre=0 dirs={'a': 3, 'E': 2, 'c': 1}
+REP CP1142 aliases=9 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'c': 1}
+REP CP1143 aliases=4 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'c': 5}
+REP CP1153 aliases=4 out25=1 filtered=32690 conv_err=15733 n_hits=0 created=0 pre=0 dirs={'a': 8, 'g': 4, 'e': 1}
+REP CP1155 aliases=4 out25=1 filtered=32690 conv_err=15637 n_hits=0 created=0 pre=0 dirs={'a': 10, 'g': 1, 'c': 1}
+REP CP1166 aliases=4 out25=1 filtered=32690 conv_err=20048 n_hits=0 created=0 pre=0 dirs={'a': 4, 'f': 2}
+REP CP12712 aliases=4 out25=1 filtered=32690 conv_err=22275 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP1364 aliases=4 out25=1 filtered=32690 conv_err=19405 n_hits=0 created=0 pre=0 dirs={'p': 68, 'a': 3}
+REP CP1371 aliases=4 out25=1 filtered=32690 conv_err=12808 n_hits=0 created=0 pre=0 dirs={'a': 10}
+REP CP1388 aliases=4 out25=1 filtered=32690 conv_err=10744 n_hits=0 created=0 pre=0 dirs={'a': 11}
+REP CP1390 aliases=4 out25=1 filtered=32690 conv_err=5984 n_hits=0 created=0 pre=0 dirs={'e': 124, 'p': 113, 'f': 79, 'x': 69, 'g': 47, 'd': 42, 'u': 40, 'c': 31, 's': 26, 'i': 23}
+REP CP1399 aliases=4 out25=1 filtered=32690 conv_err=5984 n_hits=0 created=0 pre=0 dirs={'a': 15}
+REP CP16804 aliases=4 out25=1 filtered=32690 conv_err=23382 n_hits=0 created=0 pre=0 dirs={}
+REP CP273 aliases=8 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'c': 73, 'a': 9, 'g': 1}
+REP CP274 aliases=4 out25=1 filtered=32690 conv_err=22210 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP275 aliases=4 out25=1 filtered=32690 conv_err=23136 n_hits=0 created=0 pre=0 dirs={}
+REP CP278 aliases=6 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'c': 5}
+REP CP280 aliases=9 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP281 aliases=4 out25=1 filtered=32690 conv_err=23486 n_hits=0 created=0 pre=0 dirs={}
+REP CP284 aliases=10 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'i': 5, 'g': 1, 'c': 1}
+REP CP285 aliases=9 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP290 aliases=5 out25=1 filtered=32690 conv_err=32451 n_hits=0 created=0 pre=0 dirs={}
+REP CP297 aliases=10 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP420 aliases=5 out25=1 filtered=32690 conv_err=23384 n_hits=0 created=0 pre=0 dirs={}
+REP CP423 aliases=4 out25=1 filtered=32690 conv_err=20483 n_hits=0 created=0 pre=0 dirs={'a': 4, 'G': 1, 'E': 1, 'u': 1}
+REP CP424 aliases=5 out25=1 filtered=32690 conv_err=22273 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP4517 aliases=4 out25=1 filtered=32690 conv_err=22325 n_hits=0 created=0 pre=0 dirs={}
+REP CP4899 aliases=4 out25=1 filtered=32690 conv_err=32450 n_hits=0 created=0 pre=0 dirs={}
+REP CP4971 aliases=4 out25=1 filtered=32690 conv_err=21839 n_hits=0 created=0 pre=0 dirs={'a': 3, 'G': 1, 'E': 1, 'u': 1}
+REP CP803 aliases=4 out25=1 filtered=32690 conv_err=32450 n_hits=0 created=0 pre=0 dirs={}
+REP CP870 aliases=6 out25=1 filtered=32690 conv_err=15728 n_hits=0 created=0 pre=0 dirs={'a': 8, 'g': 4, 'e': 1}
+REP CP871 aliases=9 out25=1 filtered=32690 conv_err=16153 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1, 'c': 1}
+REP CP875 aliases=4 out25=1 filtered=32690 conv_err=22257 n_hits=0 created=0 pre=0 dirs={'a': 2, 'G': 1, 'E': 1, 'u': 1}
+REP CP880 aliases=5 out25=1 filtered=32690 conv_err=21136 n_hits=0 created=0 pre=0 dirs={'a': 3, 'f': 2}
+REP CP905 aliases=4 out25=1 filtered=32690 conv_err=18126 n_hits=0 created=0 pre=0 dirs={'a': 8}
+REP CP918 aliases=5 out25=1 filtered=32690 conv_err=22696 n_hits=0 created=0 pre=0 dirs={'a': 3}
+REP CP930 aliases=4 out25=1 filtered=32690 conv_err=12619 n_hits=0 created=0 pre=0 dirs={'e': 94, 'p': 91, 'f': 63, 'x': 43, 'u': 34, 'g': 33, 'd': 26, 'c': 17, 's': 13, 'i': 12}
+REP CP933 aliases=4 out25=1 filtered=32690 conv_err=12610 n_hits=0 created=0 pre=0 dirs={'p': 92, 'a': 9}
+REP CP935 aliases=4 out25=1 filtered=32690 conv_err=12335 n_hits=0 created=0 pre=0 dirs={'a': 9}
+REP CP937 aliases=4 out25=1 filtered=32690 conv_err=12808 n_hits=0 created=0 pre=0 dirs={'a': 10}
+REP CP939 aliases=4 out25=1 filtered=32690 conv_err=12619 n_hits=0 created=0 pre=0 dirs={'a': 10}
+REP CSEBCDICATDE aliases=3 out25=1 filtered=32690 conv_err=22335 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICATDEA aliases=3 out25=1 filtered=32690 conv_err=22752 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICCAFR aliases=3 out25=1 filtered=32690 conv_err=22446 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICDKNO aliases=3 out25=1 filtered=32690 conv_err=22789 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICDKNOA aliases=3 out25=1 filtered=32690 conv_err=23236 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICES aliases=3 out25=1 filtered=32690 conv_err=23566 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICESA aliases=3 out25=1 filtered=32690 conv_err=23785 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICESS aliases=3 out25=1 filtered=32690 conv_err=23546 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICFISE aliases=3 out25=1 filtered=32690 conv_err=21711 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICFISEA aliases=3 out25=1 filtered=32690 conv_err=22631 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICFR aliases=3 out25=1 filtered=32690 conv_err=22872 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICIT aliases=3 out25=1 filtered=32690 conv_err=22904 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICPT aliases=3 out25=1 filtered=32690 conv_err=23034 n_hits=0 created=0 pre=0 dirs={'a': 2}
+REP CSEBCDICUK aliases=3 out25=1 filtered=32690 conv_err=23485 n_hits=0 created=0 pre=0 dirs={}
+REP CSEBCDICUS aliases=3 out25=1 filtered=32690 conv_err=23485 n_hits=0 created=0 pre=0 dirs={}
+REP CSISO2022CN aliases=3 out25=88 filtered=2809 conv_err=1630 n_hits=2 created=2 pre=0 dirs={'%': 1013, 's': 835, 'G': 141, 'i': 101, 'd': 99, 'F': 49, 'a': 44, 'u': 38, 'E': 32, 'x': 21}
+REP CSISO2022JP aliases=3 out25=80 filtered=2644 conv_err=159 n_hits=1 created=0 pre=1 dirs={'%': 2578, 's': 1813, 'G': 393, 'i': 346, 'F': 255, 'd': 246, 'a': 151, 'f': 133, 'g': 105, 'u': 101}
+REP CSISO2022JP2 aliases=3 out25=94 filtered=3185 conv_err=213 n_hits=1 created=0 pre=1 dirs={'%': 2579, 's': 2050, 'G': 395, 'i': 346, 'd': 308, 'F': 256, 'a': 151, 'f': 133, 'u': 132, 'g': 105}
+REP CSISO2022KR aliases=3 out25=70 filtered=3055 conv_err=2178 n_hits=24 created=24 pre=0 dirs={'s': 371, 'd': 81, 'u': 27, 'n': 24, 'A': 15, 'c': 14, 'x': 9, 'f': 7, 'G': 5, 'F': 2}
+REP CSUNICODE aliases=5 out25=13 filtered=678 conv_err=0 n_hits=0 created=0 pre=0 dirs={'p': 1}
+REP EBCDIC-INT1 aliases=2 out25=1 filtered=32690 conv_err=16176 n_hits=0 created=0 pre=0 dirs={'a': 9, 'g': 1}
+REP ISO-10646/UCS2/ aliases=14 out25=13 filtered=678 conv_err=0 n_hits=0 created=0 pre=0 dirs={'p': 1}
+REP ISO-2022-CN-EXT aliases=2 out25=92 filtered=2826 conv_err=1445 n_hits=2 created=2 pre=0 dirs={'%': 1216, 's': 965, 'G': 165, 'i': 121, 'd': 111, 'F': 73, 'a': 60, 'u': 56, 'E': 32, 'X': 26}
+REP ISO-2022-JP-3 aliases=1 out25=82 filtered=2705 conv_err=187 n_hits=1 created=0 pre=1 dirs={'%': 2578, 's': 1829, 'G': 393, 'i': 346, 'F': 255, 'd': 251, 'a': 151, 'f': 133, 'g': 105, 'u': 101}
+REP UCS-2BE aliases=4 out25=13 filtered=678 conv_err=0 n_hits=1 created=1 pre=0 dirs={'x': 3, 'n': 1, 'g': 1}
+WROTE /tmp/moscan/scan_result.json
+EXIT=0

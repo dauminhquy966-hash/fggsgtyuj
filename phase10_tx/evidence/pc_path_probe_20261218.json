@@ -1,0 +1,37 @@
+{
+  "id": "PH10-PATH-01",
+  "collected_at_local": "2026-12-18T01:10:00+08:00",
+  "operator_question": "自己找的 VPS 速度是否一样；能否用当前 Windows 本机但不暴露真实 IP 打目标，速度如何",
+  "scope": "仅测量 本机(Windows)→自有 VPS 104.248.156.75 与 本机→Clash 出口 168.144.131.3 的链路吞吐/时延；未向目标 38.55.99.8 发任何请求（目标零流量）",
+  "measurements": {
+    "pc_to_vps_direct": {
+      "host": "104.248.156.75:22",
+      "icmp_ping": {"sent": 8, "received": 6, "loss_pct": 25, "rtt_min_ms": 115, "rtt_max_ms": 2706, "rtt_avg_ms": 813},
+      "ssh_upload_200MiB": {"result": "connection reset by peer after ~339.5s, incomplete"},
+      "ssh_upload_20MiB": {"result": "connection reset by peer (elapsed ~21s, rc=255), incomplete"},
+      "ssh_upload_4MiB": {"result": "timeout 60s, incomplete (<0.07 MB/s)"},
+      "ssh_download_20MiB": {"result": "timeout 100s, incomplete (<0.21 MB/s)"},
+      "ssh_download_4MiB": {"bytes": 4194304, "seconds": 17, "mb_s": 0.25},
+      "assessment": "home->DO sgp1 direct path severely interfered: 25% ICMP loss, multi-second RTT spikes, bulk transfer resets; effective <0.07-0.25 MB/s and unstable"
+    },
+    "pc_clash_proxy": {
+      "listener": "127.0.0.1:7897",
+      "exit_ip": "168.144.131.3",
+      "ssh_via_clash_proxycommand": {"result": "Connection timed out during banner exchange (ProxyCommand python authsys_proxycmd.py failed to complete)"},
+      "http_to_vps_port80_via_clash": {"http_code": 418, "time_total_s": 6.71},
+      "neutral_speedtest_cloudflare_via_clash_download_10MB": {"result": "timeout 30s", "speed_download_B_s": 254438, "code": 200},
+      "neutral_speedtest_cloudflare_via_clash_upload_10MB": {"result": "timeout 30s", "speed_upload_B_s": 333299, "code": 100},
+      "assessment": "clash exit is a new third IP (would expose target to a non-VPS source, violating single-egress rule 104.248.156.75) and is itself ~0.25-0.33 MB/s"
+    }
+  },
+  "derived": {
+    "target_side_cap_mb_s": 2.4,
+    "single_connection_required": "CVE-2026-123007 overflow is per ngx_http_v2_connection_t (send_window/send_queued accounting); the 104 GiB WINDOW_UPDATE replay must arrive on ONE TCP/TLS/h2 connection, so multi-source / multi-IP / parallel connections cannot split or aggregate the byte volume",
+    "119GiB_bytes": 127775277056,
+    "eta_via_vps_at_2.4MB_s_hours": 14.8,
+    "eta_via_pc_tunnel_at_0.25MB_s_days": 5.9,
+    "eta_via_pc_tunnel_at_0.07MB_s_days": 21.1,
+    "eta_via_clash_exit_at_0.33MB_s_days": 4.5,
+    "conclusion": "换任何 VPS 不会突破目标侧 ~2.4MB/s 单连接上限；换新 DO droplet 只能判别限速是 per-source-IP 还是主机/IDC 侧（若 per-IP，新 IP 或可较快，但仍受其自身单连接上限，需新建付费资源且无保证）。Windows 本机：直连会暴露真实 IP（不做）；经 VPS 隧道则受 本机→VPS 段 <0.07-0.25MB/s 且频繁 RST 限制（15-60 天级且单连接中断会清空累计状态，不可行）；经 Clash 出口则引入第三 IP 且出口仅 ~0.25-0.33MB/s，亦不可行。"
+  }
+}

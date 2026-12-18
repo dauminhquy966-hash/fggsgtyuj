@@ -1,0 +1,14 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x000070ba5cf940c3 in __epoll_wait_nocancel () from /lib64/libc.so.6
+Breakpoint 1 at 0x6430e74b0360: file src/http/modules/ngx_http_rewrite_module.c, line 138.
+Breakpoint 2 at 0x6430e747b7e4: file src/http/ngx_http_script.c, line 1746.
+RH req=0x64310bc054f0 pool=0x64310bc054a0 cur=0x64310bc054a0 last=0x64310bc0622d end=0x64310bc064a0 uri_len=6170
+RH req=0x64310bc054f0 pool=0x64310bc054a0 cur=0x64310bc054a0 last=0x64310bc06254 end=0x64310bc064a0 uri_len=6170
+SCRIPT S=0x64310bc620f0 len=6162 req=0x64310bc054f0 pool=0x64310bc054a0 cur=0x64310bc054a0 last=0x64310bc06370 end=0x64310bc064a0
+[Detaching after fork from child process 5001]
+
+Program received signal SIGSEGV, Segmentation fault.
+ngx_destroy_pool (pool=0x64310bc64120) at src/core/ngx_palloc.c:84
+84	        if (l->alloc) {
+[Inferior 1 (process 4982) detached]

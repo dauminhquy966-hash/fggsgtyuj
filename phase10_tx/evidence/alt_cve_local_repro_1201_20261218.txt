@@ -1,0 +1,37 @@
+== 2026-12-17T17:48:11Z nginx:1.20.1 labs ==
+######## 42945
+42945 resp: b'HTTP/1.1 200 OK\r\nServer: nginx/1.20.1\r\nDate: Thu, 17 Dec 202' len 1468
+--- docker logs tail
+free(): invalid next size (normal)
+2026/12/17 17:48:12 [notice] 1#1: signal 17 (SIGCHLD) received from 31
+2026/12/17 17:48:12 [alert] 1#1: worker process 31 exited on signal 6 (core dumped)
+2026/12/17 17:48:12 [notice] 1#1: start worker process 32
+
+######## 9256
+9256 resp: b'' len 0
+--- docker logs tail
+malloc(): invalid size (unsorted)
+2026/12/17 17:48:12 [notice] 1#1: signal 17 (SIGCHLD) received from 31
+2026/12/17 17:48:12 [alert] 1#1: worker process 31 exited on signal 6 (core dumped)
+2026/12/17 17:48:12 [notice] 1#1: start worker process 32
+
+######## 15176
+15176 pid_before b'31'
+15176 resp: b'' len 0
+15176 pid_after b'32'
+--- docker logs tail
+2026/12/17 17:47:34 [notice] 1#1: start worker process 31
+2026/12/17 17:48:13 [notice] 1#1: signal 17 (SIGCHLD) received from 31
+2026/12/17 17:48:13 [alert] 1#1: worker process 31 exited on signal 11 (core dumped)
+2026/12/17 17:48:13 [notice] 1#1: start worker process 32
+
+######## 42533
+42533 pid_before b'31'
+42533 resp: b'HTTP/1.1 200 OK\r\nServer: nginx/1.20.1\r\nDate: Thu, 17 Dec 202' len 16556
+42533 pid_after b'32'
+--- docker logs tail
+free(): invalid next size (normal)
+2026/12/17 17:48:13 [notice] 1#1: signal 17 (SIGCHLD) received from 31
+2026/12/17 17:48:13 [alert] 1#1: worker process 31 exited on signal 6 (core dumped)
+2026/12/17 17:48:13 [notice] 1#1: start worker process 32
+

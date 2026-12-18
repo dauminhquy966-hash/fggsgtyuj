@@ -1,0 +1,36 @@
+VPS -> target 38.55.99.8 throughput probes (2026-12-17 16:48-16:56 UTC)
+all probes originated from VPS 104.248.156.75 (sgp1), SNI/Host txzxkf.com, target resolved to 38.55.99.8
+
+A. HTTP/2 POST bodies to https://txzxkf.com/api/ (nginx buffers body, Go 404; body fully uploaded)
+   512 KiB   : code=404 up=524288  time=0.397s
+   2 MiB     : code=404 up=2097152 time=1.119s speed=1.87 MB/s
+   5 MiB     : code=404 up=5242880 time=2.380s speed=2.20 MB/s
+   10 MiB #1 : code=404 up=10485760 time=4.589s speed=2.29 MB/s
+   10 MiB #2 : code=404 up=10485760 time=4.577s speed=2.29 MB/s
+   4 x 5 MiB parallel (4 TLS conns): each time 8.91-8.92s, agg wall 8.97s -> 2.23 MB/s aggregate (no scaling)
+
+B. raw single TLS+h2 connection, unknown frame type 0xFA x 16384B payload (nginx state_skip), then PING
+   16 MiB  : send 6.414s -> 2.62 MB/s; no PING ACK; GOAWAY err=0 (NO_ERROR) on close
+   64 MiB  : send 27.98s -> 2.40 MB/s; no PING ACK; GOAWAY err=0 (NO_ERROR) on close
+   (evidence: evidence/raw_upload_target_64m.json)
+
+C. downloads from target
+   250967B asset single : code=200 250967B time=0.274s
+   250967B asset x64 on one h2 conn : 16.06MB in 9.00s -> 1.78 MB/s
+   8 parallel conns (8 x 250967B)    : 8MB in 1.05s -> 1.91 MB/s
+
+D. baseline VPS own bandwidth (speed.cloudflare.com)
+   upload 25MB: 95.1 MB/s (burst); 40MB: 18.8 MB/s; 200MB: 12.7 MB/s;
+   upload 4x40MB parallel: ~103 MB/s aggregate (~0.83 Gbps)
+   download 50MB: 95.1 MB/s (0.55s)
+
+E. path
+   TCP RTT 38.55.99.8:443 = 31.7-36.1 ms
+   mtr -rwc 10 38.55.99.8: 0.0% loss all hops, RTT plateau ~31.2-31.9ms (AS path ... 103.16.102.224 -> 91.208.246.x -> 38.55.99.8)
+
+Conclusion:
+   VPS<->target effective throughput is ~2.4 MB/s up and ~1.8-1.9 MB/s down (~15-20 Mbps),
+   constant regardless of 1/4/8 parallel connections and independent of HTTP/2 vs POST body path.
+   VPS baseline is ~95 MB/s down / >=100 MB/s aggregate up, so the bottleneck is on the target/path side, not the VPS.
+   119 GiB (127.78 GB) at 2.4 MB/s  => ~53,240 s = ~14.8 h single connection.
+   15 GiB carrier at 2.4 MB/s => ~1.86 h; 104 GiB WU replay => ~12.9 h.

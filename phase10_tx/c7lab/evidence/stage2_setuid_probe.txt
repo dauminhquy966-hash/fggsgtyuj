@@ -1,0 +1,56 @@
+== centos release
+CentOS Linux release 7.9.2009 (Core)
+== package versions
+glibc-2.17-326.el7_9.3.x86_64
+shadow-utils-4.6-5.el7.x86_64
+util-linux-2.23.2-65.el7.x86_64
+passwd-0.79-6.el7.x86_64
+pam-1.1.8-23.el7.x86_64
+dbus-1.10.24-15.el7.x86_64
+package polkit is not installed
+package sudo is not installed
+== setuid/setgid files
+/usr/bin/chage
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/newgrp
+/usr/bin/passwd
+/usr/bin/su
+/usr/bin/umount
+/usr/bin/write
+/usr/libexec/dbus-1/dbus-daemon-launch-helper
+/usr/libexec/utempter/utempter
+/usr/sbin/pam_timestamp_check
+/usr/sbin/unix_chkpwd
+== behavior probes as nobody
+--- mount tmpfs as nobody
+mount: only root can use "--types" option
+rc=1
+--- umount nonexistent as nobody
+umount: /tmp/nope_zz: No such file or directory
+rc=1
+--- dbus-daemon-launch-helper as nobody
+bash: /usr/libexec/dbus-1/dbus-daemon-launch-helper: Permission denied
+rc=126
+--- pam_timestamp_check -d root as nobody
+7
+
+Session terminated, killing shell... ...killed.
+rc=124
+--- 7
+7
+7
+7
+7
+t as nobody
+Password: newgrp: failed to crypt pa7
+7
+7
+7
+7
+h previous salt: Invalid argument
+rc=1
+== glibc CVE-2024-2961 changelog
+- CVE-2024-2961: Out of bounds write in iconv conversion to ISO-2022-CN-EXT (RHEL-31803)

@@ -1,0 +1,312 @@
+{
+ "ts": "2026-12-17T18:58:04.116449+00:00",
+ "target": "txzxkf.com",
+ "egress": "VPS 104.248.156.75",
+ "writes": "none (GET only)",
+ "tests": [
+  {
+   "name": "msg_baseline_own_ticket",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1'",
+   "fields": "id,ticket,created",
+   "perPage": 100,
+   "status": 200,
+   "len": 599,
+   "totalItems": 6,
+   "n_items": 6,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "gupwc8nxd7y87t1": 6
+   },
+   "status_counts": null,
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "ticket"
+   ],
+   "ids_unique": 6
+  },
+  {
+   "name": "msg_control_and_false",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' AND 1=2",
+   "fields": "id,ticket,created",
+   "perPage": 100,
+   "status": 400,
+   "len": 89,
+   "response": {
+    "data": "{}",
+    "message": "Something went wrong while processing your request.",
+    "status": "400"
+   }
+  },
+  {
+   "name": "msg_inj_or_11",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+   "fields": "id,ticket,created",
+   "perPage": 100,
+   "status": 200,
+   "len": 866,
+   "totalItems": 9,
+   "n_items": 9,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "93gfmexo7i1099s": 3,
+    "gupwc8nxd7y87t1": 6
+   },
+   "status_counts": null,
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "ticket"
+   ],
+   "ids_unique": 9
+  },
+  {
+   "name": "msg_inj_lower_or",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' or 1=1",
+   "fields": "id,ticket,created",
+   "perPage": 100,
+   "status": 400,
+   "len": 89,
+   "response": {
+    "data": "{}",
+    "message": "Something went wrong while processing your request.",
+    "status": "400"
+   }
+  },
+  {
+   "name": "msg_inj_id_ne",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' || id!=''",
+   "fields": "id,ticket,created",
+   "perPage": 100,
+   "status": 200,
+   "len": 866,
+   "totalItems": 9,
+   "n_items": 9,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "93gfmexo7i1099s": 3,
+    "gupwc8nxd7y87t1": 6
+   },
+   "status_counts": null,
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "ticket"
+   ],
+   "ids_unique": 9
+  },
+  {
+   "name": "msg_meta_full",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+   "fields": "id,ticket,created,message_type,sender_type,attachment_url",
+   "perPage": 100,
+   "status": 200,
+   "len": 1442,
+   "totalItems": 9,
+   "n_items": 9,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "93gfmexo7i1099s": 3,
+    "gupwc8nxd7y87t1": 6
+   },
+   "status_counts": null,
+   "message_type_counts": {
+    "text": 9
+   },
+   "sender_type_counts": {
+    "agent": 9
+   },
+   "attachment_nonempty": 0,
+   "keys": [
+    "attachment_url",
+    "created",
+    "id",
+    "message_type",
+    "sender_type",
+    "ticket"
+   ],
+   "ids_unique": 9
+  },
+  {
+   "name": "msg_page2_p5",
+   "col": "messages",
+   "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+   "fields": "id,ticket,created",
+   "perPage": 5,
+   "status": 200,
+   "len": 419,
+   "totalItems": 9,
+   "n_items": 4,
+   "page": 2,
+   "perPage_resp": 5,
+   "tickets": {
+    "gupwc8nxd7y87t1": 4
+   },
+   "status_counts": null,
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "ticket"
+   ],
+   "ids_unique": 4
+  },
+  {
+   "name": "tickets_baseline",
+   "col": "tickets",
+   "filter": "user_id='wvnj5nfobf3u6j2'",
+   "fields": "id,status,created",
+   "perPage": 100,
+   "status": 200,
+   "len": 229,
+   "totalItems": 2,
+   "n_items": 2,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "None": 2
+   },
+   "status_counts": {
+    "rejected": 2
+   },
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "status"
+   ],
+   "ids_unique": 2
+  },
+  {
+   "name": "tickets_inj",
+   "col": "tickets",
+   "filter": "user_id='wvnj5nfobf3u6j2' || 1=1",
+   "fields": "id,status,created",
+   "perPage": 100,
+   "status": 200,
+   "len": 634,
+   "totalItems": 7,
+   "n_items": 7,
+   "page": 1,
+   "perPage_resp": 100,
+   "tickets": {
+    "None": 7
+   },
+   "status_counts": {
+    "pending": 5,
+    "rejected": 2
+   },
+   "message_type_counts": null,
+   "sender_type_counts": null,
+   "keys": [
+    "created",
+    "id",
+    "status"
+   ],
+   "ids_unique": 7
+  },
+  {
+   "name": "inj_rcs_uploads",
+   "col": "rcs_uploads",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_visits",
+   "col": "rcs_visits",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_replies",
+   "col": "rcs_replies",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_notes",
+   "col": "rcs_notes",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_settings",
+   "col": "rcs_settings",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_users",
+   "col": "rcs_users",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 401,
+   "len": 48,
+   "response": {
+    "message": "登录已失效，请重新登录"
+   }
+  },
+  {
+   "name": "inj_rcs_admins",
+   "col": "rcs_admins",
+   "filter": "1=1",
+   "fields": "id",
+   "perPage": 1,
+   "status": 403,
+   "len": 24,
+   "response": {
+    "message": "forbidden"
+   }
+  }
+ ],
+ "ts_end": "2026-12-17T18:58:14.190563+00:00"
+}

@@ -1,0 +1,96 @@
+{
+ "sink_msgids": 91,
+ "sink_sites": 128,
+ "sink_msgids_with_translations": 87,
+ "charsets": {
+  "ISO-2022-JP": {
+   "entries_converted": 211,
+   "conv_err": 418,
+   "directive_tally": {
+    "s": 134,
+    "d": 20,
+    "X": 8,
+    "u": 2,
+    "x": 1,
+    "a": 1,
+    "%": 1,
+    "e": 1
+   },
+   "n_hits": []
+  },
+  "ISO-2022-JP-2": {
+   "entries_converted": 540,
+   "conv_err": 89,
+   "directive_tally": {
+    "s": 358,
+    "d": 54,
+    "u": 11,
+    "X": 8,
+    "x": 1,
+    "a": 1,
+    "%": 1,
+    "e": 1
+   },
+   "n_hits": []
+  },
+  "ISO-2022-KR": {
+   "entries_converted": 216,
+   "conv_err": 413,
+   "directive_tally": {
+    "s": 140,
+    "d": 20,
+    "X": 8,
+    "u": 2
+   },
+   "n_hits": []
+  },
+  "ISO-2022-CN": {
+   "entries_converted": 305,
+   "conv_err": 324,
+   "directive_tally": {
+    "s": 188,
+    "d": 25,
+    "X": 8,
+    "u": 4,
+    "x": 1
+   },
+   "n_hits": []
+  },
+  "ISO-2022-CN-EXT": {
+   "entries_converted": 305,
+   "conv_err": 324,
+   "directive_tally": {
+    "s": 188,
+    "d": 25,
+    "X": 8,
+    "u": 4,
+    "x": 1
+   },
+   "n_hits": []
+  },
+  "UTF-16LE": {
+   "entries_converted": 628,
+   "conv_err": 1,
+   "directive_tally": {},
+   "n_hits": []
+  },
+  "UTF-16BE": {
+   "entries_converted": 628,
+   "conv_err": 1,
+   "directive_tally": {},
+   "n_hits": []
+  },
+  "UCS-2BE": {
+   "entries_converted": 628,
+   "conv_err": 1,
+   "directive_tally": {},
+   "n_hits": []
+  },
+  "EBCDIC-CP-US": {
+   "entries_converted": 273,
+   "conv_err": 356,
+   "directive_tally": {},
+   "n_hits": []
+  }
+ }
+}

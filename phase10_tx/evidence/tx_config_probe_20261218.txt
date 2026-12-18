@@ -1,0 +1,12 @@
+# 2026-12-18 02:28 CST benign config-presence probes via VPS 104.248.156.75 -> 38.55.99.8:443 (Host: txzxkf.com), GET only, no payloads
+/healthz                     | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js"
+/search/hello                | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js"
+/search/hello?q=1            | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js"
+/lookup?hello                | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js"
+/api/v1/hello                | 404 53 application/json; charset=utf-8 | {"data":{},"message":"File not found.","status":404} 
+/api/v1/hello?x=1            | 404 53 application/json; charset=utf-8 | {"data":{},"message":"File not found.","status":404} 
+/internal/hello              | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/chat",["/assets/admin-shell-CMpDjB45.js"
+/api/upload                  | 404 53 application/json; charset=utf-8 | {"data":{},"message":"File not found.","status":404} 
+/api/v1/                     | 404 53 application/json; charset=utf-8 | {"data":{},"message":"File not found.","status":404} 
+/api/internal/hello          | 404 53 application/json; charset=utf-8 | {"data":{},"message":"File not found.","status":404} 
+# conclusion: non-/api paths -> SPA index 33752B (try_files fallback); /api/* -> PocketBase JSON 404; no Rift /api/v1/* rewrite, no /api/upload rewrite, no PoolSlip /search->lookup->503 reflected-args sink, no /healthz ok

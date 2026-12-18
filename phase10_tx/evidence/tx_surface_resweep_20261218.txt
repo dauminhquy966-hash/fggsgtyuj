@@ -1,0 +1,97 @@
+# 2026-12-18 02:40-02:50 CST txzxkf.com (38.55.99.8) surface re-sweep via VPS 104.248.156.75 (benign GET only)
+== [1] crt.sh
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+== [2] path/method probes via 443
+GET /_/                    | 404 146 text/html; charset=utf-8 | <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</c
+GET /api/collections       | 401 92 application/json; charset=utf-8 | {"data":{},"message":"The request requires valid record authorization token.","status":401} 
+GET /api/settings          | 404 146 text/html; charset=utf-8 | <html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</c
+GET /nginx_status          | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/
+GET /status                | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/
+GET /stub_status           | 200 33752 text/html; charset=utf-8 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script>(function(){var t=[["/mgr-k7v3q9x2tn8w/
+GET /robots.txt            | 200 481 text/plain; charset=utf-8 | User-agent: * Disallow: /admin Disallow: /admin/ Disallow: /auth/ Disallow: /chat/ Disallow: /login Disallow: /minor-ref
+TRACE  /                      | 405 150 | <html> <head><title>405 Not Allowed</title></head> <body> <center><h1>405 Not Allowed</h1></cente
+OPTIONS /                      | 405 150 | <html> <head><title>405 Not Allowed</title></head> <body> <center><h1>405 Not Allowed</h1></cente
+== [3] Host header variations
+Host localhost          | curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
+000 0
+Host 127.0.0.1          | curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
+000 0
+Host www.txzxkf.com     | 200 33752
+Host txzxkf.com.        | 200 33752
+Host 38.55.99.8         | curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
+000 0
+
+== certspotter
+[
+	{
+		"id": "18913707417",
+		"tbs_sha256": "d81baf366f4a12dd6468b70e81db412e613dcee372d5e01c57a15cb8283a95b8",
+		"cert_sha256": "293c4498e7c1b690de044c3de26fa47183bbcfd0f333c3e79cce9d955d522d80",
+		"dns_names": [
+			"txzxkf.com",
+			"www.txzxkf.com"
+		],
+		"pubkey_sha256": "12994dcd2a32c3446a9dfbf44e4725474ee43b6e81a2cb3fbf75c3a70c4e9cda",
+		"not_before": "2026-12-09T10:50:07Z",
+		"not_after": "2027-03-09T10:50:06Z",
+		"ca": false,
+		"server_auth": true,
+		"revoked": false
+	}
+]
+
+== http/1.1 host variations (SNI=txzxkf.com via --resolve)
+head: cannot open '/tmp/b3.2444836' for reading: No such file or directory
+Host localhost        | curl: (56) Recv failure: Connection reset by peer
+000 0 | 
+head: cannot open '/tmp/b3.2444836' for readingHost 127.0.0.1        | curl: (56) Recv failure: Connection reset by peer
+000 0 | 
+: No such file or directory
+Host 38.55.99.8       | curl: (56) Recv failure: Connection reset by peer
+000 0 | 
+head: cannot open '/tmp/b3.2444836' for reading: No such file or directory
+Host www.txzxkf.com   | 200 33752 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script
+Host txzxkf.com       | 200 33752 | <!doctype html> <html lang="zh-CN">   <head>     <meta charset="UTF-8" /><script
+== robots
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /login
+Disallow: /minor-refund
+Disallow: /refund
+Disallow: /apply
+Disallow: /api/
+
+# 后台页面不收录、不索引
+User-agent: Baiduspider
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund
+
+User-agent: Googlebot
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund
+
+GET /api/health                                          | 200 51 application/json; charset=utf-8 | {"message":"API is healthy.","code":200,"data":{}} 
+GET /api/collections/rcs_users/records?perPage=1         | 401 48 application/json; charset=utf-8 | {"message":"登录已失效，请重新登录"} 
+GET /api/collections/tickets/records?perPage=1           | 401 48 application/json; charset=utf-8 | {"message":"登录已失效，请重新登录"} 
+GET /api/collections/rcs_uploads/records?perPage=1       | 401 48 application/json; charset=utf-8 | {"message":"登录已失效，请重新登录"} 
+GET /api/collections/rcs_users/auth-methods              | 404 81 application/json; charset=utf-8 | {"data":{},"message":"Missing or invalid auth collection context.","status":404} 
+GET /api/collections/tickets                             | 401 92 application/json; charset=utf-8 | {"data":{},"message":"The request requires valid record authorization token.","status":401} 
+GET /api/collections/rcs_users                           | 401 92 application/json; charset=utf-8 | {"data":{},"message":"The request requires valid record authorization token.","status":401} 

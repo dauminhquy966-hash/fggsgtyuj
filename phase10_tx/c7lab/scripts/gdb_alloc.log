@@ -1,0 +1,36 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x000075b7c974b0c3 in __epoll_wait_nocancel () from /lib64/libc.so.6
+Breakpoint 1 at 0x5749b80b0360: file src/http/modules/ngx_http_rewrite_module.c, line 138.
+Breakpoint 2 at 0x5749b807b7e4: file src/http/ngx_http_script.c, line 1746.
+Breakpoint 3 at 0x5749b802cc20: file src/core/ngx_palloc.c, line 126.
+Breakpoint 4 at 0x5749b802cc80: file src/core/ngx_palloc.c, line 139.
+Breakpoint 5 at 0x5749b802cdc0: file src/core/ngx_palloc.c, line 299.
+No breakpoint number 6.
+RH pool=0x5749f77e05a0 uri_len=1024
+No breakpoint number 6.
+PALLOC pool=0x5749f77e05a0 size=36
+RH pool=0x5749f77e05a0 uri_len=1024
+No breakpoint number 6.
+PCALLOC pool=0x5749f77e05a0 size=88
+PALLOC pool=0x5749f77e05a0 size=88
+PCALLOC pool=0x5749f77e05a0 size=160
+PALLOC pool=0x5749f77e05a0 size=160
+PNALLOC pool=0x5749f77e05a0 size=3049
+PNALLOC pool=0x5749f77e05a0 size=1016
+SCRIPT S=0x5749f780c560 len=1016 pool=0x5749f77e05a0
+No breakpoint number 6.
+PALLOC pool=0x5749f77e05a0 size=24
+PALLOC pool=0x5749f77e05a0 size=16
+PALLOC pool=0x5749f77e05a0 size=1144
+PALLOC pool=0x5749f77e05a0 size=176
+PALLOC pool=0x5749f77e05a0 size=304
+PALLOC pool=0x5749f77e05a0 size=72
+PALLOC pool=0x5749f77e05a0 size=80
+PALLOC pool=0x5749f77e05a0 size=1100
+PALLOC pool=0x5749f77e05a0 size=16
+PALLOC pool=0x5749f77e05a0 size=40
+PALLOC pool=0x5749f77e05a0 size=72
+PALLOC pool=0x5749f77e05a0 size=24
+PALLOC pool=0x5749f77e05a0 size=40
+PALLOC pool=0x5749f77e05a0 size=16

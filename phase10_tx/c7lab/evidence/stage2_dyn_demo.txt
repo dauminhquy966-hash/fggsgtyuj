@@ -1,0 +1,47 @@
+### umount no-charset
+0000000: 756d 6f75 6e74 3a20 2f74 6d70 2f6e 6f70  umount: /tmp/nop
+0000010: 655f 7a7a 3a20 e6b2 92e6 9c89 e6ad a4e4  e_zz: ..........
+0000020: b880 e6aa 94e6 a188 e688 96e7 9bae e98c  ................
+0000030: 840a                                     ..
+---
+### umount KR
+0000000: 756d 6f75 6e74 3a20 2f74 6d70 2f6e 6f70  umount: /tmp/nop
+0000010: 655f 7a7a 3a20 1b24 2943 0e59 526a 7373  e_zz: .$)C.YRjss
+0000020: 2e6c 691b 2429 430f 3f0e 6450 7b64 594d  .li.$)C.?.dP{dYM
+0000030: 5662 0f0a                                Vb..
+---
+### umount CN-EXT
+0000000: 756d 6f75 6e74 3a20 2f74 6d70 2f6e 6f70  umount: /tmp/nop
+0000010: 655f 7a7a 3a20 1b24 2947 0e4a 7448 3448  e_zz: .$)G.JtH4H
+0000020: 3a44 2173 7255 794d 5046 7872 670f 0a    :D!srUyMPFxrg..
+---
+### mount no-charset
+0000000: 6d6f 756e 743a 206f 6e6c 7920 726f 6f74  mount: only root
+0000010: 2063 616e 2075 7365 2022 2d2d 7479 7065   can use "--type
+0000020: 7322 206f 7074 696f 6e0a                 s" option.
+---
+### mount KR
+0000000: 6d6f 756e 743a 206f 6e6c 7920 726f 6f74  mount: only root
+0000010: 2063 616e 2075 7365 2022 2d2d 7479 7065   can use "--type
+0000020: 7322 206f 7074 696f 6e0a                 s" option.
+---
+### chsh no-charset
+0000000: 6368 7368 3a20 796f 7572 2073 6865 6c6c  chsh: your shell
+0000010: 2069 7320 6e6f 7420 696e 202f 6574 632f   is not in /etc/
+0000020: 7368 656c 6c73 2c20 7368 656c 6c20 6368  shells, shell ch
+0000030: 616e 6765 2064 656e 6965 643a 20e6 8b92  ange denied: ...
+0000040: e7b5 95e4 b88d e7ac a6e6 ac8a e999 90e7  ................
+0000050: 9a84 e693 8de4 bd9c 0a                   .........
+---
+### chsh KR
+0000000: 6368 7368 3a20 796f 7572 2073 6865 6c6c  chsh: your shell
+0000010: 2069 7320 6e6f 7420 696e 202f 6574 632f   is not in /etc/
+0000020: 7368 656c 6c73 2c20 7368 656c 6c20 6368  shells, shell ch
+0000030: 616e 6765 2064 656e 6965 643a 201b 2429  ange denied: .$)
+0000040: 430e 4b5e 1b24 2943 0f3f 0e5c 745d 2c4f  C.K^.$)C.?.\t],O
+0000050: 6d79 5a6e 5c70 436d 420f 0a              myZn\pCmB..
+---
+### su KR
+0000000: 1b24 2943 0e5a 4b58 2723 3a0f 7375 3a20  .$)C.ZKX'#:.su: 
+0000010: 0e7a 5071 7b63 7778 280f 0a              .zPq{cwx(..
+---

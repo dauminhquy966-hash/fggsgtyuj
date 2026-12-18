@@ -1,0 +1,24 @@
+{
+ "ts": "2026-12-17T18:47:54.794001+00:00",
+ "purpose": "confirm cross-ticket message read via filter injection (fields=id,ticket,created only; no content)",
+ "injection": {
+  "status": 200,
+  "totalItems": 9,
+  "n_items": 9,
+  "ticket_distribution": {
+   "93gfmexo7i1099s": 3,
+   "gupwc8nxd7y87t1": 6
+  },
+  "own_T1": 6,
+  "other_tickets": 3,
+  "ticket_ids": [
+   "93gfmexo7i1099s",
+   "gupwc8nxd7y87t1"
+  ]
+ },
+ "baseline": {
+  "status": 200,
+  "totalItems": 6,
+  "n_items": 6
+ }
+}

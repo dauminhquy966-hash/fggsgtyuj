@@ -1,0 +1,285 @@
+{
+ "ts": "2026-12-17T18:47:21.003254+00:00",
+ "target": "txzxkf.com",
+ "egress": "VPS 104.248.156.75",
+ "writes": "none (2 empty-body no-auth POST route probes only)",
+ "tests": [
+  {
+   "method": "GET",
+   "path": "/api/rcs/data/epoch",
+   "status": 200,
+   "ms": 324,
+   "len": 13,
+   "json": {
+    "epoch": 50
+   },
+   "name": "epoch"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rcs/app/webex",
+   "status": 200,
+   "ms": 114,
+   "len": 872,
+   "json": {
+    "config": {
+     "android_url": "https://play.google.com/store/apps/details?id=com.cisco.wx2.android",
+     "app_key": "webex",
+     "app_name": "Webex",
+     "desc": "Webex 会议 App：手机、电脑都能装，加入会议、共享屏幕、音视频通话都靠它。",
+     "enabled": true,
+     "install_tip": "安卓请走 Google Play 或手机自带应用市场（华为 / 荣耀 / 小米 / 红米 / OPPO / vivo / 三星），认准开发者 Cisco Systems, Inc.；苹果跳到 App Store 获取；电脑装官方桌面客户端。任何让你「关闭安全检测」「允许未知来源」的第三方安装包都不要装。",
+     "ios_url": "https://apps.apple.com/cn/app/webex/id833967564",
+     "logo_url": "",
+     "pc_url": "https://www.webex.com/downloads.html",
+     "size_text": "苹果约 531 MB · 安卓以商店为准",
+     "updated": "2026-11-27 00:55:42.689Z",
+     "version": "安卓商店最新版 · 苹果 46.11.3"
+    },
+    "ok": true
+   },
+   "name": "webex_config"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rcs/block-check",
+   "status": 200,
+   "ms": 113,
+   "len": 40,
+   "json": {
+    "blocked": false,
+    "ip": "104.248.156.75"
+   },
+   "name": "block_check"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rcs/links/verify?code=xnvnnufu",
+   "status": 404,
+   "ms": 115,
+   "len": 51,
+   "json": {
+    "message": "这条码没有挂到任何账号上"
+   },
+   "name": "links_verify_owner"
+  },
+  {
+   "method": "GET",
+   "path": "/api/rcs/ref/check?code=xnvnnufu",
+   "status": 200,
+   "ms": 111,
+   "len": 26,
+   "json": {
+    "ok": true,
+    "valid": false
+   },
+   "name": "ref_check_owner"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_users/auth-methods",
+   "status": 404,
+   "ms": 110,
+   "len": 81,
+   "json": {
+    "data": {},
+    "message": "Missing or invalid auth collection context.",
+    "status": 404
+   },
+   "name": "auth_methods_rcs_users"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/rcs_admins/auth-methods",
+   "status": 404,
+   "ms": 110,
+   "len": 81,
+   "json": {
+    "data": {},
+    "message": "Missing or invalid auth collection context.",
+    "status": 404
+   },
+   "name": "auth_methods_rcs_admins"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/tickets/auth-methods",
+   "status": 404,
+   "ms": 112,
+   "len": 81,
+   "json": {
+    "data": {},
+    "message": "Missing or invalid auth collection context.",
+    "status": 404
+   },
+   "name": "auth_methods_tickets"
+  },
+  {
+   "method": "POST",
+   "path": "/api/collections/rcs_users/impersonate/x",
+   "status": 401,
+   "ms": 114,
+   "len": 92,
+   "json": {
+    "data": {},
+    "message": "The request requires valid record authorization token.",
+    "status": 401
+   },
+   "name": "impersonate_route"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/tickets/records?perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27",
+   "status": 200,
+   "ms": 124,
+   "len": 716,
+   "json": {
+    "totalItems": 2,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "item_keys": [
+     "admin_note",
+     "approved_amount",
+     "collectionId",
+     "collectionName",
+     "contact_phone",
+     "created",
+     "handled",
+     "id",
+     "last_message_at",
+     "minor_profile",
+     "owner",
+     "owner_code",
+     "owner_name",
+     "phone_tail",
+     "reason",
+     "recharge_amount",
+     "refund_amount",
+     "screenshot_url",
+     "status",
+     "ticket_no",
+     "unread_agent",
+     "unread_customer",
+     "updated",
+     "user_id",
+     "work_cleared"
+    ]
+   },
+   "name": "tickets_baseline"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/tickets/records?perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2%27+%7C%7C+1%3D1",
+   "status": 200,
+   "ms": 116,
+   "len": 641,
+   "json": {
+    "totalItems": 7,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "item_keys": [
+     "admin_note",
+     "approved_amount",
+     "collectionId",
+     "collectionName",
+     "contact_phone",
+     "created",
+     "handled",
+     "id",
+     "last_message_at",
+     "minor_profile",
+     "owner",
+     "owner_code",
+     "owner_name",
+     "phone_tail",
+     "reason",
+     "recharge_amount",
+     "refund_amount",
+     "screenshot_url",
+     "status",
+     "ticket_no",
+     "unread_agent",
+     "unread_customer",
+     "updated",
+     "user_id",
+     "work_cleared"
+    ]
+   },
+   "name": "tickets_leak_count"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/messages/records?perPage=1",
+   "status": 401,
+   "ms": 111,
+   "len": 48,
+   "json": {
+    "message": "登录已失效，请重新登录"
+   },
+   "name": "messages_baseline"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/messages/records?perPage=1&filter=ticket%3D%27gupwc8nxd7y87t1%27",
+   "status": 200,
+   "ms": 113,
+   "len": 575,
+   "json": {
+    "totalItems": 6,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "item_keys": [
+     "attachment_url",
+     "collectionId",
+     "collectionName",
+     "content",
+     "created",
+     "customer",
+     "id",
+     "message_type",
+     "owner",
+     "read_status",
+     "sender_id",
+     "sender_type",
+     "ticket",
+     "updated"
+    ]
+   },
+   "name": "messages_own_ticket"
+  },
+  {
+   "method": "GET",
+   "path": "/api/collections/messages/records?perPage=1&filter=ticket%3D%27gupwc8nxd7y87t1%27+%7C%7C+1%3D1",
+   "status": 200,
+   "ms": 129,
+   "len": 551,
+   "json": {
+    "totalItems": 9,
+    "page": 1,
+    "perPage": 1,
+    "n_items": 1,
+    "item_keys": [
+     "attachment_url",
+     "collectionId",
+     "collectionName",
+     "content",
+     "created",
+     "customer",
+     "id",
+     "message_type",
+     "owner",
+     "read_status",
+     "sender_id",
+     "sender_type",
+     "ticket",
+     "updated"
+    ]
+   },
+   "name": "messages_leak_count"
+  }
+ ],
+ "epoch": 50
+}

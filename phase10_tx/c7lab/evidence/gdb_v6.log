@@ -1,0 +1,41 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+0x000070154f50f0c3 in __epoll_wait_nocancel () from /lib64/libc.so.6
+Breakpoint 1 at 0x653547ab0360: file src/http/modules/ngx_http_rewrite_module.c, line 138.
+Breakpoint 2 at 0x653547a7b7e4: file src/http/ngx_http_script.c, line 1746.
+RH req=0x6535834bb4f0 pool=0x6535834bb4a0 uri_len=6170
+RH req=0x6535834bb4f0 pool=0x6535834bb4a0 uri_len=6170
+SCRIPT S=0x653583517cd0 len=6162 req=0x6535834bb4f0 pool=0x6535834bb4a0
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000653547a6c776 in ngx_http_request_handler (ev=0x653583475440) at src/http/ngx_http_request.c:2379
+2379	    ngx_http_set_log_request(c->log, r);
+
+=== STOP ===
+#0  0x0000653547a6c776 in ngx_http_request_handler (ev=0x653583475440) at src/http/ngx_http_request.c:2379
+#1  0x0000653547a54b27 in ngx_epoll_process_events (cycle=<optimized out>, timer=<optimized out>, flags=<optimized out>) at src/event/modules/ngx_epoll_module.c:901
+#2  0x0000653547a4af04 in ngx_process_events_and_timers (cycle=cycle@entry=0x65358343e740) at src/event/ngx_event.c:247
+#3  0x0000653547a52e81 in ngx_worker_process_cycle (cycle=cycle@entry=0x65358343e740, data=data@entry=0x0) at src/os/unix/ngx_process_cycle.c:719
+#4  0x0000653547a5146b in ngx_spawn_process (cycle=cycle@entry=0x65358343e740, proc=proc@entry=0x653547a52e00 <ngx_worker_process_cycle>, data=data@entry=0x0, name=name@entry=0x653547af99f3 "worker process", respawn=respawn@entry=-3) at src/os/unix/ngx_process.c:199
+#5  0x0000653547a52670 in ngx_start_worker_processes (cycle=cycle@entry=0x65358343e740, n=1, type=type@entry=-3) at src/os/unix/ngx_process_cycle.c:344
+#6  0x0000653547a53843 in ngx_master_process_cycle (cycle=cycle@entry=0x65358343e740) at src/os/unix/ngx_process_cycle.c:130
+#7  0x0000653547a2a1ed in main (argc=<optimized out>, argv=<optimized out>) at src/core/nginx.c:383
+rip=0x653547a6c776
+$1 = 0x653583475440
+$2 = 0x701550b5a1d0
+$3 = 0x653583519f60
+$4 = 0x653583519f60
+$5 = 0x653583519550
+$6 = 0x33
+$7 = 0x653583475440
+$8 = 0x701550b5a1d0
+$9 = 0x653583519f10
+0x701550b5a1d0:	0x0000653583519f60	0x0000653583475440
+0x701550b5a1e0:	0x000065358348d450	0x0000000000000033
+0x701550b5a1f0:	0x0000653547a4f6c0	0x0000653547a4fc10
+0x701550b5a200:	0x0000653547a4f870	0x0000653547a556a0
+0x701550b5a210:	0x000065358343ede8	0x0000000000000000
+0x701550b5a220:	0x0000653583519550	0x00006535835194f0
+0x701550b5a230:	0x0000000000000001	0x0000653583519540
+0x701550b5a240:	0x0000000000000010	0x0000000000000009
+[Inferior 1 (process 4842) detached]

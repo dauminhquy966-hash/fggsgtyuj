@@ -1,0 +1,15 @@
+epoch                        GET  /api/rcs/data/epoch                                                            -> 200 {"epoch": 50}
+webex_config                 GET  /api/rcs/app/webex                                                             -> 200 {"config": {"android_url": "https://play.google.com/store/apps/details?id=com.cisco.wx2.android", "app_key": "webex", "app_name": "Webex", "desc": "We
+block_check                  GET  /api/rcs/block-check                                                           -> 200 {"blocked": false, "ip": "104.248.156.75"}
+links_verify_owner           GET  /api/rcs/links/verify?code=xnvnnufu                                            -> 404 {"message": "这条码没有挂到任何账号上"}
+ref_check_owner              GET  /api/rcs/ref/check?code=xnvnnufu                                               -> 200 {"ok": true, "valid": false}
+auth_methods_rcs_users       GET  /api/collections/rcs_users/auth-methods                                        -> 404 {"data": {}, "message": "Missing or invalid auth collection context.", "status": 404}
+auth_methods_rcs_admins      GET  /api/collections/rcs_admins/auth-methods                                       -> 404 {"data": {}, "message": "Missing or invalid auth collection context.", "status": 404}
+auth_methods_tickets         GET  /api/collections/tickets/auth-methods                                          -> 404 {"data": {}, "message": "Missing or invalid auth collection context.", "status": 404}
+impersonate_route            POST /api/collections/rcs_users/impersonate/x                                       -> 401 {"data": {}, "message": "The request requires valid record authorization token.", "status": 401}
+tickets_baseline             GET  /api/collections/tickets/records?perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2 -> 200 {"totalItems": 2, "page": 1, "perPage": 1, "n_items": 1, "item_keys": ["admin_note", "approved_amount", "collectionId", "collectionName", "contact_pho
+tickets_leak_count           GET  /api/collections/tickets/records?perPage=1&filter=user_id%3D%27wvnj5nfobf3u6j2 -> 200 {"totalItems": 7, "page": 1, "perPage": 1, "n_items": 1, "item_keys": ["admin_note", "approved_amount", "collectionId", "collectionName", "contact_pho
+messages_baseline            GET  /api/collections/messages/records?perPage=1                                    -> 401 {"message": "登录已失效，请重新登录"}
+messages_own_ticket          GET  /api/collections/messages/records?perPage=1&filter=ticket%3D%27gupwc8nxd7y87t1 -> 200 {"totalItems": 6, "page": 1, "perPage": 1, "n_items": 1, "item_keys": ["attachment_url", "collectionId", "collectionName", "content", "created", "cust
+messages_leak_count          GET  /api/collections/messages/records?perPage=1&filter=ticket%3D%27gupwc8nxd7y87t1 -> 200 {"totalItems": 9, "page": 1, "perPage": 1, "n_items": 1, "item_keys": ["attachment_url", "collectionId", "collectionName", "content", "created", "cust
+TOTAL requests: 14

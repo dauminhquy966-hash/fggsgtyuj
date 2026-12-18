@@ -1,0 +1,17 @@
+== glibc version: glibc-2.17-326.el7_9.3.x86_64
+SS3 char U+3400 -> 1b 24 2b 4c 1b 4f (n=8)
+SS2 char U+4E0F -> 1b 24 2a 48 1b 4e (n=8)
+raw[SS2] ret=-1 errno=7(Argument list too long) written=4095  canary_after_buf: cc cc cc cc cc cc cc cc cc cc cc cc
+gettext-like round 1: block=0x17d6a8c0 fsize=4080 outend_off=4072 ret=-1 errno=7(Argument list too long) outptr_off=4071
+  bytes at [outend_off .. outend_off+15] (inside block if < fsize): cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc
+  canary beyond block [fsize..fsize+7]: cc cc cc cc cc cc cc cc
+gettext-like round 2: block=0x17d75910 fsize=8160 outend_off=8152 ret=0 errno=0(Success) outptr_off=4079
+  bytes at [outend_off .. outend_off+15] (inside block if < fsize): 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  canary beyond block [fsize..fsize+7]: cc cc cc cc cc cc cc cc
+raw[SS3] ret=-1 errno=7(Argument list too long) written=4095  canary_after_buf: cc cc cc cc cc cc cc cc cc cc cc cc
+gettext-like round 1: block=0x17d6a8c0 fsize=4080 outend_off=4072 ret=-1 errno=7(Argument list too long) outptr_off=4071
+  bytes at [outend_off .. outend_off+15] (inside block if < fsize): cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc
+  canary beyond block [fsize..fsize+7]: cc cc cc cc cc cc cc cc
+gettext-like round 2: block=0x17d75910 fsize=8160 outend_off=8152 ret=0 errno=0(Success) outptr_off=4079
+  bytes at [outend_off .. outend_off+15] (inside block if < fsize): 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  canary beyond block [fsize..fsize+7]: cc cc cc cc cc cc cc cc
