@@ -1,0 +1,187 @@
+{
+ "ts": "2026-12-18 18:12:04",
+ "proxy": "http://127.0.0.1:7897",
+ "tag": "p30yhnv2g",
+ "steps": [
+  {
+   "name": "low_api_links_purchased",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/user/api-links/purchased",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 36,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": []
+    }
+   }
+  },
+  {
+   "name": "low_api_links_paid_price",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/user/api-links/paid-price",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 69,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": {
+      "paidPrice": 0,
+      "price": 0,
+      "count": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "anon_chat_page_config_public",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/chat-page-config/public",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_blocked_sessions_own",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/chat/blocked-sessions?agentAccount=%40xk5520",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 36,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": []
+    }
+   }
+  },
+  {
+   "name": "low_blocked_sessions_kftzc",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/chat/blocked-sessions?agentAccount=kftzc",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 36,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": []
+    }
+   }
+  },
+  {
+   "name": "low_customer_override_list",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/chat-page-config/customer-override/list?pageType=1",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 36,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": []
+    }
+   }
+  },
+  {
+   "name": "low_antired_apply_999999",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/custom-anti-red/apply/999999",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 52,
+    "json": {
+     "code": 1,
+     "msg": "防红记录不存在",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_antired_cancel_999999",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/custom-anti-red/cancel/999999",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 52,
+    "json": {
+     "code": 1,
+     "msg": "防红记录不存在",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_api_links_cancel_999999",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/user/api-links/cancel/999999",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 66,
+    "json": {
+     "code": 1,
+     "msg": "未找到该 API 链接购买记录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_channel_toggle_999999",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/channel/toggle/999999",
+   "body": {},
+   "resp": {
+    "status": 403,
+    "len": 72,
+    "json": {
+     "code": 403,
+     "msg": "无权限访问，仅管理员可操作",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_domain_block_invalid",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/admin/domains/p30yhnv2g.invalid/block",
+   "body": {},
+   "resp": {
+    "status": 403,
+    "len": 72,
+    "json": {
+     "code": 403,
+     "msg": "无权限访问，仅管理员可操作",
+     "data": null
+    }
+   }
+  }
+ ]
+}

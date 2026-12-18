@@ -109,6 +109,8 @@
 | **阶段二十六** | `phase26/` | 新 SSRF 入口排查（OSS 配置 / Telegram 代理 / 重定向逐跳 / 协议白名单） | 全阴性：`storage_type=oss`+`oss_endpoint=webhook.site` 后 6 个上传路由仍落本地、webhook 0 请求；telegram token+proxy_host 写入后 16s 无出站；caiji 重定向到 127.0.0.1/169.254.169.254/10.0.0.1 一律 403 拦截（逐跳校验）；file/gopher/dict 被拒；settings 已还原、webhook 令牌已删；无新入口 |
 | **阶段二十七** | `phase27/` | HTTP/2 指纹 + body-parser br 探测 | ALPN h2/TLS1.3 确认，SETTINGS 为 nginx 默认值、版本仍隐藏；`identity`/`gzip` 200 解析成功，`br` 415 `unsupported content encoding "br"` → body-parser 1.x（Express 4），CVE-2026-111497 经请求体路径排除（残留 fetch 消费恶意 Brotli 响应的 SSRF 路径未测）；空 body 登录无副作用 |
 | **阶段二十八** | `phase28/` | SSRF 客户端 Brotli 解压验证（CVE-2026-111497 fetch 路径） | `caiji/xianyu` 指向 httpbin.org/brotli → 200 `采集成功`；伪 `Content-Encoding: br/gzip` 头 + 明文体 → 500 → 客户端确实解压；CVE-2026-111497 的 fetch 路径功能可达，利用取决于 Node 版本（未知，18/20/25 EOL 或 22<22.23.4 / 24<24.22.1 / 26<26.12.1）；未发恶意流；无写入 |
+| **阶段二十九** | `phase29/` | 未测端点扫描 #1（public settings / auth 写接口 / renew purchase） | 全阴性：`/api/settings/public/<key>` 白名单过滤（vapid_private_key 等 data:null，无私钥泄露）；auth 写接口匿名 401、低权按本人（guest-permissions 写本人键，settings 前后 0 变化）；`renew/purchase` 价格/天数篡改无效 |
+| **阶段三十** | `phase30/` | 未测端点扫描 #2（api-links / anti-red / channel / blocked-sessions 鉴权） | 全阴性：低权 api-links 按本人；blocked-sessions 忽略 agentAccount；anti-red apply/cancel 与 api-links cancel 不存在 id 报记录不存在；channel/toggle 与 admin/domains block 403 仅管理员 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 

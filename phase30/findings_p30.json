@@ -1,0 +1,26 @@
+{
+ "phase": 30,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "未测端点扫描 #2：api-links / anti-red / channel / blocked-sessions 鉴权（全阴性）",
+ "findings": [
+  {
+   "id": "P30-01",
+   "severity": "info",
+   "status": "negative",
+   "title": "未测端点扫描 #2：api-links / anti-red / channel / blocked-sessions 鉴权（全阴性）",
+   "detail": "低权：api-links purchased/paid-price 按本人；blocked-sessions 忽略 agentAccount 参数；customer-override list 为空；anti-red apply/cancel 与 api-links cancel 对不存在 id 返回记录不存在；channel/toggle 与 admin/domains block 返回 403 仅管理员。",
+   "evidence": [
+    "phase30/evidence/p30_authz_20261218_181204.json"
+   ]
+  }
+ ],
+ "side_effects": [
+  "none"
+ ],
+ "artifacts": [
+  "phase30/REPORT_p30.md",
+  "phase30/findings_p30.json"
+ ]
+}

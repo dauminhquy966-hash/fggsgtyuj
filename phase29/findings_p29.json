@@ -1,0 +1,26 @@
+{
+ "phase": 29,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "未测端点扫描 #1：public settings / auth 写接口 / renew purchase（全阴性）",
+ "findings": [
+  {
+   "id": "P29-01",
+   "severity": "info",
+   "status": "negative",
+   "title": "未测端点扫描 #1：public settings / auth 写接口 / renew purchase（全阴性）",
+   "detail": "public settings 白名单：仅 vapid_public_key/enable_guest/site_name/custom_admin_path 返回，vapid_private_key 等敏感键 data:null；auth 写接口匿名全 401、低权按本人处理（guest-permissions 写本人键，settings 前后 0 变化）；renew/purchase 价格不可篡改（余额不足/套餐不存在）。",
+   "evidence": [
+    "phase29/evidence/p29_sweep_20261218_180948.json"
+   ]
+  }
+ ],
+ "side_effects": [
+  "none"
+ ],
+ "artifacts": [
+  "phase29/REPORT_p29.md",
+  "phase29/findings_p29.json"
+ ]
+}

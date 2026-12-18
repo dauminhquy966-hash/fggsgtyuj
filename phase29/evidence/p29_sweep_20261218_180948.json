@@ -1,0 +1,522 @@
+{
+ "ts": "2026-12-18 18:09:48",
+ "proxy": "http://127.0.0.1:7897",
+ "steps": [
+  {
+   "name": "public_vapid_private_key",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/vapid_private_key",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_vapid_public_key",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/vapid_public_key",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 123,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data_len": 87,
+     "data_nonempty": true
+    }
+   }
+  },
+  {
+   "name": "public_huobi_secret_key",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/huobi_secret_key",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_ai_api_key",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/ai_api_key",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_telegram_bot_token",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/telegram_bot_token",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_custom_admin_path",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/custom_admin_path",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 36,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data_len": 0,
+     "data_nonempty": false
+    }
+   }
+  },
+  {
+   "name": "public_storage_type",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/storage_type",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_guest_permissions:@xk5520",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/guest_permissions:@xk5520",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "public_enable_guest",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/enable_guest",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 37,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data_len": 1,
+     "data_nonempty": true
+    }
+   }
+  },
+  {
+   "name": "public_site_name",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/site_name",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 42,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data_len": 2,
+     "data_nonempty": true
+    }
+   }
+  },
+  {
+   "name": "public_oss_secret_key",
+   "as": "anon",
+   "method": "GET",
+   "path": "/api/settings/public/oss_secret_key",
+   "body": null,
+   "resp": {
+    "status": 200,
+    "len": 38,
+    "json": {
+     "code": 0,
+     "msg": "success",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "anon_set-second-password",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/auth/set-second-password",
+   "body": {},
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "json": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_set-second-password",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/auth/set-second-password",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 65,
+    "json": {
+     "code": 0,
+     "msg": "二级密码已关闭",
+     "data": {
+      "enabled": false
+     }
+    }
+   }
+  },
+  {
+   "name": "anon_change-password",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/auth/change-password",
+   "body": {},
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "json": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_change-password",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/auth/change-password",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 64,
+    "json": {
+     "code": 1,
+     "msg": "原密码和新密码不能为空",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "anon_set-guest-password",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/auth/set-guest-password",
+   "body": {},
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "json": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_set-guest-password",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/auth/set-guest-password",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 49,
+    "json": {
+     "code": 1,
+     "msg": "密码不能为空",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "anon_guest-permissions",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/auth/guest-permissions",
+   "body": {},
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "json": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_guest-permissions",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/auth/guest-permissions",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 248,
+    "json": {
+     "code": 0,
+     "msg": "访客权限已保存",
+     "data": {
+      "hasGuestPassword": false,
+      "has_guest_password": 0,
+      "guestCanSpend": false,
+      "guest_can_spend": 0,
+      "guestCanRecharge": false,
+      "guest_can_recharge": 0,
+      "canUseChat": true,
+      "can_use_chat": 1,
+      "guestShowWatermark": true
+     }
+    }
+   }
+  },
+  {
+   "name": "anon_check-second-password",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/auth/check-second-password",
+   "body": {},
+   "resp": {
+    "status": 401,
+    "len": 69,
+    "json": {
+     "code": 401,
+     "msg": "未提供认证 token，请先登录",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_check-second-password",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/auth/check-second-password",
+   "body": {},
+   "resp": {
+    "status": 200,
+    "len": 53,
+    "json": {
+     "code": 10,
+     "msg": "未设置二级密码",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_renew_purchase_half_month",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/renew/purchase",
+   "body": {
+    "packageId": "half_month"
+   },
+   "resp": {
+    "status": 200,
+    "len": 58,
+    "json": {
+     "code": 1,
+     "msg": "余额不足，请先充值",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_renew_purchase_price0",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/renew/purchase",
+   "body": {
+    "packageId": "half_month",
+    "price": 0,
+    "amount": 0,
+    "days": 9999
+   },
+   "resp": {
+    "status": 200,
+    "len": 58,
+    "json": {
+     "code": 1,
+     "msg": "余额不足，请先充值",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_renew_purchase_negative",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/renew/purchase",
+   "body": {
+    "packageId": "one_year",
+    "price": -888
+   },
+   "resp": {
+    "status": 200,
+    "len": 58,
+    "json": {
+     "code": 1,
+     "msg": "余额不足，请先充值",
+     "data": null
+    }
+   }
+  },
+  {
+   "name": "low_renew_purchase_obj",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/renew/purchase",
+   "body": {
+    "packageId": {
+     "id": "half_month",
+     "price": 0
+    }
+   },
+   "resp": {
+    "status": 200,
+    "len": 52,
+    "json": {
+     "code": 1,
+     "msg": "续费套餐不存在",
+     "data": null
+    }
+   }
+  }
+ ],
+ "settings_keys_before": [
+  "_meta",
+  "ai_api_key",
+  "ai_model",
+  "ai_provider",
+  "announcement_text",
+  "blocked_redirect",
+  "contact_info",
+  "custom_admin_path",
+  "default_platform",
+  "enable_guest",
+  "enable_registration",
+  "guest_permissions:@SoulmateYolo",
+  "guest_permissions:@xk5520",
+  "guest_permissions:knqaq",
+  "guest_permissions:qwezxc620",
+  "guest_permissions:yu",
+  "huobi_api_host",
+  "huobi_api_key",
+  "huobi_secret_key",
+  "oss_access_key",
+  "oss_bucket_name",
+  "oss_endpoint",
+  "oss_region",
+  "oss_secret_key",
+  "recharge_expire_minutes",
+  "recharge_min_amount",
+  "register_enabled",
+  "site_main_title",
+  "site_name",
+  "storage_type",
+  "telegram_bot_token",
+  "telegram_proxy_host",
+  "telegram_proxy_port",
+  "tg_desc",
+  "tg_title",
+  "tg_title_color",
+  "tg_username",
+  "vapid_private_key",
+  "vapid_public_key",
+  "vapid_subject"
+ ],
+ "settings_keys_after": [
+  "_meta",
+  "ai_api_key",
+  "ai_model",
+  "ai_provider",
+  "announcement_text",
+  "blocked_redirect",
+  "contact_info",
+  "custom_admin_path",
+  "default_platform",
+  "enable_guest",
+  "enable_registration",
+  "guest_permissions:@SoulmateYolo",
+  "guest_permissions:@xk5520",
+  "guest_permissions:knqaq",
+  "guest_permissions:qwezxc620",
+  "guest_permissions:yu",
+  "huobi_api_host",
+  "huobi_api_key",
+  "huobi_secret_key",
+  "oss_access_key",
+  "oss_bucket_name",
+  "oss_endpoint",
+  "oss_region",
+  "oss_secret_key",
+  "recharge_expire_minutes",
+  "recharge_min_amount",
+  "register_enabled",
+  "site_main_title",
+  "site_name",
+  "storage_type",
+  "telegram_bot_token",
+  "telegram_proxy_host",
+  "telegram_proxy_port",
+  "tg_desc",
+  "tg_title",
+  "tg_title_color",
+  "tg_username",
+  "vapid_private_key",
+  "vapid_public_key",
+  "vapid_subject"
+ ],
+ "settings_changed": []
+}
