@@ -1,0 +1,80 @@
+== Fri Dec 18 05:30:24 UTC 2026 target panel probe (from VPS 104.248.156.75, read-only, no credentials) ==
+-- 443 headers
+HTTP/2 200 
+server: nginx
+date: Fri, 18 Dec 2026 05:30:24 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+vary: Accept-Encoding
+etag: "6b216124-83d8"
+cache-control: no-cache
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), microphone=(), camera=()
+-- 2083 headers
+HTTP/2 200 
+server: nginx
+date: Fri, 18 Dec 2026 05:30:24 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+-- 8443 headers
+HTTP/2 200 
+server: nginx
+date: Fri, 18 Dec 2026 05:30:24 GMT
+content-type: text/html; charset=utf-8
+content-length: 33752
+last-modified: Tue, 15 Dec 2026 15:47:48 GMT
+-- admin route /mgr-k7v3q9x2tn8w status
+code=200 size=33752 type=text/html; charset=utf-8
+-- unauth /api/rcs/me
+{"message":"登录已失效，请重新登录"}
+ code=401
+-- unauth /api/rcs/session
+{"message":"尚未登录"}
+ code=401
+-- unauth /api/rcs/lock-state
+{"data":{},"message":"File not found.","status":404}
+ code=404
+-- assets
+admin-shell-CMpDjB45.js code=200 size=29088
+AdminLoginPage-Dguk3Udm.js code=200 size=10995
+AdminChatPage-CS8MYa_0.js code=200 size=44890
+admin-auth-BNd2ArA-.js code=200 size=1945
+index-CPFBfXs3.js code=200 size=111011
+-- admin routes from index.html
+["/"
+["/a/"
+["/app/webex"
+["/chat/"
+["/mgr-k7v3q9x2tn8w"
+["/mgr-k7v3q9x2tn8w/chat"
+["/minor-refund"
+["/privacy"
+["/refund"
+["/wechat-help"
+["/wechat-help/"
+-- admin API paths from bundles
+/admins
+/agents
+/app/stats
+/assign/options
+/customers/delete
+/links/generate
+/links/mine
+/links/overview
+/links/request
+/links/requests
+/links/verify
+/lock-state
+/login-salt
+/login-submit
+/logs
+/me
+/notify/policy
+/notify/report
+/stats
+/tickets/transfer

@@ -1434,6 +1434,92 @@
       "scripts": [
         "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe4.sh"
       ]
+    },
+    {
+      "id": "PH10-PANEL-01",
+      "title": "Target read-only panel fingerprint: 2083/8443 are duplicate nginx listeners of the same site (no third-party panel); hidden admin SPA route /mgr-k7v3q9x2tn8w + custom gateway /api/rcs admin API surface (PBKDF2 login-salt/login-submit, x-rcs-gate token ~30d, lock-state, agents/links/tickets/notify) discovered from public bundles; unauth /api/rcs/me and /session return 401; no auth bypass, no hardcoded secrets, no root path",
+      "ts_utc": "2026-12-18T05:33Z",
+      "target_requests": "read-only GET/HEAD from VPS 104.248.156.75 only; no credentials submitted, no login attempts, no port 22, no state change",
+      "ports": {
+        "443": "nginx, HSTS max-age=31536000, SPA 33752 B",
+        "2083": "same nginx/site, HSTS max-age=0, TLS Let's Encrypt CN=txzxkf.com",
+        "8443": "same nginx/site, HSTS max-age=0, TLS Let's Encrypt CN=txzxkf.com",
+        "http_2083_8443": "400 Bad Request",
+        "other_common_ports": "80/443/2083/8443 open; 8080/8090/8888/9000/3000/5000/6379/3306/5432/27017 closed"
+      },
+      "hidden_admin": {
+        "route": "/mgr-k7v3q9x2tn8w",
+        "subroutes": [
+          "chat",
+          "dashboard",
+          "devices",
+          "key",
+          "logs",
+          "maintenance",
+          "reads",
+          "security",
+          "settings",
+          "share",
+          "stats",
+          "tickets",
+          "visitors",
+          "webex",
+          "agent-links"
+        ],
+        "login_bundle": "assets/AdminLoginPage-Dguk3Udm.js",
+        "shell_bundle": "assets/admin-shell-CMpDjB45.js",
+        "auth_bundle": "assets/admin-auth-BNd2ArA-.js"
+      },
+      "auth_flow": "GET /api/rcs/login-salt?u=<user> -> PBKDF2-SHA256 digest in browser -> POST /api/rcs/login-submit with x-rcs-u + x-rcs-digest -> {gate, exp(~30d), admin{id,username,role}}; subsequent requests carry x-rcs-gate; GET /api/rcs/lock-state for fails/lockedUntil; client-side UA blacklist + webdriver check only",
+      "admin_api": [
+        "/admins",
+        "/admins/update",
+        "/agents",
+        "/agents/create",
+        "/agents/update",
+        "/agents/delete",
+        "/agents/notify",
+        "/agents/notify-status",
+        "/app/stats",
+        "/app/webex",
+        "/assign/options",
+        "/customers/delete",
+        "/links/generate",
+        "/links/mine",
+        "/links/overview",
+        "/links/request",
+        "/links/requests",
+        "/links/requests/decide",
+        "/links/verify",
+        "/lock-state",
+        "/login-salt",
+        "/login-submit",
+        "/logs",
+        "/me",
+        "/notify/policy",
+        "/notify/report",
+        "/stats",
+        "/tickets/transfer"
+      ],
+      "pb_collections_touched_by_bundles": [
+        "rcs_notes",
+        "rcs_replies",
+        "rcs_settings",
+        "rcs_uploads",
+        "rcs_users",
+        "rcs_visits"
+      ],
+      "unauth_probe": {
+        "GET /api/rcs/me": "401 登录已失效，请重新登录",
+        "GET /api/rcs/session": "401 尚未登录",
+        "GET /api/rcs/lock-state": "404 PocketBase-style File not found"
+      },
+      "conclusion": "no new root path; 2083/8443 duplicate listeners can be closed/restricted (already P2 in REMEDIATION_TX); hidden admin route + gateway admin API is an added application-layer surface: remove route from public SPA manifest, IP-restrict /mgr-* and admin API, shorten gate lifetime and bind session, enforce server-side captcha/lockout",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/target_panel_probe.txt",
+        "phase10_tx/evidence/recon_panel/"
+      ],
+      "scripts": []
     }
   ]
 }

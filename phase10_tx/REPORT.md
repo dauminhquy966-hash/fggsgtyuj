@@ -598,6 +598,19 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **加固更新（已写入 `REMEDIATION_TX.md §3.3` 第 4 条与 §7）**：不要用面板/rc.local/手工方式拉起 nginx（会落入 `unconfined_t`）；必须由 systemd unit 启动并核对 worker 标签为 `system_u:system_r:httpd_t:s0`；保持 SELinux `Enforcing`、`httpd_tmp_exec=off`；同时升级 `polkit ≥ 0.112-26.el7_9.1`、`sudo ≥ 1.8.23-10.el7_9.1`。
 
 
+## 3.24 线上只读面板指纹（PH10-PANEL-01）：2083/8443 同站无独立面板，发现隐藏管理入口 `/mgr-k7v3q9x2tn8w` 与网关 admin API 面（2026-12-18 05:27–05:33 UTC，目标只读请求，无登录/无凭据）
+
+承接操作者批准的"2083/8443 只读指纹 + 版本探测"。全部请求由 VPS `104.248.156.75` 发出，仅 GET/HEAD，未提交任何账号密码、未触发登录锁定。原始输出 `c7lab/evidence/target_panel_probe.txt`（2013 B），前端 bundle 原件存 `phase10_tx/evidence/recon_panel/`（`index.html` 33,752 B；`admin-shell-CMpDjB45.js` 29,088 B；`AdminLoginPage-Dguk3Udm.js` 10,995 B；`AdminChatPage-CS8MYa_0.js` 44,890 B；`admin-auth-BNd2ArA-.js` 1,945 B；`index-CPFBfXs3.js` 111,011 B）。
+
+- **2083/8443 不是独立面板**：两者均为同一 nginx 监听同一站点（HTTP/2 200，`content-length: 33752`，`etag: "6b216124-83d8"`，与 443 完全一致；TLS 证书同为 Let's Encrypt `CN=txzxkf.com`，SAN `txzxkf.com/www.txzxkf.com`）。差异仅在 `strict-transport-security`：443 为 `max-age=31536000`，2083/8443 为 `max-age=0`。HTTP 明文访问两端口返回 400。无 cPanel/Plesk/宝塔等第三方面板特征。
+- **隐藏管理入口**：首页 SPA 路由表暴露 `/mgr-k7v3q9x2tn8w`（登录）、`/mgr-k7v3q9x2tn8w/{chat,dashboard,devices,key,logs,maintenance,reads,security,settings,share,stats,tickets,visitors,webex,agent-links}`；直接 GET `/mgr-k7v3q9x2tn8w` 返回同一 SPA 壳（200，33,752 B），登录页 bundle 为 `AdminLoginPage-Dguk3Udm.js`。路由路径不是目录、不暴露文件系统。
+- **管理端认证机制（前端 bundle 读出，未尝试登录）**：不是 PocketBase admin API，而是自建网关 `/api/rcs/*`：`GET /login-salt?u=<user>` 取 `algo/salt/iterations` → 浏览器 PBKDF2-SHA256 计算 → `POST /login-submit` 带 `x-rcs-u`、`x-rcs-digest`；成功返回 `gate` + `exp`（约 30 天）与 `admin{id,username,role}`；后续请求带 `x-rcs-gate` 头。有服务端锁定状态 `GET /lock-state`（`fails`/`lockedUntil`/`enabled`）；前端另有反自动化 UA 黑名单（curl/python/nuclei/sqlmap 等）与 `navigator.webdriver` 检测，仅客户端侧。角色分 `super_admin` / `agent`，`super_admin` 才能改密码、子账号由主账号重置。
+- **管理 API 面（从 bundle 提取的调用模板，全部经 `/api/rcs` 前缀）**：`/admins`、`/admins/update`、`/agents`、`/agents/{create,update,delete,notify,notify-status}`、`/app/stats`、`/app/webex`、`/assign/options?ticket_id=`、`/customers/delete`、`/links/{generate,mine,overview,request,requests,requests/decide,verify?code=}`、`/lock-state`、`/login-salt`、`/login-submit`、`/logs`、`/me`、`/notify/{policy,report}`、`/stats`、`/tickets/transfer`；另有 PocketBase 直连集合 `rcs_notes`、`rcs_replies`、`rcs_settings`、`rcs_uploads`、`rcs_users`、`rcs_visits`（与 TX-01 同一套 PB 数据层）。
+- **未认证门控实测**：`GET /api/rcs/me` → 401 `{"message":"登录已失效，请重新登录"}`；`GET /api/rcs/session` → 401 `{"message":"尚未登录"}`；`GET /api/rcs/lock-state`（无 `x-rcs-u`）→ 404 `{"data":{},"message":"File not found.","status":404}`（PocketBase 风格 404）。**未发现未授权访问、未发现前端硬编码口令/密钥**（bundle 中 `super_admin` 仅用于角色判断）。
+- **与 root 的关系**：该管理面是纯应用层（网关 + PocketBase），bundle 内无命令执行、无文件上传到可执行目录的路径；`rcs_uploads` 走 `/api/files/rcs_uploads/<id>/<file>`。**不构成 root 路径**；但它是 TX-01/TX-02 之外新增的攻击面（隐藏路径 + 网关 admin 登录 + 30 天 `gate` 令牌），建议纳入整改：管理路径不写进公开 SPA 路由表、网关对 `/mgr-*` 与管理 API 做来源 IP 限制、`gate` 令牌缩短有效期并绑定 UA/会话、服务端加验证码与失败计数（前端反自动化 UA 检测不可靠）。
+- **结论**：本轮只读探测未发现通往 root 的新入口；`2083/8443` 只是同站重复监听，可关闭或限制来源（`REMEDIATION_TX.md` 已列 P2）。隐藏管理入口的发现记为 `PH10-PANEL-01`，归入应用层整改项，不改变阶段 II 结论。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -623,6 +636,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/vm310/vm310_remediation_verify.sh`、`phase10_tx/c7lab/evidence/vm310_centos7_remediation_verify.txt`：阶段 II-E 真实 3.10 VM 修复验证（polkit-0.112-26.el7_9.1 / sudo-1.8.23-10.el7_9.3 后 PwnKit 复测失败、硬化 sysctl 生效；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/vm310/{vm310_selinux_probe.sh,vm310_selinux_probe2.sh,vm310_selinux_probe3.sh}`、`phase10_tx/c7lab/evidence/{vm310_centos7_selinux_nginx.txt,vm310_centos7_selinux_nginx_e1b.txt,vm310_centos7_selinux_nginx_e1c.txt}`：阶段 II-F SELinux Enforcing 下 nginx worker（httpd_t）→ PwnKit 可达性实测（2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe4.sh`、`phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt`：阶段 II-G 非 systemd 启动 nginx（unconfined_t）→ PwnKit 完全 root 实测（2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/evidence/target_panel_probe.txt`、`phase10_tx/evidence/recon_panel/`：线上只读面板指纹（2083/8443 同站、隐藏管理入口 `/mgr-k7v3q9x2tn8w`、网关 admin API 面；2026-12-18，目标只读请求、无登录）。
 
 ## 5. 下一步
 
