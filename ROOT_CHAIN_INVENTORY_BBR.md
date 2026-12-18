@@ -171,3 +171,10 @@
 | #14 容器逃逸 | 先有容器内执行 | 同 #11/#13 | 运行态未知 | 否（循环） | 关 |
 
 **总判定**：14 条链 0 条可在当前黑盒面推进到 root；唯一外部可达且有公开 CVE 的两条（#9、#3b）都卡在**不可造前提**（CPU/带宽/无 PoC；415 + 交付宿主 + non-PIE/UV_THREADPOOL_SIZE=1/supervisor）。下一步只能等授权方给源码/运行态快照。
+
+
+### 6.11 phase32a 复核（2026-12-18 22:35–23:05，零生产请求）
+
+- **BBR-33 勘误/下调**：上游 web-push 3.x（核对 3.0.0/3.4.0/3.5.0/3.6.7 的 `src/web-push-lib.js`）发送固定用 `https.request()`，不按 scheme 切换、不跟随重定向、`rejectUnauthorized` 默认开启；`http://webhook.site` 的 POST 落在 https 是库默认连 443 做 TLS 的结果，**不是重定向**（或应用保存时归一化，待源码）。目标头集（`urgency: normal` + `aes128gcm` + `vapid t=,k=`）→ web-push ≥ 3.5.0。因此 BBR-33 只能盲打"证书对 endpoint 主机名有效的公网 HTTPS 主机"：内部 `:3000`/`:80` 明文只收到 TLS ClientHello；`:443` 单域证书对 `127.0.0.1`/rbndr 域名校验不过；`:22`/`:3306` 非 TLS；VAPID 头不满足 Bearer；body 为 aes128gcm 密文；无响应回读。**风险等级建议 中 → 低**（仍需 endpoint 白名单）。
+- **Node2Shell**：保留为**有条件的应用进程 RCE 候选**（不写"不可能"）；请求体路径 415 结构不可达；SSRF 响应体路径为流式 zlib（公开矩阵只到 crash/DoS）；待授权方只读运行态事实（精确 Node/brotli 版本、`-17` 补丁常量、PIE、`UV_THREADPOOL_SIZE`、UID/CapEff/Seccomp/cgroup）优先排除或确认。未发任何恶意 Brotli 流。
+- 产物：`phase32a/REPORT.md`、`findings.json`、`runtime_requirements.md`。

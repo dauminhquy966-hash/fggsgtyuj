@@ -1,0 +1,68 @@
+{
+ "phase": "32a",
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "mode": "desk review only; zero requests to target; external evidence: upstream web-push source on unpkg",
+ "scope": "BBR-33 Web Push endpoint real boundary + CVE-2026-111497 (Node2Shell) host-level risk",
+ "findings": [
+  {
+   "id": "P32A-01",
+   "severity": "medium",
+   "status": "correction",
+   "title": "BBR-33 的「http→https 升级」不是重定向：web-push 3.x 发送实现固定用 https.request（不按 scheme 切换、不跟随重定向、默认校验证书）",
+   "detail": "Upstream web-push src/web-push-lib.js (checked 3.0.0, 3.4.0, 3.5.0, 3.6.7): only require('https'); sendNotification() parses endpoint with url.parse and sets httpsOptions.hostname/port/path (port null -> 443) then calls https.request(httpsOptions). No http module, no protocol switch, no redirect following, no rejectUnauthorized override (default true). So an http:// endpoint yields a TLS ClientHello to that host:port; http://webhook.site/<uuid> (port null) is sent as TLS to webhook.site:443 and naturally lands at https://webhook.site. The phase23 observation is explained by the library, not by a server-side upgrade/redirect. Alternative explanation (app normalizes http->https when saving the subscription) cannot be excluded without source; both lead to the same conclusion. Version inference from observed headers: urgency: normal present (added >=3.5.0) and content-encoding aes128gcm default (>=3.4.0) and vapid t=,k= scheme (3.x) => target web-push >= 3.5.0 (3.5.x-3.6.x; latest 3.6.7). Exact version pending package-lock.json.",
+   "evidence": [
+    "phase23/evidence/p23a_push_ssrf_evidence.json",
+    "unpkg.com/web-push@3.0.0/src/web-push-lib.js",
+    "unpkg.com/web-push@3.4.0/src/web-push-lib.js",
+    "unpkg.com/web-push@3.5.0/src/web-push-lib.js",
+    "unpkg.com/web-push@3.6.7/src/web-push-lib.js"
+   ]
+  },
+  {
+   "id": "P32A-02",
+   "severity": "low",
+   "status": "confirmed",
+   "title": "BBR-33 不能到达内部服务：明文 HTTP 只收到 TLS、内网 443 证书主机名校验不过、VAPID 头不满足 Bearer、body 为密文、无响应回读",
+   "detail": "Internal listeners (phase17/20/22): 127.0.0.1:22 SSH, :80 nginx plain HTTP, :443 nginx TLS with Let's Encrypt single-domain cert, :3000 Express plain HTTP, :3306 MySQL/non-HTTP. With https.request: :3000/:80 get TLS ClientHello and fail (no HTTP request delivered); :443 fails hostname verification for 127.0.0.1 or any rbndr hostname because the cert is single-domain for yjkftzczczc.yjkft.bbroot.com (no IP SAN; pending cert snapshot); :22/:3306 are non-TLS. Even if TLS verification were disabled (NODE_TLS_REJECT_UNAUTHORIZED=0, pending runtime snapshot), the request is POST with Authorization: vapid t=<ES256 JWT>, k=<pubkey> (not Bearer, not HS256 YujiWeb JWT), Content-Type: application/octet-stream, body = aes128gcm ciphertext (not JSON), and there is no response readback (sendNotification result stays in app; trigger is anonymous chat/send). Effective capability: blind HTTPS POST to public hosts whose certificate validates for the endpoint hostname, fixed headers, encrypted body, no redirects, no readback. Risk reclassified from medium to low; endpoint whitelist remediation still applies.",
+   "evidence": [
+    "phase23/REPORT_p23.md",
+    "phase23/evidence/p23a_push_ssrf_evidence.json",
+    "phase22/TARGET_HOST_PROFILE.md",
+    "phase17/REPORT_p17.md"
+   ]
+  },
+  {
+   "id": "P32A-03",
+   "severity": "high",
+   "status": "conditional",
+   "title": "CVE-2026-111497 (Node2Shell) 保留为有条件的应用进程 RCE 候选，不写「不可能」；由授权方运行态信息优先排除",
+   "detail": "Known: request-body br path is 415 (Express 4 + body-parser 1.x, structurally unreachable); SSRF fetch path (caiji/xianyu) decompresses br via node-fetch-style streaming zlib (safe path), and the public PoC matrix yields only crash/DoS for HTTP-client decompression; Node >= 20 (V8 >= 11.3 JSON error messages). Unknown (required from authorized snapshot): exact Node version and brotli version, patch state (BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH == -17 means patched), whether node binary is PIE, UV_THREADPOOL_SIZE / libuv worker count, process Uid/Gid/CapEff/Seccomp/NoNewPrivs, cgroup/mountinfo container identity, and whether any app code calls zlib.brotliDecompress* (batch/non-safe) on attacker-controlled data. Public RCE profiles additionally require Express 5 + body-parser 2.4.0 (not present), non-PIE binary, bookworm (target is Debian 11), UV_THREADPOOL_SIZE=1, single worker, fd 19, exact app sequence, supervisor restart, ASLR luck. No malicious Brotli data sent to production.",
+   "evidence": [
+    "phase27/REPORT_p27.md",
+    "phase28/REPORT_p28.md",
+    "phase31/REPORT_p31.md"
+   ]
+  }
+ ],
+ "answers": {
+  "reachable_rce_path": "none demonstrated; BBR-33 cannot reach internal services (https.request + cert verification + non-Bearer + encrypted body + blind); Node2Shell remains a conditional application-process RCE candidate pending runtime facts, with the reachable fetch path publicly only crash/DoS",
+  "execution_identity_if_true": "unknown; must come from read-only snapshot: Node process Uid/Gid/CapEff/Seccomp/cgroup/uid_map; classify as node user vs container root vs host root; do not equate container UID 0 with host root",
+  "missing_deployment_conditions": [
+   "request-body br decompression (Express 5 + body-parser 2.x) - absent (415)",
+   "exact affected unpatched Node version - unknown (>=20 only)",
+   "non-PIE Node binary - unknown",
+   "UV_THREADPOOL_SIZE=1 + single libuv worker - unknown",
+   "exact app sequence / fd 19 / supervisor restart - unknown or mismatched (fetch path uses streaming zlib)",
+   "BBR-33 side: internal TLS target with matching cert, TLS verification bypass, Bearer auth satisfaction, plaintext JSON body, response readback - all absent"
+  ]
+ },
+ "side_effects": [
+  "none: zero requests to target; only public upstream source reads (unpkg web-push)"
+ ],
+ "artifacts": [
+  "phase32a/REPORT.md",
+  "phase32a/findings.json",
+  "phase32a/runtime_requirements.md"
+ ]
+}

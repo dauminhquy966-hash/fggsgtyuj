@@ -112,6 +112,7 @@
 | **阶段二十九** | `phase29/` | 未测端点扫描 #1（public settings / auth 写接口 / renew purchase） | 全阴性：`/api/settings/public/<key>` 白名单过滤（vapid_private_key 等 data:null，无私钥泄露）；auth 写接口匿名 401、低权按本人（guest-permissions 写本人键，settings 前后 0 变化）；`renew/purchase` 价格/天数篡改无效 |
 | **阶段三十** | `phase30/` | 未测端点扫描 #2（api-links / anti-red / channel / blocked-sessions 鉴权） | 全阴性：低权 api-links 按本人；blocked-sessions 忽略 agentAccount；anti-red apply/cancel 与 api-links cancel 不存在 id 报记录不存在；channel/toggle 与 admin/domains block 403 仅管理员 |
 | **阶段三十一** | `phase31/` | Node2Shell（CVE-2026-111497）原理/适用性 + 逐链缺口→CVE→前提可造性 | 请求体路径 415（body-parser 1.x）结构不可达、外部不可造；响应体路径（caiji/xianyu 解 br）公开 PoC 矩阵只到 crash/DoS，RCE 需 non-PIE/`UV_THREADPOOL_SIZE=1`/单 worker/fd19/supervisor/ASLR（不可造）+ 缺交付宿主（VPS 目标侧不可达；httpbin 不能同时给任意 body 与 CE 头）；Node ≥ 20（V8 ≥ 11.3 JSON 报错集）；`POST /api/caiji/jiaoyiyou` 404 后端不存在（phase17 误记）；14 条链 0 条可推进到 root |
+| **阶段三十二A** | `phase32a/` | BBR Node Runtime / Web Push Boundary Review（零生产请求） | BBR-33 勘误：web-push 3.x（≥3.5.0，据 urgency+aes128gcm 头推断）固定 `https.request`、不跟重定向、默认校验证书 → 打不到内网（:3000/:80 明文收 TLS、:443 单域证书校验不过、VAPID≠Bearer、密文体、无回读），降为低；Node2Shell 保留为有条件应用进程 RCE 候选，待只读快照（Node/brotli 版本、-17 常量、PIE、UV_THREADPOOL_SIZE、UID/CapEff/Seccomp/cgroup）；产物 REPORT.md/findings.json/runtime_requirements.md |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 
@@ -149,10 +150,10 @@
 | BBR-30 | 信息 | `meeting-app/generate {}` 自动建配置记录 | 已实测；记录残留 |
 | BBR-31 | 信息/低 | `meeting-app/config` 任意 JSON 字段可入库回显 | 已实测；门禁绕不过；config 已重置 |
 | BBR-32 | 低 | `meeting-app/config|generate`、`meeting/create` 缺类型校验；500 回显 `err.message`（无栈） | 已实测；仅数据污染 |
-| BBR-33 | 中 | Web Push 订阅 endpoint 未校验 → 服务端向任意 HTTPS 地址发 POST（盲 POST-SSRF，VAPID 头 + aes128gcm 体） | 已实测（phase23）；任意登录用户可订阅、匿名 `chat/send` 触发；未升级 |
+| BBR-33 | 中 | Web Push 订阅 endpoint 未校验 → 服务端向任意 HTTPS 地址发 POST（盲 POST-SSRF，VAPID 头 + aes128gcm 体） | 已实测（phase23）；任意登录用户可订阅、匿名 `chat/send` 触发；未升级 ；**phase32a 修正**：非重定向，web-push 3.x 固定 https.request，仅能盲打证书有效的公网 HTTPS 主机，打不到内网明文/内网证书，VAPID≠Bearer，密文体，无回读 → 建议降为低 |
 | BBR-34 | 低 | 4 条隐藏 depth-2 路由（`files/upload`、`pangxie/create`、`panzhi/create`、`user/renew`） | 已实测（phase23）；phase24 低权闭环：4 条均可达、空 body 建记录 |
 | BBR-35 | 信息/低 | 3 条隐藏 GET 路由 `pangxie/list`、`panzhi/list`、`user/info`（bundle 未引用） | 已实测（phase24）；匿名 401、低权仅见本人数据、无 IDOR |
-| **BBR-33** | **中** | `POST /api/push/subscribe` 的 Web Push `endpoint` 未校验：任意登录用户可订阅任意外部 URL，匿名 `/api/chat/send` 触发新消息后服务端（206.187.201.175）向该 URL 发 POST（VAPID `Authorization: vapid t=…`、`aes128gcm` 加密体、`TTL`/`Urgency` 头）——盲 POST-SSRF（仅见 https 落地；无响应回读） | 已实测（webhook.site 收到 4 次 POST，1–2s 内）；http:// 端点被升级/重定向到 https；内网无可用 HTTPS 目标，未升级；订阅已 unsubscribe 回滚 |
+| **BBR-33** | **中** | `POST /api/push/subscribe` 的 Web Push `endpoint` 未校验：任意登录用户可订阅任意外部 URL，匿名 `/api/chat/send` 触发新消息后服务端（206.187.201.175）向该 URL 发 POST（VAPID `Authorization: vapid t=…`、`aes128gcm` 加密体、`TTL`/`Urgency` 头）——盲 POST-SSRF（仅见 https 落地；无响应回读） | 已实测（webhook.site 收到 4 次 POST，1–2s 内）；http:// 端点被升级/重定向到 https；内网无可用 HTTPS 目标，未升级；订阅已 unsubscribe 回滚 ；**phase32a 修正见 §3.2/阶段三十二A：定性降为低，原「http→https 升级」系 web-push 3.x https.request 默认 443 所致，非重定向** |
 | WS-01 | 中 | `/ws/chat` `subscribe(sessionId)` 无归属校验，可订阅他人会话 | 已实测 |
 
 > 级别沿用各阶段 `findings_*.json` 原始标注；本表只做索引，**以原始 findings 为准**。
