@@ -1,0 +1,69 @@
+{
+ "phase": "33a",
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "mode": "desk reassessment; zero requests to target; no malicious brotli sent; no source/snapshot provided -> UNKNOWN fields kept UNKNOWN",
+ "verdict": "C",
+ "verdict_text": "代码执行条件在架构层面成立（Imperva 与 ELLIO 均在官方 Node 24.22.0 上复现 fetch/响应解压路径 RCE），但 BBR 缺部署与运行态证据（实际客户端/解压 API、Node 精确版本与补丁、二进制构建、socket fd/重启/进程身份）",
+ "phase31_correction": {
+  "what_phase31_claimed": "HTTP client decompression matrix (fetch/Undici/Axios/node-fetch/Got/SuperAgent/decompress-response/Next.js on v24.22.0) yields only crash/DoS; no RCE",
+  "why_it_was_wrong": [
+   "The matrix came from the README of one PoC (dimasma0305) whose RCE was only validated on 3 pinned lab profiles; the HTTP-client tests were negative results of that payload, not a proof of impossibility",
+   "ELLIO showed exploitation depends on version-specific memory offsets: offsets built for 24.22.0 failed 10000 times on 22.23.3 and 26.12.0",
+   "lesterlam lab notes analyzed only the streaming input-buffer OOB path (no pointer control on that path); they did not cover other exploitation routes",
+   "Imperva (official Node 24.22.0 linux arm64) and ELLIO (x86-64: bare node:http, node:24.22.0-slim, Express 5.3.0, Koa 3) both achieved shell via fetch/response decompression, using repeated attempts, socket fd guessing and version offsets"
+  ],
+  "independent_evidence": {
+   "imperva": "official Node.js 24.22.0 Linux arm64 image; RCE via built-in fetch() consuming malicious Brotli response (and Express 5 + body-parser 2 request body); fixed 24.22.1 rejects same input",
+   "ellio": "x86-64 four hosts (bare node:http, official node:24.22.0-slim running as root, Express 5.3.0, Koa 3) all got shell with the service account; official Node builds are not PIE (fixed base, ASLR still randomizes heap/stack); ASLR on: average 5 attempts; ASLR off: 60 attempts failed; success depends on accepted socket fd number and version-specific fixed memory offset; 24.22.0 offsets failed 10000 attempts on 22.23.3 and 26.12.0",
+   "node_official": "CVE-2026-111497 fixed in 22.23.4 / 24.22.1 / 26.12.1; 18.x/20.x/25.x EOL no fix"
+  },
+  "transferable_to_bbr": [
+   "response-decompression path can reach RCE in principle (architecture-level)",
+   "version-specific offsets required",
+   "reliability depends on socket fd / restart / heap layout"
+  ],
+  "not_transferable": [
+   "specific offsets and success rates",
+   "non-PIE claim for the target binary (official build vs Debian package vs custom build unknown)",
+   "root container assumption (ELLIO ran node:24.22.0-slim as root; BBR Node identity unknown)"
+  ]
+ },
+ "bbr_known": {
+  "bbr25_anonymous_admin_jwt": "confirmed (phase15)",
+  "bbr27_url_control_and_rebind": "confirmed (phase17)",
+  "caiji_br_response_decompression": "confirmed (phase28): httpbin.org/brotli 200 collected; forged Content-Encoding: br + plain body -> 500",
+  "request_body_br": "415 unsupported content encoding \"br\" (phase27) - Express 4 + body-parser 1.x",
+  "node_major": ">= 20 (V8 >= 11.3 JSON error message set, phase31)"
+ },
+ "bbr_unknown": [
+  "actual fetch client library and version used by /api/caiji/xianyu (node-fetch / undici / axios / got / superagent / other)",
+  "decompression API (streaming createBrotliDecompress vs batch brotliDecompress(Sync))",
+  "other brotli decompression call sites in app code",
+  "exact Node version and distro patch state; bundled vs dynamic libbrotli",
+  "binary build type (PIE or not; official vs Debian package)",
+  "UV_THREADPOOL_SIZE and process/thread config",
+  "Node process UID/GID, CapEff/CapBnd, Seccomp, NoNewPrivs, cgroup, namespace, container identity",
+  "systemd/PM2/container restart policy",
+  "whether response headers/body from attacker-chosen URL are fully attacker-controlled at the app level (functionally yes at HTTP level; app-side parsing unknown)"
+ ],
+ "answers": {
+  "app_process_rce_exists": "conditional: architecture-level path exists; BBR confirmation blocked by 4 unknown runtime facts (client path, exact Node+patch, binary build, runtime identity/fd/restart)",
+  "execution_identity": "UNKNOWN; ELLIO shows shell == service running account; must come from snapshot; container UID 0 != host root",
+  "missing_evidence_for_phase2": [
+   "node -v, process.versions, BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH (-17 = patched), ldd/dpkg brotli, readelf PIE",
+   "/api/caiji/xianyu source + package-lock.json (client library/version, decompression API, other brotli calls)",
+   "Node process Uid/Gid/CapEff/Seccomp/NoNewPrivs/cgroup/uid_map, UV_THREADPOOL_SIZE, restart policy",
+   "kernel/module snapshot for phase33b"
+  ]
+ },
+ "side_effects": [
+  "none: zero requests to target; no malicious brotli; no local repro run (target versions unknown)"
+ ],
+ "artifacts": [
+  "phase33a/REPORT.md",
+  "phase33a/findings.json",
+  "phase33a/runtime_profile.json",
+  "phase33a/client_path_matrix.md"
+ ]
+}

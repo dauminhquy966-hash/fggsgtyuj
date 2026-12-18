@@ -1,0 +1,67 @@
+{
+ "phase": "33b",
+ "target": "yjkftzczczc.yjkft.bbroot.com (206.187.201.175) - bbr line only",
+ "date": "2026-12-18",
+ "snapshot_provided": false,
+ "candidates": [
+  {
+   "cve": "CVE-2026-145930",
+   "name": "Dirty Wrap",
+   "subsystem": "kTLS",
+   "mechanism": "kTLS send path sk_msg ring-buffer cursor management flaw; splice() feeds page cache of a read-only-opened file into a kTLS socket -> page-cache write (Dirty Pipe class primitive) -> root",
+   "affected_range": "Linux >= 4.20 (vulnerable code traces to 2018-12); fixed first in 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9 / 7.4-rc6",
+   "target_kernel_in_range": "LIKELY (Debian 11 = 5.10.x) but exact kernel UNKNOWN",
+   "debian_bullseye_status": "as recorded 2026-12-18: no bullseye fixed version (5.10 branch pending) - RE-VERIFY with apt changelog / security-tracker at snapshot time",
+   "public_exploit": "public exploit by Juan Agustin Niccolini; reported <1s root on default config across Ubuntu/Debian/RHEL/Fedora/SLES/Amazon Linux; container escape reported under specific conditions",
+   "preconditions_to_verify": [
+    "kernel package has no backport fix (apt changelog linux-image-$(uname -r) | grep -i CVE-2026-145930)",
+    "tls module present and usable (modinfo tls; lsmod | grep -w tls; autoload reachable)",
+    "seccomp allows splice/setsockopt etc. for the Node process",
+    "AppArmor does not block",
+    "container: shared kernel, userns mapping, seccomp profile"
+   ],
+   "target_status": {
+    "kernel_version": "UNKNOWN",
+    "tls_module": "UNKNOWN",
+    "unprivileged_userns": "UNKNOWN",
+    "seccomp": "UNKNOWN",
+    "apparmor": "UNKNOWN",
+    "container_identity": "UNKNOWN"
+   },
+   "verdict": "conditional candidate - not assessed (no snapshot)"
+  },
+  {
+   "cve": "CVE-2026-64564",
+   "name": "SCTPhantom",
+   "subsystem": "SCTP ASCONF (dynamic address reconfiguration)",
+   "mechanism": "use-after-free in SCTP dynamic address reconfiguration; local low-privilege trigger",
+   "affected_range": "Linux since 2.6.25; upstream fix 9b2854f86f0b",
+   "target_kernel_in_range": "LIKELY (5.10.x) but exact kernel UNKNOWN",
+   "debian_bullseye_status": "as recorded 2026-12-18: no bullseye fix; bookworm 6.1.187-1 / trixie 6.12.101-1 fixed - RE-VERIFY at snapshot time",
+   "public_exploit": "Tencent Zhuque Lab verified LPE on TencentOS, Debian, Ubuntu, RHEL (RHEL needed SCTP module preloaded); Docker container escape to host root verified",
+   "preconditions_to_verify": [
+    "kernel package has no backport fix",
+    "SCTP available: modinfo sctp; lsmod | grep sctp; socket(AF_INET, SOCK_STREAM, IPPROTO_SCTP) creatable",
+    "unprivileged user namespaces (kernel.unprivileged_userns_clone / user.max_user_namespaces) for container escape / exploit technique",
+    "seccomp allows SCTP socket / needed syscalls",
+    "AppArmor",
+    "container shared kernel and userns mapping"
+   ],
+   "target_status": {
+    "kernel_version": "UNKNOWN",
+    "sctp_module": "UNKNOWN",
+    "unprivileged_userns": "UNKNOWN",
+    "seccomp": "UNKNOWN",
+    "apparmor": "UNKNOWN",
+    "container_identity": "UNKNOWN"
+   },
+   "verdict": "conditional candidate - not assessed (no snapshot)"
+  }
+ ],
+ "excluded_candidates": [],
+ "notes": [
+  "No candidate is marked applicable or excluded; all fields UNKNOWN without snapshot",
+  "Do not treat Debian 11 old kernel as automatic applicability",
+  "Do not write candidate CVEs as achieved privilege escalation"
+ ]
+}

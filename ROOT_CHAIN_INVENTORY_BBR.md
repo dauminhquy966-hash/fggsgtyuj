@@ -178,3 +178,10 @@
 - **BBR-33 勘误/下调**：上游 web-push 3.x（核对 3.0.0/3.4.0/3.5.0/3.6.7 的 `src/web-push-lib.js`）发送固定用 `https.request()`，不按 scheme 切换、不跟随重定向、`rejectUnauthorized` 默认开启；`http://webhook.site` 的 POST 落在 https 是库默认连 443 做 TLS 的结果，**不是重定向**（或应用保存时归一化，待源码）。目标头集（`urgency: normal` + `aes128gcm` + `vapid t=,k=`）→ web-push ≥ 3.5.0。因此 BBR-33 只能盲打"证书对 endpoint 主机名有效的公网 HTTPS 主机"：内部 `:3000`/`:80` 明文只收到 TLS ClientHello；`:443` 单域证书对 `127.0.0.1`/rbndr 域名校验不过；`:22`/`:3306` 非 TLS；VAPID 头不满足 Bearer；body 为 aes128gcm 密文；无响应回读。**风险等级建议 中 → 低**（仍需 endpoint 白名单）。
 - **Node2Shell**：保留为**有条件的应用进程 RCE 候选**（不写"不可能"）；请求体路径 415 结构不可达；SSRF 响应体路径为流式 zlib（公开矩阵只到 crash/DoS）；待授权方只读运行态事实（精确 Node/brotli 版本、`-17` 补丁常量、PIE、`UV_THREADPOOL_SIZE`、UID/CapEff/Seccomp/cgroup）优先排除或确认。未发任何恶意 Brotli 流。
 - 产物：`phase32a/REPORT.md`、`findings.json`、`runtime_requirements.md`。
+
+
+### 6.12 phase33a/33b 复核（2026-12-18 23:26–23:55，零生产请求）
+
+- **33-A 结论 C**：phase31「HTTP 客户端解压只到 DoS」过早降级——Imperva（官方 Node 24.22.0 arm64，fetch 响应解压 RCE）与 ELLIO（x86-64：裸 node:http / node:24.22.0-slim / Express 5.3.0 / Koa 3 均拿 shell，权限=服务账号；官方 Node 构建非 PIE、版本特定偏移、socket fd；开 ASLR 平均 5 次）证明响应解压可到 RCE；BBR 缺：实际客户端/解压 API、Node 精确版本与补丁、二进制构建、运行态（UID/容器/重启/fd）。
+- **33-B**：无快照，全部 UNKNOWN。Dirty Wrap（CVE-2026-145930，kTLS，≥4.20，5.10 在范围，记录 bullseye 无修复，公开利用默认配置六家族 <1s root）与 SCTPhantom（CVE-2026-64564，SCTP ASCONF UAF，自 2.6.25，Docker→宿主 root 已验证，记录 bullseye 无修复）均为条件候选；需内核包/changelog、tls/sctp、userns、seccomp/AppArmor、容器身份。不写成已适用/已提权。
+- 产物：`phase33a/`（REPORT.md、findings.json、runtime_profile.json、client_path_matrix.md）、`phase33b/`（REPORT.md、kernel_matrix.json、runtime_snapshot.json、root_boundary_matrix.md）。

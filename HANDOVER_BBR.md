@@ -113,6 +113,8 @@
 | **阶段三十** | `phase30/` | 未测端点扫描 #2（api-links / anti-red / channel / blocked-sessions 鉴权） | 全阴性：低权 api-links 按本人；blocked-sessions 忽略 agentAccount；anti-red apply/cancel 与 api-links cancel 不存在 id 报记录不存在；channel/toggle 与 admin/domains block 403 仅管理员 |
 | **阶段三十一** | `phase31/` | Node2Shell（CVE-2026-111497）原理/适用性 + 逐链缺口→CVE→前提可造性 | 请求体路径 415（body-parser 1.x）结构不可达、外部不可造；响应体路径（caiji/xianyu 解 br）公开 PoC 矩阵只到 crash/DoS，RCE 需 non-PIE/`UV_THREADPOOL_SIZE=1`/单 worker/fd19/supervisor/ASLR（不可造）+ 缺交付宿主（VPS 目标侧不可达；httpbin 不能同时给任意 body 与 CE 头）；Node ≥ 20（V8 ≥ 11.3 JSON 报错集）；`POST /api/caiji/jiaoyiyou` 404 后端不存在（phase17 误记）；14 条链 0 条可推进到 root |
 | **阶段三十二A** | `phase32a/` | BBR Node Runtime / Web Push Boundary Review（零生产请求） | BBR-33 勘误：web-push 3.x（≥3.5.0，据 urgency+aes128gcm 头推断）固定 `https.request`、不跟重定向、默认校验证书 → 打不到内网（:3000/:80 明文收 TLS、:443 单域证书校验不过、VAPID≠Bearer、密文体、无回读），降为低；Node2Shell 保留为有条件应用进程 RCE 候选，待只读快照（Node/brotli 版本、-17 常量、PIE、UV_THREADPOOL_SIZE、UID/CapEff/Seccomp/cgroup）；产物 REPORT.md/findings.json/runtime_requirements.md |
+| **阶段三十三A** | `phase33a/` | BBR Node Brotli Response RCE Reassessment（零生产请求） | phase31「HTTP 客户端只到 DoS」过早降级：Imperva（官方 Node 24.22.0 arm64 fetch 响应 RCE）与 ELLIO（x86-64 裸 node:http/node:24.22.0-slim/Express 5.3.0/Koa 3 全拿 shell；官方构建非 PIE、版本特定偏移、socket fd、开 ASLR 平均 5 次）反证；BBR 实际客户端/解压 API/Node 精确版本/PIE/身份均 UNKNOWN；结论 **C**（架构可行，缺部署与运行态证据） |
+| **阶段三十三B** | `phase33b/` | BBR Debian Kernel Post-RCE Boundary Assessment（零生产请求） | 无内核快照 → 全字段 UNKNOWN；Dirty Wrap（CVE-2026-145930，≥4.20，5.10 在范围，记录 bullseye 无修复）与 SCTPhantom（CVE-2026-64564，自 2.6.25，Docker 逃逸已证，记录 bullseye 无修复）均为**条件候选**；需内核包/changelog、tls/sctp 模块、userns、seccomp/AppArmor、容器身份；不写成已适用/已提权 |
 
 ### 3.2 漏洞总表（BBR-01 … BBR-32、WS-01）
 
