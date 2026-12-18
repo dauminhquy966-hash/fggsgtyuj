@@ -217,3 +217,24 @@
 ### 10.4 判定未变
 
 root 链 = **0**；目标主机字段仍 `UNKNOWN`（无快照）；外部 SCTP 探测不改变 root 链计数。
+
+
+### 10.5 PHASE33B-05/06：PB superuser 提权面 lab 复核 + 匿名埋点补测 + nginx 2026 公告复扫（2026-12-19）
+
+**10.5.1 PB superuser → 文件写/执行（lab，0.35.0，VPS 本地 127.0.0.1:8090，目标零请求）**
+
+- 脚本 `pb_superuser_escalation_lab.py`，证据 `evidence/pb_superuser_escalation_lab_20261219.{md,raw.txt}`。
+- 结果：`auth-refresh` 200；settings 可写（字段仅 smtp/s3/backups.cron/meta/rateLimits/logs/batch/trustedProxy，无命令钩子）；备份名须匹配 `^[A-Za-z0-9_]+\.zip$` 且 ≤150 字符，`../`、`a/b`、NUL 全 400；备份下载带 superuser 头仍 403；restore 204 但 zip 为 PB 自产（仅 `data.db`/`auxiliary.db`/`types.d.ts`，不含 storage）；file 字段上传 `../../../../tmp/x` 与 `..\..\..\..\tmp\x` 均被改名并限制在 `pb_data/storage/<collection>/`（`/tmp` 无落盘，删 collection 后目录清理）；view 查询 `ATTACH`/多语句/`sqlite_master`/`DROP` 全 400（`validation_invalid_view_query`）。
+- 判定：**0.35 下 superuser 无→任意文件写/命令执行/SQL 任意语句路径**。PH33B-04 的编码绕过入口即使拿到 superuser 也换不到 root，该面封闭。
+
+**10.5.2 匿名埋点补测（目标 4 请求）**
+
+- `POST /api/rcs/app/hit` `{"platform":"probe33b","ticket":"","app_key":"webex"}` → 200 12B `{"ok":true}`；体为 `notjson` 同样 200 `{"ok":true}`（fire-and-forget，无校验回显）。
+- `POST /api/rcs/meet/hit` `{}` → 200 13B `{"ok":false}`。
+- 判定：匿名可调，仅计数语义，无数据返回、无注入面；`app/hit` 可匿名刷计数（低危）。61 端点矩阵匿名面补齐。
+
+**10.5.3 nginx 2026 公告复扫（41 条）**
+
+- 适用 1.20.1 的 RCE/内存破坏类全部配置门控：137663（discarding body 时子请求 UAF，需 auth_request/ssi/mirror/addition）、9256 与 42945（rewrite）、42533（map+regex）、42055（grpc/proxy_v2）、15176/125283（alias 组合）、48142/42934（charset）、27654（dav，非默认编译）、27784/32647/141138（mp4，非默认编译）、123634（resolver）、56434（ssi）、60005（slice）、97205（aio）。
+- 无配置前提的仅 DoS（141128 TLS1.3 keepalive 段错误、118899 TLS1.3 请求体死循环、132779 ssl_early_data CPU）与 mail smtp（1642，目标无 mail 端口）。
+- 判定：**无新的无条件 Stage I 原语**；RCE 类仍被 T4/T5（无 root 拿不到 `nginx -T`）阻断。root 链 0。

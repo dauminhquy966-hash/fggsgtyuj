@@ -1,0 +1,33 @@
+=== PB superuser escalation lab probe ===
+base=http://127.0.0.1:8090 ident=lab@pb.local
+[health] status=200 body={"message":"API is healthy.","code":200,"data":{}} 
+[login] status=200 body={"record":{"collectionId":"pbc_3142635823","collectionName":"_superusers","created":"2026-12-18 18:19:16.002Z","email":"lab@pb.local","emailVisibility":false,"id":"htn5kvtps7iv7e0","updated":"2026-12-18 18:19:16.002Z","verified":true},"toke
+token_len=223
+[A.auth-refresh] status=200 body={"record":{"collectionId":"pbc_3142635823","collectionName":"_superusers","created":"2026-12-18 18:19:16.002Z","email":"lab@pb.local","emailVisibility":false,"id":"htn5kvtps7iv7e0","updated":"2026-12-18 18:19:16.002Z","verified":true},"toke
+[B.settings.get] status=200 body={"smtp":{"enabled":false,"port":587,"host":"smtp.example.com","username":"","authMethod":"","tls":false,"localName":""},"backups":{"cron":"","cronMaxKeep":3,"s3
+   settings.meta={"appName": "Acme", "appURL": "http://localhost:8090", "senderName": "Support", "senderAddress": "support@example.com", "hideControls": false}
+   settings.backups={"cron": "", "cronMaxKeep": 3, "s3": {"enabled": false, "bucket": "", "region": "", "endpoint": "", "accessKey": "", "forcePathStyle": false}}
+[B.settings.patch.meta] status=200 body={"smtp":{"enabled":false,"port":587,"host":"smtp.example.com","username":"","authMethod":"","tls":false,"localName":""},
+[C.backup.create] status=400 body={"data":{"name":{"code":"validation_match_invalid","message":"Must be in a valid format."}},"message":"An error occurred while validating the submitted data.","status":400} 
+[C.backup.list] status=200 body=[{"modified":"2026-12-18 18:34:22.774Z","key":"p33lab.zip","size":226579},{"modified":"2026-12-18 18:34:09.552Z","key":"p33lab_backup.zip","size":223229},{"modified":"2026-12-18 18:34:09.583Z","key":"pb_backup_acme_20261218183409.zip","size":223227}] 
+[C.backup.download] status=403 body=len=86 magic='{"da'
+[C.backup.badname('../p33trav')] status=400 body={"data":{"name":{"code":"validation_match_invalid","message":"Must be in a valid format."}},"message":"An error occurred while validating the submitted data.","
+[C.backup.badname('../../tmp/p33trav')] status=400 body={"data":{"name":{"code":"validation_match_invalid","message":"Must be in a valid format."}},"message":"An error occurred while validating the submitted data.","
+[C.backup.badname('a/b')] status=400 body={"data":{"name":{"code":"validation_match_invalid","message":"Must be in a valid format."}},"message":"An error occurred while validating the submitted data.","
+[C.backup.badname('p33lab_backup.zip')] status=400 body={"data":{"name":{"code":"validation_backup_name_exists","message":"The backup file name is invalid or already exists."}},"message":"An error occurred while vali
+[C.backup.badname('')] status=204 body=
+[C.backup.badname('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')] status=400 body={"data":{"name":{"code":"validation_length_out_of_range","message":"The length must be between 1 and 150.","params":{"max":150,"min":1}}},"message":"An error oc
+[C.backup.badname('p33\x00x')] status=400 body={"data":{"name":{"code":"validation_match_invalid","message":"Must be in a valid format."}},"message":"An error occurred while validating the submitted data.","
+[D.collection.create] status=200 body={"id":"pbc_3716667348","listRule":null,"viewRule":null,"createRule":null,"updateRule":null,"deleteRule":null,"name":"p33_files","type":"base","fields":[{"autogeneratePattern":"[a-z0-9]{15}","hidden":f
+[D.upload('../../../../tmp/p33_escape.txt')] status=200 body={"collectionId":"pbc_3716667348","collectionName":"p33_files","f":"p33_escape_q48olvug6c.txt","id":"nuu6i0lhxq05xsw"} 
+   stored_f='p33_escape_q48olvug6c.txt' id=nuu6i0lhxq05xsw
+[D.upload('..\\..\\..\\..\\tmp\\p33_escape2.txt')] status=200 body={"collectionId":"pbc_3716667348","collectionName":"p33_files","f":"05hmsp5f7r_it3fl8g8sd.tmpp33_escape2.txt","id":"i0l3g7au6mh8cjh"} 
+   stored_f='05hmsp5f7r_it3fl8g8sd.tmpp33_escape2.txt' id=i0l3g7au6mh8cjh
+[D.upload('p33_plain.txt')] status=200 body={"collectionId":"pbc_3716667348","collectionName":"p33_files","f":"p33_plain_asfa63fuoi.txt","id":"8w46w5tgsvwvfa1"} 
+   stored_f='p33_plain_asfa63fuoi.txt' id=8w46w5tgsvwvfa1
+[E.view('SELECT 1 AS x')] status=400 body={"data":{"fields":{"code":"validation_missing_primary_key","message":"Missing or invalid \"id\" PK field."},"viewQuery":{"code":"validation_invalid_view_query","message":"Invalid query - missing requi
+[E.view("SELECT 1 AS x; ATTACH DATABASE '/tmp/p33_attach.db")] status=400 body={"data":{"fields":{"code":"validation_required","message":"Cannot be blank."},"viewQuery":{"code":"validation_invalid_view_query","message":"Invalid query - invalid identifier parts [1 AS x; ATTACH DA
+[E.view('SELECT name FROM sqlite_master')] status=400 body={"data":{"fields":{"code":"validation_missing_primary_key","message":"Missing or invalid \"id\" PK field."},"viewQuery":{"code":"validation_invalid_view_query","message":"Invalid query - missing requi
+[E.view('SELECT 1 AS x; DROP TABLE p33_files')] status=400 body={"data":{"fields":{"code":"validation_required","message":"Cannot be blank."},"viewQuery":{"code":"validation_invalid_view_query","message":"Invalid query - invalid identifier parts [1 AS x; DROP TABL
+[F.cleanup(p33_files)] status=204 body=
+=== done ===
