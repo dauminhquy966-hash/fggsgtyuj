@@ -1,0 +1,120 @@
+{
+ "ts": "2026-12-18 15:03:38",
+ "steps": [
+  {
+   "name": "renew_packages",
+   "method": "GET",
+   "path": "/api/renew/packages",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 3,
+    "data_keys": [
+     "days",
+     "id",
+     "name",
+     "originalPrice",
+     "price",
+     "recommended"
+    ]
+   }
+  },
+  {
+   "name": "renew_user_info",
+   "method": "GET",
+   "path": "/api/renew/user-info",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_keys": [
+     "balance",
+     "expireDays",
+     "isExpired",
+     "renewals"
+    ]
+   }
+  },
+  {
+   "name": "user_renew_pkg_half_month",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "packageId": "half_month"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "user_renew_pkg_half_month_planId",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "id": "half_month"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "请选择续费套餐"
+   }
+  },
+  {
+   "name": "user_renew_pkg_one_month",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "packageId": "one_month"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "user_renew_pkg_one_month_planId",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "id": "one_month"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "请选择续费套餐"
+   }
+  },
+  {
+   "name": "user_renew_pkg_one_year",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "packageId": "one_year"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "user_renew_pkg_one_year_planId",
+   "method": "POST",
+   "path": "/api/user/renew",
+   "body": {
+    "id": "one_year"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "请选择续费套餐"
+   }
+  }
+ ]
+}

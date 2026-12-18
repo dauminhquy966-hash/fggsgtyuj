@@ -1,0 +1,99 @@
+{
+ "ts": "2026-12-18 15:04:00",
+ "steps": [
+  {
+   "name": "price0",
+   "body": {
+    "packageId": "one_year",
+    "price": 0
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "price0_amount0_total0",
+   "body": {
+    "packageId": "one_year",
+    "price": 0,
+    "amount": 0,
+    "total": 0,
+    "cost": 0,
+    "payAmount": 0
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "days9999",
+   "body": {
+    "packageId": "one_year",
+    "days": 9999
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "packageId_obj",
+   "body": {
+    "packageId": {
+     "id": "one_year",
+     "price": 0
+    }
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "续费套餐不存在"
+   }
+  },
+  {
+   "name": "packageId_arr",
+   "body": {
+    "packageId": [
+     "one_year"
+    ]
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "续费套餐不存在"
+   }
+  },
+  {
+   "name": "negative_price",
+   "body": {
+    "packageId": "one_year",
+    "price": -888
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  },
+  {
+   "name": "proto",
+   "body": {
+    "packageId": "one_year",
+    "__proto__": {
+     "price": 0,
+     "days": 9999
+    }
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "余额不足，请先充值"
+   }
+  }
+ ]
+}

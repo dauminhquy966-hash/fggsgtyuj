@@ -1,0 +1,174 @@
+{
+ "ts": "2026-12-18 15:09:26",
+ "tag": "2ump9uj",
+ "steps": [
+  {
+   "name": "anon_chat_send",
+   "as": "anon",
+   "method": "POST",
+   "path": "/api/chat/send",
+   "body": {
+    "sessionId": "pz2026_2ump9uj_kftzc",
+    "agentAccount": "kftzc",
+    "speakerType": 1,
+    "content": "2ump9uj",
+    "customerName": "pz2026_2ump9uj"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "发送成功",
+    "data_keys": [
+     "content",
+     "createdAt",
+     "id",
+     "imagePath",
+     "isRead",
+     "messageId",
+     "messageType",
+     "sender",
+     "sessionId",
+     "sessionKey",
+     "speakerType"
+    ]
+   }
+  },
+  {
+   "name": "admin_list_sessions",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/chat/sessions?agentAccount=kftzc",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 195,
+    "data_keys": [
+     "agentAccount",
+     "createdAt",
+     "customerName",
+     "deviceInfo",
+     "id",
+     "isBlocked",
+     "isOnline",
+     "lastMessage",
+     "lastMessageTime",
+     "note",
+     "platform",
+     "senderIp"
+    ]
+   }
+  },
+  {
+   "name": "low_delete_session",
+   "as": "low",
+   "method": "DELETE",
+   "path": "/api/chat/session/3127",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "会话不存在"
+   }
+  },
+  {
+   "name": "admin_list_sessions_after",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/chat/sessions?agentAccount=kftzc",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 195,
+    "data_keys": [
+     "agentAccount",
+     "createdAt",
+     "customerName",
+     "deviceInfo",
+     "id",
+     "isBlocked",
+     "isOnline",
+     "lastMessage",
+     "lastMessageTime",
+     "note",
+     "platform",
+     "senderIp"
+    ]
+   }
+  },
+  {
+   "name": "admin_card_create",
+   "as": "admin",
+   "method": "POST",
+   "path": "/api/chat/cards",
+   "body": {
+    "agentAccount": "kftzc",
+    "title": "2ump9uj",
+    "link": "https://example.invalid/2ump9uj",
+    "btnText": "p25"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_keys": [
+     "agentAccount",
+     "btnText",
+     "createdAt",
+     "id",
+     "link",
+     "title"
+    ]
+   }
+  },
+  {
+   "name": "low_delete_card",
+   "as": "low",
+   "method": "DELETE",
+   "path": "/api/chat/cards/27",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权删除"
+   }
+  },
+  {
+   "name": "admin_cards_list",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/chat/cards?agentAccount=kftzc",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 1,
+    "data_keys": [
+     "agentAccount",
+     "btnText",
+     "createdAt",
+     "id",
+     "link",
+     "title"
+    ]
+   }
+  },
+  {
+   "name": "admin_delete_card_cleanup",
+   "as": "admin",
+   "method": "DELETE",
+   "path": "/api/chat/cards/27",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "删除成功"
+   }
+  }
+ ],
+ "session_still_exists": true
+}

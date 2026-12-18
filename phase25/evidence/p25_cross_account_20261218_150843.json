@@ -1,0 +1,229 @@
+{
+ "ts": "2026-12-18 15:08:43",
+ "tag": "p25udeeb",
+ "steps": [
+  {
+   "name": "admin_payment_create",
+   "as": "admin",
+   "method": "POST",
+   "path": "/api/payment/create",
+   "body": {
+    "orderNumber": "p25udeebpay",
+    "amount": 1,
+    "apiLink": "https://example.invalid/p25udeeb",
+    "paymentMethod": "p25test",
+    "expireTime": "2026-12-31 23:59:59",
+    "status": "pending"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "支付记录创建成功",
+    "data_keys": [
+     "agentAccount",
+     "amount",
+     "createdAt",
+     "id",
+     "orderNumber",
+     "status"
+    ]
+   }
+  },
+  {
+   "name": "low_payment_list_after_create",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/payment/list",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_keys": [
+     "list",
+     "page",
+     "pageSize",
+     "total",
+     "totalPages"
+    ],
+    "list_len": 0
+   }
+  },
+  {
+   "name": "low_payment_update",
+   "as": "low",
+   "method": "PUT",
+   "path": "/api/payment/update/p25udeebpay",
+   "body": {
+    "orderNumber": "p25udeebpay",
+    "amount": 1,
+    "status": "paid",
+    "apiLink": "https://example.invalid/x",
+    "paymentMethod": "p25test",
+    "expireTime": "2026-12-31 23:59:59"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权更新该支付记录"
+   }
+  },
+  {
+   "name": "low_payment_delete",
+   "as": "low",
+   "method": "DELETE",
+   "path": "/api/payment/delete/p25udeebpay",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权删除该支付记录"
+   }
+  },
+  {
+   "name": "admin_payment_list_check",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/payment/list?search=p25udeebpay",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_keys": [
+     "list",
+     "page",
+     "pageSize",
+     "total",
+     "totalPages"
+    ],
+    "list_len": 10
+   }
+  },
+  {
+   "name": "admin_payment_delete_cleanup",
+   "as": "admin",
+   "method": "DELETE",
+   "path": "/api/payment/delete/p25udeebpay",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "支付记录已删除"
+   }
+  },
+  {
+   "name": "admin_payment_list_final",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/payment/list?search=p25udeebpay",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_keys": [
+     "list",
+     "page",
+     "pageSize",
+     "total",
+     "totalPages"
+    ],
+    "list_len": 9
+   }
+  },
+  {
+   "name": "admin_antired_add",
+   "as": "admin",
+   "method": "POST",
+   "path": "/api/custom-anti-red/add",
+   "body": {
+    "name": "p25udeeb",
+    "apiUrl": "https://example.invalid/p25udeeb"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "防红添加成功",
+    "data_keys": [
+     "apiName",
+     "apiUrl",
+     "createdAt",
+     "id",
+     "isActive",
+     "isFree",
+     "name",
+     "updatedAt",
+     "url",
+     "username",
+     "visitCount"
+    ]
+   }
+  },
+  {
+   "name": "low_antired_update",
+   "as": "low",
+   "method": "PUT",
+   "path": "/api/custom-anti-red/update/43",
+   "body": {
+    "name": "p25udeebhacked",
+    "apiUrl": "https://example.invalid/hacked"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作该防红记录"
+   }
+  },
+  {
+   "name": "low_antired_delete",
+   "as": "low",
+   "method": "DELETE",
+   "path": "/api/custom-anti-red/delete/43",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作该防红记录"
+   }
+  },
+  {
+   "name": "admin_antired_list_check",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/custom-anti-red/list",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 7,
+    "data_keys": [
+     "apiName",
+     "apiUrl",
+     "createdAt",
+     "id",
+     "isActive",
+     "isFree",
+     "name",
+     "updatedAt",
+     "url",
+     "username",
+     "visitCount"
+    ]
+   }
+  },
+  {
+   "name": "admin_antired_delete_cleanup",
+   "as": "admin",
+   "method": "DELETE",
+   "path": "/api/custom-anti-red/delete/43",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "防红已删除"
+   }
+  }
+ ]
+}

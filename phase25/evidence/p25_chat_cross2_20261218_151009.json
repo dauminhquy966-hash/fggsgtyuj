@@ -1,0 +1,149 @@
+{
+ "ts": "2026-12-18 15:10:09",
+ "sessionKey": "pz2026_2ump9uj_kftzc",
+ "steps": [
+  {
+   "name": "low_block_session",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/block-session",
+   "body": {
+    "sessionKey": "pz2026_2ump9uj_kftzc"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作该会话"
+   }
+  },
+  {
+   "name": "low_unblock_session",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/unblock-session",
+   "body": {
+    "sessionKey": "pz2026_2ump9uj_kftzc"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作该会话"
+   }
+  },
+  {
+   "name": "low_batch_note",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/sessions/batch-note",
+   "body": {
+    "sessionKeys": [
+     "pz2026_2ump9uj_kftzc"
+    ],
+    "note": "p25test"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "已更新 0 个会话备注",
+    "data_keys": [
+     "updated"
+    ]
+   }
+  },
+  {
+   "name": "low_session_note",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/session/note",
+   "body": {
+    "sessionKey": "pz2026_2ump9uj_kftzc",
+    "note": "p25test"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作"
+   }
+  },
+  {
+   "name": "low_pinned",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/pinned",
+   "body": {
+    "agentAccount": "kftzc",
+    "sessionKey": "pz2026_2ump9uj_kftzc"
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "置顶成功",
+    "data_keys": [
+     "isPinned"
+    ]
+   }
+  },
+  {
+   "name": "low_mark_read",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/mark-read",
+   "body": {
+    "sessionKey": "pz2026_2ump9uj_kftzc"
+   },
+   "status": 200,
+   "resp": {
+    "code": 403,
+    "msg": "无权操作该会话"
+   }
+  },
+  {
+   "name": "low_batch_delete",
+   "as": "low",
+   "method": "POST",
+   "path": "/api/chat/sessions/batch-delete",
+   "body": {
+    "sessionKeys": [
+     "pz2026_2ump9uj_kftzc"
+    ]
+   },
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "已删除 0 个会话",
+    "data_keys": [
+     "deleted",
+     "deletedMessages",
+     "deletedSessions"
+    ]
+   }
+  },
+  {
+   "name": "admin_session_check",
+   "as": "admin",
+   "method": "GET",
+   "path": "/api/chat/sessions?agentAccount=kftzc",
+   "body": null,
+   "status": 200,
+   "resp": {
+    "code": 0,
+    "msg": "success",
+    "data_len": 195,
+    "data_keys": [
+     "agentAccount",
+     "createdAt",
+     "customerName",
+     "deviceInfo",
+     "id",
+     "isBlocked",
+     "isOnline",
+     "lastMessage",
+     "lastMessageTime",
+     "note",
+     "platform",
+     "senderIp"
+    ]
+   }
+  }
+ ]
+}

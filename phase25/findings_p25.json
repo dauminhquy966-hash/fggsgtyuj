@@ -1,0 +1,93 @@
+{
+ "phase": 25,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "black-box hunt without source: authz/method/param coverage on known surface",
+ "requests_this_phase": "~200 (renew probes 12, method enum 96, role check 30, low read 6, cross-account 12, chat cross 9+7, misc 3, svg 2, traversal 15, devices 8, dashboard 2)",
+ "findings": [
+  {
+   "id": "P25-01",
+   "severity": "info",
+   "status": "negative",
+   "title": "POST /api/user/renew 价格/天数参数不可篡改（mass assignment 阴性）",
+   "detail": "low @xk5520 balance=0: {packageId:half_month|one_month|one_year} -> 余额不足，请先充值; price:0/amount:0/days:9999/negative/__proto__ 全部无效; packageId 为对象/数组 -> 续费套餐不存在. 价格取自服务端套餐表，余额校验生效。",
+   "evidence": [
+    "phase25/evidence/p25_renew_probe_20261218_150338.json",
+    "phase25/evidence/p25_renew_mass_20261218_150400.json"
+   ]
+  },
+  {
+   "id": "P25-02",
+   "severity": "info",
+   "status": "negative",
+   "title": "PUT/DELETE/PATCH 参数路由枚举（32 前缀 × id 999999 × 3 方法 = 96）：9 条命中均为 bundle 已知路由",
+   "detail": "hits: PUT/DELETE /api/announcement/:id, DELETE /api/cardkey/:id, PUT/DELETE /api/chat-room-product/:id, PUT/DELETE /api/custom-anti-red/:id, DELETE /api/domain/:id, DELETE /api/registerkey/:id. 全部为前端已知接口，无新增隐藏写路由。",
+   "evidence": [
+    "phase25/evidence/p25_method_enum_20261218_150425.jsonl",
+    "phase25/evidence/p25_method_enum.log"
+   ]
+  },
+  {
+   "id": "P25-03",
+   "severity": "info",
+   "status": "negative",
+   "title": "低权角色/归属校验复核：写路由 403 或按本人过滤，未发现跨账号改删",
+   "detail": "low token: PUT/DELETE announcement/cardkey/registerkey/admin users/domains/api-links/channel/recharge admin -> 403 仅管理员可操作; PUT/DELETE chat-room-product, custom-anti-red, domain, payment, chat session/cards, kakou-card reset -> 200 业务层不存在/无权; 自建测试对象验证: admin payment id=13 -> low PUT 无权更新该支付记录 / low DELETE 无权删除该支付记录; admin anti-red id=43 -> low PUT/DELETE 无权操作该防红记录; admin chat card id=27 -> low DELETE 403 无权删除; 合成 kftzc 会话 pz2026_2ump9uj_kftzc(id 3127) -> low block/unblock/note/mark-read 403 无权操作该会话, batch-note 更新 0, batch-delete 删除 0, DELETE /api/chat/session/3127 -> 会话不存在; POST /api/chat/pinned 的 agentAccount 参数被忽略（置顶落在 token 账号 @xk5520 名下，非 kftzc）。",
+   "evidence": [
+    "phase25/evidence/p25_role_check_20261218_150654.jsonl",
+    "phase25/evidence/p25_cross_account_20261218_150843.json",
+    "phase25/evidence/p25_chat_cross_20261218_150926.json",
+    "phase25/evidence/p25_chat_cross2_20261218_151009.json"
+   ]
+  },
+  {
+   "id": "P25-04",
+   "severity": "info",
+   "status": "negative",
+   "title": "upload-remote-image 拒绝 image/svg+xml；/api/files/<name> 直读；nginx 静态穿越阴性",
+   "detail": "https://httpbin.org/image/svg 与 httpbingo 同路径 -> 远程地址不是允许的图片类型（白名单 png/jpg/gif/webp，无 SVG 存储型 XSS）; GET /api/files/<uploaded>.json -> 200 9B 原样返回; 15 条 /uploads../、%2e%2e、/assets../、/.env 等穿越探测全部 nginx 404/400; low GET /api/settings -> 403; /api/admin/users/my-permissions -> 403; /api/auth/devices/999999 DELETE -> 设备不存在或无权操作（按本人）; dashboard/turn-credentials 无新增泄露。",
+   "evidence": [
+    "phase25/evidence/p25_misc_20261218_151111.json",
+    "phase25/evidence/p25_traversal_probe.json"
+   ]
+  },
+  {
+   "id": "P25-05",
+   "severity": "info",
+   "status": "note",
+   "title": "隐藏路由 /api/chat/session/:id DELETE 存在但按本人/按 key 语义，非越权",
+   "detail": "DELETE /api/chat/session/999999 与 /3127（存在但属 kftzc）均返回 会话不存在；bundle 无 DELETE 调用，前端用 /api/chat/sessions/batch-delete。会话清理用 admin batch-delete 完成（deletedSessions=1, deletedMessages=1）。",
+   "evidence": [
+    "phase25/evidence/p25_chat_cross_20261218_150926.json"
+   ]
+  }
+ ],
+ "negatives": [
+  "renew mass assignment negative",
+  "no missing-role-check on the 9 param mutation routes; ownership checks present on payment/anti-red/card/session",
+  "no cross-account chat session/card/payment/anti-red modification or deletion",
+  "no SVG upload via upload-remote-image; no nginx alias traversal; no /api/files traversal",
+  "no new hidden PUT/DELETE/PATCH routes"
+ ],
+ "side_effects": [
+  "synthetic kftzc session pz2026_2ump9uj_kftzc (id 3127) + message id 34371 created via anon chat/send, then deleted by admin batch-delete (deletedSessions=1, deletedMessages=1)",
+  "admin payment test record id=13 (p25udeebpay) created then deleted (cleanup verified)",
+  "admin custom-anti-red test record id=43 (p25udeeb) created then deleted (cleanup verified)",
+  "admin chat card id=27 created then deleted (cleanup verified)",
+  "pinned toggle on own account toggled back (isPinned=false); no residual"
+ ],
+ "artifacts": [
+  "phase25/p25_renew_probe.py -> renamed phase25_probe1.py",
+  "phase25/phase25_probe1.py",
+  "phase25/phase25_probe2.py",
+  "phase25/p25_method_enum.py",
+  "phase25/p25_role_check.py",
+  "phase25/p25_lowpriv_read.py",
+  "phase25/p25_cross_account.py",
+  "phase25/p25_chat_cross.py",
+  "phase25/p25_chat_cross2.py",
+  "phase25/p25_misc_probe.py",
+  "phase25/evidence/*"
+ ]
+}

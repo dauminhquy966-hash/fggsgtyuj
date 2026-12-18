@@ -1,0 +1,43 @@
+{
+ "ts": "2026-12-18 15:11:11",
+ "steps": [
+  {
+   "name": "low_settings",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/settings",
+   "body": null,
+   "status": 403,
+   "resp": {
+    "code": 403,
+    "msg": "无权限访问，仅管理员可操作"
+   }
+  },
+  {
+   "name": "low_my_permissions",
+   "as": "low",
+   "method": "GET",
+   "path": "/api/admin/users/my-permissions",
+   "body": null,
+   "status": 403,
+   "resp": {
+    "code": 403,
+    "msg": "无权限访问，仅管理员可操作"
+   }
+  },
+  {
+   "name": "upload_remote_svg_ct",
+   "as": "admin",
+   "method": "POST",
+   "path": "/api/order/upload-remote-image",
+   "body": {
+    "url": "https://httpbin.org/response-headers?Content-Type=image/svg%2Bxml"
+   },
+   "status": 200,
+   "resp": {
+    "code": 1,
+    "msg": "下载远程图片失败: HTTP 400"
+   }
+  }
+ ]
+}
