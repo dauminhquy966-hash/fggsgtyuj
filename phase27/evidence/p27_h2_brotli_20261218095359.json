@@ -1,0 +1,92 @@
+{
+ "ts": "2026-12-18T09:53:59.378Z",
+ "host": "yjkftzczczc.yjkft.bbroot.com",
+ "proxy": "http://127.0.0.1:7897",
+ "probes": [
+  {
+   "name": "h2_settings",
+   "tls": {
+    "alpn": "h2",
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "peerCert": {
+     "subject": {
+      "CN": "yjkftzczczc.yjkft.bbroot.com"
+     },
+     "issuer": {
+      "C": "US",
+      "O": "Let's Encrypt",
+      "CN": "YR1"
+     },
+     "valid_from": "Dec  9 15:51:37 2026 GMT",
+     "valid_to": "Mar  9 15:51:36 2027 GMT"
+    }
+   },
+   "remoteSettings": {
+    "headerTableSize": 4096,
+    "enablePush": true,
+    "initialWindowSize": 65536,
+    "maxFrameSize": 16777215,
+    "maxConcurrentStreams": 128,
+    "maxHeaderListSize": 4294967295,
+    "maxHeaderSize": 4294967295,
+    "enableConnectProtocol": false
+   },
+   "localSettings": {
+    "headerTableSize": 4096,
+    "enablePush": true,
+    "initialWindowSize": 65535,
+    "maxFrameSize": 16384,
+    "maxConcurrentStreams": 4294967295,
+    "maxHeaderListSize": 4294967295,
+    "maxHeaderSize": 4294967295,
+    "enableConnectProtocol": false
+   },
+   "status": 200,
+   "headers": {
+    ":status": 200,
+    "server": "nginx",
+    "date": "Fri, 18 Dec 2026 09:54:00 GMT",
+    "content-type": "text/html; charset=UTF-8",
+    "content-length": "2999",
+    "vary": "Accept-Encoding, Origin",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-xss-protection": "1; mode=block",
+    "permissions-policy": "geolocation=(), microphone=(), camera=(), payment=(), usb=()",
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "accept-ranges": "bytes",
+    "cache-control": "public, max-age=0",
+    "last-modified": "Tue, 15 Dec 2026 08:44:43 GMT",
+    "etag": "W/\"bb7-1a278e01cca\""
+   },
+   "bodyLen": 2999,
+   "bodyHead": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">\n  <meta na",
+   "timeout": true
+  },
+  {
+   "name": "identity",
+   "encoding": "identity",
+   "bodyLen": 2,
+   "error": "connect ETIMEDOUT 206.187.201.175:443"
+  },
+  {
+   "name": "gzip",
+   "encoding": "gzip",
+   "bodyLen": 22,
+   "error": "connect ETIMEDOUT 206.187.201.175:443"
+  },
+  {
+   "name": "br",
+   "encoding": "br",
+   "bodyLen": 6,
+   "error": "connect ETIMEDOUT 206.187.201.175:443"
+  },
+  {
+   "name": "br_invalid",
+   "encoding": "br",
+   "bodyLen": 4,
+   "error": "connect ETIMEDOUT 206.187.201.175:443"
+  }
+ ]
+}

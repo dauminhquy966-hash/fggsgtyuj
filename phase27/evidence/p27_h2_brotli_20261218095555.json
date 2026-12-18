@@ -1,0 +1,43 @@
+{
+ "ts": "2026-12-18T09:55:55.561Z",
+ "host": "yjkftzczczc.yjkft.bbroot.com",
+ "proxy": "http://127.0.0.1:7897",
+ "probes": [
+  {
+   "name": "identity",
+   "encoding": "identity",
+   "bodyLen": 2,
+   "status": 200,
+   "respHeaders": "HTTP/1.1 200 OK\r\nServer: nginx\r\nDate: Fri, 18 Dec 2026 09:55:56 GMT\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 58\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nX-XSS-Protection: 1; mode=block\r\nPermissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nAccess-Control-Allow-Origin: https://yjkftzczczc.yjkft.bbroot.com\r\nVary: Origin\r\nRateLimit-Policy: 20;w=900\r\nRateLimit-Limit: 20\r\nRateLimit-Remaining: 19\r\nRateLimit-Reset: 900\r\nETag: W/\"3a-cnGhBGLK1j13oNjW3NqLGIjvDcE\"",
+   "respLen": 58,
+   "respHead": "{\"code\":2,\"msg\":\"账号或密码不能为空\",\"data\":null}"
+  },
+  {
+   "name": "gzip",
+   "encoding": "gzip",
+   "bodyLen": 22,
+   "status": 200,
+   "respHeaders": "HTTP/1.1 200 OK\r\nServer: nginx\r\nDate: Fri, 18 Dec 2026 09:55:58 GMT\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 58\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nX-XSS-Protection: 1; mode=block\r\nPermissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nAccess-Control-Allow-Origin: https://yjkftzczczc.yjkft.bbroot.com\r\nVary: Origin\r\nRateLimit-Policy: 20;w=900\r\nRateLimit-Limit: 20\r\nRateLimit-Remaining: 18\r\nRateLimit-Reset: 898\r\nETag: W/\"3a-cnGhBGLK1j13oNjW3NqLGIjvDcE\"",
+   "respLen": 58,
+   "respHead": "{\"code\":2,\"msg\":\"账号或密码不能为空\",\"data\":null}"
+  },
+  {
+   "name": "br",
+   "encoding": "br",
+   "bodyLen": 6,
+   "status": 415,
+   "respHeaders": "HTTP/1.1 415 Unsupported Media Type\r\nServer: nginx\r\nDate: Fri, 18 Dec 2026 09:56:02 GMT\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 66\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nX-XSS-Protection: 1; mode=block\r\nPermissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nAccess-Control-Allow-Origin: https://yjkftzczczc.yjkft.bbroot.com\r\nVary: Origin\r\nETag: W/\"42-JQWE6gcY1P0MD3LgUOcCZ6xPgzc\"",
+   "respLen": 66,
+   "respHead": "{\"code\":1,\"msg\":\"unsupported content encoding \\\"br\\\"\",\"data\":null}"
+  },
+  {
+   "name": "br_invalid",
+   "encoding": "br",
+   "bodyLen": 4,
+   "status": 415,
+   "respHeaders": "HTTP/1.1 415 Unsupported Media Type\r\nServer: nginx\r\nDate: Fri, 18 Dec 2026 09:56:05 GMT\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 66\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nX-XSS-Protection: 1; mode=block\r\nPermissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nAccess-Control-Allow-Origin: https://yjkftzczczc.yjkft.bbroot.com\r\nVary: Origin\r\nETag: W/\"42-JQWE6gcY1P0MD3LgUOcCZ6xPgzc\"",
+   "respLen": 66,
+   "respHead": "{\"code\":1,\"msg\":\"unsupported content encoding \\\"br\\\"\",\"data\":null}"
+  }
+ ]
+}

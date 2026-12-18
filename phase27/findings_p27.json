@@ -1,0 +1,53 @@
+{
+ "phase": 27,
+ "date": "2026-12-18",
+ "target": "https://yjkftzczczc.yjkft.bbroot.com (206.187.201.175)",
+ "egress": "http://127.0.0.1:7897",
+ "goal": "confirm h2 fingerprint and whether Express body-parser accepts br (CVE-2026-111497 applicability)",
+ "findings": [
+  {
+   "id": "P27-01",
+   "severity": "info",
+   "status": "confirmed",
+   "title": "HTTP/2 over TLS 确认可用；SETTINGS 为 nginx 默认值，版本仍无法指纹",
+   "detail": "ALPN h2, TLS1.3 TLS_AES_256_GCM_SHA384; remoteSettings headerTableSize=4096 enablePush=true initialWindowSize=65536 maxFrameSize=16777215 maxConcurrentStreams=128 maxHeaderListSize=4294967295 enableConnectProtocol=false; GET / 200 2999B etag W/\"bb7-1a278e01cca\" server nginx (no version). CVE-2026-123007/123633 HTTP/2 preconditions confirmed, exact nginx build still unknown.",
+   "evidence": [
+    "phase27/evidence/p27_h2_brotli_20261218095359.json"
+   ]
+  },
+  {
+   "id": "P27-02",
+   "severity": "info",
+   "status": "negative",
+   "title": "body-parser 不接受 Content-Encoding: br（415）→ CVE-2026-111497 body-parser 路径排除",
+   "detail": "POST /api/auth/login {}: identity 200 账号或密码不能为空; gzip 200 same; br (valid brotli {}) 415 unsupported content encoding \"br\"; br invalid 415 same. body-parser 1.x (Express 4) only supports identity/gzip/deflate; br support added in body-parser 2.0.0 (Express 5). Residual: fetch()/undici consuming malicious Brotli response via SSRF endpoints, untested.",
+   "evidence": [
+    "phase27/evidence/p27_h2_brotli_20261218095555.json"
+   ]
+  },
+  {
+   "id": "P27-03",
+   "severity": "info",
+   "status": "note",
+   "title": "首次 POST 探针误直连（ETIMEDOUT，无请求发出），已改为隧道内手写 HTTP/1.1",
+   "detail": "First run 20261218095359: 4 POST probes used https.request with createConnection but agent:false caused direct connect to 206.187.201.175:443 -> ETIMEDOUT; no TCP/HTTP reached target. Rerun 20261218095555 over CONNECT tunnel with raw HTTP/1.1 on TLS socket; all via Clash.",
+   "evidence": [
+    "phase27/evidence/p27_h2_brotli_20261218095359.json",
+    "phase27/evidence/p27_h2_brotli_20261218095555.json"
+   ]
+  }
+ ],
+ "negatives": [
+  "no br support in request body parser (415) -> Node2Shell via body-parser not applicable",
+  "no version leak from h2 SETTINGS or headers"
+ ],
+ "side_effects": [
+  "none: empty login body only returns validation error; no account touched"
+ ],
+ "artifacts": [
+  "phase27/p27_h2_brotli_probe.js",
+  "phase27/REPORT_p27.md",
+  "phase27/findings_p27.json",
+  "phase27/evidence/*"
+ ]
+}
