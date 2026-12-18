@@ -1,0 +1,232 @@
+=== 0. packages / build ===
+CentOS Linux release 7.9.2009 (Core)
+nginx-1.20.1-1.el7.ngx.x86_64
+glibc-2.17-317.el7.x86_64
+logrotate-3.8.6-19.el7.x86_64
+nginx
+version:
+nginx/1.20.1
+built
+by
+gcc
+4.8.5
+20150623
+(Red
+Hat
+4.8.5-44)
+(GCC)
+
+built
+with
+OpenSSL
+1.0.2k-fips
+
+26
+Jan
+2017
+TLS
+SNI
+support
+enabled
+configure
+arguments:
+--prefix=/etc/nginx
+--sbin-path=/usr/sbin/nginx
+--modules-path=/usr/lib64/nginx/modules
+--conf-path=/etc/nginx/nginx.conf
+--error-log-path=/var/log/nginx/error.log
+--http-log-path=/var/log/nginx/access.log
+--pid-path=/var/run/nginx.pid
+--lock-path=/var/run/nginx.lock
+--http-client-body-temp-path=/var/cache/nginx/client_temp
+--http-proxy-temp-path=/var/cache/nginx/proxy_temp
+--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp
+--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp
+--http-scgi-temp-path=/var/cache/nginx/scgi_temp
+--user=nginx
+--group=nginx
+--with-compat
+--with-file-aio
+--with-threads
+--with-http_addition_module
+--with-http_auth_request_module
+--with-http_dav_module
+--with-http_flv_module
+--with-http_gunzip_module
+--with-http_gzip_static_module
+--with-http_mp4_module
+--with-http_random_index_module
+--with-http_realip_module
+--with-http_secure_link_module
+--with-http_slice_module
+--with-http_ssl_module
+--with-http_stub_status_module
+--with-http_sub_module
+--with-http_v2_module
+--with-mail
+--with-mail_ssl_module
+--with-stream
+--with-stream_realip_module
+--with-stream_ssl_module
+--with-stream_ssl_preread_module
+--with-cc-opt='-O2
+-g
+-pipe
+-Wall
+-Wp,-D_FORTIFY_SOURCE=2
+-fexceptions
+-fstack-protector-strong
+--param=ssp-buffer-size=4
+-grecord-gcc-switches
+-m64
+-mtune=generic
+-fPIC'
+--with-ld-opt='-Wl,-z,relro
+-Wl,-z,now
+-pie'
+=== 1. rpm file list (key paths) ===
+/etc/logrotate.d/nginx
+/etc/nginx
+/etc/nginx/conf.d
+/etc/nginx/conf.d/default.conf
+/etc/nginx/fastcgi_params
+/etc/nginx/mime.types
+/etc/nginx/modules
+/etc/nginx/nginx.conf
+/etc/nginx/scgi_params
+/etc/nginx/uwsgi_params
+/usr/lib/systemd/system/nginx-debug.service
+/usr/lib/systemd/system/nginx.service
+/usr/lib64/nginx
+/usr/lib64/nginx/modules
+/usr/sbin/nginx
+/usr/sbin/nginx-debug
+/usr/share/nginx
+/usr/share/nginx/html
+/usr/share/nginx/html/50x.html
+/usr/share/nginx/html/index.html
+/var/cache/nginx
+/var/log/nginx
+=== 2. permissions (static, before start) ===
+drwxr-xr-x 3 root root 4096 Dec 18 02:50 /etc/nginx
+drwxr-xr-x 2 root root 4096 Dec 18 02:50 /etc/nginx/conf.d
+drwxr-xr-x 1 root root 4096 Dec 18 02:57 /run
+drwxr-xr-x 3 root root 4096 Dec 18 02:50 /usr/share/nginx
+drwxr-xr-x 2 root root 4096 Dec 18 02:50 /usr/share/nginx/html
+drwxr-xr-x 7 root root 4096 Dec 18 02:57 /var/cache/nginx
+drwxr-xr-x 2 root root 4096 Dec 18 02:50 /var/log/nginx
+lrwxrwxrwx 1 root root    6 Nov 13  2020 /var/run -> ../run
+-rw-r--r-- 1 root root     351 May 25  2021 /etc/logrotate.d/nginx
+-rw-r--r-- 1 root root     648 May 25  2021 /etc/nginx/nginx.conf
+-rw-r--r-- 1 root root     469 May 25  2021 /usr/lib/systemd/system/nginx.service
+-rwxr-xr-x 1 root root 1373656 May 25  2021 /usr/sbin/nginx
+=== 3. logrotate config (nginx.org RPM) ===
+/var/log/nginx/*.log {
+        daily
+        missingok
+        rotate 52
+        compress
+        delaycompress
+        notifempty
+        create 640 nginx adm
+        sharedscripts
+        postrotate
+                if [ -f /var/run/nginx.pid ]; then
+                        kill -USR1 `cat /var/run/nginx.pid`
+                fi
+        endscript
+}
+=== 4. systemd unit ===
+[Unit]
+Description=nginx - high performance web server
+Documentation=http://nginx.org/en/docs/
+After=network-online.target remote-fs.target nss-lookup.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=/var/run/nginx.pid
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/bin/sh -c "/bin/kill -s HUP $(/bin/cat /var/run/nginx.pid)"
+ExecStop=/bin/sh -c "/bin/kill -s TERM $(/bin/cat /var/run/nginx.pid)"
+
+[Install]
+WantedBy=multi-user.target
+=== 5. logrotate daily job + global conf ===
+#!/bin/sh
+
+/usr/sbin/logrotate -s /var/lib/logrotate/logrotate.status /etc/logrotate.conf
+EXITVALUE=$?
+if [ $EXITVALUE != 0 ]; then
+    /usr/bin/logger -t logrotate "ALERT exited abnormally with [$EXITVALUE]"
+fi
+exit 0
+weekly
+rotate 4
+create
+dateext
+include /etc/logrotate.d
+/var/log/wtmp {
+    monthly
+    create 0664 root utmp
+	minsize 1M
+    rotate 1
+}
+/var/log/btmp {
+    missingok
+    monthly
+    create 0600 root utmp
+    rotate 1
+}
+=== 6. start nginx with default RPM paths (listen 127.0.0.1:19324) ===
+--- runtime perms created by master (root) ---
+700 nginx:root /var/cache/nginx/client_temp
+700 nginx:root /var/cache/nginx/fastcgi_temp
+700 nginx:root /var/cache/nginx/proxy_temp
+700 nginx:root /var/cache/nginx/scgi_temp
+700 nginx:root /var/cache/nginx/uwsgi_temp
+755 root:root /var/cache/nginx
+-rw-r--r-- 1 root root    4 Dec 18 02:57 /run/nginx.pid
+
+/var/log/nginx:
+total 20
+drwxr-xr-x 2 root  root 4096 Dec 18 02:50 .
+drwxr-xr-x 1 root  root 4096 Dec 18 02:50 ..
+-rw-r----- 1 nginx adm    84 Dec 18 02:57 access.log
+-rw-r----- 1 nginx adm  1410 Dec 18 02:57 error.log
+    354 root     nginx: master process /usr/sbin/nginx -c /tmp/nd_test.conf
+    355 nginx    nginx: worker process
+=== 7. nginx user access tests (default surface) ===
+/var/log/nginx exists read=yes write=no
+/var/log/nginx/access.log exists read=yes write=yes
+/var/log/nginx/error.log exists read=yes write=yes
+/var/cache/nginx exists read=yes write=no
+/var/cache/nginx/client_temp exists read=yes write=yes
+/run exists read=yes write=no
+/run/nginx.pid exists read=yes write=no
+/etc/nginx exists read=yes write=no
+/etc/nginx/nginx.conf exists read=yes write=no
+/etc/nginx/conf.d exists read=yes write=no
+/etc/nginx/conf.d/default.conf exists read=yes write=no
+/etc/logrotate.d/nginx exists read=yes write=no
+/usr/lib/systemd/system/nginx.service exists read=yes write=no
+/usr/sbin/nginx exists read=yes write=no
+/usr/share/nginx/html exists read=yes write=no
+--- nginx can create new file in /var/log/nginx? ---
+touch: cannot touch '/var/log/nginx/zz_probe': Permission denied
+denied
+--- nginx can create new file in /var/cache/nginx/client_temp? ---
+CREATED
+--- nginx can create file in /run? ---
+touch: cannot touch '/run/zz_probe': Permission denied
+denied
+=== 8. nginx-owned paths (after start) ===
+640 nginx:adm /var/log/nginx/access.log
+640 nginx:adm /var/log/nginx/error.log
+700 nginx:root /var/cache/nginx/client_temp
+700 nginx:root /var/cache/nginx/fastcgi_temp
+700 nginx:root /var/cache/nginx/proxy_temp
+700 nginx:root /var/cache/nginx/scgi_temp
+700 nginx:root /var/cache/nginx/uwsgi_temp
+=== 9. stop test instance ===
+=== done ===

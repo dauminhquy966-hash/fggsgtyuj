@@ -1076,6 +1076,73 @@
         "phase10_tx/c7lab/evidence/heapdump_v5r.bin.runs.json",
         "phase10_tx/c7lab/evidence/heapdump_v5r.bin.json"
       ]
+    },
+    {
+      "id": "PH10-RPM-SURF-01",
+      "title": "Stage II-C: nginx.org EL7 RPM default install surface audit from the worker perspective (c7rpm): worker-writable only 2 log files (640 nginx:adm) + 5 cache temp dirs (700 nginx:root); /var/log/nginx dir, /run, /etc/nginx, logrotate snippet, systemd unit, binary all root-owned/not writable; no worker->root path; build flags include FORTIFY_SOURCE=2, stack-protector-strong, PIE/RELRO/BIND_NOW",
+      "ts_utc": "2026-12-18T02:57Z",
+      "target_requests": 0,
+      "writes": "none on target; read-only audit + temporary test nginx (127.0.0.1:19324) inside local container c7rpm on VPS 104.248.156.75",
+      "lab": "c7rpm = centos:7 + nginx-1.20.1-1.el7.ngx.x86_64.rpm + logrotate-3.8.6-19.el7.x86_64.rpm (glibc 2.17-317)",
+      "build_flags": {
+        "gcc": "4.8.5",
+        "openssl": "1.0.2k-fips",
+        "cc_opt": "-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -m64 -mtune=generic -fPIC",
+        "ld_opt": "-Wl,-z,relro -Wl,-z,now -pie",
+        "prefix": "/etc/nginx",
+        "pid": "/var/run/nginx.pid",
+        "temp_paths": "/var/cache/nginx/{client,proxy,fastcgi,uwsgi,scgi}_temp"
+      },
+      "static_perms": {
+        "/etc/nginx": "root:root 755",
+        "/etc/nginx/nginx.conf": "root:root 644",
+        "/etc/nginx/conf.d": "root:root 755",
+        "/usr/share/nginx/html": "root:root 755",
+        "/var/log/nginx": "root:root 755",
+        "/var/cache/nginx": "root:root 755",
+        "/usr/sbin/nginx": "root:root 755",
+        "/etc/logrotate.d/nginx": "root:root 644",
+        "/usr/lib/systemd/system/nginx.service": "root:root 644",
+        "/run": "root:root 755"
+      },
+      "runtime_perms": {
+        "/var/cache/nginx/client_temp": "700 nginx:root",
+        "/var/cache/nginx/proxy_temp": "700 nginx:root",
+        "/var/cache/nginx/fastcgi_temp": "700 nginx:root",
+        "/var/cache/nginx/uwsgi_temp": "700 nginx:root",
+        "/var/cache/nginx/scgi_temp": "700 nginx:root",
+        "/var/log/nginx/access.log": "640 nginx:adm",
+        "/var/log/nginx/error.log": "640 nginx:adm",
+        "/run/nginx.pid": "root:root 644"
+      },
+      "worker_writable": [
+        "/var/log/nginx/access.log",
+        "/var/log/nginx/error.log",
+        "/var/cache/nginx/{client,proxy,fastcgi,uwsgi,scgi}_temp"
+      ],
+      "worker_not_writable": [
+        "/var/log/nginx (dir; touch denied)",
+        "/run",
+        "/run/nginx.pid",
+        "/etc/nginx",
+        "/etc/nginx/nginx.conf",
+        "/etc/nginx/conf.d",
+        "/etc/logrotate.d/nginx",
+        "/usr/lib/systemd/system/nginx.service",
+        "/usr/sbin/nginx",
+        "/usr/share/nginx/html"
+      ],
+      "root_consumers": {
+        "systemd": "ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf; ExecReload/Stop=/bin/sh -c kill -s HUP|TERM $(cat /var/run/nginx.pid)",
+        "logrotate": "/etc/cron.daily/logrotate runs /usr/sbin/logrotate -s /var/lib/logrotate/logrotate.status /etc/logrotate.conf as root; snippet /etc/logrotate.d/nginx rotates /var/log/nginx/*.log, create 640 nginx adm, postrotate kill -USR1 `cat /var/run/nginx.pid`"
+      },
+      "conclusion": "default nginx.org EL7 RPM install surface yields no worker->root local path; worker can only append to the two log files and write inside the five 700 nginx:root temp dirs; log dir root-owned prevents symlink swap; pid in root-only /run; hardening notes updated in REMEDIATION_TX 3.3 item 4",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/stage2c_rpm_surface_audit.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/stage2/stage2c_rpm_surface_audit.sh"
+      ]
     }
   ]
 }

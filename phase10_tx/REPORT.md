@@ -495,6 +495,20 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **判定**：PoolSlip×Rift 链对 nginx 1.20.1 的 nginx.org EL7 RPM 构建同样成立（结构布局不变，仅堆起始相对常量与 libc 泄漏 delta 随构建/启动环境小幅偏移）；阶段 I 本地能力证明现覆盖源码构建与 EL7 RPM 构建两种形态。线上目标配置仍无触发形态（§3.13：`/api/*` 直达 PocketBase、无 rewrite/重叠捕获/alias/map），**不能直接移植到 `txzxkf.com`**；本轮目标零请求。
 
 
+## 3.19 阶段 II-C（PH10-RPM-SURF-01）：nginx.org EL7 RPM 默认安装面审计（worker 视角，2026-12-18 02:57 UTC，目标零请求）
+
+承接 §3.17（阶段 II-B，源码编译靶容器）与 §3.18（EL7 RPM 靶容器 `c7rpm`），本轮审计 nginx.org EL7 RPM 默认安装/运行面（`nginx-1.20.1-1.el7.ngx`，glibc 2.17-317，另装 `logrotate-3.8.6-19.el7` 以还原主机 daily 任务）：脚本 `c7lab/scripts/stage2/stage2c_rpm_surface_audit.sh`，证据 `c7lab/evidence/stage2c_rpm_surface_audit.txt`（6558 B）。
+
+- **构建参数（`nginx -V`）**：gcc 4.8.5，OpenSSL 1.0.2k-fips；`--prefix=/etc/nginx --pid-path=/var/run/nginx.pid --lock-path=/var/run/nginx.lock --http-*-temp-path=/var/cache/nginx/*_temp`；`--with-cc-opt='-O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -m64 -mtune=generic -fPIC'`、`--with-ld-opt='-Wl,-z,relro -Wl,-z,now -pie'`；模块含 `http_v2`、`stream`、`mail`、`realip`、`secure_link`、`slice`、`stub_status` 等。
+- **静态权限（安装后）**：`/etc/nginx`、`/etc/nginx/conf.d`、`/usr/share/nginx/html`、`/var/log/nginx`、`/var/cache/nginx` 均 `root:root 0755`；`/etc/nginx/nginx.conf`、`/etc/logrotate.d/nginx`、`/usr/lib/systemd/system/nginx.service`、`/usr/sbin/nginx` 均 `root:root`（0644/0644/0644/0755）；`/run` 为 `root:root 0755`（`/var/run -> ../run`）。
+- **默认路径运行态（master 为 root）**：启动后 master 创建 `/var/cache/nginx/{client_temp,fastcgi_temp,proxy_temp,scgi_temp,uwsgi_temp}`，模式 **700 `nginx:root`**；`/var/log/nginx/{access,error}.log` 为 **640 `nginx:adm`**；`/run/nginx.pid` 为 `root:root 0644`。
+- **worker（nginx 用户）可写面**：`access.log`、`error.log`（可写）、`/var/cache/nginx/client_temp`（可写，实测 `touch` 创建成功）；**不可写**：`/var/log/nginx` 目录（`touch` 拒绝，不能新建/替换文件或做符号链接交换）、`/run`（拒绝）、`/etc/nginx`、`/etc/nginx/nginx.conf`、`/etc/nginx/conf.d`、`/etc/logrotate.d/nginx`、`/usr/lib/systemd/system/nginx.service`、`/usr/sbin/nginx`、`/usr/share/nginx/html`。
+- **root 侧消费者**：
+  - systemd unit：`ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf`；`ExecReload`/`ExecStop` 为 `/bin/sh -c "/bin/kill -s HUP|TERM $(/bin/cat /var/run/nginx.pid)"` —— pid 文件在 root-only 的 `/run`，nginx 用户不可篡改；unit 与二进制 root-owned。
+  - logrotate：`/etc/cron.daily/logrotate` 以 root 执行 `/usr/sbin/logrotate -s /var/lib/logrotate/logrotate.status /etc/logrotate.conf`；全局 `include /etc/logrotate.d`；nginx 片段（root 0644）对 `/var/log/nginx/*.log` 每日轮转、`create 640 nginx adm`、`postrotate kill -USR1 \`cat /var/run/nginx.pid\``。日志目录 `0755 root:root` 不可被 nginx 写入新文件，故无法做日志文件替换/符号链接攻击；worker 仅能向既有日志文件追加内容（日志注入面，非 root 向量）。
+- **判定**：nginx.org EL7 RPM 默认安装面下，nginx worker 可写对象仅 2 个日志文件 + 5 个 `700 nginx:root` 的缓存临时目录；所有 root 侧消费的文件/配置/二进制/pid 均不可被 nginx 改写，无 worker→root 本地路径。加固要点：保持默认路径（不要把 `*_temp_path`/日志/pid 指到 nginx 可写或他人可写目录）；`/etc/logrotate.d/nginx` 与 unit 保持 root-owned；可选的 unit 加固 `ProtectSystem=full`、`PrivateTmp=true`（不影响 worker 读写日志与缓存的前提下）。已补入 `REMEDIATION_TX.md §3.3` 第 4 条。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -515,6 +529,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/REMEDIATION_TX.md`：tx 线正式整改清单（P0–P3 优先级：TX-01/TX-02/messages 注入、PH10-01 nginx 升级 1.31.11+/1.30.9+、TX-03/05、PocketBase≥0.39.7、SSH/TLS 加固；残留清理 2 访客/2 工单/9 消息/7 上传；16 条回归验收断言；阶段 I/II 状态说明；2026-12-18）。
 - `phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh`、`phase10_tx/c7lab/evidence/stage2b_worker_audit.txt`：阶段 II-B worker 视角本地提权面审计（CentOS 7.9.2009 / glibc 2.17-326；文件能力、SUID、可写面、敏感路径、cron/systemd、sysctl、newuidmap 助手；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/scenario_v5r.py`、`run_v5r.sh`、`c7rpm_setup.sh`、`phase10_tx/c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`、`heapdump_v5r.bin.runs.json`/`.json`：阶段 I 移植——nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx，glibc 2.17-317）上 PoolSlip×Rift worker 级 `system()` 复现（H0_OFF=0xfc030、CMD_HOLDER_OFF=0x27680 标定；2/2 成功；2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/scripts/stage2/stage2c_rpm_surface_audit.sh`、`phase10_tx/c7lab/evidence/stage2c_rpm_surface_audit.txt`：阶段 II-C nginx.org EL7 RPM 默认安装面审计（构建参数、静态/运行态权限、logrotate/systemd 消费者、worker 可写面；2026-12-18，目标零请求）。
 
 ## 5. 下一步
 
