@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{Rt as t}from"./vendor-icons--S9LI9qA.js";import{s as n}from"./vendor-react-BsivsVOC.js";var r=e(t(),1);function i(e){let t=n();return r.useMemo(()=>{try{var n;return(n=new URLSearchParams(t.search).get(e))==null?``:n}catch(e){return``}},[e,t.search])}export{i as t};

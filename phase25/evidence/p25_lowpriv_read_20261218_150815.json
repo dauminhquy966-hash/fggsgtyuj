@@ -6,42 +6,42 @@
    "path": "/api/payment/list",
    "status": 200,
    "len": 93,
-   "head_len": 93
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":{\"list\":[],\"page\":1,\"pageSize\":50,\"total\":0,\"totalPages\":0}}"
   },
   {
    "name": "admin_payment_list",
    "path": "/api/payment/list",
    "status": 200,
    "len": 1333,
-   "head_len": 600
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":{\"list\":[{\"id\":10,\"agentAccount\":\"qwezxc620\",\"orderNumber\":\"6.50389100014722e+15\",\"amount\":200,\"status\":\"pending\",\"createdAt\":\"2026-12-15 12:18:24\"},{\"id\":9,\"agentAccount\":\"kkkk7777\",\"orderNumber\":\"7.90804546289362e+15\",\"amount\":999,\"status\":\"pending\",\"createdAt\":\"2026-12-14 14:20:59\"},{\"id\":8,\"agentAccount\":\"kkkk7777\",\"orderNumber\":\"2.54120065357077e+15\",\"amount\":999,\"status\":\"pending\",\"createdAt\":\"2026-12-14 13:40:59\"},{\"id\":7,\"agentAccount\":\"wyhh\",\"orderNumber\":\"1.44228976774274e+15\",\"amount\":250,\"status\":\"pending\",\"createdAt\":\"2026-12-14 05:19:32\"},{\"id\":6,"
   },
   {
    "name": "low_custom_anti_red_list",
    "path": "/api/custom-anti-red/list",
    "status": 200,
    "len": 36,
-   "head_len": 36
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
   },
   {
    "name": "low_domain_list",
    "path": "/api/domain/list",
    "status": 200,
    "len": 82,
-   "head_len": 82
+   "head": "{\"code\":0,\"msg\":\"success\",\"systemDomain\":\"yjkftzczczc.yjkft.bbroot.com\",\"data\":[]}"
   },
   {
    "name": "low_chat_cards",
    "path": "/api/chat/cards",
    "status": 200,
    "len": 36,
-   "head_len": 36
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":[]}"
   },
   {
    "name": "low_phrases",
    "path": "/api/chat/phrases",
    "status": 200,
    "len": 167,
-   "head_len": 147
+   "head": "{\"code\":0,\"msg\":\"success\",\"data\":[{\"id\":3,\"agentAccount\":\"@xk5520\",\"category\":\"custom\",\"content\":\"你好 有什么可以帮到您\",\"createdAt\":\"2026-11-30 12:40:10\"}]}"
   }
  ]
 }

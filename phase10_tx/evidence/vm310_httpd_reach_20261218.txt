@@ -1,0 +1,93 @@
+### date: 2026-12-18T10:29:42Z kernel: 3.10.0-1160.el7.x86_64 selinux: Enforcing
+### rpm: sudo-1.8.23-10.el7_9.3.x86_64 polkit-0.112-26.el7.x86_64 PackageKit-1.1.10-2.el7.centos.x86_64 nginx-1.20.1-1.el7.ngx.x86_64 
+### sudo changelog CVE-2021-3156 entries: 1  (>=1 => fixed build)
+### httpd_tmp_exec: httpd_tmp_exec --> off
+### kernel modules:
+  algif_aead: ABSENT
+  algif_skcipher: ABSENT
+  espintcp: ABSENT
+  esp4: /lib/modules/3.10.0-1160.el7.x86_64/kernel/net/ipv4/esp4.ko.xz
+  esp6: /lib/modules/3.10.0-1160.el7.x86_64/kernel/net/ipv6/esp6.ko.xz
+  tls: ABSENT
+  sctp: /lib/modules/3.10.0-1160.el7.x86_64/kernel/net/sctp/sctp.ko.xz
+  xfrm_user: ABSENT
+### kernel config flags:
+CONFIG_XFRM_USER=y
+CONFIG_INET_ESP=m
+CONFIG_CRYPTO_USER_API=y
+### sesearch:
+-- allow httpd_t sudo_exec_t file:
+Found 2 semantic av rules:
+   allow httpd_t application_exec_type : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+   allow domain file_type : file map ; 
+
+-- type_transition from httpd_t to sudo_exec_t:
+
+
+-- allow httpd_t rpm_script_tmp_t:
+Found 11 semantic av rules:
+   allow domain rpm_script_tmp_t : fifo_file { ioctl read write getattr lock append } ; 
+   allow domain rpm_script_tmp_t : lnk_file { read getattr } ; 
+   allow domain tmpfile : file { ioctl read getattr lock append open } ; 
+   allow httpd_t file_type : dir { getattr search open } ; 
+   allow domain rpm_script_tmp_t : file { ioctl read getattr lock open } ; 
+   allow httpd_t file_type : filesystem getattr ; 
+   allow domain rpm_script_tmp_t : dir { getattr search open } ; 
+-- allow httpd_t system_dbusd_t unix_stream_socket:
+Found 1 semantic av rules:
+   allow httpd_t system_dbusd_t : unix_stream_socket connectto ; 
+
+-- allow httpd_t shadow_t:
+Found 6 semantic av rules:
+   allow httpd_t file_type : dir { getattr search open } ; 
+   allow httpd_t file_type : filesystem getattr ; 
+   allow domain file_type : lnk_file map ; 
+-- boolean httpd_tmp_exec:
+Found 2 semantic av rules:
+   allow httpd_t httpd_tmp_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+   allow httpd_sys_script_t httpd_tmp_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+
+### starting wrapper via systemd (timeout 70s)
+Job for nginx.service failed. See "systemctl status nginx.service" and "journalctl -xe" for details.
+systemctl rc=1
+### out.txt (ran in httpd_t):
+== id ==
+uid=1000(labuser) gid=1000(labuser) groups=1000(labuser) context=system_u:system_r:httpd_t:s0
+system_u:system_r:httpd_t:s0
+== pkexec version ==
+pkexec version 0.112
+== sudo -n id ==
+sudo: unable to open /run/sudo/ts/labuser: Permission denied
+sudo: unable to open audit system: Permission denied
+sudo: a password is required
+rc=1
+== sudoedit -s / ==
+usage: sudoedit [-AknS] [-r role] [-t type] [-C num] [-g group] [-h host] [-p
+                prompt] [-T timeout] [-u user] file ...
+rc=0
+== dbus PackageKit probe ==
+ERROR:dbus.proxies:Introspect error on :1.28:/org/freedesktop/PackageKit: dbus.exceptions.DBusException: org.freedesktop.DBus.Error.AccessDenied: An SELinux policy prevents this sender from sending this message to this recipient, 0 matched rules; type="method_call", sender=":1.27" (uid=1000 pid=1247 comm="python /tmp/wrap_out/pkgkit_probe_vm.py /tmp/wrap_") interface="org.freedesktop.DBus.Introspectable" member="Introspect" error name="(unset)" requested_reply="0" destination=":1.28" (uid=0 pid=1248 comm="/usr/libexec/packagekitd ")
+Traceback (most recent call last):
+  File "/tmp/wrap_out/pkgkit_probe_vm.py", line 11, in <module>
+    tid = pk.CreateTransaction(dbus_interface='org.freedesktop.PackageKit')
+  File "/usr/lib64/python2.7/site-packages/dbus/proxies.py", line 70, in __call__
+    return self._proxy_method(*args, **keywords)
+  File "/usr/lib64/python2.7/site-packages/dbus/proxies.py", line 145, in __call__
+    **keywords)
+  File "/usr/lib64/python2.7/site-packages/dbus/connection.py", line 651, in call_blocking
+    message, timeout)
+dbus.exceptions.DBusException: org.freedesktop.DBus.Error.AccessDenied: An SELinux policy prevents this sender from sending this message to this recipient, 0 matched rules; type="method_call", sender=":1.27" (uid=1000 pid=1247 comm="python /tmp/wrap_out/pkgkit_probe_vm.py /tmp/wrap_") interface="org.freedesktop.PackageKit" member="CreateTransaction" error name="(unset)" requested_reply="0" destination=":1.28" (uid=0 pid=1248 comm="/usr/libexec/packagekitd ")
+== /var/tmp after probe ==
+ls: cannot access /var/tmp/.suid_bash: No such file or directory
+== exec suid payload from httpd_t ==
+timeout: failed to run command ‘/var/tmp/.suid_bash’: No such file or directory
+rc=127
+== done ==
+### recent AVC:
+### restore
+nginx active: active
+root      1265 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1266 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1267 system_u:system_r:httpd_t:s0    nginx: worker process
+suid payload file: ls: cannot access /var/tmp/.suid_bash: No such file or directory
+### report end

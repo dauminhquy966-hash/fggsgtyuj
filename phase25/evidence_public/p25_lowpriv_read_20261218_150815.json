@@ -1,0 +1,47 @@
+{
+ "ts": "2026-12-18 15:08:15",
+ "probes": [
+  {
+   "name": "low_payment_list",
+   "path": "/api/payment/list",
+   "status": 200,
+   "len": 93,
+   "head_len": 93
+  },
+  {
+   "name": "admin_payment_list",
+   "path": "/api/payment/list",
+   "status": 200,
+   "len": 1333,
+   "head_len": 600
+  },
+  {
+   "name": "low_custom_anti_red_list",
+   "path": "/api/custom-anti-red/list",
+   "status": 200,
+   "len": 36,
+   "head_len": 36
+  },
+  {
+   "name": "low_domain_list",
+   "path": "/api/domain/list",
+   "status": 200,
+   "len": 82,
+   "head_len": 82
+  },
+  {
+   "name": "low_chat_cards",
+   "path": "/api/chat/cards",
+   "status": 200,
+   "len": 36,
+   "head_len": 36
+  },
+  {
+   "name": "low_phrases",
+   "path": "/api/chat/phrases",
+   "status": 200,
+   "len": 167,
+   "head_len": 147
+  }
+ ]
+}

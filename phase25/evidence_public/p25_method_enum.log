@@ -1,0 +1,10 @@
+[HIT] PUT /api/announcement/999999 200 46 {"code":1,"msg":"公告不存在","data":null}
+[HIT] DELETE /api/announcement/999999 200 46 {"code":1,"msg":"公告不存在","data":null}
+[HIT] DELETE /api/cardkey/999999 200 46 {"code":1,"msg":"卡密不存在","data":null}
+[HIT] PUT /api/chat-room-product/999999 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] DELETE /api/chat-room-product/999999 200 46 {"code":1,"msg":"商品不存在","data":null}
+[HIT] PUT /api/custom-anti-red/999999 200 52 {"code":1,"msg":"防红记录不存在","data":null}
+[HIT] DELETE /api/custom-anti-red/999999 200 52 {"code":1,"msg":"防红记录不存在","data":null}
+[HIT] DELETE /api/domain/999999 200 46 {"code":1,"msg":"域名不存在","data":null}
+[HIT] DELETE /api/registerkey/999999 200 49 {"code":1,"msg":"注册码不存在","data":null}
+done hits=9 -> C:\Users\austin\WorkBuddy\spaces\2026_12_15_22-01-34\recon_20261217\phase25\evidence\p25_method_enum_20261218_150425.jsonl

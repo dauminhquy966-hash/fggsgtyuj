@@ -1,0 +1,19 @@
+/api/rcs/admins                  POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/admins/update           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/agents/create           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/agents/update           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/agents/delete           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/agents/notify           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/tickets/transfer        POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/customers/delete        POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/notify/report           POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/links/generate          POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+/api/rcs/links/requests/decide   POST {} -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand app-token  -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand gate       -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand rcs        -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand session    -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand dev        -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand test       -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand debug      -> 401 26 {"message":"登录已失效，请重新登录"} 
+gate-cand visitorid  -> 401 26 {"message":"登录已失效，请重新登录"} 

@@ -1,0 +1,30 @@
+{"method": "PUT", "path": "/api/announcement/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/announcement/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/cardkey/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "PUT", "path": "/api/chat-room-product/999999", "status": 200, "len": 46, "head": "{\"code\":1,\"msg\":\"商品不存在\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/chat-room-product/999999", "status": 200, "len": 46, "head": "{\"code\":1,\"msg\":\"商品不存在\",\"data\":null}"}
+{"method": "PUT", "path": "/api/custom-anti-red/999999", "status": 200, "len": 52, "head": "{\"code\":1,\"msg\":\"防红记录不存在\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/custom-anti-red/999999", "status": 200, "len": 52, "head": "{\"code\":1,\"msg\":\"防红记录不存在\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/domain/999999", "status": 200, "len": 46, "head": "{\"code\":1,\"msg\":\"域名不存在\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/registerkey/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "PUT", "path": "/api/admin/users/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/admin/users/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "PUT", "path": "/api/admin/domains/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/admin/domains/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/admin/api-links/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "PUT", "path": "/api/admin/api-links/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/channel/delete/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/custom-anti-red/admin/delete/999999", "status": 404, "len": 181, "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /api/custom-anti-red/admin/delete/999999</pre>\n</body>\n</html>\n"}
+{"method": "DELETE", "path": "/api/payment/delete/999999", "status": 200, "len": 67, "head": "{\"code\":1,\"msg\":\"未找到该订单号的支付记录\",\"data\":null}"}
+{"method": "PUT", "path": "/api/payment/update/999999", "status": 200, "len": 78, "head": "{\"code\":1,\"msg\":\"status 非法，可选: pending / paid / failed\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/chat/session/999999", "status": 200, "len": 46, "head": "{\"code\":1,\"msg\":\"会话不存在\",\"data\":null}"}
+{"method": "DELETE", "path": "/api/chat/cards/999999", "status": 200, "len": 46, "head": "{\"code\":1,\"msg\":\"卡片不存在\",\"data\":null}"}
+{"method": "PUT", "path": "/api/phrases/999999", "status": 404, "len": 157, "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot PUT /api/phrases/999999</pre>\n</body>\n</html>\n"}
+{"method": "DELETE", "path": "/api/phrases/999999", "status": 404, "len": 160, "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot DELETE /api/phrases/999999</pre>\n</body>\n</html>\n"}
+{"method": "POST", "path": "/api/kakou-card/reset/999999", "status": 200, "len": 52, "head": "{\"code\":1,\"msg\":\"卡扣卡片不存在\",\"data\":null}"}
+{"method": "POST", "path": "/api/recharge/admin/cancel/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "POST", "path": "/api/recharge/admin/confirm/999999", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "POST", "path": "/api/admin/api-links/batch-delete", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "POST", "path": "/api/admin/api-links/batch-refund", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "POST", "path": "/api/cardkey/batch-delete", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}
+{"method": "POST", "path": "/api/registerkey/batch-delete", "status": 403, "len": 72, "head": "{\"code\":403,\"msg\":\"无权限访问，仅管理员可操作\",\"data\":null}"}

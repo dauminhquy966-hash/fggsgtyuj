@@ -19,14 +19,14 @@
    "resp": {
     "code": 0,
     "msg": "支付记录创建成功",
-    "data_keys": [
-     "agentAccount",
-     "amount",
-     "createdAt",
-     "id",
-     "orderNumber",
-     "status"
-    ]
+    "data": {
+     "id": 13,
+     "agentAccount": "kftzc",
+     "orderNumber": "p25udeebpay",
+     "amount": 1,
+     "status": "pending",
+     "createdAt": "2026-12-18 15:08:43"
+    }
    }
   },
   {
@@ -39,14 +39,13 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_keys": [
-     "list",
-     "page",
-     "pageSize",
-     "total",
-     "totalPages"
-    ],
-    "list_len": 0
+    "data": {
+     "list": [],
+     "page": 1,
+     "pageSize": 50,
+     "total": 0,
+     "totalPages": 0
+    }
    }
   },
   {
@@ -65,7 +64,8 @@
    "status": 200,
    "resp": {
     "code": 403,
-    "msg": "无权更新该支付记录"
+    "msg": "无权更新该支付记录",
+    "data": null
    }
   },
   {
@@ -77,7 +77,8 @@
    "status": 200,
    "resp": {
     "code": 403,
-    "msg": "无权删除该支付记录"
+    "msg": "无权删除该支付记录",
+    "data": null
    }
   },
   {
@@ -90,14 +91,94 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_keys": [
-     "list",
-     "page",
-     "pageSize",
-     "total",
-     "totalPages"
-    ],
-    "list_len": 10
+    "data": {
+     "list": [
+      {
+       "id": 13,
+       "agentAccount": "kftzc",
+       "orderNumber": "p25udeebpay",
+       "amount": 1,
+       "status": "pending",
+       "createdAt": "2026-12-18 15:08:43"
+      },
+      {
+       "id": 10,
+       "agentAccount": "qwezxc620",
+       "orderNumber": "6.50389100014722e+15",
+       "amount": 200,
+       "status": "pending",
+       "createdAt": "2026-12-15 12:18:24"
+      },
+      {
+       "id": 9,
+       "agentAccount": "kkkk7777",
+       "orderNumber": "7.90804546289362e+15",
+       "amount": 999,
+       "status": "pending",
+       "createdAt": "2026-12-14 14:20:59"
+      },
+      {
+       "id": 8,
+       "agentAccount": "kkkk7777",
+       "orderNumber": "2.54120065357077e+15",
+       "amount": 999,
+       "status": "pending",
+       "createdAt": "2026-12-14 13:40:59"
+      },
+      {
+       "id": 7,
+       "agentAccount": "wyhh",
+       "orderNumber": "1.44228976774274e+15",
+       "amount": 250,
+       "status": "pending",
+       "createdAt": "2026-12-14 05:19:32"
+      },
+      {
+       "id": 6,
+       "agentAccount": "keke1",
+       "orderNumber": "4.99977892013157e+15",
+       "amount": 88,
+       "status": "pending",
+       "createdAt": "2026-12-12 03:15:23"
+      },
+      {
+       "id": 5,
+       "agentAccount": "xm2",
+       "orderNumber": "8.64092919518463e+15",
+       "amount": 0,
+       "status": "pending",
+       "createdAt": "2026-12-11 17:26:07"
+      },
+      {
+       "id": 4,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "1.6549640377792e+15",
+       "amount": 0,
+       "status": "pending",
+       "createdAt": "2026-12-08 15:13:06"
+      },
+      {
+       "id": 3,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "1.01986979650551e+15",
+       "amount": 500,
+       "status": "pending",
+       "createdAt": "2026-12-08 14:17:47"
+      },
+      {
+       "id": 2,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "6.80460638123003e+15",
+       "amount": 500,
+       "status": "pending",
+       "createdAt": "2026-12-08 14:16:59"
+      }
+     ],
+     "page": 1,
+     "pageSize": 50,
+     "total": 10,
+     "totalPages": 1
+    }
    }
   },
   {
@@ -109,7 +190,8 @@
    "status": 200,
    "resp": {
     "code": 0,
-    "msg": "支付记录已删除"
+    "msg": "支付记录已删除",
+    "data": null
    }
   },
   {
@@ -122,14 +204,86 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_keys": [
-     "list",
-     "page",
-     "pageSize",
-     "total",
-     "totalPages"
-    ],
-    "list_len": 9
+    "data": {
+     "list": [
+      {
+       "id": 10,
+       "agentAccount": "qwezxc620",
+       "orderNumber": "6.50389100014722e+15",
+       "amount": 200,
+       "status": "pending",
+       "createdAt": "2026-12-15 12:18:24"
+      },
+      {
+       "id": 9,
+       "agentAccount": "kkkk7777",
+       "orderNumber": "7.90804546289362e+15",
+       "amount": 999,
+       "status": "pending",
+       "createdAt": "2026-12-14 14:20:59"
+      },
+      {
+       "id": 8,
+       "agentAccount": "kkkk7777",
+       "orderNumber": "2.54120065357077e+15",
+       "amount": 999,
+       "status": "pending",
+       "createdAt": "2026-12-14 13:40:59"
+      },
+      {
+       "id": 7,
+       "agentAccount": "wyhh",
+       "orderNumber": "1.44228976774274e+15",
+       "amount": 250,
+       "status": "pending",
+       "createdAt": "2026-12-14 05:19:32"
+      },
+      {
+       "id": 6,
+       "agentAccount": "keke1",
+       "orderNumber": "4.99977892013157e+15",
+       "amount": 88,
+       "status": "pending",
+       "createdAt": "2026-12-12 03:15:23"
+      },
+      {
+       "id": 5,
+       "agentAccount": "xm2",
+       "orderNumber": "8.64092919518463e+15",
+       "amount": 0,
+       "status": "pending",
+       "createdAt": "2026-12-11 17:26:07"
+      },
+      {
+       "id": 4,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "1.6549640377792e+15",
+       "amount": 0,
+       "status": "pending",
+       "createdAt": "2026-12-08 15:13:06"
+      },
+      {
+       "id": 3,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "1.01986979650551e+15",
+       "amount": 500,
+       "status": "pending",
+       "createdAt": "2026-12-08 14:17:47"
+      },
+      {
+       "id": 2,
+       "agentAccount": "@SoulmateYolo",
+       "orderNumber": "6.80460638123003e+15",
+       "amount": 500,
+       "status": "pending",
+       "createdAt": "2026-12-08 14:16:59"
+      }
+     ],
+     "page": 1,
+     "pageSize": 50,
+     "total": 9,
+     "totalPages": 1
+    }
    }
   },
   {
@@ -145,19 +299,19 @@
    "resp": {
     "code": 0,
     "msg": "防红添加成功",
-    "data_keys": [
-     "apiName",
-     "apiUrl",
-     "createdAt",
-     "id",
-     "isActive",
-     "isFree",
-     "name",
-     "updatedAt",
-     "url",
-     "username",
-     "visitCount"
-    ]
+    "data": {
+     "id": 43,
+     "username": "kftzc",
+     "name": "p25udeeb",
+     "apiName": "p25udeeb",
+     "apiUrl": "https://example.invalid/p25udeeb",
+     "url": "https://example.invalid/p25udeeb",
+     "isActive": true,
+     "isFree": true,
+     "visitCount": 0,
+     "createdAt": "2026-12-18 15:08:58",
+     "updatedAt": "2026-12-18 15:08:58"
+    }
    }
   },
   {
@@ -172,7 +326,8 @@
    "status": 200,
    "resp": {
     "code": 403,
-    "msg": "无权操作该防红记录"
+    "msg": "无权操作该防红记录",
+    "data": null
    }
   },
   {
@@ -184,7 +339,8 @@
    "status": 200,
    "resp": {
     "code": 403,
-    "msg": "无权操作该防红记录"
+    "msg": "无权操作该防红记录",
+    "data": null
    }
   },
   {
@@ -197,19 +353,98 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_len": 7,
-    "data_keys": [
-     "apiName",
-     "apiUrl",
-     "createdAt",
-     "id",
-     "isActive",
-     "isFree",
-     "name",
-     "updatedAt",
-     "url",
-     "username",
-     "visitCount"
+    "data": [
+     {
+      "id": 43,
+      "username": "kftzc",
+      "name": "p25udeeb",
+      "apiName": "p25udeeb",
+      "apiUrl": "https://example.invalid/p25udeeb",
+      "url": "https://example.invalid/p25udeeb",
+      "isActive": true,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-18 15:08:58",
+      "updatedAt": "2026-12-18 15:08:58"
+     },
+     {
+      "id": 30,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://nmbae088.dns.army/index.php?fh=",
+      "url": "https://nmbae088.dns.army/index.php?fh=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-13 13:29:17",
+      "updatedAt": "2026-12-16 19:24:46"
+     },
+     {
+      "id": 29,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://cbsbwbwb.xxxhhh.ddns.me/?fh=",
+      "url": "https://cbsbwbwb.xxxhhh.ddns.me/?fh=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-13 13:03:03",
+      "updatedAt": "2026-12-16 19:24:46"
+     },
+     {
+      "id": 26,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://zq7gbz.ydkf7.dns.army/?yushao=",
+      "url": "https://zq7gbz.ydkf7.dns.army/?yushao=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-12 12:33:33",
+      "updatedAt": "2026-12-16 19:24:46"
+     },
+     {
+      "id": 25,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://e6616144.yd77y.dns.army/?yushao=",
+      "url": "https://e6616144.yd77y.dns.army/?yushao=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-12 12:20:52",
+      "updatedAt": "2026-12-16 19:24:46"
+     },
+     {
+      "id": 24,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://777.yd77y.dns.army/?yushao=",
+      "url": "https://777.yd77y.dns.army/?yushao=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 1,
+      "createdAt": "2026-12-11 20:41:06",
+      "updatedAt": "2026-12-16 19:24:46"
+     },
+     {
+      "id": 12,
+      "username": "kftzc",
+      "name": "自定义接口",
+      "apiName": "自定义接口",
+      "apiUrl": "https://sjeiwdwi1771.xxxhhh.ddns.me/?fh=",
+      "url": "https://sjeiwdwi1771.xxxhhh.ddns.me/?fh=",
+      "isActive": false,
+      "isFree": true,
+      "visitCount": 0,
+      "createdAt": "2026-12-02 02:32:00",
+      "updatedAt": "2026-12-16 19:24:46"
+     }
     ]
    }
   },
@@ -222,7 +457,8 @@
    "status": 200,
    "resp": {
     "code": 0,
-    "msg": "防红已删除"
+    "msg": "防红已删除",
+    "data": null
    }
   }
  ]

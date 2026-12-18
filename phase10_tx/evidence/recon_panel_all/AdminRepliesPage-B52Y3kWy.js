@@ -1,0 +1,1 @@
+import e from"./AdminSettingsPage-BnIEpQLU.js";import{t}from"./vendor-react-BsivsVOC.js";var n=t();function r(){return(0,n.jsx)(e,{initialTab:`replies`})}export{r as default};

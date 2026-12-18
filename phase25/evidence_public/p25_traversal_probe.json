@@ -1,0 +1,92 @@
+[
+ {
+  "path": "/uploads../package.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads..%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/%2e%2e/package.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/%2e%2e%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/common/..%2f..%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/common/%2e%2e/%2e%2e/package.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/assets../package.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/assets/%2e%2e/package.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/api/files/1797575678161-81a055af20e847a881feed334d70baa3.json",
+  "status": 200,
+  "len": 9,
+  "head": "p24probe "
+ },
+ {
+  "path": "/api/files/..%2f..%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/api/files/..%2f..%2f..%2fetc%2fpasswd",
+  "status": 400,
+  "len": 150,
+  "head": "<html>\r <head><title>400 Bad Request</title></head>\r <body>\r <center><h1>400 Bad Request</h1></center>\r <hr><center>ngin"
+ },
+ {
+  "path": "/api/files/%2e%2e%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/..%2fpackage.json",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/.env",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ },
+ {
+  "path": "/uploads/.env",
+  "status": 404,
+  "len": 548,
+  "head": "<html>\r <head><title>404 Not Found</title></head>\r <body>\r <center><h1>404 Not Found</h1></center>\r <hr><center>nginx</c"
+ }
+]

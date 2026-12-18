@@ -1,0 +1,249 @@
+{
+ "host": "txzxkf.com",
+ "time_utc": "2026-12-18T06:56:07Z",
+ "results": [
+  {
+   "name": "health",
+   "path": "/api/health",
+   "status": 200,
+   "len": 51,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"API is healthy.\",\"code\":200,\"data\":{}}\n"
+  },
+  {
+   "name": "epoch",
+   "path": "/api/rcs/data/epoch",
+   "status": 200,
+   "len": 13,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"epoch\":50}\n"
+  },
+  {
+   "name": "me",
+   "path": "/api/rcs/me",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "session",
+   "path": "/api/rcs/session",
+   "status": 401,
+   "len": 27,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"尚未登录\"}\n"
+  },
+  {
+   "name": "lock-state",
+   "path": "/api/rcs/lock-state",
+   "status": 404,
+   "len": 53,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.11,
+   "head": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  },
+  {
+   "name": "admins",
+   "path": "/api/rcs/admins",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "agents",
+   "path": "/api/rcs/agents",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.11,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "agents-notify-status",
+   "path": "/api/rcs/agents/notify-status",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "assign-options",
+   "path": "/api/rcs/assign/options",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "notify-policy",
+   "path": "/api/rcs/notify/policy",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "links-overview",
+   "path": "/api/rcs/links/overview",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.13,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "links-mine",
+   "path": "/api/rcs/links/mine",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.11,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "links-requests",
+   "path": "/api/rcs/links/requests",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.14,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "links-verify",
+   "path": "/api/rcs/links/verify?code=zzzzzzzz",
+   "status": 404,
+   "len": 51,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.11,
+   "head": "{\"message\":\"这条码没有挂到任何账号上\"}\n"
+  },
+  {
+   "name": "logs",
+   "path": "/api/rcs/logs",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "app-webex",
+   "path": "/api/rcs/app/webex",
+   "status": 200,
+   "len": 872,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"config\":{\"android_url\":\"https://play.google.com/store/apps/details?id=com.cisco.wx2.android\",\"app_key\":\"webex\",\"app_name\":\"Webex\",\"desc\":\"Webex 会议 App：手机、电脑都能装，加入会议、共享屏幕、音视频通话都靠它。\",\"enabled\":true,\"i"
+  },
+  {
+   "name": "app-stats",
+   "path": "/api/rcs/app/stats",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.13,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "stats",
+   "path": "/api/rcs/stats",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "reads",
+   "path": "/api/rcs/reads?limit=1",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "presence",
+   "path": "/api/rcs/presence",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "device-reads",
+   "path": "/api/rcs/device/reads",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "data-counts",
+   "path": "/api/rcs/data/counts",
+   "status": 401,
+   "len": 48,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.13,
+   "head": "{\"message\":\"登录已失效，请重新登录\"}\n"
+  },
+  {
+   "name": "netinfo",
+   "path": "/api/rcs/netinfo",
+   "status": 200,
+   "len": 158,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.95,
+   "head": "{\"asn\":\"AS14061\",\"city\":\"新加坡\",\"country\":\"新加坡\",\"ip\":\"104.248.156.75\",\"isp\":\"DigitalOcean, LLC\",\"ok\":true,\"province\":\"South West\",\"source\":\"cache\"}\n"
+  },
+  {
+   "name": "block-check",
+   "path": "/api/rcs/block-check",
+   "status": 200,
+   "len": 40,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"blocked\":false,\"ip\":\"104.248.156.75\"}\n"
+  },
+  {
+   "name": "blocks",
+   "path": "/api/rcs/blocks",
+   "status": 401,
+   "len": 35,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"code\":401,\"message\":\"未登录\"}\n"
+  },
+  {
+   "name": "ref-check",
+   "path": "/api/rcs/ref/check?code=zzzzzzzz",
+   "status": 200,
+   "len": 26,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.12,
+   "head": "{\"ok\":true,\"valid\":false}\n"
+  },
+  {
+   "name": "privacy-key-get",
+   "path": "/api/rcs/privacy/key",
+   "status": 404,
+   "len": 53,
+   "ctype": "application/json; charset=utf-8",
+   "elapsed": 0.11,
+   "head": "{\"data\":{},\"message\":\"File not found.\",\"status\":404}\n"
+  }
+ ]
+}

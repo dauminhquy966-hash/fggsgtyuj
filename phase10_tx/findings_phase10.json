@@ -1,6 +1,6 @@
 {
   "phase": "phase10_tx",
-  "generated_at_utc": "2026-12-17T19:03:00Z",
+  "generated_at_utc": "2026-12-18T10:50:00Z",
   "target": "txzxkf.com -> 38.55.99.8",
   "scope": "逐个复现老组件可实现的 CVE；对目标请求全部经 VPS 104.248.156.75 发出",
   "findings": [
@@ -1520,6 +1520,186 @@
         "phase10_tx/evidence/recon_panel/"
       ],
       "scripts": []
+    },
+    {
+      "id": "PH10-PANEL-02",
+      "title": "Admin gateway (/api/rcs/*) unauthenticated access-control matrix: full 49-chunk frontend asset dump completes the admin API contract (incl. newly found /api/rcs/data/counts, destructive /api/rcs/data/purge, /reads, /presence, /device/reads, /netinfo, /meet/hit); 27 read-only GETs without gate: 19x401 (18 uniform '登录已失效' 48B + /blocks 35B '未登录'), 6 public 200 (health, data/epoch, app/webex, netinfo, block-check, ref/check), 3x404 (lock-state w/o header, links/verify code oracle, privacy/key GET). No unauth access, no data leak, no root path.",
+      "ts_utc": "2026-12-18T06:56Z",
+      "target_requests": "27 unauthenticated read-only GETs from VPS 104.248.156.75 only (single thread, 1 req/s, ~35s), no gate/cookie/credentials, no POST/PATCH/DELETE, no login endpoints, no data/purge, no port 22",
+      "assets_dump": "phase10_tx/evidence/recon_panel_all/ (49 chunks, VPS-fetched mirror)",
+      "new_admin_endpoints": [
+        "/api/rcs/data/counts (GET counts: messages/tickets/visits/users/uploads)",
+        "/api/rcs/data/purge (POST {scope,limit}, destructive, NOT tested)",
+        "/api/rcs/reads?limit=",
+        "/api/rcs/presence",
+        "/api/rcs/presence/bye",
+        "/api/rcs/device/read",
+        "/api/rcs/device/reads",
+        "/api/rcs/netinfo",
+        "/api/rcs/meet/hit"
+      ],
+      "matrix_summary": {
+        "401": 19,
+        "200_public": 6,
+        "404": 3
+      },
+      "unauth_401": [
+        "/api/rcs/me",
+        "/api/rcs/session",
+        "/api/rcs/admins",
+        "/api/rcs/agents",
+        "/api/rcs/agents/notify-status",
+        "/api/rcs/assign/options",
+        "/api/rcs/notify/policy",
+        "/api/rcs/links/overview",
+        "/api/rcs/links/mine",
+        "/api/rcs/links/requests",
+        "/api/rcs/logs",
+        "/api/rcs/app/stats",
+        "/api/rcs/stats",
+        "/api/rcs/reads?limit=1",
+        "/api/rcs/presence",
+        "/api/rcs/device/reads",
+        "/api/rcs/data/counts",
+        "/api/rcs/blocks"
+      ],
+      "public_200": {
+        "/api/health": "51B API is healthy",
+        "/api/rcs/data/epoch": "epoch=50",
+        "/api/rcs/app/webex": "872B webex download config (android/ios/pc urls)",
+        "/api/rcs/netinfo": "158B caller egress ip 104.248.156.75 Singapore AS14061 DigitalOcean",
+        "/api/rcs/block-check": "blocked=false ip=egress",
+        "/api/rcs/ref/check?code=zzzzzzzz": "ok=true valid=false"
+      },
+      "not_404": {
+        "/api/rcs/lock-state": "404 PB-style without x-rcs-u",
+        "/api/rcs/links/verify?code=zzzzzzzz": "404 这条码没有挂到任何账号上 (code-existence oracle, public by design, code space [a-z0-9]{4,24})",
+        "/api/rcs/privacy/key": "404 on GET (POST-only)"
+      },
+      "verdict": "gateway enforces x-rcs-gate uniformly on /api/rcs/* admin endpoints; no auth bypass, no data leak; data/purge is high-blast-radius and should get extra confirmation/limit/audit/IP-restrict; no root path",
+      "evidence": [
+        "phase10_tx/panel_api_probe.py",
+        "phase10_tx/evidence/panel_api_matrix_20261218.txt",
+        "phase10_tx/evidence/panel_api_matrix_20261218.json",
+        "phase10_tx/evidence/recon_panel_all/",
+        "phase10_tx/REPORT.md §3.25"
+      ]
+    },
+    {
+      "id": "PH10-GWDISC-01",
+      "title": "Gateway/PB discovery scan (386 GETs, VPS single egress, 1 req/s): 32 path-normalisation variants (//me, ./me, %2f, %20, ;, .json, encoded, ../) -> 401/404/403 nginx, no bypass; 10 spoof headers (X-Original-URL, XFF, X-Real-IP...) -> 401; OPTIONS 204/HEAD 401; 117 PB collection names incl. nonexistent -> all 401 (no existence oracle); 190 /api/rcs/<word> routes -> 18 known 401, 183 404, 5 public 200, 1 400; no hidden gateway endpoints",
+      "ts_utc": "2026-12-18T07:10Z",
+      "target_requests": "386 read-only GET/HEAD/OPTIONS from VPS 104.248.156.75 only, single thread, 1.05s interval; no credentials, no login, no writes",
+      "matrix": {
+        "A_path": 32,
+        "B_hdr_method": 13,
+        "C_collections": 117,
+        "D_gateway_words": 190
+      },
+      "verdict": "negative; gateway enforces x-rcs-gate uniformly; no hidden endpoints; PB 401 before collection existence check",
+      "evidence": [
+        "phase10_tx/gateway_disc_scan.py",
+        "phase10_tx/evidence/gw_disc_20261218.txt",
+        "phase10_tx/evidence/gw_disc_20261218.json"
+      ]
+    },
+    {
+      "id": "PH10-JOIN-01",
+      "title": "PB filter @collection join (boolean EXISTS oracle) blocked for non-superuser: target returns 403 'Only superusers can filter by @collection.' for tickets/messages filters referencing rcs_admins/_superusers/rcs_settings/rcs_users/nonexistent; verified on local PB 0.35.0 that superuser context gives EXISTS semantics, so guard is PB-level; lead closed",
+      "ts_utc": "2026-12-18T07:16Z",
+      "target_requests": "10 read-only GETs from VPS (visitor V1 own tickets/messages only); baseline 2 -> ||1=1 7 unchanged",
+      "evidence": [
+        "phase10_tx/pb_join_oracle_probe.py",
+        "phase10_tx/evidence/pb_join_oracle_20261218.txt",
+        "phase10_tx/evidence/pb_join_oracle_20261218.json"
+      ]
+    },
+    {
+      "id": "PH10-APP-01",
+      "title": "Distributed APK /app/kefu-app-v9.apk (com.tencent.kfservice v8.0, 127,791 B, self-signed KF, minSdk24/targetSdk34) reverse: hardcoded cleartext HOME_HOST http://103.149.201.6 (now dead, TCP timeout), polling /api/collections/messages/records?filter=(sender_type='agent' && (ticket='<T>')) with header x-rcs-app and static 40-hex APP_TOKEN 97bdd23a26263d72434c6883942ab1ae3670837b, UA TencentKFApp/8.0 (Android), string zaka.live (Cloudflare NS, no A). Token tested on current gateway as x-rcs-app / x-rcs-gate -> 401 (inert); not a bypass. Remediation: remove/replace APK with https://txzxkf.com build, rotate token",
+      "ts_utc": "2026-12-18T07:18Z",
+      "target_requests": "6 static GETs from VPS (apk/sw.js/robots.txt/webex-latest.json/safe-latest.json/manifest.webmanifest) + 6 gateway GETs with APK token; 2 GETs to 103.149.201.6 from VPS timed out (not target)",
+      "evidence": [
+        "phase10_tx/evidence/apk_probe/",
+        "phase10_tx/evidence/app_token_probe_20261218.txt"
+      ]
+    },
+    {
+      "id": "PH10-POST-01",
+      "title": "POST-only admin routes auth matrix + edge probes: 11 POST routes with empty {} body -> all 401 48B (gate before validation, no side effect); 8 candidate gate values -> 401; edge cases (login-salt GET 404, blocks visitor hdr 401 29B, encoded slashes 404, array params validation errors, netinfo ignores ip param, bad sort generic 400, bad fields 200 empty) -> no stack/field leak",
+      "ts_utc": "2026-12-18T07:22Z",
+      "target_requests": "19 POST/GET (post_auth_matrix.py) + 15 GET/POST (edge_probe2.py), VPS only, 1 req/s; destructive routes (data/purge, app/webex, blocks/add, links/request) NOT called",
+      "evidence": [
+        "phase10_tx/post_auth_matrix.py",
+        "phase10_tx/edge_probe2.py",
+        "phase10_tx/evidence/post_auth_matrix_20261218.txt",
+        "phase10_tx/evidence/edge_probe2_20261218.txt"
+      ]
+    },
+    {
+      "id": "PH10-CVEHUNT-01",
+      "title": "CVE gap hunt (nginx/OpenSSL/OpenSSH): nginx 2026-12-10 batch adds 5 hits on 1.20.1 (137663 subrequest+discard-body UAF config-dependent; 141128 TLS1.3 keepalive segfault DoS; 141133 $document_root info leak needs dynamic root/alias with NUL var + echo; 123634 resolver UAF; 118899 TLS1.3 infinite loop DoS) - none default-config pre-auth RCE, no usable ASLR leak for Rift; OpenSSL 1.1.1 (2024-2026) no TLS-server RCE (CVE-2026-35189 mTLS-only DoS); OpenSSH SSHole CVE-2026-123158 musl+no-PAM only -> not applicable",
+      "ts_utc": "2026-12-18T09:45Z",
+      "target_requests": "0 (public CVE research only)",
+      "evidence": [
+        "phase10_tx/CVE_GAP_HUNT_20261218.md",
+        "phase10_tx/REPORT.md#3.27"
+      ]
+    },
+    {
+      "id": "PH10-CVEHUNT-02",
+      "title": "CVE gap hunt (PocketBase/Go): OSV pocketbase module has only CVE-2026-82410 (worker goroutine panic -> process DoS, <0.22.48 & 0.23.0-0.39.6, fixed 0.22.48/0.39.7; no RCE), CVE-2026-44166 (OAuth2 pre-hijack, fixed 0.37.4; OAuth2 disabled -> n/a), CVE-2024-38351 (fixed 0.22.14); no RCE/auth-bypass/SQLi/traversal. Go 1.27.5/1.26.12 six CVEs (97044/97047/97048/97049/97050/97053) are DoS/client-side only; Go version not disclosed",
+      "ts_utc": "2026-12-18T09:48Z",
+      "target_requests": "0 (public CVE research only)",
+      "evidence": [
+        "phase10_tx/CVE_GAP_HUNT_20261218.md",
+        "phase10_tx/REPORT.md#3.27"
+      ]
+    },
+    {
+      "id": "PH10-CVEHUNT-03",
+      "title": "CVE gap hunt (Stage II / kernel 3.10 + CentOS 7 userland): Dirty Wrap CVE-2026-145930 (4.20+), Dirty Frag CVE-2026-43284/43500 (introduced 4.10), Fragnesia 46300 (4.10+), Copy Fail 31431 (4.14+), GhostLock 43499 (el7 needs root-in-namespace) all NOT applicable to 3.10; sudo 1.9.14-1.9.17 CVEs not 1.8.23; NEW candidate CVE-2026-41651 PackageKit Pack2TheRoot TOCTOU (PackageKit 0.8.1-1.3.4, fixed 1.3.5, CVSS 8.8, public PoC) - version-vulnerable on CentOS 7 (1.1.x) IF PackageKit installed + D-Bus reachable; minimal centos:7 containers c7nginx/c7rpm/c7old do NOT have PackageKit installed; full ISO VM check pending; CVE-2026-104619 Zypp-only; CVE-2025-6019 needs libblockdev + active session (unlikely)",
+      "ts_utc": "2026-12-18T09:52Z",
+      "target_requests": "0 (public CVE research + local VPS docker rpm -q only)",
+      "evidence": [
+        "phase10_tx/CVE_GAP_HUNT_20261218.md",
+        "phase10_tx/REPORT.md#3.27"
+      ]
+    },
+    {
+      "id": "PH10-VM310-PKGKIT-01",
+      "title": "Stage II local proof: CVE-2026-41651 PackageKit Pack2TheRoot on CentOS 7.9 (PackageKit-1.1.10-2.el7.centos) - unprivileged labuser(1000) 2/2 -> euid=0(root) via SUID bash in /var/tmp; PackageKit NOT installed on minimal ISO (must be present); polkit default auth_admin (auth fails) yet TOCTOU second InstallFiles still installs payload as root; httpd_t reachability untested (runcon entrypoint artifact)",
+      "ts_utc": "2026-12-18T10:14Z",
+      "target_requests": "0 (VPS-local KVM VM only; installed PackageKit/python3/rpm-build from vault, cleaned SUID+payload rpm, VM powered off)",
+      "evidence": [
+        "phase10_tx/evidence/pkgkit_lpe_vm310_20261218.txt",
+        "phase10_tx/pkgkit_probe_vm.py",
+        "phase10_tx/pkgkit_setup_vm.sh",
+        "phase10_tx/REPORT.md#3.28"
+      ]
+    },
+    {
+      "id": "PH10-GAPMAP-01",
+      "title": "Root-chain gap map + 'can the precondition be created' assessment: 4 end-to-end candidates / 10 stage-II candidates / all nginx 1.20.1 CVEs classified into T1 arithmetic bound, T2 nginx.conf directive, T3 runtime state (only remotely creatable), T4 host state (SELinux domain/boolean, pkg versions, kernel modules, start mode, build), T5 attacker-controlled upstream/DNS. Zero CVEs fill any gap. Only creatable T3 states: h2 connection-slot pressure -> CVE-2026-123633 UAF (crash only; weaponization needs attacker-controlled upstream, T5), TLS1.3 -> 141128/118899 DoS, 123007 over-credit oracle (already proven; wrap still needs 104 GiB T1). Corrected: sudo Baron Samedit fix is 1.8.23-10.el7_9.1 (7.9.3 patched); CVE-2026-40701 needs ssl_verify_client on/optional (mTLS)",
+      "ts_utc": "2026-12-18T10:50Z",
+      "target_requests": "0 (analysis + VPS-local VM only)",
+      "evidence": [
+        "phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md",
+        "phase10_tx/REPORT.md#3.29",
+        "phase10_tx/CVE_GAP_HUNT_20261218.md"
+      ]
+    },
+    {
+      "id": "PH10-VM310-HTTPD-01",
+      "title": "Stage-II reachability from real nginx worker SELinux domain (httpd_t, uid 1000) on CentOS 7.9 / 3.10.0-1160 VM via systemd wrapper: PackageKit CVE-2026-41651 D-Bus CreateTransaction DENIED by SELinux (AccessDenied, 0 matched rules, destination packagekitd; httpd_t->rpm_script_tmp_t has no execute); sudo 1.8.23-10.el7_9.3 patched (sudoedit usage) and runs in httpd_t with no type_transition (only confined root at best); kernel modules algif_aead/algif_skcipher/espintcp/tls ABSENT. Default systemd+Enforcing+httpd_tmp_exec=off shape has no worker-domain LPE. VM restored and powered off; target zero requests",
+      "ts_utc": "2026-12-18T10:45Z",
+      "target_requests": "0 (VPS-local KVM VM only; nginx binary temporarily replaced and restored; no packages installed/removed this round; VM powered off)",
+      "evidence": [
+        "phase10_tx/evidence/vm310_httpd_reach_20261218.txt",
+        "phase10_tx/c7lab/scripts/vm310/vm310_httpd_reach.sh",
+        "phase10_tx/REPORT.md#3.29",
+        "phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md"
+      ]
     }
   ]
 }

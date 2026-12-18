@@ -1,0 +1,22 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+package pk-payload is not installed
+== rerun probe as labuser
+ERROR:dbus.connection:Exception in handler for D-Bus signal:
+  File "/usr/lib64/python2.7/site-packages/dbus/connection.py", line 230, in maybe_handle_message
+    self._handler(*args, **kwargs)
+TypeError: on_pkg() takes exactly 2 arguments (3 given)
+tid=/6_dbbebebd
+dummy=/tmp/pk_dummy.rpm payload=/tmp/pk_payload.rpm
+events=[('reply1',), ('reply2',), ('ErrorCode', 48, 'Failed to obtain authentication.'), ('Finished', 2), ('Finished', 1)]
+== suid file
+-rwsr-xr-x. root root system_u:object_r:rpm_script_tmp_t:s0 /var/tmp/.suid_bash
+== root proof
+uid=1000(labuser) gid=1000(labuser) euid=0(root) groups=1000(labuser) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+root:$6$NzH7aOLisqrbZbLf
+== pk journal
+Dec 18 10:12:10 lab310 PackageKit[1318]: uid 1000 failed to obtain auth
+Dec 18 10:12:10 lab310 PackageKit[1318]: install-files transaction /5_bdcdacba from uid 1000 finished with failed after 567ms
+Dec 18 10:12:36 lab310 PackageKit[1318]: uid 1000 is trying to obtain org.freedesktop.packagekit.package-install-untrusted auth (only_trusted:0)
+Dec 18 10:12:36 lab310 PackageKit[1318]: uid 1000 failed to obtain auth
+Dec 18 10:12:38 lab310 yum[10957]: Installed: pk-payload-1.0-1.noarch
+Dec 18 10:12:39 lab310 PackageKit[1318]: install-files transaction /6_dbbebebd from uid 1000 finished with success after 2425ms

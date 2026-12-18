@@ -1,0 +1,27 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /login
+Disallow: /minor-refund
+Disallow: /refund
+Disallow: /apply
+Disallow: /api/
+
+# 后台页面不收录、不索引
+User-agent: Baiduspider
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund
+
+User-agent: Googlebot
+Disallow: /admin
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /chat/
+Disallow: /minor-refund
+Disallow: /refund

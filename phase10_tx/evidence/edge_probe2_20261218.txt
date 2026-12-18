@@ -1,0 +1,15 @@
+salt-admin               GET  404 53 {"data":{},"message":"File not found.","status":404} 
+salt-nouser              GET  404 53 {"data":{},"message":"File not found.","status":404} 
+blocks-visitorhdr        GET  401 29 {"code":401,"message":"未登录"} 
+me-visitorhdr            GET  401 26 {"message":"登录已失效，请重新登录"} 
+me-xrcsu                 GET  401 26 {"message":"登录已失效，请重新登录"} 
+enc-slash1               GET  404 53 {"data":{},"message":"File not found.","status":404} 
+enc-slash2               GET  404 53 {"data":{},"message":"File not found.","status":404} 
+refcheck-array           GET  200 26 {"ok":true,"valid":false} 
+linksverify-array        GET  400 22 {"message":"缺少 code"} 
+linksverify-oldcode      GET  404 27 {"message":"这条码没有挂到任何账号上"} 
+netinfo-ip-param         GET  200 146 {"asn":"AS14061","city":"新加坡","country":"新加坡","ip":"104.248.156.75","isp":"DigitalOcean, LLC","ok":true,"province":"South West","source":"cache"} 
+privacy-array            POST 400 20 {"message":"缺少工单号"} 
+tickets-perpage-neg      GET  200 1334 {"items":[{"admin_note":"","approved_amount":0,"collectionId":"pbc_3306545694","collectionName":"tickets","contact_phone":"e1:pB0rtnuyOTycgBbxESMYKUfJEaQy434jbFSbLPuRI5mGHjGk0U+B","created":"2026-12-17 10:03:42.059Z","ha
+tickets-sort-bad         GET  400 89 {"data":{},"message":"Something went wrong while processing your request.","status":400} 
+tickets-fields-bad       GET  200 70 {"items":[{},{}],"page":1,"perPage":30,"totalItems":2,"totalPages":1} 

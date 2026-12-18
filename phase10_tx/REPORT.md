@@ -611,6 +611,72 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **结论**：本轮只读探测未发现通往 root 的新入口；`2083/8443` 只是同站重复监听，可关闭或限制来源（`REMEDIATION_TX.md` 已列 P2）。隐藏管理入口的发现记为 `PH10-PANEL-01`，归入应用层整改项，不改变阶段 II 结论。
 
 
+## 3.25 管理网关 admin API 未认证访问控制矩阵（PH10-PANEL-02，2026-12-18 06:56 UTC，经 VPS 104.248.156.75 单出口，27 条只读 GET）
+
+承接 §3.24：先离线补全管理端前端资产（全部 49 个 chunk 存 `phase10_tx/evidence/recon_panel_all/`，VPS 抓取、本地镜像），从 admin 相关 chunk 提取完整网关 API 契约；再对其中全部 GET 端点做一次未认证访问控制矩阵。无凭据、无 `x-rcs-gate`、不碰登录接口、单线程 1 req/s，共 27 条 GET（起 06:56:07 UTC，约 35 s）。脚本 `phase10_tx/panel_api_probe.py`（VPS `/root/phase10_tx/panel_api_probe.py`），原始输出 `evidence/panel_api_matrix_20261218.txt` / `.json`。
+
+### 3.25.1 从 chunk 补全的 admin 网关契约（`/api/rcs/*`）
+
+- `D()`（带 `x-rcs-gate`）调用表：GET `/admins`、`/agents`、`/assign/options?ticket_id=`、`/agents/notify-status`、`/notify/policy`、`/me`、`/links/overview`、`/links/mine`、`/links/requests`、`/links/verify?code=`、`/logs`、`/app/webex`、`/app/stats`、`/stats`；POST `/admins`（建号，带 `x-rcs-username`/`x-rcs-pass`）、`/admins/update`（改密 `x-rcs-id`/`x-rcs-pass`、封禁 `x-rcs-seal`）、`/agents/create`、`/agents/update`、`/agents/delete`、`/agents/notify`、`/tickets/transfer`、`/customers/delete`、`/notify/report`、`/links/generate`、`/links/request`、`/links/requests/decide`、`/app/webex`。
+- 本轮新拿到（此前 §3.24 未列出）：`/api/rcs/data/counts`（GET 数据条数：messages/tickets/visits/users/uploads）、`/api/rcs/data/purge`（POST `{scope,limit}`，scope ∈ messages/tickets/visits/users/uploads，客户端循环每次 3000 条清空；**破坏性功能，未测试**）、`/api/rcs/reads?limit=`（未读汇总 + 行）、`/api/rcs/presence`、`/api/rcs/presence/bye`、`/api/rcs/device/read`（POST）、`/api/rcs/device/reads`（GET）、`/api/rcs/netinfo`（公开，返回请求源 IP/省市/ISP/ASN）、`/api/rcs/meet/hit`（POST 埋点）、`/api/rcs/ref/check?code=`（公开）、`/api/rcs/app/hit`（公开埋点）。
+- 客户端 header 全集：`x-rcs-gate`、`x-rcs-u`、`x-rcs-pass`、`x-rcs-digest`、`x-rcs-id`、`x-rcs-current`、`x-rcs-seal`、`x-rcs-username`、`x-rcs-role`、`x-rcs-name`、`x-rcs-ref`、`x-rcs-ts`、`x-rcs-ticket`、`x-rcs-msg`、`x-rcs-device`、`x-rcs-visitor`、`x-rcs-epoch`、`x-rcs-client`、`x-rcs-app`。
+- `sensitive-gate` 仅为前端 sessionStorage 一次性提示遮罩（`rcs.sensitive.<scope>`），非服务端控制。
+
+### 3.25.2 未认证矩阵结果（27 条 GET，无 gate / 无 cookie / 无凭据）
+
+| 结果 | 端点 | 说明 |
+|---|---|---|
+| **401**（18） | `/me`、`/session`、`/admins`、`/agents`、`/agents/notify-status`、`/assign/options`、`/notify/policy`、`/links/overview`、`/links/mine`、`/links/requests`、`/logs`、`/app/stats`、`/stats`、`/reads?limit=1`、`/presence`、`/device/reads`、`/data/counts` | 统一信封 `{"message":"登录已失效，请重新登录"}`（48 B）→ 网关在 `/api/rcs/*` 前缀统一强制 `x-rcs-gate` |
+| **401**（1，不同信封） | `/blocks` | `{"code":401,"message":"未登录"}`（35 B），由另一 handler/集合处理，同样拒绝 |
+| **200 公开**（6） | `/api/health`（51 B）、`/api/rcs/data/epoch`（`{"epoch":50}`）、`/api/rcs/app/webex`（872 B，Webex 下载配置：android/ios/pc url 等，设计公开）、`/api/rcs/netinfo`（158 B，返回调用方出口 `104.248.156.75` 新加坡 AS14061 DigitalOcean）、`/api/rcs/block-check`（`{"blocked":false,"ip":"104.248.156.75"}`）、`/api/rcs/ref/check?code=zzzzzzzz`（`{"ok":true,"valid":false}`） | 均为设计公开的访客侧接口，无用户/管理数据 |
+| **404**（3） | `/lock-state`（无 `x-rcs-u`，PB 风格 404）、`/links/verify?code=zzzzzzzz`（`{"message":"这条码没有挂到任何账号上"}`）、`/privacy/key`（GET 404，POST-only） | `links/verify` 是码存在性 oracle（不存在 404 / 存在应 200），码格式 `[a-z0-9]{4,24}`，公开接口设计内，无枚举可行性 |
+
+### 3.25.3 判定与边界
+
+- 网关对全部 admin 端点（含本轮新拿到的 `data/counts`、`data/purge`、`reads`、`presence`、`device/reads`）统一 401，**未发现未授权访问、越权、数据泄露或注入点**；未认证仅 6 个公开端点可 200，均无敏感数据。
+- `/api/rcs/data/purge` 为高危破坏性功能（清空 messages/tickets/visits/users/uploads），当前受 `x-rcs-gate` 保护；整改建议：二次确认 + 单次上限 + 仅 `super_admin` + 操作审计 + 管理面来源 IP 限制（并入 `REMEDIATION_TX.md` P2 管理面条目）。
+- 本轮未测（红线内）：任何 POST/PUT/PATCH/DELETE 写面、`data/purge`、`login-salt`/`login-submit`（`fails=6` 不清零，再失败即锁 900 s）；未探 22 端口。
+- 结论：不构成 root 路径；阶段 I（本地 PoolSlip×Rift worker `system()`）已证明但线上配置不命中，root 主线与 §3.24 结论不变。
+
+## 3.26 网关/集合发现扫描 + `@collection` 过滤联接验证 + 分发 APK 逆向（PH10-GWDISC-01 / PH10-JOIN-01 / PH10-APP-01，2026-12-18 07:04–07:24 UTC，经 VPS 104.248.156.75 单出口，约 442 条请求，全部只读或无效输入）
+
+承接 §3.25，操作者要求继续找漏洞。本轮四条线：网关与 PB 集合命名空间字典发现、PB filter `@collection` 联接（盲布尔 oracle）验证、POST 写面鉴权矩阵与边界用例、以及站点分发的 Android APK 逆向。全部请求由 VPS 单出口发出、单线程 1 req/s、无凭据、不碰登录/22/写接口；无任何状态变更。
+
+### 3.26.1 网关与 PB 集合发现扫描（`phase10_tx/gateway_disc_scan.py`，386 条 GET，07:04–07:10 UTC）
+
+| 分组 | 条数 | 结果 |
+|---|---|---|
+| A 路径归一化/绕过变体（`//me`、`./me`、`me/`、`me/.`、`%2f`、`%20`、`%09`、`me;`、`me.json`、`%6de`、`m%65`、`ME`、`me%00`、`//api/rcs/me`、`/api//rcs/me`、`../` 等） | 32 | 401×11（与基线一致）、404×17、403×3（nginx 对 `..` 归一化后 403，548B）、400×1（`%00` nginx 400）；**无任何 200/鉴权绕过** |
+| B 头覆盖（`X-Original-URL`、`X-Rewrite-URL`、`X-Forwarded-For`、`X-Real-IP`、`X-Forwarded-Host`、`X-Originating-IP`、`Client-IP`、`X-Remote-Addr`、`X-Client-IP`、`True-Client-IP` 指向 127.0.0.1）+ OPTIONS/HEAD | 13 | 全部 401；`OPTIONS /api/rcs/admins`、`/api/rcs/me` → 204 空体；`HEAD /api/rcs/admins` → 401 |
+| C PB 集合命名空间字典（`/api/collections/<name>`，117 词：已知 10 + 猜测 106 + `zzzznope`） | 117 | **全部 401** `The request requires valid record authorization token.`（92B），**不存在的 `zzzznope` 也是 401** → 未认证无集合存在性 oracle |
+| D 网关路由字典（`/api/rcs/<word>`，190 词：已知端点 + 猜测 admin/internal/debug/export/backup/sql/… 及 `admin/*`、`internal/*` 二级） | 190 | 401×18（全为已知端点）、404×183（PB 风格 `File not found.`）、200×5（`block-check`、`netinfo`、`data/epoch`、`app/webex`、`ref/check`，均为设计公开）、400×1（`links/verify` 缺 code）；**无隐藏端点** |
+
+### 3.26.2 `@collection` 过滤联接（PH10-JOIN-01，`pb_join_oracle_probe.py`，10 条 GET，07:16 UTC）— 线索关闭
+
+- 动机：PB filter 支持 `@collection.<集合>.<字段>`（本地 PB 0.35.0 实测为 EXISTS 语义：`@collection.bb.v='nope'`→0、`='secret'`→2、不存在集合→400）。若网关透传的 visitor filter 能用它，就能对 `rcs_admins`/`_superusers`/`rcs_settings` 等做盲布尔 oracle。
+- 目标实测（访客 V1 `wvnj5nfobf3u6j2`，仅自有测试工单/消息）：`user_id='V1'`→2、`|| 1=1`→7（基线不变）；`|| @collection.rcs_admins.id!=''` / `_superusers` / `rcs_settings` / `rcs_users` / `zzz_nope` / `id='zzzznope'` 以及 messages 同款 → **全部 403 `Only superusers can filter by @collection.`**（PB 自身对非 superuser 的显式拦截）。
+- 结论：线索关闭，PB 0.27–0.36 在 filter 解析层拒绝非 superuser 的 `@collection`；与 §3.9 版本定界一致。
+
+### 3.26.3 POST 写面鉴权矩阵 + 边界用例（`post_auth_matrix.py` 19 条、`edge_probe2.py` 15 条）
+
+- 11 个 POST-only 管理路由用空 `{}` 体：`/admins`、`/admins/update`、`/agents/create`、`/agents/update`、`/agents/delete`、`/agents/notify`、`/tickets/transfer`、`/customers/delete`、`/notify/report`、`/links/generate`、`/links/requests/decide` → **全部 401** 48B `登录已失效，请重新登录`（鉴权先于入参校验，无副作用）。破坏性/写配置路由（`data/purge`、`app/webex`、`blocks/add`、`links/request`）**未调用**。
+- 8 个候选 gate 值（APK token、`gate`/`rcs`/`session`/`dev`/`test`/`debug`、访客 id）对 `/api/rcs/me` → 全部 401。
+- 边界：`GET /api/rcs/login-salt?u=...` → 404（该路由非 GET 或需头）；`/api/rcs/blocks` 带访客头 → 401 29B `{"code":401,"message":"未登录"}`；`/api/rcs%2fme`、`/api%2frcs%2fme` → 404；`ref/check?code[]=x` → 200 `valid:false`；`links/verify?code[]=x` → 400 `缺少 code`；`links/verify?code=xnvnnufu` → 404；`netinfo?ip=127.0.0.1` 忽略参数仍回显自身出口；`POST privacy/ticket?id[]=x` → 400 `缺少工单号`；`perPage=-1` 200；`sort=zzz_nope` → 400 通用错误；`fields=zzz_nope` → 200 `items:[{},{}]`。**无报错栈、无字段/集合泄露。**
+
+### 3.26.4 分发 APK 逆向（PH10-APP-01，站点静态资源 `GET /app/kefu-app-v9.apk` 127,791 B）
+
+- 元数据：`com.tencent.kfservice`，versionName `8.0`（versionCode 8），minSdk 24 / targetSdk 34，自签证书 `KF`；组件 `MainActivity`、`KfPushService`、`KfJobService`、`BootReceiver`、`KfUpdateReceiver`、`KfAlarmReceiver`；权限含 CAMERA / READ_MEDIA_IMAGES / WRITE_EXTERNAL_STORAGE / POST_NOTIFICATIONS / SCHEDULE_EXACT_ALARM / RECEIVE_BOOT_COMPLETED 等（`exported` 未逐一确认）。
+- 硬编码：`HOME_HOST = http://103.149.201.6`（**明文 HTTP**）、路径 `/`、`/?r=`、`/chat/`、轮询 `GET http://103.149.201.6/api/collections/messages/records?perPage=20&sort=-created&filter=(sender_type='agent' && (ticket='<T>'))`；请求头 `x-rcs-app: <40位hex>`、UA `TencentKFApp/8.0 (Android)`；常量 token `97bdd23a26263d72434c6883942ab1ae3670837b`（与 host 常量相邻，判定为 `APP_TOKEN`）；另有字符串 `zaka.live`（DNS：NS=Cloudflare，当前无 A 记录）。
+- 现状核验：`103.149.201.6` 从 VPS 两次 GET 均 15s 超时（**已下线/不可达**）；把该 token 当 `x-rcs-app` 或 `x-rcs-gate` 打当前网关（6 条 GET）：仅 token → 401；token+client+epoch → 401；token+访客头 → 200 但仅自有 6 条（访客作用域不变）；token+访客头+他人工单 filter → 401；token 对 `/api/rcs/me` → 401。**该 token 在当前 38.55.99.8 上无效，不构成绕过。**
+- 同批静态资源：`/sw.js` 2,996 B（仅静态缓存 SW，无敏感逻辑）；`/robots.txt` 481 B（Disallow /admin /api 等）；`/dl/webex-latest.json` 303 B（Webex 官方包 44.7.0.89 元数据）；`/dl/safe-latest.json` 404；`/manifest.webmanifest` 回退为 SPA index（非真实 manifest）。
+- 整改：立即下架或替换该 APK（指向 `https://txzxkf.com`、去掉明文 HTTP 与硬编码 token）；轮换 `97bdd23a…`；如仍有旧版客户端在用，旧后端 103.149.201.6 不应重新上线。
+
+### 3.26.5 本轮判定
+
+- 未发现新的可利用漏洞：网关对 GET 与 POST 管理端点一致强制 `x-rcs-gate`，路径归一化/头覆盖/候选 gate 全部 401；PB 命名空间与网关路由字典无隐藏入口；`@collection` 被 PB 拦截；APK 中 token 在当前主机无效、旧后端已下线。
+- 对目标约 442 条请求全部只读或无效入参（POST `{}`/`id[]=` 均在鉴权/校验层被拒），无状态变更；未碰登录、22、真实用户数据、`data/purge`。
+- root 结论不变：外部可达面无新入口；阶段 I 本地证明、线上配置不命中；阶段 II 仅本地 VM 实证。
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -628,6 +694,8 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/evidence/`：全部原始 JSON/日志（见各节）。
 - `phase10_tx/c7lab/scripts/stage2/`（`extract_mo_all.py`、`scan_iconv.py`、`warn_sites.py`、`sink_conv.py`、`xref_scan.py`、`probe_setuid.sh`、`dyn_demo.sh`）、`phase10_tx/c7lab/evidence/stage2_scan_result.json`/`.log`、`stage2_warn_sites_all.json`、`stage2_sink_stats.json`、`stage2_xref_result.json`、`stage2_setuid_probe.txt`、`stage2_dyn_demo.txt`：阶段 II 本地评估（136270 穷举阴性 + setuid/内核面复核，2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/stage2/cve2961_probe.c`、`phase10_tx/c7lab/evidence/stage2_cve2961_glibc317_unpatched.txt`、`stage2_cve2961_glibc326_patched.txt`：CVE-2024-2961 × OUTPUT_CHARSET 组合验证（glibc 2.17-317 未修 3B 越界 vs gettext 8B 余量吸收；2.17-326 已修无越界；2026-12-18，目标零请求）。
+- `phase10_tx/CVE_GAP_HUNT_20261218.md`：CVE 缺口逐服务排查全文（nginx 1.20.1 全公告逐条 / OpenSSL 1.1.1 / OpenSSH 7.4p1 / PocketBase / Go stdlib / 3.10 LPE / PackageKit 候选；2026-12-18，目标零请求）。
+- `phase10_tx/evidence/pkgkit_lpe_vm310_20261218.txt`、`phase10_tx/pkgkit_probe_vm.py`、`phase10_tx/pkgkit_setup_vm.sh`：PH10-VM310-PKGKIT-01 本地 VM 实证 CVE-2026-41651（CentOS 7.9 + PackageKit 1.1.10，labuser→root，2/2；2026-12-18，目标零请求）。
 - `phase10_tx/REMEDIATION_TX.md`：tx 线正式整改清单（P0–P3 优先级：TX-01/TX-02/messages 注入、PH10-01 nginx 升级 1.31.11+/1.30.9+、TX-03/05、PocketBase≥0.39.7、SSH/TLS 加固；残留清理 2 访客/2 工单/9 消息/7 上传；16 条回归验收断言；阶段 I/II 状态说明；2026-12-18）。
 - `phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh`、`phase10_tx/c7lab/evidence/stage2b_worker_audit.txt`：阶段 II-B worker 视角本地提权面审计（CentOS 7.9.2009 / glibc 2.17-326；文件能力、SUID、可写面、敏感路径、cron/systemd、sysctl、newuidmap 助手；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/scenario_v5r.py`、`run_v5r.sh`、`c7rpm_setup.sh`、`phase10_tx/c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`、`heapdump_v5r.bin.runs.json`/`.json`：阶段 I 移植——nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx，glibc 2.17-317）上 PoolSlip×Rift worker 级 `system()` 复现（H0_OFF=0xfc030、CMD_HOLDER_OFF=0x27680 标定；2/2 成功；2026-12-18，目标零请求）。
@@ -649,3 +717,34 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 3. 修复建议：nginx 升级到最新稳定分支（**1.31.11+ / 1.30.9+**，2026-12 公告批修复了 123007、123633、137663、141128、141133、118899 等全部条目；仅 123007 单项修复线为 1.31.9+/1.30.7+）；收敛 HTTP/2 暴露；限制 SSH 源 IP 并保持 OpenSSH 更新。
 
 > 附：`nginx.org/en/security_advisories.html` 2026-12 公告批中影响 1.20.1 的条目包括 CVE-2026-137663（丢弃请求体 UAF，0.8.21–1.31.10）、CVE-2026-141128（TLS1.3 keepalive 段错误，1.13.0–1.31.10）、CVE-2026-141133（`$document_root` 内存泄露，0.7.44–1.31.10）、CVE-2026-123633（HTTP/2 UAF，1.19.7–1.31.8）、CVE-2026-123634（resolver 响应处理 UAF，0.6.18–1.31.8）、CVE-2026-118899（TLS1.3 请求体死循环，1.13.0–1.31.8）、CVE-2026-125283（alias+try_files 溢出，1.31.9+/1.30.7+ 修复线）；CVE-2026-141132（underscores_in_headers 溢出）仅影响 1.23.0+，不涉及 1.20.1。这些条目均未对线上目标做崩溃/DoS 触发测试。
+
+## 3.27 CVE 缺口逐服务排查（PH10-CVEHUNT-01/02/03，2026-12-18 09:33–09:55 UTC，公开情报研究，目标零请求）
+
+承接“root 链统计”一轮：按每条链「还差什么」逐个服务检索 2025–2026 新公告。完整逐条表见 `phase10_tx/CVE_GAP_HUNT_20261218.md`；本节只记结论。
+
+- **PH10-CVEHUNT-01（nginx 1.20.1 / OpenSSL / OpenSSH）**：nginx 2026-12-10 批（1.31.11/1.30.9）中 1.20.1 新增命中 5 项——137663（丢弃请求体+子请求 UAF，需 ssi/mirror/auth_request/add_before_body）、141128（TLS1.3 keepalive 段错误，仅 DoS）、141133（`$document_root` 内存泄露，需动态 root/alias 含 NUL 变量且回显）、123634（resolver UAF）、118899（TLS1.3 死循环，DoS）；141132/141135/141138/132779 不命中（1.20.1 低于引入版本或无 h3）。均非默认面预认证 RCE，且 141133/60005 等泄露原语前提（动态 root、slice/缓存）目标不成立 → 未补上任何远程缺口。OpenSSL 1.1.1（TLS1.3 推断；最新 1.1.1zk）2024–2026 全部条目中无 TLS 服务端可达 RCE，唯一可达项 CVE-2026-35189（需 mTLS，仅 DoS）；DTLS/CMS/PKCS7 条目不适用。OpenSSH 7.4p1：SSHole CVE-2026-123158 需 musl+无 PAM（不适用）；regreSSHion 8.5p1+/26466 9.5p1+ 不在区间；DisableForwarding 逻辑错需已认证会话；仍无补口令缺口条目。
+- **PH10-CVEHUNT-02（PocketBase / Go stdlib）**：OSV 全量模块公告仅 3 条——CVE-2026-82410（worker goroutine panic → 整进程终止，8.7 High，影响 <0.22.48 与 0.23.0–0.39.6，修复 0.22.48/0.39.7）仅 DoS、无公开触发路径；CVE-2026-44166（OAuth2 预劫持，修复 0.37.4）因 OAuth2 全关不适用；CVE-2024-38351 修复于 0.22.14（目标 ≥0.27 不受影响）。无 RCE/认证绕过/SQLi/穿越公告。Go 1.27.5/1.26.12 批 6 个 CVE（97044/97047/97048/97049/97050/97053）与 2026 其他 Go 公告均为 DoS/客户端/解析类，无 RCE；且无 `go version -m` 不可匹配版本。
+- **PH10-CVEHUNT-03（阶段 II：3.10/CentOS 7 新 LPE）**：Dirty Wrap CVE-2026-145930（4.20+，3.10 无 kTLS）、Dirty Frag CVE-2026-43284/43500（引入 4.10）、Fragnesia 46300（4.10+）、Copy Fail 31431（4.14+）、GhostLock 43499（el7 需 root-in-namespace）均不适用 3.10；sudo 1.9.14–1.9.17 两 CVE 不命中 1.8.23。**新增 1 个阶段 II 待验证候选：CVE-2026-41651 PackageKit "Pack2TheRoot"（TOCTOU，PackageKit 0.8.1–1.3.4，修复 1.3.5，CVSS 8.8，公开 PoC）**——CentOS 7 出厂 PackageKit 1.1.x 版本命中，但需包已安装且 D-Bus 可达；VPS 上最小化 centos:7 容器实测未安装（c7nginx/c7rpm/c7old `rpm -q PackageKit` → not installed），完整 ISO VM 是否安装待起 VM 核对。CVE-2026-104619 为 Zypp 后端（SUSE）不适用；CVE-2025-6019 需 libblockdev+活动会话，CentOS 7 基础 udisks2 2.7.3 不依赖 libblockdev，大概率不适用。
+- **判定**：补上远程缺口的 CVE = 0；阶段 II 候选 9 → 10（可用仍只有 PwnKit 实证 + sudo 版本命中，均需先有 shell）；root 链计数不变（0 成功，4 条端到端候选全未闭环）。本轮对目标零请求、零写入。
+
+## 3.28 阶段 II 新原语本地实证（PH10-VM310-PKGKIT-01）：CentOS 7.9 + PackageKit 1.1.10 上 CVE-2026-41651 "Pack2TheRoot" 非特权 → root（2026-12-18 09:57–10:14 UTC，仅 VPS 本地 KVM VM，目标零请求）
+
+承接 §3.27 / `CVE_GAP_HUNT_20261218.md` §6：起 PH10-VM310 的 CentOS 7.9 / 3.10.0-1160 VM（SELinux Enforcing）核对 PackageKit 候选。默认面 `rpm -q PackageKit libblockdev udisks2 python3` 全为 not installed（最小化 ISO 不带）。VM 内从 vault 装 `PackageKit-1.1.10-2.el7.centos` + `python3` + `rpm-build`；polkit 默认策略 `package-install` 为 `allow_any=auth_admin / allow_inactive=auth_admin / allow_active=auth_admin_keep`。CentOS 7 base 无 `python3-gi`，用 python2 + dbus-python 复刻 PoC 调用序列（`CreateTransaction` + 同事务连发 `InstallFiles` flags=4/0，签名 `tas`）为 `pkgkit_probe_vm.py`，`pkgkit_setup_vm.sh` 以 labuser 用 rpmbuild 造 dummy/payload（`%post`: `install -m 4755 /bin/bash /var/tmp/.suid_bash`）。
+
+结果（labuser uid=1000，2/2 成功）：probe events `reply1, reply2, ErrorCode 48 "Failed to obtain authentication.", Finished 2, Finished 1`；journal：`uid 1000 failed to obtain auth` 后仍 `yum: Installed: pk-payload-1.0-1.noarch`，`install-files transaction finished with success after 2425ms`；`/var/tmp/.suid_bash` = `-rwsr-xr-x root root system_u:object_r:rpm_script_tmp_t`；`su - labuser -c '/var/tmp/.suid_bash -p -c "id; head -c 24 /etc/shadow"'` → `euid=0(root) context=unconfined_t` 且读出 shadow hash。第一次 10:09 成功；10:11 复跑因 pk-payload 已装报 `ErrorCode 9 already installed` 失败；`rpm -e pk-payload` 后 10:12 再次成功。`httpd_t`（systemd nginx worker）可达性未验证：`runcon` 模拟被内核 `entrypoint` 检查拒绝（连 `/usr/bin/id` 都 AVC denied），方法无效；与 PwnKit 的 SELinux 限制同属未闭环项。
+
+证据 `phase10_tx/evidence/pkgkit_lpe_vm310_20261218.txt`、`phase10_tx/pkgkit_probe_vm.py`、`phase10_tx/pkgkit_setup_vm.sh`。清理：删 `/var/tmp/.suid_bash`、`rpm -e pk-payload`、VM poweroff。判定：阶段 II 新增实证可用原语（条件：PackageKit 已安装 + 非特权本地 shell）；目标是否装 PackageKit 未知（最小化安装不带）；远程入口仍为零，root 链计数不变。
+
+## 3.29 root 链缺口逐条对照 +「前提能否创造」评估（PH10-GAPMAP-01 / PH10-VM310-HTTPD-01，2026-12-18 10:20–10:50 UTC，仅 VPS 本地 VM，目标零请求）
+
+完整文档：`phase10_tx/ROOT_CHAIN_GAP_ANALYSIS_20261218.md`。本节只记结论与新增实测。
+
+- **PH10-GAPMAP-01**：把 4 条端到端候选 + 10 个阶段 II 候选 + 全部 nginx 1.20.1 命中 CVE 逐条拆成「缺什么 → 类型 → 去 CVE 库找的结果 → 能否由远程请求创造」。缺口分 5 类：T1 协议/算术下界、T2 nginx.conf 指令、T3 运行期状态（**唯一可创造**）、T4 主机环境状态（SELinux 域/boolean、包版本、内核模块、启动方式、构建类型）、T5 需攻击者可控上游/DNS。**补缺口的 CVE = 0**：A1（123007）缺 2^33 帧 = 104 GiB 单连接回绕流量（T1，不可造）+ 目标构建堆布局（T4）；A2（PoolSlip×Rift）缺 4 种 nginx.conf 指令形态（T2，不可造；线上 4 触发全不命中 + 386 路径扫描）；B1（PwnKit）缺 shell + polkit 未修 + unconfined 域（T4）；B2（sudo）缺 shell + sudo < 1.8.23-10.el7_9.1（全更新 7.9 为 _9.3 已修）+ 域。可造的 T3 状态只有：h2 连接槽压力 → 123633 UAF（仅崩溃；利用需 nginx 向攻击者可控上游建 TCP，T5 不可造，目标上游固定本机 Go）、TLS1.3 长连接 → 141128/118899（仅 DoS）、123007 超发 oracle（已证，回绕仍受 T1）。逐条原理：123633 = 半截 HEADERS 使连接留在 reusable 列表却被 drain 关闭；123634 = resolver+变量 proxy_pass+SSI/mirror 同解析；125283 = alias+try_files+map 捕获致 len-alias 下溢；137663 = 丢弃 body 期间建子请求；141133 = $document_root 未初始化内存；42533 = regex map 捕获先于输出变量引用 + ≥16 KB 头缓冲（目标 16,396 B 头 400 ⇒ 单缓冲 <16 KB）；15176 = alias+改 URI rewrite+$request_filename；40701 = 需 ssl_verify_client on/optional + OCSP/resolver（mTLS，仅崩溃级）；60005 = 未命名正则捕获 + slice/后台缓存更新（未初始化内存泄露）。
+- **PH10-VM310-HTTPD-01（本轮新实测，本地 VM，目标零请求）**：起 PH10-VM310 VM，用 §3.22 的 systemd wrapper 手法让进程以 `system_u:system_r:httpd_t:s0` + uid 1000 运行（真实 worker 域），`evidence/vm310_httpd_reach_20261218.txt`、脚本 `c7lab/scripts/vm310/vm310_httpd_reach.sh`：
+  - **PackageKit CVE-2026-41651 从 worker 域不可达**：`CreateTransaction` 返回 `org.freedesktop.DBus.Error.AccessDenied: An SELinux policy prevents this sender from sending this message to this recipient, 0 matched rules ... destination=":1.28" (uid=0 ... packagekitd)`；`sesearch` 显示 `allow httpd_t system_dbusd_t : unix_stream_socket connectto`（仅总线连接）、`allow httpd_t rpm_script_tmp_t` 无 `execute`、`allow httpd_t shadow_t` 无 `read`。→ 上一轮「unconfined 2/2 成功」只在非 worker 域成立。
+  - **sudo CVE-2021-3156 双不成立**：VM `sudo-1.8.23-10.el7_9.3`（changelog 含 CVE-2021-3156；`sudoedit -s /` 直接 usage）已修；且 `httpd_t` 下 sudo 可执行（`allow httpd_t application_exec_type ... execute execute_no_trans`，`sesearch -T` 无 type_transition）但报 `unable to open /run/sudo/ts/labuser: Permission denied` / `unable to open audit system` / `a password is required` → 即便未修也只能在 `httpd_t` 内拿受限 root。
+  - **内核模块**：`algif_aead ABSENT`、`algif_skcipher ABSENT`、`espintcp ABSENT`、`tls ABSENT`；`esp4/esp6/sctp` 存在；`CONFIG_XFRM_USER=y`、`CONFIG_CRYPTO_USER_API=y`、无 `CONFIG_CRYPTO_USER_API_AEAD` → Copy Fail / Fragnesia / Dirty Wrap 在 3.10 连子系统都不存在；Dirty Frag 引入 4.10、SCTP 原语 4.15+ 不在 3.10 代码路径。
+  - **阶段 II 判定更新**：RPM 默认 systemd 启动 + SELinux Enforcing + `httpd_tmp_exec=off` + 全更新 7.9 形态下，worker 域内无可用 LPE（PwnKit 阻断、PackageKit D-Bus 拒、sudo 已修且受限、内核路径缺模块/版本）；唯一可用分支是 nginx 以 `unconfined_t` 启动（面板/手工/rc.local）或 SELinux Permissive——T4，远程不可创造。
+  - 清理：恢复 `/usr/sbin/nginx` 并 `restorecon`，nginx `active`、2 worker `httpd_t`，`httpd_tmp_exec` 仍 off；删 `/tmp/wrap_out`、`/usr/sbin/nginx.real`；VM `poweroff`（qemu 0）。本轮未装/未删包；目标零请求。
+- **判定**：远程 root 链 0 条；每条缺口都属 T1/T2/T4/T5 或仅到 DoS 级。剩余不确定性只能由主机内只读命令清零（见 `ROOT_CHAIN_GAP_ANALYSIS_20261218.md` §6，需操作者授权）。
+

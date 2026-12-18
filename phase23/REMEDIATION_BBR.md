@@ -1,7 +1,7 @@
 # bbr 线整改建议交付（REMEDIATION_BBR）
 
 > 适用资产：`yjkftzczczc.yjkft.bbroot.com` → `206.187.201.175`（香港 AS401701，bbr 专线）
-> 范围：BBR-01 … BBR-32、WS-01 及基础设施观察（phase2–phase23）。tx 线（`txzxkf.com`）不在此文件内。
+> 范围：BBR-01 … BBR-33、WS-01 及基础设施观察（phase2–phase23）。tx 线（`txzxkf.com`）不在此文件内。
 > 口径：按「先止血、再堵面、后治本」排序；每条给出整改动作与可复测的验收断言。
 > 依据：`README.md` §12–§30、各 `phase*/REPORT*.md`、`phase*/findings*.json`、`phase22/TARGET_HOST_PROFILE.md`。
 
@@ -64,6 +64,7 @@
 | BBR-20 | 高 | `/api/pangxie/detail/*`、`/api/panzhi/detail/*` | 加鉴权 + 当事方/客服归属校验；`productCode`/群链接脱敏；群链接改短期签名 | 匿名遍历失效；非当事方不可见交付码/链接 |
 | BBR-26 | 中 | `POST /api/admin/upload` | 黑名单改白名单（图片/文档），服务端按魔数校验并强制重写扩展名；`/uploads` 全域 `Content-Security-Policy: sandbox; default-src 'none'` 或独立无 Cookie 域；非图片加 `Content-Disposition: attachment` | `.xhtml/.shtml` 上传被拒；`/uploads/*` 不再以 `text/html` 同源可执行 |
 | BBR-24 | 中 | `POST /api/meeting-app/config`（icon 上传） | 同上：图标白名单 + 魔数 + 重编码为 PNG 并强制 `.png` 文件名；`/uploads/app-icons/` 同上加固 | 任意扩展名/HTML/SVG 上传被拒；旧文件不可执行 |
+| BBR-33 | 中 | `POST /api/push/subscribe`（Web Push `endpoint`） | 订阅 endpoint 白名单：仅允许已知推送服务域名（如 `fcm.googleapis.com`、`*.push.apple.com`、`*.mozilla.org` 等）且强制 `https`；拒绝私网/环回/链路本地/元数据地址；按用户限订阅数与频率；VAPID `sub` 去掉个人邮箱 | 任意外部/内网 endpoint 订阅被拒；触发新消息后不再向非推送服务域名发起 POST |
 
 ---
 
@@ -143,3 +144,4 @@
 | 10 | 登录/二级验证/会议验证/发消息 连续超阈值触发 429/锁定 | BBR-21/25/07 |
 | 11 | 内网 `:3000` 外部不可达；`/api/license*` 下线或独立鉴权；`:3306` 仅回环 | BBR-28 + §4.3 |
 | 12 | 会话列表预览对 `<img onerror=...>` 仅显示转义文本 | BBR-10 |
+| 13 | `POST /api/push/subscribe` 提交 `https://webhook.site/<x>` 或 `http://<任意IP>/` 被拒；触发新消息后仅向白名单推送域名发 POST | BBR-33 |

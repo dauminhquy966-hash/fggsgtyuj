@@ -10,14 +10,31 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_len": 3,
-    "data_keys": [
-     "days",
-     "id",
-     "name",
-     "originalPrice",
-     "price",
-     "recommended"
+    "data": [
+     {
+      "id": "half_month",
+      "name": "半个月",
+      "price": 45,
+      "originalPrice": null,
+      "days": 15,
+      "recommended": false
+     },
+     {
+      "id": "one_month",
+      "name": "一个月",
+      "price": 90,
+      "originalPrice": null,
+      "days": 30,
+      "recommended": true
+     },
+     {
+      "id": "one_year",
+      "name": "一年",
+      "price": 888,
+      "originalPrice": 1080,
+      "days": 365,
+      "recommended": false
+     }
     ]
    }
   },
@@ -30,12 +47,12 @@
    "resp": {
     "code": 0,
     "msg": "success",
-    "data_keys": [
-     "balance",
-     "expireDays",
-     "isExpired",
-     "renewals"
-    ]
+    "data": {
+     "balance": 0,
+     "expireDays": 38,
+     "isExpired": false,
+     "renewals": []
+    }
    }
   },
   {
@@ -48,7 +65,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "余额不足，请先充值"
+    "msg": "余额不足，请先充值",
+    "data": null
    }
   },
   {
@@ -61,7 +79,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "请选择续费套餐"
+    "msg": "请选择续费套餐",
+    "data": null
    }
   },
   {
@@ -74,7 +93,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "余额不足，请先充值"
+    "msg": "余额不足，请先充值",
+    "data": null
    }
   },
   {
@@ -87,7 +107,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "请选择续费套餐"
+    "msg": "请选择续费套餐",
+    "data": null
    }
   },
   {
@@ -100,7 +121,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "余额不足，请先充值"
+    "msg": "余额不足，请先充值",
+    "data": null
    }
   },
   {
@@ -113,7 +135,8 @@
    "status": 200,
    "resp": {
     "code": 1,
-    "msg": "请选择续费套餐"
+    "msg": "请选择续费套餐",
+    "data": null
    }
   }
  ]

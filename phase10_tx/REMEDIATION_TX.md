@@ -137,11 +137,12 @@
 1. **访客身份模型改造（根因）**：当前「访客记录 id 即 bearer 凭证」（`x-rcs-visitor: <id>`）——id 会出现在日志、Referer、前端存储中，一旦泄露即可冒充。改为服务端签发 HMAC/签名令牌（HttpOnly Cookie 或 `Authorization`），记录 id 不再作为凭证；所有 RCS 端点从令牌解析访客主体，忽略客户端传入的 `x-rcs-visitor`。
 2. **网关权威作用域**：所有面向访客的读写接口由服务端构造查询（tickets 按 `user_id`、messages 按 `ticket IN` 自有工单、uploads 按创建者），不接受原始 `filter`/`sort`/`expand` 直通；请求 DTO 白名单化（字段、类型、长度）。
 3. **PocketBase 规则基线**：所有集合默认拒绝（rule=null），逐集合按角色显式开放；`tickets`/`messages`/`rcs_uploads` 归属规则；`_superusers` 仅内网/管理端可达；`/api/settings`、`/api/backups` 不暴露公网；管理 UI（`/_/`）与 `/mgr-...` 管理前端改独立子域或 IP 白名单 + 强认证（建议 2FA）。
-4. **管理端隔离**：管理 API 不走公网 PB 直连；管理端路径（当前 `/mgr-k7v3q9x2tn8w/` 为可预测字符串，属隐蔽式安全）加 IP 白名单/独立域名与二次认证。
+4. **管理端隔离**：管理 API 不走公网 PB 直连；管理端路径（当前 `/mgr-k7v3q9x2tn8w/` 为可预测字符串，属隐蔽式安全）加 IP 白名单/独立域名与二次认证。**破坏性端点加固（PH10-PANEL-02，2026-12-18）**：`POST /api/rcs/data/purge`（scope ∈ messages/tickets/visits/users/uploads，可清空全库）仅允许 `super_admin`、要求二次确认（重输口令或一次性确认 token）、单次上限 ≤ 3,000 条并写操作审计日志；未认证矩阵已确认该端点当前受 `x-rcs-gate` 保护（401），加固后复测 `curl -s -o /dev/null -w '%{http_code}' -X POST https://$TARGET/api/rcs/data/purge -H 'Content-Type: application/json' -d '{"scope":"messages","limit":1}'` 应为 401。
 5. **CI 回归**：把 §6 的 16 条断言做成自动化用例，每次发版/配置变更执行；加 filter 语法 fuzz（`||`、`&&`、引号、括号、`~`、`!`、Unicode 归一化变体）。
 6. **监控与审计**：注入特征请求、连续 401/403、上传非白名单类型、高频 `privacy/ticket`、批量枚举（顺序翻页）告警；访问日志保留 ≥90 天；管理端操作审计（登录、状态修改、金额修改、解密手机号）。
 7. **密钥与凭据**：PocketBase superuser 强口令 + 定期轮换；`e1:` 手机号加密密钥轮换（AES-GCM，密钥经 `POST /api/rcs/privacy/key` 由 gate 下发）；`x-rcs-gate` 签发密钥轮换；备份加密并限制访问；`.env`/配置权限 600、不入仓。
 8. **测试数据与发布纪律**：测试工单/访客/上传使用可识别前缀（如 `zz_probe_`）并在发布前由管理端清理；上线前确认 `messages`/`tickets` 全量注入回归通过。
+9. **分发客户端（APK）清理（PH10-APP-01，2026-12-18）**：站点 `/app/kefu-app-v9.apk`（`com.tencent.kfservice` v8.0）硬编码明文 HTTP 旧后端 `http://103.149.201.6`（已下线）与静态 `x-rcs-app` token `97bdd23a…`。整改：① 立即下架或替换该 APK（新包必须指向 `https://txzxkf.com`、启用 HTTPS、去掉硬编码 token）；② 轮换 `97bdd23a26263d72434c6883942ab1ae3670837b` 并确认网关不把 `x-rcs-app` 当认证因子；③ 旧后端 103.149.201.6 不应重新上线；④ 复测：`curl -sI https://$TARGET/app/kefu-app-v9.apk` 返回 404 或新包 sha256 与发布清单一致。
 
 ---
 

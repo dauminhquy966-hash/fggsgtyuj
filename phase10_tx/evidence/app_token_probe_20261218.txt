@@ -1,0 +1,6 @@
+A app-token-only                   401 {"totalItems": null, "message": "登录已失效，请重新登录", "status": null}
+B app-token+client+gate+epoch      401 {"totalItems": null, "message": "登录已失效，请重新登录", "status": null}
+C app-token+visitor+epoch          200 {"totalItems": 6, "message": "", "status": null}
+D app-token other-ticket-no-scope  401 {"totalItems": null, "message": "登录已失效，请重新登录", "status": null}
+E app-token all-messages           401 {"totalItems": null, "message": "登录已失效，请重新登录", "status": null}
+F app-token /api/rcs/me            401 {"totalItems": null, "message": "登录已失效，请重新登录", "status": null}
