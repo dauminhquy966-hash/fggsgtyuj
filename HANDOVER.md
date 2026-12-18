@@ -118,6 +118,7 @@
 | PHASE33B-07 | 已做（只读；1 测试账号已删；VPS lab 已停） | nginx 编码绕过直达 PB 后用公开注册 users token 测 PB 原生规则：`users` 匿名列表空、已认证仅见自己 1 条、可读删自记录；`tickets/messages/rcs_users/rcs_settings/rcs_uploads` 被网关按解码路径接管 401；`rcs_admins` 到 PB 但 403；`_superusers/settings/backups/crons/logs` 全 401。PB 直连数据面无新增泄露。tx 线公开面可做项归零 | 无线上动作；仅剩主机只读入口（非 root 采集器）或新 CVE 情报 | `phase33_tx_b/evidence/pb_direct_users_token_20261219.txt` |
 | PHASE33B-08 | 已做（只读 16 GET） | users 集合 auth-methods：oauth2 关/providers 空、MFA/OTP 关、仅 email+password（CVE-2026-44166 不适用）；rcs_users 非 auth 集合(404)。新增 `tx_fingerprint_watch.py` + 基线 `tx_baseline_20261219.json`（7 探针，复跑 TOTAL_CHANGED=0），用于发现整改/升级 | 每次接手先跑指纹比对；仅主机只读入口或新情报能重开 | `phase33_tx_b/tx_fingerprint_watch.py`、`phase33_tx_b/evidence/users_auth_methods_and_watch_baseline_20261219.txt` |
 | PHASE33B-09 | 已做（4 只读 GET + 1 TCP 尝试） | PB 管理 UI 编码路径 `/%5f/`、`/%5f/login`、`/%5f/index.html` 均 nginx 404（编码不绕过 `/_/` 规则）；目标 22 从 VPS 仍 Connection refused（REJECT 未解除）。tx 线无新增面 | 无线上动作；等主机入口或新情报 | `phase33_tx_b/evidence/pb_admin_ui_encoded_and_ssh_recheck_20261219.txt` |
+| PHASE33B-10 | 已做（只读 + 被动 OSINT；测试账号已删） | DNS 无子域/通配符；80 端口确认 nginx/1.20.1；网关归一化（%61dmins 401、//admins 与 ./admins 301、其余 404）无绕过；PB JWT/users id 作 x-rcs-gate 均 401；Wayback 旧构建 index-CN2p3oiy.js 的 26 个 /api 路径全是现有矩阵子集，旧 admin 分片未归档；grep.app/GitHub 0 命中；NGINX2Root 公开情报与 gap map 一致（123007 T1、123633 T5、其余需 HTTP/3/resolver/mail） | 无线上动作；仍等主机入口或新情报 | `phase33_tx_b/evidence/recon_osint_and_norm_probe_20261219.txt` |
 
 #### 3.1.2 tx 当前能力与边界
 

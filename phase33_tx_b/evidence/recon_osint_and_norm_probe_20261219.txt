@@ -1,0 +1,47 @@
+# PHASE33B-10 / 归一化绕过复测 + OSINT（DNS/GitHub/grep.app/Wayback 旧构建）+ NGINX2Root 公开情报复核
+# 2026-12-19 03:04-03:25 CST，出口 VPS 104.248.156.75，目标请求 1 req/s，全部只读
+
+## 1. DNS / 子域（dig @8.8.8.8）
+- NS: dns23.hichina.com. dns24.hichina.com.（阿里云 DNS）；AAAA/MX/TXT/CAA 空
+- 通配符: zz-no-such-host-33.txzxkf.com 无解析
+- admin/api/mgr/mail/test/dev.txzxkf.com 均无 A 记录 → 无额外子域面
+
+## 2. 指纹复核
+- 80 端口: `Server: nginx/1.20.1`，301 → https://txzxkf.com/（版本号来源确认）
+- 443: `Server: nginx`（版本隐藏；HTTP/1.1 与 h2 一致）
+- `/assets/index-CPFBfXs3.js.map` → 404 nginx（无 sourcemap）
+
+## 3. 网关路径归一化探测（无鉴权 GET）
+| 路径 | 结果 |
+|---|---|
+| /api/rcs/%61dmins | 401 48 登录已失效（解码后命中 admin 路由，鉴权生效） |
+| /api/rcs//admins | 301 → /api/rcs/admins |
+| /api/rcs/./admins | 301 → /api/rcs/admins |
+| /api/rcs/admins%2f | 404 53 PB JSON `File not found.` |
+| /api/rcs/admins. | 404 53 同上 |
+| /api/RCS/admins | 404 53 同上 |
+| /api/rcs/admins;x | 404 53 同上 |
+→ 无路径归一化鉴权绕过。
+
+## 4. PB users token 作为网关 gate（新测试）
+- 公开注册 zz_p33f@example.invalid → auth token 224B
+- `x-rcs-gate: <PB JWT>` → 401 48；`x-rcs-gate: <users record id>` → 401 48
+→ PB 身份与网关 gate 不互通（与 PH33B-07 的 x-rcs-visitor 结论一致）
+
+## 5. PB users 自删路径差异（附带发现，已清理）
+- 编码单记录路径 `GET/DELETE/PATCH /api/%63collections/users/records/<id>` → 404 `File not found.` / `The requested resource wasn't found.`
+- 明文路径 `DELETE /api/collections/users/records/<id>`（users token）→ 204，删除成功
+- 结论：users 集合 deleteRule 允许本人删除（明文路由到 PB）；测试账号 zz_p33f 已删，无残留。无权限增益（本来就能自删）。
+
+## 6. OSINT（被动，无目标流量）
+- grep.app `txzxkf.com` → 0 命中
+- GitHub repository search `txzxkf` → 0
+- Wayback：`web.archive.org/web/20261209114912/https://txzxkf.com/` 存在（title 在线客服中心，md5 b7cf42006e6c5e67c506f3762144afb6）
+  - 旧构建 index-CN2p3oiy.js（2026-12-09）含 26 个 /api 路径，全部已存在于当前矩阵（含 privacy/key、privacy/ticket、ref/claim、session）；旧 admin 分片（admin-auth-BLY0tYtv.js、admin-shell-DjI1t1X_.js、panels-UrzVLRzd.js、AdminLoginPage-Dh5CAKlF.js）Wayback 404 未归档
+  - 结论：旧构建未暴露已下线端点/旧后台路径，无新线索
+
+## 7. NGINX2Root 公开情报复核（2026-12-18 检索）
+- CVE-2026-123007：HTTP/2 发送窗口归还缺边界检查 → 整数溢出 → 堆越界写；1.9.5–1.30.6 / 1.31.0–1.31.8；需 2^33 帧回绕（单连接 ~104GiB，T1）→ 不可满足
+- CVE-2026-123633：HTTP/2 连接 UAF；需 h2 + proxy_pass 到后端 + 连接槽压力（T3 可造，但纯 DoS）+ 攻击者可控上游（T5，目标上游固定本机 Go）→ 仅崩溃级
+- 121810 需 HTTP/3（目标无）；123634 需 resolver/子请求；113425 需 mail proxy（目标无 mail 端口）
+- 与既有 gap map 结论一致：无新增无条件原语
