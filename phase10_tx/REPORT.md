@@ -583,6 +583,21 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **线上主机 `38.55.99.8` 状态未知（目标零请求）**：只读核对命令 `getenforce; ps -eo user,pid,label,args | grep nginx; getsebool httpd_tmp_exec`（需操作者授权）。
 
 
+## 3.23 阶段 II-G（PH10-VM310-04）：非 systemd 启动 nginx（面板/脚本形态）→ unconfined_t → PwnKit 完全 root 实测（2026-12-18 04:00 UTC，目标零请求）
+
+承接 §3.22（PH10-VM310-03 三分支），本轮在同一台真实 CentOS 7.9 / 3.10.0-1160 VM 上实证分支 ②：nginx 若未经 systemd unit 启动（面板/init 脚本/rc.local/root shell 手工拉起），进程不进入 `httpd_t`，SELinux 不构成阻断。脚本 `c7lab/scripts/vm310/vm310_selinux_probe4.sh`，证据 `c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt`（2431 B，shadow hash 已脱敏）。
+
+- **启动方式对域的影响（实测）**：`systemctl stop nginx` 后在 root SSH shell（`id -Z` = `unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023`）手工执行 `/usr/sbin/nginx -c /etc/nginx/nginx.conf` → master（root）与 2 个 worker（nginx uid 997）全部为 **`unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023`**，无任何域转换（`httpd_exec_t` 的自动转换只对 init_t/systemd 生效），监听 `*:80`。
+- **该上下文下的 worker→PwnKit（同 §3.22 的 uid-997 wrapper 手法，手工启动）**：`/tmp/pk_httpd/root_proof.txt` = **`uid=0(root) gid=0(root) groups=0(root) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023`**，并成功读取 `/etc/shadow` 首行（hash 已脱敏）→ **完全 root**（对照 §3.22：`httpd_t` 域内即使 `httpd_tmp_exec=on` 也读不了 `shadow_t`）。
+- **恢复**：`restorecon /usr/sbin/nginx` 换回真实二进制并 `systemctl start nginx` → `active`，master/worker 回到 `system_u:system_r:httpd_t:s0`；`httpd_tmp_exec` 仍 `off`；SELinux 全程 `Enforcing`。
+- **判定**：阶段 II 在真实 7.9 上的结论完全取决于 **SELinux 状态 + nginx 启动方式**：
+  - `Enforcing` + systemd unit（RPM 自带）→ `httpd_t`，默认 `httpd_tmp_exec=off` 阻断 worker→PwnKit（§3.22，阴性）；
+  - `Enforcing` + 手工/面板/脚本启动 → `unconfined_t`，worker→PwnKit → **完全 root**（本节，实证）；`Permissive/Disabled` 同此结果；
+  - `Enforcing` + systemd + 误开 `httpd_tmp_exec=on` → `httpd_t` 受限 root（§3.22）。
+- **线上核对（需操作者授权，目标零请求）**：`getenforce; getsebool httpd_tmp_exec; ps -eo user,pid,label,args | grep nginx` —— 若 worker 标签为 `unconfined_u:unconfined_r:unconfined_t`（面板/脚本拉起常见），且 `polkit` 未升级，则 worker→root 闭合；若为 `system_u:system_r:httpd_t` 且 `httpd_tmp_exec=off`，则默认形态下 PwnKit 路径被 SELinux 阻断，但仍应按 `REMEDIATION_TX.md §3.3` 升级 polkit/sudo 并保持 systemd 启动。
+- **加固更新（已写入 `REMEDIATION_TX.md §3.3` 第 4 条与 §7）**：不要用面板/rc.local/手工方式拉起 nginx（会落入 `unconfined_t`）；必须由 systemd unit 启动并核对 worker 标签为 `system_u:system_r:httpd_t:s0`；保持 SELinux `Enforcing`、`httpd_tmp_exec=off`；同时升级 `polkit ≥ 0.112-26.el7_9.1`、`sudo ≥ 1.8.23-10.el7_9.1`。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -607,6 +622,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/vm310/{ks.cfg,vm310_install.sh,vm310_boot.sh,vm310_probe.sh,vm310_privesc.sh,privesc/{exploit_main.c,pwnkit_proof.c,bpf_probe.c}}`、`phase10_tx/c7lab/evidence/{vm310_centos7_defaults.txt,vm310_centos7_privesc.txt,vm310_install_serial.log,vm310_boot_serial.log}`：阶段 II-D 真实 CentOS 7.9 / 3.10.0-1160 KVM 虚拟机默认安全面实测与 PwnKit 本地 root 实证（2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/vm310/vm310_remediation_verify.sh`、`phase10_tx/c7lab/evidence/vm310_centos7_remediation_verify.txt`：阶段 II-E 真实 3.10 VM 修复验证（polkit-0.112-26.el7_9.1 / sudo-1.8.23-10.el7_9.3 后 PwnKit 复测失败、硬化 sysctl 生效；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/vm310/{vm310_selinux_probe.sh,vm310_selinux_probe2.sh,vm310_selinux_probe3.sh}`、`phase10_tx/c7lab/evidence/{vm310_centos7_selinux_nginx.txt,vm310_centos7_selinux_nginx_e1b.txt,vm310_centos7_selinux_nginx_e1c.txt}`：阶段 II-F SELinux Enforcing 下 nginx worker（httpd_t）→ PwnKit 可达性实测（2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe4.sh`、`phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt`：阶段 II-G 非 systemd 启动 nginx（unconfined_t）→ PwnKit 完全 root 实测（2026-12-18，目标零请求）。
 
 ## 5. 下一步
 

@@ -1,0 +1,32 @@
+=== vm310_selinux_probe4 begin 2026-12-18T04:00:25Z ===
+--- current
+Enforcing
+httpd_tmp_exec --> off
+nginx-1.20.1-1.el7.ngx.x86_64
+polkit-0.112-26.el7.x86_64
+root       877 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx      878 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx      879 system_u:system_r:httpd_t:s0    nginx: worker process
+## my shell context:
+unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+--- [E2] stop systemd nginx, start nginx manually from root shell
+root      1149 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1151 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nginx: worker process
+nginx     1152 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 nginx: worker process
+LISTEN     0      128          *:80                       *:*                   users:(("nginx",pid=1152,fd=6),("nginx",pid=1151,fd=6),("nginx",pid=1149,fd=6))
+--- [E3] worker RCE in manual context: swap binary with uid-997 wrapper, run manually
+## proof file:
+-rw-r--r--. 1 root root 227 Dec 18 04:00 /tmp/pk_httpd/root_proof.txt
+uid=0(root) gid=0(root) groups=0(root) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+root:<LAB-VM-ROOT-HASH-REDACTED>::0:99999:7:::
+## AVC:
+type=USER_AVC msg=audit(1797566174.665:637): pid=515 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  received policyload notice (seqno=2)  exe="/usr/bin/dbus-daemon" sauid=81 hostname=? addr=? terminal=?'
+type=AVC msg=audit(1797566174.807:639): avc:  denied  { read } for  pid=1829 comm="head" name="shadow" dev="vda2" ino=8888387 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:shadow_t:s0 tclass=file permissive=0
+type=USER_AVC msg=audit(1797566178.449:643): pid=515 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  received policyload notice (seqno=3)  exe="/usr/bin/dbus-daemon" sauid=81 hostname=? addr=? terminal=?'
+--- restore systemd nginx
+active
+root      1191 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1192 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1193 system_u:system_r:httpd_t:s0    nginx: worker process
+httpd_tmp_exec --> off
+=== vm310_selinux_probe4 end ===

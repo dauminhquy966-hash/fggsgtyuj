@@ -1407,6 +1407,33 @@
         "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe2.sh",
         "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe3.sh"
       ]
+    },
+    {
+      "id": "PH10-VM310-04",
+      "title": "Stage II-G: nginx started manually from root shell (panel/init-script style, not via systemd) runs in unconfined_u:unconfined_r:unconfined_t on CentOS 7.9 Enforcing; worker-domain (uid 997 unconfined_t) PwnKit yields full root uid=0 and reads /etc/shadow, unlike systemd httpd_t branch where default httpd_tmp_exec=off blocks it",
+      "ts_utc": "2026-12-18T04:00Z",
+      "target_requests": 0,
+      "writes": "local VM only (nginx stopped/started manually, temporary /usr/sbin/nginx wrapper during emulation, restored real binary via restorecon and systemctl start nginx; httpd_tmp_exec stays off; polkit already downgraded to 0.112-26.el7 in PH10-VM310-03)",
+      "lab": "same QEMU/KVM CentOS 7.9.2009 VM (kernel 3.10.0-1160.el7.x86_64, selinux-policy-3.13.1-268.el7, SELinux Enforcing)",
+      "shell_context": "unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 (root SSH login)",
+      "manual_start": {
+        "cmd": "/usr/sbin/nginx -c /etc/nginx/nginx.conf from root shell after systemctl stop nginx",
+        "master": "root unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023",
+        "worker": "nginx uid=997 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023",
+        "listen": "*:80"
+      },
+      "pwnkit_from_manual_worker": {
+        "result": "root_proof.txt: uid=0(root) gid=0(root) groups=0(root) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023; /etc/shadow first line readable (hash redacted)",
+        "vs_httpd_t": "in httpd_t (PH10-VM310-03) even with httpd_tmp_exec=on reading /etc/shadow is denied (shadow_t AVC)"
+      },
+      "restore": "restorecon /usr/sbin/nginx + systemctl start nginx -> active, master/worker system_u:system_r:httpd_t:s0; httpd_tmp_exec off; SELinux Enforcing",
+      "conclusion": "branch (2) of PH10-VM310-03 confirmed empirically: Enforcing only helps if nginx is launched by the systemd unit (httpd_t) and httpd_tmp_exec stays off; panel/rc.local/manual start -> unconfined_t -> PwnKit full root. Hardening: launch nginx via systemd unit and verify worker label system_u:system_r:httpd_t:s0; keep SELinux Enforcing and httpd_tmp_exec=off; still upgrade polkit/sudo",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_manual.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe4.sh"
+      ]
     }
   ]
 }
