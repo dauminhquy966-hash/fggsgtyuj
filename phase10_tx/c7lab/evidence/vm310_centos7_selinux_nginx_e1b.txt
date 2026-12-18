@@ -1,0 +1,37 @@
+=== vm310_selinux_probe2 begin 2026-12-18T03:54:58Z ===
+--- unit
+Type=forking
+PIDFile=/var/run/nginx.pid
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/bin/sh -c "/bin/kill -s HUP $(/bin/cat /var/run/nginx.pid)"
+--- current worker context
+root      1644 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1645 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1646 system_u:system_r:httpd_t:s0    nginx: worker process
+--- [E1b] swap /usr/sbin/nginx with uid-997 wrapper (httpd_exec_t)
+fake_build_ok
+drwxr-xr-x. root root system_u:object_r:httpd_tmp_t:s0 GCONV_PATH=.
+-rwxr-xr-x. root root system_u:object_r:httpd_tmp_t:s0 cve-2021-4034
+-rwxr-xr-x. root root system_u:object_r:httpd_tmp_t:s0 fake_nginx
+-rw-r--r--. root root system_u:object_r:httpd_tmp_t:s0 fake_nginx.c
+-rw-r--r--. root root system_u:object_r:httpd_tmp_t:s0 gconv-modules
+-rwxr-xr-x. root root system_u:object_r:httpd_tmp_t:s0 pwnkit.so
+-rw-r--r--. root root system_u:object_r:httpd_tmp_t:s0 pwnkit_proof.c
+-rw-r--r--. root root system_u:object_r:httpd_tmp_t:s0 root_proof.txt
+-rwxr-xr-x. root root system_u:object_r:httpd_tmp_t:s0 run_as_nginx
+-rw-r--r--. root root system_u:object_r:httpd_tmp_t:s0 run_as_nginx.c
+-rwxr-xr-x. root root system_u:object_r:httpd_exec_t:s0 /usr/sbin/nginx
+Job for nginx.service failed because the control process exited with error code. See "systemctl status nginx.service" and "journalctl -xe" for details.
+## proof file:
+ls: cannot access /tmp/pk_httpd/root_proof.txt: No such file or directory
+cat: /tmp/pk_httpd/root_proof.txt: No such file or directory
+## AVC during:
+<no matches>
+--- restore /usr/sbin/nginx
+-rwxr-xr-x. root root system_u:object_r:httpd_exec_t:s0 /usr/sbin/nginx
+active
+root      1740 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1741 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1742 system_u:system_r:httpd_t:s0    nginx: worker process
+LISTEN     0      128          *:80                       *:*                   users:(("nginx",pid=1742,fd=6),("nginx",pid=1741,fd=6),("nginx",pid=1740,fd=6))
+=== vm310_selinux_probe2 end ===

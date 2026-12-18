@@ -1350,6 +1350,63 @@
       "scripts": [
         "phase10_tx/c7lab/scripts/vm310/vm310_remediation_verify.sh"
       ]
+    },
+    {
+      "id": "PH10-VM310-03",
+      "title": "Stage II-F: SELinux Enforcing on real CentOS 7.9 blocks nginx worker (httpd_t, uid 997) -> PwnKit: with default boolean httpd_tmp_exec=off, httpd_t cannot execute worker-created /tmp files (httpd_tmp_t) -> AVC denied execute, no root; with setsebool httpd_tmp_exec on, PwnKit yields uid=0 in httpd_t (confined root, /etc/shadow still denied); unconfined_t control (labuser) gives full root; nginx.org RPM under systemd runs in httpd_t (not nginx_t)",
+      "ts_utc": "2026-12-18T03:56Z",
+      "target_requests": 0,
+      "writes": "local VM only (installed nginx-1.20.1-1.el7.ngx from vault deps, downgraded polkit to 0.112-26.el7 for the test, temporary /usr/sbin/nginx wrapper during emulation, restored afterwards; setsebool httpd_tmp_exec toggled runtime-only and restored off)",
+      "lab": "same QEMU/KVM CentOS 7.9.2009 VM as PH10-VM310-01/02 (kernel 3.10.0-1160.el7.x86_64, selinux-policy-3.13.1-268.el7, SELinux Enforcing)",
+      "nginx_rpm": {
+        "package": "nginx-1.20.1-1.el7.ngx.x86_64",
+        "master": "root system_u:system_r:httpd_t:s0",
+        "worker": "nginx uid=997 gid=995 system_u:system_r:httpd_t:s0",
+        "listen": "*:80",
+        "cache_dirs": "700 nginx:root httpd_cache_t",
+        "log_files": "640 nginx:adm httpd_log_t"
+      },
+      "labels": {
+        "/usr/bin/pkexec": "bin_t",
+        "/usr/bin/sudo": "sudo_exec_t",
+        "/usr/lib/polkit-1/polkit-agent-helper-1": "policykit_auth_exec_t",
+        "worker_tmp_files": "system_u:object_r:httpd_tmp_t:s0 (type_transition httpd_t user_tmp_t:dir httpd_tmp_t)"
+      },
+      "selinux_rules": {
+        "httpd_t_exec_bin_t": "allow (pkexec executable)",
+        "httpd_t_exec_httpd_tmp_t": "allow conditional on boolean httpd_tmp_exec (default off)",
+        "httpd_t_exec_httpd_cache_t": "none",
+        "httpd_t_exec_httpd_log_t": "none",
+        "httpd_t_exec_httpd_var_run_t": "none",
+        "httpd_t_caps": "setuid setgid among capability rules"
+      },
+      "control_unconfined": {
+        "user": "labuser uid 1000",
+        "polkit": "0.112-26.el7 (downgraded)",
+        "result": "uid=0(root) unconfined_u:unconfined_r:unconfined_t:s0 (full root, shadow readable)"
+      },
+      "emulation_httpd_t": {
+        "method": "temporarily replace /usr/sbin/nginx (httpd_exec_t) with wrapper: setgid(995), setuid(997), chdir /tmp/pk_httpd, execv cve-2021-4034; start via systemd",
+        "default_boolean_off": {
+          "result": "AVC denied { execute } scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:httpd_tmp_t:s0; execv Permission denied; no proof file",
+          "first_attempt_note": "with unconfined_u:object_r:httpd_tmp_t files also denied execute (SELinux user mismatch)"
+        },
+        "boolean_on": {
+          "setsebool": "httpd_tmp_exec on (runtime only)",
+          "result": "root_proof.txt = uid=0(root) gid=0(root) groups=0(root) context=system_u:system_r:httpd_t:s0; AVC denied { read } shadow_t when reading /etc/shadow -> confined root"
+        }
+      },
+      "conclusion": "three branches on real CentOS 7.9: (1) Enforcing + systemd httpd_t + default httpd_tmp_exec=off -> SELinux blocks worker->PwnKit (negative); (2) SELinux permissive/disabled or nginx started unconfined (panel/init script) -> PwnKit full root (PH10-VM310-01); (3) Enforcing + httpd_tmp_exec=on -> PwnKit gives confined uid 0 in httpd_t. Hardening: keep SELinux Enforcing, keep httpd_tmp_exec off, launch nginx via systemd unit (httpd_t), still upgrade polkit/sudo",
+      "evidence": [
+        "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx.txt",
+        "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_e1b.txt",
+        "phase10_tx/c7lab/evidence/vm310_centos7_selinux_nginx_e1c.txt"
+      ],
+      "scripts": [
+        "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe.sh",
+        "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe2.sh",
+        "phase10_tx/c7lab/scripts/vm310/vm310_selinux_probe3.sh"
+      ]
     }
   ]
 }

@@ -1,0 +1,144 @@
+=== vm310_selinux_probe begin 2026-12-18T03:53:17Z ===
+--- [0] context
+Enforcing
+nginx-1.20.1-1.el7.ngx.x86_64
+polkit-0.112-26.el7.x86_64
+sudo-1.8.23-10.el7_9.3.x86_64
+selinux-policy-3.13.1-268.el7.noarch
+root      1421 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1422 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1423 system_u:system_r:httpd_t:s0    nginx: worker process
+-rwsr-xr-x. root root system_u:object_r:bin_t:s0       /usr/bin/pkexec
+---s--x--x. root root system_u:object_r:sudo_exec_t:s0 /usr/bin/sudo
+-rwsr-xr-x. root root system_u:object_r:policykit_auth_exec_t:s0 /usr/lib/polkit-1/polkit-agent-helper-1
+uid=997(nginx) gid=995(nginx) groups=995(nginx)
+drwxr-xr-x. labuser labuser unconfined_u:object_r:user_tmp_t:s0 GCONV_PATH=.
+-rwxr-xr-x. labuser labuser unconfined_u:object_r:user_tmp_t:s0 cve-2021-4034
+-rw-r--r--. labuser labuser unconfined_u:object_r:user_tmp_t:s0 exploit_main.c
+-rw-r--r--. labuser labuser unconfined_u:object_r:user_tmp_t:s0 gconv-modules
+-rwxr-xr-x. labuser labuser unconfined_u:object_r:user_tmp_t:s0 pwnkit.so
+-rw-r--r--. labuser labuser unconfined_u:object_r:user_tmp_t:s0 pwnkit_proof.c
+setools_rc=0
+setools-console-3.3.8-4.el7.x86_64
+--- [S1] httpd_t execute bin_t
+Found 2 semantic av rules:
+   allow httpd_t bin_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+   allow httpd_t base_ro_file_type : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+
+--- [S2] httpd_t execute tmp types
+## tmp_t
+
+## user_tmp_t
+
+## httpd_tmp_t
+Found 1 semantic av rules:
+   allow httpd_t httpd_tmp_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+
+--- [S3] httpd_t file access to tmp types
+## tmp_t
+Found 1 semantic av rules:
+   allow domain tmpfile : file { ioctl read getattr lock append open } ; 
+
+## user_tmp_t
+Found 4 semantic av rules:
+   allow daemon user_tmp_t : file { getattr append } ; 
+   allow httpd_t user_tmp_t : file { ioctl read write getattr lock append map } ; 
+   allow domain tmpfile : file { ioctl read getattr lock append open } ; 
+   allow httpd_t user_home_type : file { ioctl read getattr lock open } ; 
+
+## httpd_tmp_t
+Found 3 semantic av rules:
+   allow domain tmpfile : file { ioctl read getattr lock append open } ; 
+   allow httpd_t httpd_tmp_t : file { ioctl read write create getattr setattr lock append map unlink link rename open } ; 
+   allow httpd_t httpd_tmp_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+
+--- [S4] transitions from httpd_t
+Found 108 semantic te rules:
+   type_transition httpd_t sepgsql_schema_t : db_view user_sepgsql_view_t; 
+   type_transition httpd_t httpd_helper_exec_t : process httpd_helper_t; 
+   type_transition httpd_t user_sepgsql_schema_t : db_sequence user_sepgsql_seq_t; 
+   type_transition httpd_t var_lib_t : dir httpd_var_lib_t; 
+   type_transition httpd_t var_t : file httpd_cache_t; 
+   type_transition httpd_t httpd_passwd_exec_t : process httpd_passwd_t; 
+   type_transition httpd_t exim_t : db_database sepgsql_db_t; 
+   type_transition httpd_t user_tmp_t : dir httpd_tmp_t; 
+   type_transition httpd_t var_run_t : dir httpd_var_run_t; 
+   type_transition httpd_t user_sepgsql_schema_t : db_procedure user_sepgsql_proc_exec_t; 
+   type_transition httpd_t pwauth_exec_t : process pwauth_t; 
+   type_transition httpd_t unpriv_sepgsql_sysobj_t : db_tuple user_sepgsql_sysobj_t; 
+   type_transition httpd_t antivirus_exec_t : process antivirus_t; 
+   type_transition httpd_t unpriv_sepgsql_schema_t : db_procedure user_sepgsql_proc_exec_t; 
+   type_transition httpd_t var_lib_t : file httpd_var_lib_t; 
+   type_transition httpd_t user_sepgsql_schema_t : db_table user_sepgsql_table_t; 
+   type_transition httpd_t httpd_unconfined_script_exec_t : process httpd_unconfined_script_t; 
+   type_transition httpd_t user_sepgsql_sysobj_t : db_tuple user_sepgsql_sysobj_t; 
+   type_transition httpd_t sepgsql_ranged_proc_exec_t : process sepgsql_ranged_proc_t; 
+   type_transition httpd_t var_lock_t : file httpd_lock_t; 
+   type_transition httpd_t var_t : dir httpd_cache_t; 
+   type_transition httpd_t httpd_rotatelogs_exec_t : process httpd_rotatelogs_t; 
+   type_transition httpd_t sepgsql_db_t : db_blob user_sepgsql_blob_t; 
+   type_transition httpd_t sepgsql_schema_t : db_procedure user_sepgsql_proc_exec_t; 
+--- [S5] httpd_t execute rules mentioning bin/sudo/polkit
+   allow httpd_t bin_t : file { ioctl read getattr lock map execute execute_no_trans open } ; 
+--- [S6] httpd_t process transitions / setuid caps
+Found 54 semantic av rules:
+   allow httpd_t antivirus_t : process transition ; 
+   allow httpd_t httpd_unconfined_script_t : process { transition sigchld sigkill sigstop signull signal } ; 
+   allow httpd_t mailman_cgi_t : process { transition signal } ; 
+   allow httpd_t httpd_t : process { fork transition sigchld sigkill sigstop signull signal getsched setsched getsession getpgid setpgid getcap setcap share getattr noatsecure siginh rlimitinh dyntransition setkeycreate setsockcreate ptrace_child } ; 
+   allow httpd_t httpd_rotatelogs_t : process { transition sigchld sigkill sigstop signull signal } ; 
+   allow sepgsql_client_type sepgsql_trusted_proc_t : process transition ; 
+   allow httpd_t httpd_passwd_t : process transition ; 
+Found 1 semantic av rules:
+   allow httpd_t httpd_t : capability { chown dac_override dac_read_search kill setgid setuid net_bind_service sys_chroot sys_nice sys_tty_config } ; 
+
+--- [E0] control: PwnKit as labuser (unconfined_t), polkit 0.112-26.el7
+control_rc=0
+CONTROL_PROOF:
+uid=0(root) gid=0(root) groups=0(root),1000(labuser) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+--- [E1] emulation: uid 997(nginx) inside httpd_t running the same PoC
+so_build_ok
+wrapper_build_ok
+drwxr-xr-x. root root unconfined_u:object_r:httpd_tmp_t:s0 GCONV_PATH=.
+-rwxr-xr-x. root root unconfined_u:object_r:httpd_tmp_t:s0 cve-2021-4034
+-rw-r--r--. root root unconfined_u:object_r:httpd_tmp_t:s0 gconv-modules
+-rwxr-xr-x. root root unconfined_u:object_r:httpd_tmp_t:s0 pwnkit.so
+-rw-r--r--. root root unconfined_u:object_r:httpd_tmp_t:s0 pwnkit_proof.c
+-rwxr-xr-x. root root unconfined_u:object_r:httpd_tmp_t:s0 run_as_nginx
+-rw-r--r--. root root unconfined_u:object_r:httpd_tmp_t:s0 run_as_nginx.c
+## runcon -t httpd_t -- id:
+runcon: invalid context: unconfined_u:unconfined_r:httpd_t:s0-s0:c0.c1023: Invalid argument
+## exploit from uid 997 in httpd_t:
+runcon: invalid context: unconfined_u:unconfined_r:httpd_t:s0-s0:c0.c1023: Invalid argument
+httpd_exploit_rc=0
+HTTPD_NO_PROOF
+--- [E2] recent AVC denials
+<no matches>
+=== vm310_selinux_probe end ===
+=== vm310_selinux_probe2 begin 2026-12-18T03:54:19Z ===
+--- unit
+Type=forking
+PIDFile=/var/run/nginx.pid
+ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf
+ExecReload=/bin/sh -c "/bin/kill -s HUP $(/bin/cat /var/run/nginx.pid)"
+--- current worker context
+root      1421 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1422 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1423 system_u:system_r:httpd_t:s0    nginx: worker process
+--- [E1b] swap /usr/sbin/nginx with uid-997 wrapper (httpd_exec_t)
+fake_build_ok
+-rwxr-xr-x. root root system_u:object_r:httpd_exec_t:s0 /usr/sbin/nginx
+Job for nginx.service failed because the control process exited with error code. See "systemctl status nginx.service" and "journalctl -xe" for details.
+## proof file:
+ls: cannot access /tmp/pk_httpd/root_proof.txt: No such file or directory
+cat: /tmp/pk_httpd/root_proof.txt: No such file or directory
+## AVC during:
+<no matches>
+--- restore /usr/sbin/nginx
+-rwxr-xr-x. root root system_u:object_r:httpd_exec_t:s0 /usr/sbin/nginx
+active
+root      1644 system_u:system_r:httpd_t:s0    nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+nginx     1645 system_u:system_r:httpd_t:s0    nginx: worker process
+nginx     1646 system_u:system_r:httpd_t:s0    nginx: worker process
+LISTEN     0      128          *:80                       *:*                   users:(("nginx",pid=1646,fd=6),("nginx",pid=1645,fd=6),("nginx",pid=1644,fd=6))
+=== vm310_selinux_probe2 end ===
