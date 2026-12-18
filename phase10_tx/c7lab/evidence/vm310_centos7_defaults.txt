@@ -1,0 +1,1396 @@
+=== vm310_probe begin 2026-12-18T03:37:05Z ===
+--- [1] identity
+Linux lab310 3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+CentOS Linux release 7.9.2009 (Core)
+kernel-3.10.0-1160.el7.x86_64
+glibc-2.17-317.el7.x86_64
+openssl-1.0.2k-19.el7.x86_64
+systemd-219-78.el7.x86_64
+root=/dev/vda2 ro console=ttyS0,115200 selinux=1 enforcing=1
+ 03:37:06 up 0 min,  0 users,  load average: 0.08, 0.03, 0.01
+--- [2] sysctl of interest (live values; <ABSENT> = knob not in this kernel)
+kernel.kptr_restrict                       = 1
+kernel.dmesg_restrict                      = 0
+kernel.perf_event_paranoid                 = 2
+kernel.unprivileged_bpf_disabled           = <ABSENT>
+kernel.yama.ptrace_scope                   = 0
+kernel.randomize_va_space                  = 2
+kernel.core_pattern                        = core
+kernel.modules_disabled                    = 0
+kernel.kexec_load_disabled                 = 0
+kernel.unprivileged_userns_clone           = <ABSENT>
+kernel.pid_max                             = 32768
+vm.mmap_min_addr                           = 4096
+kernel.panic_on_oops                       = 1
+kernel.sysrq                               = 16
+kernel.perf_event_max_sample_rate          = 100000
+fs.suid_dumpable                           = 0
+fs.protected_hardlinks                     = 1
+fs.protected_symlinks                      = 1
+fs.protected_fifos                         = <ABSENT>
+fs.protected_regular                       = <ABSENT>
+user.max_user_namespaces                   = 0
+user.max_pid_namespaces                    = 3879
+user.max_net_namespaces                    = 3879
+net.ipv4.ip_forward                        = 0
+net.ipv4.conf.all.rp_filter                = 1
+net.ipv4.conf.all.accept_redirects         = 1
+net.ipv4.conf.all.accept_source_route      = 0
+net.ipv4.conf.default.accept_redirects     = 1
+--- [2b] full sysctl -a snapshot
+abi.vsyscall32 = 1
+crypto.fips_enabled = 0
+debug.exception-trace = 1
+debug.kprobes-optimization = 1
+debug.panic_on_rcu_stall = 0
+dev.cdrom.autoclose = 1
+dev.cdrom.autoeject = 0
+dev.cdrom.check_media = 0
+dev.cdrom.debug = 0
+dev.cdrom.info = 
+dev.cdrom.info = 
+dev.cdrom.info = 
+dev.cdrom.info = CD-ROM information, Id: cdrom.c 3.20 2003/12/17
+dev.cdrom.info = Can change speed:	1
+dev.cdrom.info = Can close tray:		1
+dev.cdrom.info = Can lock tray:		1
+dev.cdrom.info = Can open tray:		1
+dev.cdrom.info = Can play audio:		1
+dev.cdrom.info = Can read DVD:		1
+dev.cdrom.info = Can read MCN:		1
+dev.cdrom.info = Can read MRW:		1
+dev.cdrom.info = Can read multisession:	1
+dev.cdrom.info = Can select disk:	0
+dev.cdrom.info = Can write CD-R:		0
+dev.cdrom.info = Can write CD-RW:	0
+dev.cdrom.info = Can write DVD-R:	0
+dev.cdrom.info = Can write DVD-RAM:	0
+dev.cdrom.info = Can write MRW:		1
+dev.cdrom.info = Can write RAM:		1
+dev.cdrom.info = Reports media changed:	1
+dev.cdrom.info = drive # of slots:	1
+dev.cdrom.info = drive name:		sr0
+dev.cdrom.info = drive speed:		4
+dev.cdrom.lock = 1
+dev.hpet.max-user-freq = 64
+dev.mac_hid.mouse_button2_keycode = 97
+dev.mac_hid.mouse_button3_keycode = 100
+dev.mac_hid.mouse_button_emulation = 0
+dev.parport.default.spintime = 500
+dev.parport.default.timeslice = 200
+dev.parport.parport0.base-addr = 888	0
+dev.parport.parport0.devices.active = none
+dev.parport.parport0.dma = -1
+dev.parport.parport0.irq = 7
+dev.parport.parport0.modes = PCSPP,TRISTATE
+dev.parport.parport0.spintime = 500
+dev.raid.speed_limit_max = 200000
+dev.raid.speed_limit_min = 1000
+dev.scsi.logging_level = 0
+fs.aio-max-nr = 65536
+fs.aio-nr = 0
+fs.binfmt_misc.status = enabled
+fs.dentry-state = 21168	7887	45	0	3583	0
+fs.dir-notify-enable = 1
+fs.epoll.max_user_watches = 203407
+fs.file-max = 94533
+fs.file-nr = 1088	0	94533
+fs.inode-nr = 17775	300
+fs.inode-state = 17775	300	0	0	0	0	0
+fs.inotify.max_queued_events = 16384
+fs.inotify.max_user_instances = 128
+fs.inotify.max_user_watches = 8192
+fs.lease-break-time = 45
+fs.leases-enable = 1
+fs.may_detach_mounts = 0
+fs.mount-max = 100000
+fs.mqueue.msg_default = 10
+fs.mqueue.msg_max = 10
+fs.mqueue.msgsize_default = 8192
+fs.mqueue.msgsize_max = 8192
+fs.mqueue.queues_max = 256
+fs.negative-dentry-limit = 0
+fs.nr_open = 1048576
+fs.overflowgid = 65534
+fs.overflowuid = 65534
+fs.pipe-max-size = 1048576
+fs.pipe-user-pages-hard = 0
+fs.pipe-user-pages-soft = 16384
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+fs.quota.allocated_dquots = 0
+fs.quota.cache_hits = 0
+fs.quota.drops = 0
+fs.quota.free_dquots = 0
+fs.quota.lookups = 0
+fs.quota.reads = 0
+fs.quota.syncs = 0
+fs.quota.warnings = 1
+fs.quota.writes = 0
+fs.suid_dumpable = 0
+fs.xfs.age_buffer_centisecs = 1500
+fs.xfs.error_level = 3
+fs.xfs.filestream_centisecs = 3000
+fs.xfs.inherit_noatime = 1
+fs.xfs.inherit_nodefrag = 1
+fs.xfs.inherit_nodump = 1
+fs.xfs.inherit_nosymlinks = 0
+fs.xfs.inherit_sync = 1
+fs.xfs.irix_sgid_inherit = 0
+fs.xfs.irix_symlink_mode = 0
+fs.xfs.panic_mask = 0
+fs.xfs.rotorstep = 1
+fs.xfs.speculative_prealloc_lifetime = 300
+fs.xfs.stats_clear = 0
+fs.xfs.xfsbufd_centisecs = 100
+fs.xfs.xfssyncd_centisecs = 3000
+kernel.acct = 4	2	30
+kernel.acpi_video_flags = 0
+kernel.auto_msgmni = 0
+kernel.bootloader_type = 176
+kernel.bootloader_version = 0
+kernel.cad_pid = 1
+kernel.cap_last_cap = 36
+kernel.compat-log = 1
+kernel.core_pattern = core
+kernel.core_pipe_limit = 0
+kernel.core_uses_pid = 1
+kernel.ctrl-alt-del = 0
+kernel.dmesg_restrict = 0
+kernel.domainname = (none)
+kernel.ftrace_dump_on_oops = 0
+kernel.ftrace_enabled = 1
+kernel.hardlockup_all_cpu_backtrace = 0
+kernel.hardlockup_panic = 1
+kernel.hostname = lab310
+kernel.hotplug = 
+kernel.hung_task_check_count = 4194304
+kernel.hung_task_panic = 0
+kernel.hung_task_timeout_secs = 120
+kernel.hung_task_warnings = 10
+kernel.io_delay_type = 0
+kernel.kexec_load_disabled = 0
+kernel.keys.gc_delay = 300
+kernel.keys.maxbytes = 20000
+kernel.keys.maxkeys = 200
+kernel.keys.persistent_keyring_expiry = 259200
+kernel.keys.root_maxbytes = 25000000
+kernel.keys.root_maxkeys = 1000000
+kernel.kptr_restrict = 1
+kernel.max_lock_depth = 1024
+kernel.modprobe = /sbin/modprobe
+kernel.modules_disabled = 0
+kernel.msg_next_id = -1
+kernel.msgmax = 8192
+kernel.msgmnb = 16384
+kernel.msgmni = 32000
+kernel.ngroups_max = 65536
+kernel.nmi_watchdog = 1
+kernel.ns_last_pid = 1349
+kernel.numa_balancing = 0
+kernel.numa_balancing_scan_delay_ms = 1000
+kernel.numa_balancing_scan_period_max_ms = 60000
+kernel.numa_balancing_scan_period_min_ms = 1000
+kernel.numa_balancing_scan_size_mb = 256
+kernel.numa_balancing_settle_count = 4
+kernel.osrelease = 3.10.0-1160.el7.x86_64
+kernel.ostype = Linux
+kernel.overflowgid = 65534
+kernel.overflowuid = 65534
+kernel.panic = 0
+kernel.panic_on_io_nmi = 0
+kernel.panic_on_oops = 1
+kernel.panic_on_stackoverflow = 0
+kernel.panic_on_unrecovered_nmi = 0
+kernel.panic_on_warn = 0
+kernel.perf_cpu_time_max_percent = 25
+kernel.perf_event_max_sample_rate = 100000
+kernel.perf_event_mlock_kb = 516
+kernel.perf_event_paranoid = 2
+kernel.pid_max = 32768
+kernel.poweroff_cmd = /sbin/poweroff
+kernel.print-fatal-signals = 0
+kernel.printk = 7	4	1	7
+kernel.printk_delay = 0
+kernel.printk_ratelimit = 5
+kernel.printk_ratelimit_burst = 10
+kernel.pty.max = 4096
+kernel.pty.nr = 0
+kernel.pty.reserve = 1024
+kernel.random.boot_id = 539ca97a-058e-4c7e-86cb-0c09d25c2d01
+kernel.random.entropy_avail = 136
+kernel.random.poolsize = 4096
+kernel.random.read_wakeup_threshold = 64
+kernel.random.urandom_min_reseed_secs = 60
+kernel.random.uuid = 842afb40-3f8a-41a8-85b7-237d4e961cf6
+kernel.random.write_wakeup_threshold = 896
+kernel.randomize_va_space = 2
+kernel.real-root-dev = 0
+kernel.sched_autogroup_enabled = 0
+kernel.sched_cfs_bandwidth_slice_us = 5000
+kernel.sched_child_runs_first = 0
+kernel.sched_domain.cpu0.domain0.busy_factor = 32
+kernel.sched_domain.cpu0.domain0.busy_idx = 2
+kernel.sched_domain.cpu0.domain0.cache_nice_tries = 1
+kernel.sched_domain.cpu0.domain0.flags = 559
+kernel.sched_domain.cpu0.domain0.forkexec_idx = 0
+kernel.sched_domain.cpu0.domain0.idle_idx = 0
+kernel.sched_domain.cpu0.domain0.imbalance_pct = 117
+kernel.sched_domain.cpu0.domain0.max_interval = 4
+kernel.sched_domain.cpu0.domain0.max_newidle_lb_cost = 131925
+kernel.sched_domain.cpu0.domain0.min_interval = 2
+kernel.sched_domain.cpu0.domain0.name = MC
+kernel.sched_domain.cpu0.domain0.newidle_idx = 0
+kernel.sched_domain.cpu0.domain0.wake_idx = 0
+kernel.sched_domain.cpu1.domain0.busy_factor = 32
+kernel.sched_domain.cpu1.domain0.busy_idx = 2
+kernel.sched_domain.cpu1.domain0.cache_nice_tries = 1
+kernel.sched_domain.cpu1.domain0.flags = 559
+kernel.sched_domain.cpu1.domain0.forkexec_idx = 0
+kernel.sched_domain.cpu1.domain0.idle_idx = 0
+kernel.sched_domain.cpu1.domain0.imbalance_pct = 117
+kernel.sched_domain.cpu1.domain0.max_interval = 4
+kernel.sched_domain.cpu1.domain0.max_newidle_lb_cost = 86209
+kernel.sched_domain.cpu1.domain0.min_interval = 2
+kernel.sched_domain.cpu1.domain0.name = MC
+kernel.sched_domain.cpu1.domain0.newidle_idx = 0
+kernel.sched_domain.cpu1.domain0.wake_idx = 0
+kernel.sched_latency_ns = 12000000
+kernel.sched_migration_cost_ns = 500000
+kernel.sched_min_granularity_ns = 10000000
+kernel.sched_nr_migrate = 32
+kernel.sched_rr_timeslice_ms = 100
+kernel.sched_rt_period_us = 1000000
+kernel.sched_rt_runtime_us = 950000
+kernel.sched_schedstats = 0
+kernel.sched_shares_window_ns = 10000000
+kernel.sched_time_avg_ms = 1000
+kernel.sched_tunable_scaling = 1
+kernel.sched_wakeup_granularity_ns = 15000000
+kernel.seccomp.actions_avail = kill trap errno trace allow
+kernel.seccomp.actions_logged = kill trap errno trace
+kernel.sem = 250	32000	32	128
+kernel.sem_next_id = -1
+kernel.shm_next_id = -1
+kernel.shm_rmid_forced = 0
+kernel.shmall = 18446744073692774399
+kernel.shmmax = 18446744073692774399
+kernel.shmmni = 4096
+kernel.softlockup_all_cpu_backtrace = 0
+kernel.softlockup_panic = 0
+kernel.stack_tracer_enabled = 0
+kernel.sysctl_writes_strict = 1
+kernel.sysrq = 16
+kernel.tainted = 0
+kernel.threads-max = 7759
+kernel.timer_migration = 1
+kernel.traceoff_on_warning = 0
+kernel.unknown_nmi_panic = 0
+kernel.usermodehelper.bset = 4294967295	31
+kernel.usermodehelper.inheritable = 4294967295	31
+kernel.version = #1 SMP Mon Oct 19 16:18:59 UTC 2020
+kernel.watchdog = 1
+kernel.watchdog_cpumask = 0-1
+kernel.watchdog_thresh = 10
+kernel.yama.ptrace_scope = 0
+net.core.bpf_jit_enable = 1
+net.core.bpf_jit_harden = 1
+net.core.bpf_jit_kallsyms = 0
+net.core.busy_poll = 0
+net.core.busy_read = 0
+net.core.default_qdisc = pfifo_fast
+net.core.dev_weight = 64
+net.core.dev_weight_rx_bias = 1
+net.core.dev_weight_tx_bias = 1
+net.core.message_burst = 10
+net.core.message_cost = 5
+net.core.netdev_budget = 300
+net.core.netdev_max_backlog = 1000
+net.core.netdev_rss_key = 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+net.core.netdev_tstamp_prequeue = 1
+net.core.optmem_max = 20480
+net.core.rmem_default = 212992
+net.core.rmem_max = 212992
+net.core.rps_sock_flow_entries = 0
+net.core.somaxconn = 128
+net.core.warnings = 1
+net.core.wmem_default = 212992
+net.core.wmem_max = 212992
+net.core.xfrm_acq_expires = 30
+net.core.xfrm_aevent_etime = 10
+net.core.xfrm_aevent_rseqth = 2
+net.core.xfrm_larval_drop = 1
+net.ipv4.cipso_cache_bucket_size = 10
+net.ipv4.cipso_cache_enable = 1
+net.ipv4.cipso_rbm_optfmt = 0
+net.ipv4.cipso_rbm_strictvalid = 1
+net.ipv4.conf.all.accept_local = 0
+net.ipv4.conf.all.accept_redirects = 1
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.arp_accept = 0
+net.ipv4.conf.all.arp_announce = 0
+net.ipv4.conf.all.arp_filter = 0
+net.ipv4.conf.all.arp_ignore = 0
+net.ipv4.conf.all.arp_notify = 0
+net.ipv4.conf.all.bootp_relay = 0
+net.ipv4.conf.all.disable_policy = 0
+net.ipv4.conf.all.disable_xfrm = 0
+net.ipv4.conf.all.force_igmp_version = 0
+net.ipv4.conf.all.forwarding = 0
+net.ipv4.conf.all.igmpv2_unsolicited_report_interval = 10000
+net.ipv4.conf.all.igmpv3_unsolicited_report_interval = 1000
+net.ipv4.conf.all.log_martians = 0
+net.ipv4.conf.all.mc_forwarding = 0
+net.ipv4.conf.all.medium_id = 0
+net.ipv4.conf.all.promote_secondaries = 1
+net.ipv4.conf.all.proxy_arp = 0
+net.ipv4.conf.all.proxy_arp_pvlan = 0
+net.ipv4.conf.all.route_localnet = 0
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.all.secure_redirects = 1
+net.ipv4.conf.all.send_redirects = 1
+net.ipv4.conf.all.shared_media = 1
+net.ipv4.conf.all.src_valid_mark = 0
+net.ipv4.conf.all.tag = 0
+net.ipv4.conf.default.accept_local = 0
+net.ipv4.conf.default.accept_redirects = 1
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.default.arp_accept = 0
+net.ipv4.conf.default.arp_announce = 0
+net.ipv4.conf.default.arp_filter = 0
+net.ipv4.conf.default.arp_ignore = 0
+net.ipv4.conf.default.arp_notify = 0
+net.ipv4.conf.default.bootp_relay = 0
+net.ipv4.conf.default.disable_policy = 0
+net.ipv4.conf.default.disable_xfrm = 0
+net.ipv4.conf.default.force_igmp_version = 0
+net.ipv4.conf.default.forwarding = 0
+net.ipv4.conf.default.igmpv2_unsolicited_report_interval = 10000
+net.ipv4.conf.default.igmpv3_unsolicited_report_interval = 1000
+net.ipv4.conf.default.log_martians = 0
+net.ipv4.conf.default.mc_forwarding = 0
+net.ipv4.conf.default.medium_id = 0
+net.ipv4.conf.default.promote_secondaries = 1
+net.ipv4.conf.default.proxy_arp = 0
+net.ipv4.conf.default.proxy_arp_pvlan = 0
+net.ipv4.conf.default.route_localnet = 0
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.default.secure_redirects = 1
+net.ipv4.conf.default.send_redirects = 1
+net.ipv4.conf.default.shared_media = 1
+net.ipv4.conf.default.src_valid_mark = 0
+net.ipv4.conf.default.tag = 0
+net.ipv4.conf.eth0.accept_local = 0
+net.ipv4.conf.eth0.accept_redirects = 1
+net.ipv4.conf.eth0.accept_source_route = 0
+net.ipv4.conf.eth0.arp_accept = 0
+net.ipv4.conf.eth0.arp_announce = 0
+net.ipv4.conf.eth0.arp_filter = 0
+net.ipv4.conf.eth0.arp_ignore = 0
+net.ipv4.conf.eth0.arp_notify = 0
+net.ipv4.conf.eth0.bootp_relay = 0
+net.ipv4.conf.eth0.disable_policy = 0
+net.ipv4.conf.eth0.disable_xfrm = 0
+net.ipv4.conf.eth0.force_igmp_version = 0
+net.ipv4.conf.eth0.forwarding = 0
+net.ipv4.conf.eth0.igmpv2_unsolicited_report_interval = 10000
+net.ipv4.conf.eth0.igmpv3_unsolicited_report_interval = 1000
+net.ipv4.conf.eth0.log_martians = 0
+net.ipv4.conf.eth0.mc_forwarding = 0
+net.ipv4.conf.eth0.medium_id = 0
+net.ipv4.conf.eth0.promote_secondaries = 1
+net.ipv4.conf.eth0.proxy_arp = 0
+net.ipv4.conf.eth0.proxy_arp_pvlan = 0
+net.ipv4.conf.eth0.route_localnet = 0
+net.ipv4.conf.eth0.rp_filter = 1
+net.ipv4.conf.eth0.secure_redirects = 1
+net.ipv4.conf.eth0.send_redirects = 1
+net.ipv4.conf.eth0.shared_media = 1
+net.ipv4.conf.eth0.src_valid_mark = 0
+net.ipv4.conf.eth0.tag = 0
+net.ipv4.conf.lo.accept_local = 0
+net.ipv4.conf.lo.accept_redirects = 1
+net.ipv4.conf.lo.accept_source_route = 1
+net.ipv4.conf.lo.arp_accept = 0
+net.ipv4.conf.lo.arp_announce = 0
+net.ipv4.conf.lo.arp_filter = 0
+net.ipv4.conf.lo.arp_ignore = 0
+net.ipv4.conf.lo.arp_notify = 0
+net.ipv4.conf.lo.bootp_relay = 0
+net.ipv4.conf.lo.disable_policy = 1
+net.ipv4.conf.lo.disable_xfrm = 1
+net.ipv4.conf.lo.force_igmp_version = 0
+net.ipv4.conf.lo.forwarding = 0
+net.ipv4.conf.lo.igmpv2_unsolicited_report_interval = 10000
+net.ipv4.conf.lo.igmpv3_unsolicited_report_interval = 1000
+net.ipv4.conf.lo.log_martians = 0
+net.ipv4.conf.lo.mc_forwarding = 0
+net.ipv4.conf.lo.medium_id = 0
+net.ipv4.conf.lo.promote_secondaries = 0
+net.ipv4.conf.lo.proxy_arp = 0
+net.ipv4.conf.lo.proxy_arp_pvlan = 0
+net.ipv4.conf.lo.route_localnet = 0
+net.ipv4.conf.lo.rp_filter = 0
+net.ipv4.conf.lo.secure_redirects = 1
+net.ipv4.conf.lo.send_redirects = 1
+net.ipv4.conf.lo.shared_media = 1
+net.ipv4.conf.lo.src_valid_mark = 0
+net.ipv4.conf.lo.tag = 0
+net.ipv4.fib_multipath_hash_policy = 0
+net.ipv4.fwmark_reflect = 0
+net.ipv4.icmp_echo_ignore_all = 0
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_errors_use_inbound_ifaddr = 0
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.icmp_msgs_burst = 50
+net.ipv4.icmp_msgs_per_sec = 1000
+net.ipv4.icmp_ratelimit = 1000
+net.ipv4.icmp_ratemask = 6168
+net.ipv4.igmp_max_memberships = 20
+net.ipv4.igmp_max_msf = 10
+net.ipv4.igmp_qrv = 2
+net.ipv4.inet_peer_maxttl = 600
+net.ipv4.inet_peer_minttl = 120
+net.ipv4.inet_peer_threshold = 65664
+net.ipv4.ip_default_ttl = 64
+net.ipv4.ip_dynaddr = 0
+net.ipv4.ip_early_demux = 1
+net.ipv4.ip_forward = 0
+net.ipv4.ip_forward_use_pmtu = 0
+net.ipv4.ip_local_port_range = 32768	60999
+net.ipv4.ip_local_reserved_ports = 
+net.ipv4.ip_no_pmtu_disc = 0
+net.ipv4.ip_nonlocal_bind = 0
+net.ipv4.ipfrag_high_thresh = 4194304
+net.ipv4.ipfrag_low_thresh = 3145728
+net.ipv4.ipfrag_max_dist = 64
+net.ipv4.ipfrag_secret_interval = 600
+net.ipv4.ipfrag_time = 30
+net.ipv4.neigh.default.anycast_delay = 100
+net.ipv4.neigh.default.app_solicit = 0
+net.ipv4.neigh.default.base_reachable_time_ms = 30000
+net.ipv4.neigh.default.delay_first_probe_time = 5
+net.ipv4.neigh.default.gc_interval = 30
+net.ipv4.neigh.default.gc_stale_time = 60
+net.ipv4.neigh.default.gc_thresh1 = 128
+net.ipv4.neigh.default.gc_thresh2 = 512
+net.ipv4.neigh.default.gc_thresh3 = 1024
+net.ipv4.neigh.default.locktime = 100
+net.ipv4.neigh.default.mcast_solicit = 3
+net.ipv4.neigh.default.proxy_delay = 80
+net.ipv4.neigh.default.proxy_qlen = 64
+net.ipv4.neigh.default.retrans_time_ms = 1000
+net.ipv4.neigh.default.ucast_solicit = 3
+net.ipv4.neigh.default.unres_qlen = 31
+net.ipv4.neigh.default.unres_qlen_bytes = 65536
+net.ipv4.neigh.eth0.anycast_delay = 100
+net.ipv4.neigh.eth0.app_solicit = 0
+net.ipv4.neigh.eth0.base_reachable_time_ms = 30000
+net.ipv4.neigh.eth0.delay_first_probe_time = 5
+net.ipv4.neigh.eth0.gc_stale_time = 60
+net.ipv4.neigh.eth0.locktime = 100
+net.ipv4.neigh.eth0.mcast_solicit = 3
+net.ipv4.neigh.eth0.proxy_delay = 80
+net.ipv4.neigh.eth0.proxy_qlen = 64
+net.ipv4.neigh.eth0.retrans_time_ms = 1000
+net.ipv4.neigh.eth0.ucast_solicit = 3
+net.ipv4.neigh.eth0.unres_qlen = 31
+net.ipv4.neigh.eth0.unres_qlen_bytes = 65536
+net.ipv4.neigh.lo.anycast_delay = 100
+net.ipv4.neigh.lo.app_solicit = 0
+net.ipv4.neigh.lo.base_reachable_time_ms = 30000
+net.ipv4.neigh.lo.delay_first_probe_time = 5
+net.ipv4.neigh.lo.gc_stale_time = 60
+net.ipv4.neigh.lo.locktime = 100
+net.ipv4.neigh.lo.mcast_solicit = 3
+net.ipv4.neigh.lo.proxy_delay = 80
+net.ipv4.neigh.lo.proxy_qlen = 64
+net.ipv4.neigh.lo.retrans_time_ms = 1000
+net.ipv4.neigh.lo.ucast_solicit = 3
+net.ipv4.neigh.lo.unres_qlen = 31
+net.ipv4.neigh.lo.unres_qlen_bytes = 65536
+net.ipv4.ping_group_range = 1	0
+net.ipv4.route.error_burst = 5000
+net.ipv4.route.error_cost = 1000
+net.ipv4.route.gc_elasticity = 8
+net.ipv4.route.gc_interval = 60
+net.ipv4.route.gc_min_interval = 0
+net.ipv4.route.gc_min_interval_ms = 500
+net.ipv4.route.gc_thresh = -1
+net.ipv4.route.gc_timeout = 300
+net.ipv4.route.max_size = 2147483647
+net.ipv4.route.min_adv_mss = 256
+net.ipv4.route.min_pmtu = 552
+net.ipv4.route.mtu_expires = 600
+net.ipv4.route.redirect_load = 20
+net.ipv4.route.redirect_number = 9
+net.ipv4.route.redirect_silence = 20480
+net.ipv4.tcp_abort_on_overflow = 0
+net.ipv4.tcp_adv_win_scale = 1
+net.ipv4.tcp_allowed_congestion_control = cubic reno
+net.ipv4.tcp_app_win = 31
+net.ipv4.tcp_autocorking = 1
+net.ipv4.tcp_available_congestion_control = cubic reno
+net.ipv4.tcp_base_mss = 512
+net.ipv4.tcp_challenge_ack_limit = 1000
+net.ipv4.tcp_congestion_control = cubic
+net.ipv4.tcp_dsack = 1
+net.ipv4.tcp_early_retrans = 3
+net.ipv4.tcp_ecn = 2
+net.ipv4.tcp_fack = 1
+net.ipv4.tcp_fastopen = 0
+net.ipv4.tcp_fastopen_key = 00000000-00000000-00000000-00000000
+net.ipv4.tcp_fin_timeout = 60
+net.ipv4.tcp_frto = 2
+net.ipv4.tcp_invalid_ratelimit = 500
+net.ipv4.tcp_keepalive_intvl = 75
+net.ipv4.tcp_keepalive_probes = 9
+net.ipv4.tcp_keepalive_time = 7200
+net.ipv4.tcp_limit_output_bytes = 262144
+net.ipv4.tcp_low_latency = 0
+net.ipv4.tcp_max_orphans = 4096
+net.ipv4.tcp_max_ssthresh = 0
+net.ipv4.tcp_max_syn_backlog = 128
+net.ipv4.tcp_max_tw_buckets = 4096
+net.ipv4.tcp_mem = 22125	29501	44250
+net.ipv4.tcp_min_snd_mss = 48
+net.ipv4.tcp_min_tso_segs = 2
+net.ipv4.tcp_moderate_rcvbuf = 1
+net.ipv4.tcp_mtu_probing = 0
+net.ipv4.tcp_no_metrics_save = 0
+net.ipv4.tcp_notsent_lowat = -1
+net.ipv4.tcp_orphan_retries = 0
+net.ipv4.tcp_reordering = 3
+net.ipv4.tcp_retrans_collapse = 1
+net.ipv4.tcp_retries1 = 3
+net.ipv4.tcp_retries2 = 15
+net.ipv4.tcp_rfc1337 = 0
+net.ipv4.tcp_rmem = 4096	87380	6291456
+net.ipv4.tcp_sack = 1
+net.ipv4.tcp_slow_start_after_idle = 1
+net.ipv4.tcp_stdurg = 0
+net.ipv4.tcp_syn_retries = 6
+net.ipv4.tcp_synack_retries = 5
+net.ipv4.tcp_syncookies = 1
+net.ipv4.tcp_thin_dupack = 0
+net.ipv4.tcp_thin_linear_timeouts = 0
+net.ipv4.tcp_timestamps = 1
+net.ipv4.tcp_tso_win_divisor = 3
+net.ipv4.tcp_tw_recycle = 0
+net.ipv4.tcp_tw_reuse = 0
+net.ipv4.tcp_window_scaling = 1
+net.ipv4.tcp_wmem = 4096	16384	4194304
+net.ipv4.tcp_workaround_signed_windows = 0
+net.ipv4.udp_mem = 23277	31038	46554
+net.ipv4.udp_rmem_min = 4096
+net.ipv4.udp_wmem_min = 4096
+net.ipv4.xfrm4_gc_thresh = 32768
+net.ipv6.anycast_src_echo_reply = 0
+net.ipv6.bindv6only = 0
+net.ipv6.conf.all.accept_dad = 0
+net.ipv6.conf.all.accept_ra = 1
+net.ipv6.conf.all.accept_ra_defrtr = 1
+net.ipv6.conf.all.accept_ra_pinfo = 1
+net.ipv6.conf.all.accept_ra_rt_info_max_plen = 0
+net.ipv6.conf.all.accept_ra_rtr_pref = 1
+net.ipv6.conf.all.accept_redirects = 1
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv6.conf.all.autoconf = 1
+net.ipv6.conf.all.dad_transmits = 1
+net.ipv6.conf.all.disable_ipv6 = 0
+net.ipv6.conf.all.enhanced_dad = 1
+net.ipv6.conf.all.force_mld_version = 0
+net.ipv6.conf.all.force_tllao = 0
+net.ipv6.conf.all.forwarding = 0
+net.ipv6.conf.all.hop_limit = 64
+net.ipv6.conf.all.keep_addr_on_down = 0
+net.ipv6.conf.all.max_addresses = 16
+net.ipv6.conf.all.max_desync_factor = 600
+net.ipv6.conf.all.mc_forwarding = 0
+net.ipv6.conf.all.mldv1_unsolicited_report_interval = 10000
+net.ipv6.conf.all.mldv2_unsolicited_report_interval = 1000
+net.ipv6.conf.all.mtu = 1280
+net.ipv6.conf.all.ndisc_notify = 0
+net.ipv6.conf.all.optimistic_dad = 0
+net.ipv6.conf.all.proxy_ndp = 0
+net.ipv6.conf.all.regen_max_retry = 3
+net.ipv6.conf.all.router_probe_interval = 60
+net.ipv6.conf.all.router_solicitation_delay = 1
+net.ipv6.conf.all.router_solicitation_interval = 4
+net.ipv6.conf.all.router_solicitations = 3
+net.ipv6.conf.all.temp_prefered_lft = 86400
+net.ipv6.conf.all.temp_valid_lft = 604800
+net.ipv6.conf.all.use_optimistic = 0
+net.ipv6.conf.all.use_tempaddr = 0
+net.ipv6.conf.default.accept_dad = 1
+net.ipv6.conf.default.accept_ra = 1
+net.ipv6.conf.default.accept_ra_defrtr = 1
+net.ipv6.conf.default.accept_ra_pinfo = 1
+net.ipv6.conf.default.accept_ra_rt_info_max_plen = 0
+net.ipv6.conf.default.accept_ra_rtr_pref = 1
+net.ipv6.conf.default.accept_redirects = 1
+net.ipv6.conf.default.accept_source_route = 0
+net.ipv6.conf.default.autoconf = 1
+net.ipv6.conf.default.dad_transmits = 1
+net.ipv6.conf.default.disable_ipv6 = 0
+net.ipv6.conf.default.enhanced_dad = 1
+net.ipv6.conf.default.force_mld_version = 0
+net.ipv6.conf.default.force_tllao = 0
+net.ipv6.conf.default.forwarding = 0
+net.ipv6.conf.default.hop_limit = 64
+net.ipv6.conf.default.keep_addr_on_down = 0
+net.ipv6.conf.default.max_addresses = 16
+net.ipv6.conf.default.max_desync_factor = 600
+net.ipv6.conf.default.mc_forwarding = 0
+net.ipv6.conf.default.mldv1_unsolicited_report_interval = 10000
+net.ipv6.conf.default.mldv2_unsolicited_report_interval = 1000
+net.ipv6.conf.default.mtu = 1280
+net.ipv6.conf.default.ndisc_notify = 0
+net.ipv6.conf.default.optimistic_dad = 0
+net.ipv6.conf.default.proxy_ndp = 0
+net.ipv6.conf.default.regen_max_retry = 3
+net.ipv6.conf.default.router_probe_interval = 60
+net.ipv6.conf.default.router_solicitation_delay = 1
+net.ipv6.conf.default.router_solicitation_interval = 4
+net.ipv6.conf.default.router_solicitations = 3
+net.ipv6.conf.default.temp_prefered_lft = 86400
+net.ipv6.conf.default.temp_valid_lft = 604800
+net.ipv6.conf.default.use_optimistic = 0
+net.ipv6.conf.default.use_tempaddr = 0
+net.ipv6.conf.eth0.accept_dad = 1
+net.ipv6.conf.eth0.accept_ra = 1
+net.ipv6.conf.eth0.accept_ra_defrtr = 0
+net.ipv6.conf.eth0.accept_ra_pinfo = 0
+net.ipv6.conf.eth0.accept_ra_rt_info_max_plen = 0
+net.ipv6.conf.eth0.accept_ra_rtr_pref = 0
+net.ipv6.conf.eth0.accept_redirects = 1
+net.ipv6.conf.eth0.accept_source_route = 0
+net.ipv6.conf.eth0.autoconf = 1
+net.ipv6.conf.eth0.dad_transmits = 1
+net.ipv6.conf.eth0.disable_ipv6 = 0
+net.ipv6.conf.eth0.enhanced_dad = 1
+net.ipv6.conf.eth0.force_mld_version = 0
+net.ipv6.conf.eth0.force_tllao = 0
+net.ipv6.conf.eth0.forwarding = 0
+net.ipv6.conf.eth0.hop_limit = 64
+net.ipv6.conf.eth0.keep_addr_on_down = 0
+net.ipv6.conf.eth0.max_addresses = 16
+net.ipv6.conf.eth0.max_desync_factor = 600
+net.ipv6.conf.eth0.mc_forwarding = 0
+net.ipv6.conf.eth0.mldv1_unsolicited_report_interval = 10000
+net.ipv6.conf.eth0.mldv2_unsolicited_report_interval = 1000
+net.ipv6.conf.eth0.mtu = 1500
+net.ipv6.conf.eth0.ndisc_notify = 0
+net.ipv6.conf.eth0.optimistic_dad = 0
+net.ipv6.conf.eth0.proxy_ndp = 0
+net.ipv6.conf.eth0.regen_max_retry = 3
+net.ipv6.conf.eth0.router_probe_interval = 60
+net.ipv6.conf.eth0.router_solicitation_delay = 1
+net.ipv6.conf.eth0.router_solicitation_interval = 4
+net.ipv6.conf.eth0.router_solicitations = 3
+net.ipv6.conf.eth0.temp_prefered_lft = 86400
+net.ipv6.conf.eth0.temp_valid_lft = 604800
+net.ipv6.conf.eth0.use_optimistic = 0
+net.ipv6.conf.eth0.use_tempaddr = 0
+net.ipv6.conf.lo.accept_dad = -1
+net.ipv6.conf.lo.accept_ra = 1
+net.ipv6.conf.lo.accept_ra_defrtr = 1
+net.ipv6.conf.lo.accept_ra_pinfo = 1
+net.ipv6.conf.lo.accept_ra_rt_info_max_plen = 0
+net.ipv6.conf.lo.accept_ra_rtr_pref = 1
+net.ipv6.conf.lo.accept_redirects = 1
+net.ipv6.conf.lo.accept_source_route = 0
+net.ipv6.conf.lo.autoconf = 1
+net.ipv6.conf.lo.dad_transmits = 1
+net.ipv6.conf.lo.disable_ipv6 = 0
+net.ipv6.conf.lo.enhanced_dad = 1
+net.ipv6.conf.lo.force_mld_version = 0
+net.ipv6.conf.lo.force_tllao = 0
+net.ipv6.conf.lo.forwarding = 0
+net.ipv6.conf.lo.hop_limit = 64
+net.ipv6.conf.lo.keep_addr_on_down = 0
+net.ipv6.conf.lo.max_addresses = 16
+net.ipv6.conf.lo.max_desync_factor = 600
+net.ipv6.conf.lo.mc_forwarding = 0
+net.ipv6.conf.lo.mldv1_unsolicited_report_interval = 10000
+net.ipv6.conf.lo.mldv2_unsolicited_report_interval = 1000
+net.ipv6.conf.lo.mtu = 65536
+net.ipv6.conf.lo.ndisc_notify = 0
+net.ipv6.conf.lo.optimistic_dad = 0
+net.ipv6.conf.lo.proxy_ndp = 0
+net.ipv6.conf.lo.regen_max_retry = 3
+net.ipv6.conf.lo.router_probe_interval = 60
+net.ipv6.conf.lo.router_solicitation_delay = 1
+net.ipv6.conf.lo.router_solicitation_interval = 4
+net.ipv6.conf.lo.router_solicitations = 3
+net.ipv6.conf.lo.temp_prefered_lft = 86400
+net.ipv6.conf.lo.temp_valid_lft = 604800
+net.ipv6.conf.lo.use_optimistic = 0
+net.ipv6.conf.lo.use_tempaddr = -1
+net.ipv6.fwmark_reflect = 0
+net.ipv6.icmp.ratelimit = 1000
+net.ipv6.idgen_delay = 1
+net.ipv6.idgen_retries = 3
+net.ipv6.ip6frag_high_thresh = 4194304
+net.ipv6.ip6frag_low_thresh = 3145728
+net.ipv6.ip6frag_secret_interval = 600
+net.ipv6.ip6frag_time = 60
+net.ipv6.ip_nonlocal_bind = 0
+net.ipv6.mld_max_msf = 64
+net.ipv6.mld_qrv = 2
+net.ipv6.neigh.default.anycast_delay = 100
+net.ipv6.neigh.default.app_solicit = 0
+net.ipv6.neigh.default.base_reachable_time_ms = 30000
+net.ipv6.neigh.default.delay_first_probe_time = 5
+net.ipv6.neigh.default.gc_interval = 30
+net.ipv6.neigh.default.gc_stale_time = 60
+net.ipv6.neigh.default.gc_thresh1 = 128
+net.ipv6.neigh.default.gc_thresh2 = 512
+net.ipv6.neigh.default.gc_thresh3 = 1024
+net.ipv6.neigh.default.locktime = 0
+net.ipv6.neigh.default.mcast_solicit = 3
+net.ipv6.neigh.default.proxy_delay = 80
+net.ipv6.neigh.default.proxy_qlen = 64
+net.ipv6.neigh.default.retrans_time_ms = 1000
+net.ipv6.neigh.default.ucast_solicit = 3
+net.ipv6.neigh.default.unres_qlen = 31
+net.ipv6.neigh.default.unres_qlen_bytes = 65536
+net.ipv6.neigh.eth0.anycast_delay = 100
+net.ipv6.neigh.eth0.app_solicit = 0
+net.ipv6.neigh.eth0.base_reachable_time_ms = 30000
+net.ipv6.neigh.eth0.delay_first_probe_time = 5
+net.ipv6.neigh.eth0.gc_stale_time = 60
+net.ipv6.neigh.eth0.locktime = 0
+net.ipv6.neigh.eth0.mcast_solicit = 3
+net.ipv6.neigh.eth0.proxy_delay = 80
+net.ipv6.neigh.eth0.proxy_qlen = 64
+net.ipv6.neigh.eth0.retrans_time_ms = 1000
+net.ipv6.neigh.eth0.ucast_solicit = 3
+net.ipv6.neigh.eth0.unres_qlen = 31
+net.ipv6.neigh.eth0.unres_qlen_bytes = 65536
+net.ipv6.neigh.lo.anycast_delay = 100
+net.ipv6.neigh.lo.app_solicit = 0
+net.ipv6.neigh.lo.base_reachable_time_ms = 30000
+net.ipv6.neigh.lo.delay_first_probe_time = 5
+net.ipv6.neigh.lo.gc_stale_time = 60
+net.ipv6.neigh.lo.locktime = 0
+net.ipv6.neigh.lo.mcast_solicit = 3
+net.ipv6.neigh.lo.proxy_delay = 80
+net.ipv6.neigh.lo.proxy_qlen = 64
+net.ipv6.neigh.lo.retrans_time_ms = 1000
+net.ipv6.neigh.lo.ucast_solicit = 3
+net.ipv6.neigh.lo.unres_qlen = 31
+net.ipv6.neigh.lo.unres_qlen_bytes = 65536
+net.ipv6.route.gc_elasticity = 9
+net.ipv6.route.gc_interval = 30
+net.ipv6.route.gc_min_interval = 0
+net.ipv6.route.gc_min_interval_ms = 500
+net.ipv6.route.gc_thresh = 1024
+net.ipv6.route.gc_timeout = 60
+net.ipv6.route.max_size = 16384
+net.ipv6.route.min_adv_mss = 1220
+net.ipv6.route.mtu_expires = 600
+net.ipv6.xfrm6_gc_thresh = 32768
+net.netfilter.nf_conntrack_acct = 0
+net.netfilter.nf_conntrack_buckets = 8192
+net.netfilter.nf_conntrack_checksum = 1
+net.netfilter.nf_conntrack_count = 61
+net.netfilter.nf_conntrack_dccp_loose = 1
+net.netfilter.nf_conntrack_dccp_timeout_closereq = 64
+net.netfilter.nf_conntrack_dccp_timeout_closing = 64
+net.netfilter.nf_conntrack_dccp_timeout_open = 43200
+net.netfilter.nf_conntrack_dccp_timeout_partopen = 480
+net.netfilter.nf_conntrack_dccp_timeout_request = 240
+net.netfilter.nf_conntrack_dccp_timeout_respond = 480
+net.netfilter.nf_conntrack_dccp_timeout_timewait = 240
+net.netfilter.nf_conntrack_events = 1
+net.netfilter.nf_conntrack_events_retry_timeout = 15
+net.netfilter.nf_conntrack_expect_max = 120
+net.netfilter.nf_conntrack_frag6_high_thresh = 4194304
+net.netfilter.nf_conntrack_frag6_low_thresh = 3145728
+net.netfilter.nf_conntrack_frag6_timeout = 60
+net.netfilter.nf_conntrack_generic_timeout = 600
+net.netfilter.nf_conntrack_helper = 1
+net.netfilter.nf_conntrack_icmp_timeout = 30
+net.netfilter.nf_conntrack_icmpv6_timeout = 30
+net.netfilter.nf_conntrack_log_invalid = 0
+net.netfilter.nf_conntrack_max = 31704
+net.netfilter.nf_conntrack_sctp_timeout_closed = 10
+net.netfilter.nf_conntrack_sctp_timeout_cookie_echoed = 3
+net.netfilter.nf_conntrack_sctp_timeout_cookie_wait = 3
+net.netfilter.nf_conntrack_sctp_timeout_established = 432000
+net.netfilter.nf_conntrack_sctp_timeout_heartbeat_acked = 210
+net.netfilter.nf_conntrack_sctp_timeout_heartbeat_sent = 30
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_ack_sent = 3
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_recd = 0
+net.netfilter.nf_conntrack_sctp_timeout_shutdown_sent = 0
+net.netfilter.nf_conntrack_tcp_be_liberal = 0
+net.netfilter.nf_conntrack_tcp_loose = 1
+net.netfilter.nf_conntrack_tcp_max_retrans = 3
+net.netfilter.nf_conntrack_tcp_timeout_close = 10
+net.netfilter.nf_conntrack_tcp_timeout_close_wait = 60
+net.netfilter.nf_conntrack_tcp_timeout_established = 432000
+net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120
+net.netfilter.nf_conntrack_tcp_timeout_last_ack = 30
+net.netfilter.nf_conntrack_tcp_timeout_max_retrans = 300
+net.netfilter.nf_conntrack_tcp_timeout_syn_recv = 60
+net.netfilter.nf_conntrack_tcp_timeout_syn_sent = 120
+net.netfilter.nf_conntrack_tcp_timeout_time_wait = 120
+net.netfilter.nf_conntrack_tcp_timeout_unacknowledged = 300
+net.netfilter.nf_conntrack_timestamp = 0
+net.netfilter.nf_conntrack_udp_timeout = 30
+net.netfilter.nf_conntrack_udp_timeout_stream = 180
+net.netfilter.nf_log.0 = NONE
+net.netfilter.nf_log.1 = NONE
+net.netfilter.nf_log.10 = NONE
+net.netfilter.nf_log.11 = NONE
+net.netfilter.nf_log.12 = NONE
+net.netfilter.nf_log.2 = NONE
+net.netfilter.nf_log.3 = NONE
+net.netfilter.nf_log.4 = NONE
+net.netfilter.nf_log.5 = NONE
+net.netfilter.nf_log.6 = NONE
+net.netfilter.nf_log.7 = NONE
+net.netfilter.nf_log.8 = NONE
+net.netfilter.nf_log.9 = NONE
+net.netfilter.nf_log_all_netns = 0
+net.nf_conntrack_max = 31704
+net.unix.max_dgram_qlen = 512
+user.max_ipc_namespaces = 3879
+user.max_mnt_namespaces = 3879
+user.max_net_namespaces = 3879
+user.max_pid_namespaces = 3879
+user.max_user_namespaces = 0
+user.max_uts_namespaces = 3879
+vm.admin_reserve_kbytes = 8192
+vm.block_dump = 0
+vm.dirty_background_bytes = 0
+vm.dirty_background_ratio = 10
+vm.dirty_bytes = 0
+vm.dirty_expire_centisecs = 3000
+vm.dirty_ratio = 30
+vm.dirty_writeback_centisecs = 500
+vm.drop_caches = 0
+vm.extfrag_threshold = 500
+vm.hugepages_treat_as_movable = 0
+vm.hugetlb_shm_group = 0
+vm.laptop_mode = 0
+vm.legacy_va_layout = 0
+vm.lowmem_reserve_ratio = 256	256	32
+vm.max_map_count = 65530
+vm.memory_failure_early_kill = 0
+vm.memory_failure_recovery = 1
+vm.min_free_kbytes = 45056
+vm.min_slab_ratio = 5
+vm.min_unmapped_ratio = 1
+vm.mmap_min_addr = 4096
+vm.mmap_rnd_bits = 28
+vm.mmap_rnd_compat_bits = 8
+vm.nr_hugepages = 0
+vm.nr_hugepages_mempolicy = 0
+vm.nr_overcommit_hugepages = 0
+vm.nr_pdflush_threads = 0
+vm.numa_zonelist_order = default
+vm.oom_dump_tasks = 1
+vm.oom_kill_allocating_task = 0
+vm.overcommit_kbytes = 0
+vm.overcommit_memory = 0
+vm.overcommit_ratio = 50
+vm.page-cluster = 3
+vm.panic_on_oom = 0
+vm.percpu_pagelist_fraction = 0
+vm.stat_interval = 1
+vm.swappiness = 30
+vm.user_reserve_kbytes = 29037
+vm.vfs_cache_pressure = 100
+vm.zone_reclaim_mode = 0
+--- [2c] sysctl config files shipped by default
+-rw-r--r--. 1 root root 449 Oct 13  2020 /etc/sysctl.conf
+
+/etc/sysctl.d:
+total 12
+drwxr-xr-x.  2 root root   28 Dec 18 03:28 .
+drwxr-xr-x. 73 root root 8192 Dec 18 03:37 ..
+lrwxrwxrwx.  1 root root   14 Dec 18 03:28 99-sysctl.conf -> ../sysctl.conf
+
+/usr/lib/sysctl.d:
+total 16
+drwxr-xr-x.  2 root root   85 Dec 18 03:28 .
+dr-xr-xr-x. 27 root root 4096 Dec 18 03:28 ..
+-rw-r--r--.  1 root root  293 Oct 13  2020 00-system.conf
+-rw-r--r--.  1 root root 1810 Oct  1  2020 10-default-yama-scope.conf
+-rw-r--r--.  1 root root 1285 Oct  1  2020 50-default.conf
+## /etc/sysctl.conf
+## /etc/sysctl.d/99-sysctl.conf
+## /usr/lib/sysctl.d/00-system.conf
+net.bridge.bridge-nf-call-ip6tables = 0
+net.bridge.bridge-nf-call-iptables = 0
+net.bridge.bridge-nf-call-arptables = 0
+## /usr/lib/sysctl.d/10-default-yama-scope.conf
+kernel.yama.ptrace_scope = 0
+## /usr/lib/sysctl.d/50-default.conf
+kernel.sysrq = 16
+kernel.core_uses_pid = 1
+kernel.kptr_restrict = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.promote_secondaries = 1
+net.ipv4.conf.all.promote_secondaries = 1
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+--- [3] kernel config flags (/boot/config-3.10.0-1160.el7.x86_64)
+CONFIG_AUDIT=y
+CONFIG_USER_NS=y
+CONFIG_KALLSYMS=y
+CONFIG_KALLSYMS_ALL=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_PERF_EVENTS=y
+CONFIG_SLUB=y
+CONFIG_SECCOMP_FILTER=y
+CONFIG_CC_STACKPROTECTOR=y
+CONFIG_CC_STACKPROTECTOR_STRONG=y
+CONFIG_MODULE_SIG=y
+# CONFIG_MODULE_SIG_FORCE is not set
+CONFIG_RETPOLINE=y
+CONFIG_DEFAULT_MMAP_MIN_ADDR=4096
+CONFIG_X86_SMAP=y
+CONFIG_SECCOMP=y
+CONFIG_KEXEC=y
+CONFIG_RANDOMIZE_BASE=y
+CONFIG_PROC_KCORE=y
+CONFIG_STRICT_DEVMEM=y
+CONFIG_PAGE_TABLE_ISOLATION=y
+CONFIG_HARDENED_USERCOPY=y
+CONFIG_SECURITY_SELINUX=y
+CONFIG_SECURITY_YAMA=y
+CONFIG_DEFAULT_SECURITY="selinux"
+--- [4] default services / sockets / processes
+UNIT FILE                                  STATE  
+auditd.service                             enabled
+autovt@.service                            enabled
+chronyd.service                            enabled
+crond.service                              enabled
+dbus-org.fedoraproject.FirewallD1.service  enabled
+dbus-org.freedesktop.nm-dispatcher.service enabled
+firewalld.service                          enabled
+getty@.service                             enabled
+irqbalance.service                         enabled
+kdump.service                              enabled
+microcode.service                          enabled
+NetworkManager-dispatcher.service          enabled
+NetworkManager-wait-online.service         enabled
+NetworkManager.service                     enabled
+postfix.service                            enabled
+rhel-autorelabel-mark.service              enabled
+rhel-autorelabel.service                   enabled
+rhel-configure.service                     enabled
+rhel-dmesg.service                         enabled
+rhel-domainname.service                    enabled
+rhel-import-state.service                  enabled
+rhel-loadmodules.service                   enabled
+rhel-readonly.service                      enabled
+rsyslog.service                            enabled
+sshd.service                               enabled
+systemd-readahead-collect.service          enabled
+systemd-readahead-drop.service             enabled
+systemd-readahead-replay.service           enabled
+tuned.service                              enabled
+default.target                             enabled
+multi-user.target                          enabled
+remote-fs.target                           enabled
+runlevel2.target                           enabled
+runlevel3.target                           enabled
+runlevel4.target                           enabled
+
+35 unit files listed.
+## running services
+UNIT                       LOAD   ACTIVE SUB     
+auditd.service             loaded active running Security Auditing Service
+chronyd.service            loaded active running NTP client/server
+crond.service              loaded active running Command Scheduler
+dbus.service               loaded active running D-Bus System Message Bus
+firewalld.service          loaded active running firewalld - dynamic firewall daemon
+getty@tty1.service         loaded active running Getty on tty1
+irqbalance.service         loaded active running irqbalance daemon
+NetworkManager.service     loaded active running Network Manager
+polkit.service             loaded active running Authorization Manager
+postfix.service            loaded active running Postfix Mail Transport Agent
+rsyslog.service            loaded active running System Logging Service
+serial-getty@ttyS0.service loaded active running Serial Getty on ttyS0
+sshd.service               loaded active running OpenSSH server daemon
+systemd-journald.service   loaded active running Journal Service
+systemd-logind.service     loaded active running Login Service
+systemd-udevd.service      loaded active running udev Kernel Device Manager
+tuned.service              loaded active running Dynamic System Tuning Daemon
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+17 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+## listening sockets
+Netid  State      Recv-Q Send-Q Local Address:Port               Peer Address:Port              
+udp    UNCONN     0      0      127.0.0.1:323                   *:*                   users:(("chronyd",pid=539,fd=5))
+udp    UNCONN     0      0         *:68                    *:*                   users:(("dhclient",pid=718,fd=6))
+udp    UNCONN     0      0         [::1]:323                [::]:*                   users:(("chronyd",pid=539,fd=6))
+tcp    LISTEN     0      128       *:22                    *:*                   users:(("sshd",pid=911,fd=3))
+tcp    LISTEN     0      100    127.0.0.1:25                    *:*                   users:(("master",pid=1149,fd=13))
+tcp    LISTEN     0      128    [::]:22                 [::]:*                   users:(("sshd",pid=911,fd=4))
+tcp    LISTEN     0      100       [::1]:25                 [::]:*                   users:(("master",pid=1149,fd=14))
+## processes
+USER       PID  PPID COMMAND
+root         1     0 /usr/lib/systemd/systemd --switched-root --system --deserialize 22
+root         2     0 [kthreadd]
+root         3     2 [kworker/0:0]
+root         4     2 [kworker/0:0H]
+root         5     2 [kworker/u4:0]
+root         6     2 [ksoftirqd/0]
+root         7     2 [migration/0]
+root         8     2 [rcu_bh]
+root         9     2 [rcu_sched]
+root        10     2 [lru-add-drain]
+root        11     2 [watchdog/0]
+root        12     2 [watchdog/1]
+root        13     2 [migration/1]
+root        14     2 [ksoftirqd/1]
+root        15     2 [kworker/1:0]
+root        16     2 [kworker/1:0H]
+root        18     2 [kdevtmpfs]
+root        19     2 [netns]
+root        20     2 [khungtaskd]
+root        21     2 [writeback]
+root        22     2 [kintegrityd]
+root        23     2 [bioset]
+root        24     2 [bioset]
+root        25     2 [bioset]
+root        26     2 [kblockd]
+root        27     2 [md]
+root        28     2 [edac-poller]
+root        29     2 [watchdogd]
+root        30     2 [kworker/0:1]
+root        35     2 [kswapd0]
+root        36     2 [ksmd]
+root        37     2 [khugepaged]
+root        38     2 [crypto]
+root        46     2 [kthrotld]
+root        47     2 [kworker/u4:1]
+root        48     2 [kmpath_rdacd]
+root        49     2 [kaluad]
+root        50     2 [kpsmoused]
+root        51     2 [ipv6_addrconf]
+root        52     2 [kworker/1:1]
+root        65     2 [deferwq]
+root       172     2 [kauditd]
+root       233     2 [kworker/0:2]
+root       234     2 [kworker/u4:2]
+root       243     2 [ata_sff]
+root       244     2 [scsi_eh_0]
+root       245     2 [scsi_tmf_0]
+root       246     2 [scsi_eh_1]
+root       247     2 [scsi_tmf_1]
+root       248     2 [ttm_swap]
+root       250     2 [kworker/u4:3]
+root       263     2 [kworker/1:2]
+root       265     2 [kworker/0:1H]
+root       268     2 [kworker/1:1H]
+root       273     2 [bioset]
+root       274     2 [xfsalloc]
+root       275     2 [xfs_mru_cache]
+root       276     2 [xfs-buf/vda2]
+root       277     2 [xfs-data/vda2]
+root       278     2 [xfs-conv/vda2]
+root       279     2 [xfs-cil/vda2]
+root       280     2 [xfs-reclaim/vda]
+root       281     2 [xfs-log/vda2]
+root       282     2 [xfs-eofblocks/v]
+root       283     2 [xfsaild/vda2]
+root       362     1 /usr/lib/systemd/systemd-journald
+root       390     1 /usr/lib/systemd/systemd-udevd
+root       429     2 [xfs-buf/vda1]
+root       430     2 [xfs-data/vda1]
+root       431     2 [xfs-conv/vda1]
+root       432     2 [xfs-cil/vda1]
+root       433     2 [xfs-reclaim/vda]
+root       434     2 [xfs-log/vda1]
+root       435     2 [xfs-eofblocks/v]
+root       439     2 [xfsaild/vda1]
+root       470     2 [kvm-irqfd-clean]
+root       506     1 /sbin/auditd
+root       533     1 /usr/lib/systemd/systemd-logind
+root       535     1 /usr/sbin/irqbalance --foreground
+polkitd    536     1 /usr/lib/polkit-1/polkitd --no-debug
+dbus       537     1 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+chrony     539     1 /usr/sbin/chronyd
+root       563     1 /usr/bin/python2 -Es /usr/sbin/firewalld --nofork --nopid
+root       564     1 /usr/sbin/crond -n
+root       569     1 /sbin/agetty --keep-baud 115200,38400,9600 ttyS0 vt220
+root       570     1 /sbin/agetty --noclear tty1 linux
+root       590     1 /usr/sbin/NetworkManager --no-daemon
+root       718   590 /sbin/dhclient -d -q -sf /usr/libexec/nm-dhcp-helper -pf /var/run/dhclient-eth0.pid -lf /var/lib/NetworkManager/dhclient-e35a9a3d-1154-469b-b50a-ac7ffbd1c4bf-eth0.lease -cf /var/lib/NetworkManager/dhclient-eth0.conf eth0
+root       909     1 /usr/bin/python2 -Es /usr/sbin/tuned -l -P
+root       911     1 /usr/sbin/sshd -D
+root       913     1 /usr/sbin/rsyslogd -n
+root      1149     1 /usr/libexec/postfix/master -w
+postfix   1150  1149 pickup -l -t unix -u
+postfix   1151  1149 qmgr -l -t unix -u
+root      1188   911 sshd: root@notty
+root      1193  1188 bash -c sed -i "s/\r$//" /root/vm310_probe.sh; id labuser 2>/dev/null || useradd -m labuser; bash /root/vm310_probe.sh > /root/probe_out.txt 2>&1; wc -l /root/probe_out.txt; head -45 /root/probe_out.txt
+root      1204  1193 bash /root/vm310_probe.sh
+root      1349   390 /usr/lib/systemd/systemd-udevd
+root      1368  1204 ps -eo user,pid,ppid,args
+--- [5] installed package summary
+295
+NetworkManager-1.18.8-1.el7.x86_64
+NetworkManager-libnm-1.18.8-1.el7.x86_64
+NetworkManager-team-1.18.8-1.el7.x86_64
+NetworkManager-tui-1.18.8-1.el7.x86_64
+NetworkManager-wifi-1.18.8-1.el7.x86_64
+audit-2.8.5-4.el7.x86_64
+audit-libs-2.8.5-4.el7.x86_64
+authconfig-6.2.8-30.el7.x86_64
+bash-4.2.46-34.el7.x86_64
+coreutils-8.22-24.el7.x86_64
+cronie-1.4.11-23.el7.x86_64
+cronie-anacron-1.4.11-23.el7.x86_64
+dbus-1.10.24-15.el7.x86_64
+dbus-glib-0.100-7.el7.x86_64
+dbus-libs-1.10.24-15.el7.x86_64
+dbus-python-1.1.1-9.el7.x86_64
+dracut-033-572.el7.x86_64
+dracut-config-rescue-033-572.el7.x86_64
+dracut-network-033-572.el7.x86_64
+firewalld-0.6.3-11.el7.noarch
+firewalld-filesystem-0.6.3-11.el7.noarch
+glibc-2.17-317.el7.x86_64
+glibc-common-2.17-317.el7.x86_64
+irqbalance-1.0.7-12.el7.x86_64
+kernel-3.10.0-1160.el7.x86_64
+kernel-tools-3.10.0-1160.el7.x86_64
+kernel-tools-libs-3.10.0-1160.el7.x86_64
+kexec-tools-2.0.15-51.el7.x86_64
+libcap-2.22-11.el7.x86_64
+libcap-ng-0.7.5-4.el7.x86_64
+libuser-0.60-9.el7.x86_64
+logrotate-3.8.6-19.el7.x86_64
+microcode_ctl-2.1-73.el7.x86_64
+openssh-7.4p1-21.el7.x86_64
+openssh-clients-7.4p1-21.el7.x86_64
+openssh-server-7.4p1-21.el7.x86_64
+openssl-1.0.2k-19.el7.x86_64
+openssl-libs-1.0.2k-19.el7.x86_64
+pam-1.1.8-23.el7.x86_64
+polkit-0.112-26.el7.x86_64
+polkit-pkla-compat-0.1-4.el7.x86_64
+postfix-2.10.1-9.el7.x86_64
+rsyslog-8.24.0-55.el7.x86_64
+selinux-policy-3.13.1-268.el7.noarch
+selinux-policy-targeted-3.13.1-268.el7.noarch
+shadow-utils-4.6-5.el7.x86_64
+sudo-1.8.23-10.el7.x86_64
+systemd-219-78.el7.x86_64
+systemd-libs-219-78.el7.x86_64
+systemd-sysv-219-78.el7.x86_64
+tuned-2.11.0-9.el7.noarch
+util-linux-2.23.2-65.el7.x86_64
+--- [6] accounts / auth files / subuid
+ls: cannot access /etc/ld.so.preload: No such file or directory
+-rw-r--r--. 1 root root  465 Dec 18 03:37 /etc/group
+----------. 1 root root  368 Dec 18 03:37 /etc/gshadow
+-rw-r--r--. 1 root root   28 Feb 27  2013 /etc/ld.so.conf
+-rw-r--r--. 1 root root  891 Dec 18 03:37 /etc/passwd
+----------. 1 root root  615 Dec 18 03:37 /etc/shadow
+-rw-r--r--. 1 root root   21 Dec 18 03:37 /etc/subgid
+-rw-r--r--. 1 root root   21 Dec 18 03:37 /etc/subuid
+-r--r-----. 1 root root 4328 Sep 30  2020 /etc/sudoers
+
+/etc/ld.so.conf.d:
+total 24
+drwxr-xr-x.  2 root root  106 Dec 18 03:28 .
+drwxr-xr-x. 73 root root 8192 Dec 18 03:37 ..
+-rw-r--r--.  1 root root   26 Oct 13  2020 bind-export-x86_64.conf
+-r--r--r--.  1 root root   63 Oct 19  2020 kernel-3.10.0-1160.el7.x86_64.conf
+-rw-r--r--.  1 root root   17 Oct  1  2020 mariadb-x86_64.conf
+## /etc/subuid
+labuser:100000:65536
+## /etc/subgid
+labuser:100000:65536
+## passwd tail
+nobody:x:99:99:Nobody:/:/sbin/nologin
+systemd-network:x:192:192:systemd Network Management:/:/sbin/nologin
+dbus:x:81:81:System message bus:/:/sbin/nologin
+polkitd:x:999:998:User for polkitd:/:/sbin/nologin
+sshd:x:74:74:Privilege-separated SSH:/var/empty/sshd:/sbin/nologin
+postfix:x:89:89::/var/spool/postfix:/sbin/nologin
+chrony:x:998:996::/var/lib/chrony:/sbin/nologin
+labuser:x:1000:1000::/home/labuser:/bin/bash
+## sudo -l -U labuser
+User labuser is not allowed to run sudo on lab310.
+## getent group wheel
+wheel:x:10:
+## sudo/polkit binaries
+ls: cannot access /usr/libexec/polkit-1/polkit-agent-helper-1: No such file or directory
+-rwsr-xr-x. 1 root root  23576 Apr  1  2020 /usr/bin/pkexec
+---s--x--x. 1 root root 147336 Sep 30  2020 /usr/bin/sudo
+-rwxr-xr-x. 1 root root 120432 Apr  1  2020 /usr/lib/polkit-1/polkitd
+--- [7] filesystem permissions
+## suid/sgid files (xdev)
+4755 root:root /usr/bin/chage
+4711 root:root /usr/bin/chfn
+4711 root:root /usr/bin/chsh
+4755 root:root /usr/bin/crontab
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/pkexec
+2111 root:nobody /usr/bin/ssh-agent
+4755 root:root /usr/bin/su
+4111 root:root /usr/bin/sudo
+4755 root:root /usr/bin/umount
+2555 root:tty /usr/bin/wall
+2755 root:tty /usr/bin/write
+4755 root:root /usr/lib/polkit-1/polkit-agent-helper-1
+4750 root:dbus /usr/libexec/dbus-1/dbus-daemon-launch-helper
+2111 root:ssh_keys /usr/libexec/openssh/ssh-keysign
+2711 root:utmp /usr/libexec/utempter/utempter
+2755 root:root /usr/sbin/netreport
+4755 root:root /usr/sbin/pam_timestamp_check
+2755 root:postdrop /usr/sbin/postdrop
+2755 root:postdrop /usr/sbin/postqueue
+4755 root:root /usr/sbin/unix_chkpwd
+4755 root:root /usr/sbin/usernetctl
+## world-writable non-symlink files/dirs (xdev, excluding /tmp /var/tmp /dev /proc /sys /run)
+## mounts
+devtmpfs on /dev type devtmpfs (rw,nosuid,seclabel,size=496612k,nr_inodes=124153,mode=755)
+/dev/vda2 on / type xfs (rw,relatime,seclabel,attr2,inode64,noquota)
+selinuxfs on /sys/fs/selinux type selinuxfs (rw,relatime)
+systemd-1 on /proc/sys/fs/binfmt_misc type autofs (rw,relatime,fd=25,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=11871)
+/dev/vda1 on /boot type xfs (rw,relatime,seclabel,attr2,inode64,noquota)
+## df
+Filesystem     Type      Size  Used Avail Use% Mounted on
+devtmpfs       devtmpfs  485M     0  485M   0% /dev
+tmpfs          tmpfs     496M     0  496M   0% /dev/shm
+tmpfs          tmpfs     496M  6.6M  489M   2% /run
+tmpfs          tmpfs     496M     0  496M   0% /sys/fs/cgroup
+/dev/vda2      xfs       9.5G  1.3G  8.3G  13% /
+/dev/vda1      xfs       509M  125M  385M  25% /boot
+tmpfs          tmpfs     100M     0  100M   0% /run/user/0
+--- [8] SELinux / firewalld
+Enforcing
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+Max kernel policy version:      31
+running
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: eth0
+  sources: 
+  services: dhcpv6-client ssh
+  ports: 
+  protocols: 
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+	
+--- [9] non-root probes (user labuser, uid 1000)
+## labuser id
+uid=1000(labuser) gid=1000(labuser) groups=1000(labuser)
+## /proc/self/status (root)
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	0000001fffffffff
+CapEff:	0000001fffffffff
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+## /proc/1/status caps
+Name:	systemd
+Uid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	0000001fffffffff
+CapEff:	0000001fffffffff
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+## su -s /bin/sh labuser -c probes
+## id: uid=1000(labuser) gid=1000(labuser) groups=1000(labuser) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+## status:
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000001fffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+## dmesg:
+[   47.691424] tsc: Refined TSC clocksource calibration: 2294.520 MHz
+[   54.850547] nr_pdflush_threads exported in /proc is scheduled for removal
+## kallsyms:
+0000000000000000 A irq_stack_union
+0000000000000000 A __per_cpu_start
+0000000000000000 A init_tss
+## kcore:
+ 68 65 61 64 3a 20 63 61 6e 6e 6f 74 20 6f 70 65
+-r--------. 1 root root 140737486266368 Dec 18 03:37 /proc/kcore
+## /dev/mem:
+ls: cannot access /dev/kmem: No such file or directory
+crw-r-----. 1 root kmem 1, 1 Dec 18 03:36 /dev/mem
+crw-r-----. 1 root kmem 1, 4 Dec 18 03:36 /dev/port
+ 68 65 61 64 3a 20 63 61 6e 6e 6f 74 20 6f 70 65
+## sysrq:
+sh: line 7: /proc/sysrq-trigger: Permission denied
+## unshare -Ur:
+unshare: unshare failed: Invalid argument
+## unshare -U true:
+unshare: unshare failed: Invalid argument
+rc=1
+## unshare -m true:
+unshare: unshare failed: Operation not permitted
+rc=1
+## unshare -n true:
+unshare: unshare failed: Operation not permitted
+rc=1
+## cat /proc/sys/user/max_user_namespaces:
+0
+## cat /proc/sys/kernel/unprivileged_userns_clone:
+cat: /proc/sys/kernel/unprivileged_userns_clone: No such file or directory
+## read /etc/shadow:
+head: cannot open '/etc/shadow' for reading: Permission denied
+## write /etc/ld.so.preload:
+sh: line 15: /etc/ld.so.preload: Permission denied
+## /proc/sys write:
+sh: line 16: /proc/sys/kernel/kptr_restrict: Permission denied
+## ptrace of pid 1:
+sh: line 17: python3: command not found
+--- [10] tail of dmesg
+[    7.102764] alg: No test for __generic-gcm-aes-aesni (__driver-generic-gcm-aes-aesni)
+[    7.439250] EDAC sbridge: Seeking for: PCI ID 8086:6fa0
+[    7.439258] EDAC sbridge:  Ver: 1.1.2 
+[    7.596707] random: crng init done
+[    8.435725] XFS (vda1): Ending clean mount
+[    8.691710] type=1305 audit(1797564979.472:3): audit_pid=506 old=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:auditd_t:s0 res=1
+[   10.311636] ip6_tables: (C) 2000-2006 Netfilter Core Team
+[   10.517211] IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+[   10.550110] Ebtables v2.0 registered
+[   10.624689] Netfilter messages via NETLINK v0.30.
+[   10.640514] ip_set: protocol 7
+[   10.925977] nf_conntrack version 0.5.0 (7926 buckets, 31704 max)
+[   11.200464] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   47.691424] tsc: Refined TSC clocksource calibration: 2294.520 MHz
+[   54.850547] nr_pdflush_threads exported in /proc is scheduled for removal
+=== vm310_probe end ===

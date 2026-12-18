@@ -509,6 +509,51 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - **判定**：nginx.org EL7 RPM 默认安装面下，nginx worker 可写对象仅 2 个日志文件 + 5 个 `700 nginx:root` 的缓存临时目录；所有 root 侧消费的文件/配置/二进制/pid 均不可被 nginx 改写，无 worker→root 本地路径。加固要点：保持默认路径（不要把 `*_temp_path`/日志/pid 指到 nginx 可写或他人可写目录）；`/etc/logrotate.d/nginx` 与 unit 保持 root-owned；可选的 unit 加固 `ProtectSystem=full`、`PrivateTmp=true`（不影响 worker 读写日志与缓存的前提下）。已补入 `REMEDIATION_TX.md §3.3` 第 4 条。
 
 
+## 3.20 阶段 II-D（PH10-VM310-01）：真实 CentOS 7.9 / 内核 3.10.0-1160 KVM 虚拟机默认安全面实测 + PwnKit 本地 root 实证（2026-12-18 03:37–03:42 UTC，目标零请求）
+
+承接 §3.17（阶段 II-B，容器 `c7nginx` 共享宿主 6.8 内核）与 §3.19（阶段 II-C，RPM 靶容器 `c7rpm`），本轮在 VPS `104.248.156.75` 上用 QEMU/KVM 装出**真实 CentOS 7.9.2009（Minimal，`@core`，295 包，内核 `3.10.0-1160.el7.x86_64`，SELinux Enforcing，firewalld 开启）**虚拟机，核验默认 sysctl / 服务面 / SUID 权限，并在真实 3.10 内核上复核 worker→root（阶段 II）结论，闭合“容器共享宿主 6.8 内核”偏差。
+
+- **构建流程（全部脚本落盘 `c7lab/scripts/vm310/`）**：`CentOS-7-x86_64-Minimal-2009.iso`（vault.centos.org，sha256 `07b94e6b1a0b0260b94c83d6bb76b26bf7a310dc78d7a9c7432809fb9bc6194a` 与官方 `sha256sum.txt` 一致）；`vm310_install.sh` 用 `-kernel/-initrd`（ISO 内 `isolinux/vmlinuz`+`initrd.img`）+ `inst.ks=http://10.0.2.2:8000/ks.cfg`（`ks.cfg`：@core、xfs `/boot` 512M + `/` 9.5G、`selinux --enforcing`、`firewall --enabled`、`poweroff`）非交互安装；安装后 `vm310_boot.sh` 经 `qemu-nbd` + `kpartx` 挂载 qcow2（p1=`/boot`、p2=`/`），提取 `vmlinuz-3.10.0-1160.el7.x86_64` + `initramfs-3.10.0-1160.el7.x86_64.img`，追加 lab 公钥后以 `-kernel` 从磁盘引导（`root=/dev/vda2 ro console=ttyS0,115200 selinux=1 enforcing=1`，`hostfwd tcp:127.0.0.1:2222-:22`）。坑：`-kernel` 引导下 anaconda `reboot` 会重新执行 fw_cfg 内核再次进入安装器（`reboot --eject` 循环重装两次），改 `poweroff` 收尾；`/boot` 为独立分区需单独挂载。
+- **身份与内核**：`Linux lab310 3.10.0-1160.el7.x86_64 #1 SMP Mon Oct 19 16:18:59 UTC 2020`；`glibc-2.17-317.el7`（安装 gcc 时随 `glibc-devel` 依赖更新为 `2.17-326.el7_9.3`，`polkit`/`sudo` 保持 2009 ISO 原版）；`openssl-1.0.2k-19.el7`、`systemd-219-78.el7`、`openssh-7.4p1-21.el7`、`kernel-3.10.0-1160.el7`。
+- **真实 3.10 默认 sysctl（实测，`c7lab/evidence/vm310_centos7_defaults.txt`）**：
+
+| sysctl | 真实 CentOS 7.9 3.10 默认 | 说明 |
+|---|---|---|
+| `kernel.kptr_restrict` | **1** | 由 `/usr/lib/sysctl.d/50-default.conf` 设置（非内核默认）；非 root `/proc/kallsyms` 地址全 0 |
+| `kernel.dmesg_restrict` | **0** | 非 root `dmesg` 可读 |
+| `kernel.perf_event_paranoid` | **2** | labuser `perf_event_open(sw cpu-clock, self)` → `EACCES` |
+| `kernel.yama.ptrace_scope` | **0** | `/usr/lib/sysctl.d/10-default-yama-scope.conf`；`CONFIG_SECURITY_YAMA=y` 但 scope=0 |
+| `user.max_user_namespaces` | **0** | `CONFIG_USER_NS=y` 但 RHEL7 默认禁用；`unshare -U`/`-Ur` → `EINVAL`，`unshare -m`/`-n` → `EPERM` |
+| `kernel.unprivileged_bpf_disabled` | **不存在** | 3.10 无该 knob；`CONFIG_BPF_SYSCALL=y`，但非 root `bpf(BPF_MAP_CREATE)`/`bpf(BPF_PROG_LOAD)` 均 `EPERM` |
+| `kernel.unprivileged_userns_clone` | **不存在** | 非 Debian 补丁 |
+| `fs.protected_hardlinks` / `fs.protected_symlinks` | **1 / 1** | 50-default.conf；`protected_fifos`/`protected_regular` 不存在 |
+| `fs.suid_dumpable` | 0 | |
+| `kernel.randomize_va_space` | 2 | |
+| `kernel.sysrq` / `panic_on_oops` / `vm.mmap_min_addr` / `pid_max` | 16 / 1 / 4096 / 32768 | 50-default.conf 置 `sysrq=16` |
+| `net.ipv4.ip_forward` / `all.rp_filter` / `all.accept_redirects` | 0 / 1 / 1 | 50-default.conf 置 rp_filter=1、accept_source_route=0 |
+
+- **内核配置（`/boot/config-3.10.0-1160.el7.x86_64`）**：`CONFIG_USER_NS=y`、`SECURITY_YAMA=y`、`BPF_SYSCALL=y`、`PERF_EVENTS=y`、`HARDENED_USERCOPY=y`、`SLUB=y`、`CC_STACKPROTECTOR_STRONG=y`、`RANDOMIZE_BASE=y`、`X86_SMAP=y`、`PAGE_TABLE_ISOLATION=y`、`RETPOLINE=y`、`MODULE_SIG=y`（`MODULE_SIG_FORCE` 未设）、`SECCOMP_FILTER=y`、`STRICT_DEVMEM=y`、`PROC_KCORE=y`、`KALLSYMS_ALL=y`、`KEXEC=y`、`SECURITY_SELINUX=y`、`DEFAULT_SECURITY="selinux"`；无 `SLAB_FREELIST_RANDOM`。
+- **默认服务面（`systemctl`/`ss`）**：运行中 `auditd`、`chronyd`、`crond`、`dbus`、`firewalld`、`irqbalance`、`NetworkManager`、`polkit`、`postfix`、`rsyslog`、`sshd`、`tuned`、`systemd-journald/logind/udevd`；enabled 另含 `kdump`、`microcode` 等。监听：`tcp *:22`（sshd）、`tcp 127.0.0.1:25` + `[::1]:25`（postfix）、`udp 127.0.0.1:323`/`[::1]:323`（chronyd）、`udp *:68`（dhclient）。SELinux `Enforcing`（targeted）；firewalld `public` zone 仅 `dhcpv6-client ssh`。
+- **账户与本地权限面**：`/etc/shadow`、`/etc/gshadow` 均 `0000`，`/etc/sudoers` `0440`，`/etc/ld.so.preload` 不存在；`/proc/kcore`、`/dev/mem`、`/dev/port` 仅 root；非 root 写 `/proc/sysrq-trigger`、`/etc/ld.so.preload`、`/proc/sys/kernel/kptr_restrict` 均拒绝；全盘（xdev，排除 /tmp 等）**无 world-writable 文件/目录**。`/etc/subuid`、`/etc/subgid` 由 `useradd` 自动写入 `labuser:100000:65536`（root 未列入，`newuidmap` 路径仍被 `newuidmap 1 0 0 1` 拒绝）。**SUID/SGID 共 27 项**：`pkexec` 4755 root、`sudo` 4111 root、`polkit-agent-helper-1` 4755 root、`crontab` 4755、`usernetctl` 4755、`mount/umount` 4755、`chfn/chsh` 4711、`chage/gpasswd/newgrp/passwd/su` 4755、`pam_timestamp_check`/`unix_chkpwd` 4755、`wall` 2555、`write` 2755 root:tty、`postdrop/postqueue` 2755 root:postdrop、`dbus-daemon-launch-helper` 4750 root:dbus、`utempter` 2711、`ssh-keysign` 2111 root:ssh_keys、`ssh-agent` 2111 root:nobody、`netreport` 2755。
+- **关键反转——真实默认安装含本地 root 提权（PwnKit，CVE-2021-4034）**：2009 ISO 自带 `polkit-0.112-26.el7`（PwnKit 修复版为 `0.112-26.el7_9.1`）与 setuid `/usr/bin/pkexec`（`-rwsr-xr-x root:root`，23576 B，2020-04-01）。在 VM 内以 `labuser`（uid 1000）编译并运行公开 PoC（`c7lab/scripts/vm310/privesc/{exploit_main.c,pwnkit_proof.c}`，`vm310_privesc.sh`），SELinux `Enforcing` 下 `exploit_rc=0`，`/tmp/pwnkit_root.txt` 得到 `uid=0(root) gid=0(root) ... context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023` 并成功读取 `/etc/shadow` 首行（证据 `c7lab/evidence/vm310_centos7_privesc.txt`）。另 `sudo-1.8.23-10.el7`（CVE-2021-3156 修复版 `1.8.23-10.el7_9.1`）同为 2009 ISO 原版（仅版本判定，未实弹）。
+- **与阶段 II-B 容器审计（§3.17）的偏差对照**：
+
+| 项 | 容器 `c7nginx`（宿主 Ubuntu 6.8 内核） | 真实 CentOS 7.9 3.10 VM |
+|---|---|---|
+| 用户命名空间 | `unprivileged_userns_clone=1`、`max_user_namespaces=15510`（开放） | `max_user_namespaces=0`，`unshare -U` EINVAL（**默认关闭**） |
+| `kernel.dmesg_restrict` | 1（宿主） | **0**（默认可读） |
+| `kernel.perf_event_paranoid` | 4（宿主） | 2（实测 `perf_event_open` EACCES） |
+| `kernel.yama.ptrace_scope` | 1（宿主） | **0** |
+| `kernel.kptr_restrict` | 1（宿主） | 1（由 50-default.conf 设置） |
+| `fs.protected_hardlinks/symlinks` | 1/1（宿主） | 1/1（默认已设） |
+| 非特权 bpf | `unprivileged_bpf_disabled=2`（宿主） | 无 knob；`bpf()` 实测 EPERM |
+| polkit / sudo / pkexec | 镜像内**不存在**（阶段 II-B 阴性） | `polkit-0.112-26.el7` + `sudo-1.8.23-10.el7` + setuid `pkexec` → **PwnKit 实测 root** |
+| 默认服务面 | 无 init/服务 | sshd:22、postfix 127.0.0.1:25、polkitd、firewalld、auditd、tuned、kdump、chronyd、irqbalance |
+
+- **判定（阶段 II 在真实 3.10 默认安装上闭合）**：① 未升级的 CentOS 7.9 2009 ISO 默认安装：任意本地 uid（含 nginx worker）→ setuid `pkexec` PwnKit → `uid=0(root)`（本地 VM 实证）；`sudo-1.8.23-10.el7` 亦在 CVE-2021-3156 影响版本内。② 若主机已 `yum update` 到 2021 之后（`polkit ≥ 0.112-26.el7_9.1` 且 `sudo ≥ 1.8.23-10.el7_9.1`，或移除 pkexec setuid），该路径关闭，默认面回归：userns=0、bpf EPERM、kptr_restrict=1、protected_*=1，仅剩 `dmesg_restrict=0`、`yama ptrace_scope=0`、`perf_event_paranoid=2` 等硬化缺口（无已证本地 LPE）。③ 线上主机 `38.55.99.8` 的 `rpm -q polkit sudo` 版本未知（目标零请求），需操作者授权后只读核对或直接按 `REMEDIATION_TX.md §3.3` 升级/去 setuid。
+- **加固更新（已写入 `REMEDIATION_TX.md §3.3` 第 3/4 条与 §7）**：`polkit ≥ 0.112-26.el7_9.1`、`sudo ≥ 1.8.23-10.el7_9.1`（或 `chmod 0755 /usr/bin/pkexec` / 卸载 polkit）；显式设 `kernel.dmesg_restrict=1`、`kernel.yama.ptrace_scope=1`、`kernel.perf_event_paranoid=3`（保留 `kptr_restrict=1`、`fs.protected_*`、`user.max_user_namespaces=0` 默认）；保持 SELinux Enforcing 与 firewalld 默认 zone（仅 ssh/dhcpv6-client）。
+
+
 ## 4. 产物清单
 
 - `phase10_tx/h2_accounting_probe.py`：CVE-2026-123007 非破坏性记账 oracle（支持 TLS/h2c，`--streams/--conn-update/--path/--out`）。
@@ -530,6 +575,7 @@ SNAP=0 MODE=complete CLOSE_V=1 N_PAD=5088 K_ESC=1072   H0_OFF=0xfc0e0 RUNS_FILE=
 - `phase10_tx/c7lab/scripts/stage2/stage2b_worker_audit.sh`、`phase10_tx/c7lab/evidence/stage2b_worker_audit.txt`：阶段 II-B worker 视角本地提权面审计（CentOS 7.9.2009 / glibc 2.17-326；文件能力、SUID、可写面、敏感路径、cron/systemd、sysctl、newuidmap 助手；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/scenario_v5r.py`、`run_v5r.sh`、`c7rpm_setup.sh`、`phase10_tx/c7lab/evidence/v5r_calib.log`、`v5r_run1.log`、`v5r_run2.log`、`v5r_rce_proof.txt`、`heapdump_v5r.bin.runs.json`/`.json`：阶段 I 移植——nginx.org EL7 RPM 构建（nginx-1.20.1-1.el7.ngx，glibc 2.17-317）上 PoolSlip×Rift worker 级 `system()` 复现（H0_OFF=0xfc030、CMD_HOLDER_OFF=0x27680 标定；2/2 成功；2026-12-18，目标零请求）。
 - `phase10_tx/c7lab/scripts/stage2/stage2c_rpm_surface_audit.sh`、`phase10_tx/c7lab/evidence/stage2c_rpm_surface_audit.txt`：阶段 II-C nginx.org EL7 RPM 默认安装面审计（构建参数、静态/运行态权限、logrotate/systemd 消费者、worker 可写面；2026-12-18，目标零请求）。
+- `phase10_tx/c7lab/scripts/vm310/{ks.cfg,vm310_install.sh,vm310_boot.sh,vm310_probe.sh,vm310_privesc.sh,privesc/{exploit_main.c,pwnkit_proof.c,bpf_probe.c}}`、`phase10_tx/c7lab/evidence/{vm310_centos7_defaults.txt,vm310_centos7_privesc.txt,vm310_install_serial.log,vm310_boot_serial.log}`：阶段 II-D 真实 CentOS 7.9 / 3.10.0-1160 KVM 虚拟机默认安全面实测与 PwnKit 本地 root 实证（2026-12-18，目标零请求）。
 
 ## 5. 下一步
 

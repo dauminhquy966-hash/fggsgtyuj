@@ -1,0 +1,30 @@
+=== vm310_privesc begin 2026-12-18T03:41:43Z ===
+--- versions
+3.10.0-1160.el7.x86_64
+polkit-0.112-26.el7.x86_64
+sudo-1.8.23-10.el7.x86_64
+glibc-2.17-326.el7_9.3.x86_64
+gcc-4.8.5-44.el7.x86_64
+Version     : 0.112
+Release     : 26.el7
+Install Date: Fri Dec 18 03:28:27 2026
+-rwsr-xr-x. 1 root root  23576 Apr  1  2020 /usr/bin/pkexec
+---s--x--x. 1 root root 147336 Sep 30  2020 /usr/bin/sudo
+-rwsr-xr-x. 1 root root  15432 Apr  1  2020 /usr/lib/polkit-1/polkit-agent-helper-1
+--- [A] unprivileged bpf/perf probe (labuser)
+build_ok
+bpf(BPF_MAP_CREATE) = -1 errno=1 (Operation not permitted)
+bpf(BPF_PROG_LOAD) = -1 errno=1 (Operation not permitted)
+perf_event_open(sw cpu-clock, self) = -1 errno=13 (Permission denied)
+uid=1000 euid=1000
+--- [B] CVE-2021-4034 PwnKit lab test as labuser
+so_build_ok
+trigger_build_ok
+exploit_rc=0
+## proof file /tmp/pwnkit_root.txt:
+uid=0(root) gid=0(root) groups=0(root),1000(labuser) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+root:<LAB-VM-ROOT-HASH-REDACTED>::0:99999:7:::
+-rw-r--r--. 1 root root 241 Dec 18 03:41 /tmp/pwnkit_root.txt
+--- [C] sudo record (CVE-2021-3156 fix version is 1.8.23-10.el7_9.1)
+sudo-1.8.23-10.el7.x86_64
+=== vm310_privesc end ===

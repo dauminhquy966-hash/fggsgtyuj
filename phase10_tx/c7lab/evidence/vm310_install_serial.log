@@ -1,0 +1,1105 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+3EFCACB0+3EF0ACB0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+Probing EDD (edd=off to disable)... ok
+c[?7l[2J[    0.000000] Initializing cgroup subsys cpuset
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Initializing cgroup subsys cpuacct
+[    0.000000] Linux version 3.10.0-1160.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Mon Oct 19 16:18:59 UTC 2020
+[    0.000000] Command line: inst.ks=http://10.0.2.2:8000/ks.cfg inst.stage2=hd:LABEL=CentOS\x207\x20x86_64 inst.text console=ttyS0,115200
+[    0.000000] e820: BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000003ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000003ffdd000-0x000000003fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] e820: last_pfn = 0x3ffdd max_arch_pfn = 0x400000000
+[    0.000000] PAT configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- UC  
+[    0.000000] found SMP MP-table at [mem 0x000f5470-0x000f547f] mapped at [ffffffffff200470]
+[    0.000000] RAMDISK: [mem 0x3cb3c000-0x3ffcffff]
+[    0.000000] Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 00000000000f5280 00014 (v00 BOCHS )
+[    0.000000] ACPI: RSDT 000000003ffe1cb3 00034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACP 000000003ffe1b5f 00074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 000000003ffe0040 01B1F (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACS 000000003ffe0000 00040
+[    0.000000] ACPI: APIC 000000003ffe1bd3 00080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: HPET 000000003ffe1c53 00038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: WAET 000000003ffe1c8b 00028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] No NUMA configuration found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x000000003ffdcfff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x3cb15000-0x3cb3bfff]
+[    0.000000] kvm-clock: cpu 0, msr 0:3cac5001, primary cpu clock
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00Zone ranges:
+[    0.000000]   DMA      [mem 0x00001000-0x00ffffff]
+[    0.000000]   DMA32    [mem 0x01000000-0xffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x00001000-0x0009efff]
+[    0.000000]   node   0: [mem 0x00100000-0x3ffdcfff]
+[    0.000000] Initmem setup node 0 [mem 0x00001000-0x3ffdcfff]
+[    0.000000] ACPI: PM-Timer IO Port: 0x608
+[    0.000000] ACPI: LAPIC (acpi_id[0x00] lapic_id[0x00] enabled)
+[    0.000000] ACPI: LAPIC (acpi_id[0x01] lapic_id[0x01] enabled)
+[    0.000000] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.000000] ACPI: IOAPIC (id[0x00] address[0xfec00000] gsi_base[0])
+[    0.000000] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.000000] Using ACPI (MADT) for SMP configuration information
+[    0.000000] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.000000] smpboot: Allowing 2 CPUs, 0 hotplug CPUs
+[    0.000000] PM: Registered nosave memory: [mem 0x0009f000-0x0009ffff]
+[    0.000000] PM: Registered nosave memory: [mem 0x000a0000-0x000effff]
+[    0.000000] PM: Registered nosave memory: [mem 0x000f0000-0x000fffff]
+[    0.000000] e820: [mem 0x40000000-0xfeffbfff] available for PCI devices
+[    0.000000] Booting paravirtualized kernel on KVM
+[    0.000000] setup_percpu: NR_CPUS:5120 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.000000] percpu: Embedded 38 pages/cpu s118784 r8192 d28672 u1048576
+[    0.000000] KVM setup async PF for cpu 0
+[    0.000000] kvm-stealtime: cpu 0, msr 3c81c040
+[    0.000000] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes)
+[    0.000000] Built 1 zonelists in Node order, mobility grouping on.  Total pages: 257894
+[    0.000000] Policy zone: DMA32
+[    0.000000] Kernel command line: inst.ks=http://10.0.2.2:8000/ks.cfg inst.stage2=hd:LABEL=CentOS\x207\x20x86_64 inst.text console=ttyS0,115200
+[    0.000000] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.000000] x86/fpu: xstate_offset[2]: 0240, xstate_sizes[2]: 0100
+[    0.000000] xsave: enabled xstate_bv 0x7, cntxt size 0x340 using standard form
+[    0.000000] Memory: 957748k/1048436k available (7788k kernel code, 392k absent, 90296k reserved, 5954k data, 1984k init)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] x86/pti: Unmapping kernel while in userspace
+[    0.000000] Hierarchical RCU implementation.
+[    0.000000] 	RCU restricting CPUs from NR_CPUS=5120 to nr_cpu_ids=2.
+[    0.000000] NR_IRQS:327936 nr_irqs:440 0
+[    0.000000] Console: colour VGA+ 80x25
+[    0.000000] console [ttyS0] enabled
+[    0.000000] allocated 27262976 bytes of page_cgroup
+[    0.000000] please try 'cgroup_disable=memory' option if you don't want memory cgroups
+[    0.000000] tsc: Detected 2294.614 MHz processor
+[    0.003000] Calibrating delay loop (skipped) preset value.. 4589.22 BogoMIPS (lpj=2294614)
+[    0.004025] pid_max: default: 32768 minimum: 301
+[    0.005081] Security Framework initialized
+[    0.007041] SELinux:  Initializing.
+[    0.008045] Yama: becoming mindful.
+[    0.009255] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes)
+[    0.010261] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes)
+[    0.011149] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes)
+[    0.012046] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes)
+[    0.014120] Initializing cgroup subsys memory
+[    0.015036] Initializing cgroup subsys devices
+[    0.016040] Initializing cgroup subsys freezer
+[    0.017032] Initializing cgroup subsys net_cls
+[    0.018044] Initializing cgroup subsys blkio
+[    0.019047] Initializing cgroup subsys perf_event
+[    0.020030] Initializing cgroup subsys hugetlb
+[    0.021049] Initializing cgroup subsys pids
+[    0.022025] Initializing cgroup subsys net_prio
+[    0.024034] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.027409] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.028028] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.029024] tlb_flushall_shift: 6
+[    0.031162] FEATURE SPEC_CTRL Present
+[    0.032027] FEATURE IBPB_SUPPORT Present
+[    0.033028] Spectre V1 : Mitigation: Load fences, usercopy/swapgs barriers and __user pointer sanitization
+[    0.034034] Spectre V2 : Enabling Indirect Branch Prediction Barrier
+[    0.039502] Spectre V2 : Mitigation: Full retpoline
+[    0.040348] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl and seccomp
+[    0.041582] MDS: Mitigation: Clear CPU buffers
+[    0.079073] Freeing SMP alternatives: 28k freed
+[    0.201153] ACPI: Core revision 20130517
+[    0.204405] ACPI: All ACPI Tables successfully acquired
+[    0.207164] ftrace: allocating 29651 entries in 116 pages
+[    0.232158] Enabling x2apic
+[    0.233000] Enabled x2apic
+[    0.233031] Switched APIC routing to physical x2apic.
+[    0.246806] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.247010] smpboot: CPU0: Intel DO-Regular (fam: 06, model: 4f, stepping: 01)
+[    0.252482] Performance Events: unsupported p6 CPU model 79 no PMU driver, software events only.
+[    0.255078] KVM setup paravirtual spinlock
+[    0.258811] smpboot: Booting Node   0, Processors  #1 OK
+[    0.258506] kvm-clock: cpu 1, msr 0:3cac5041, secondary cpu clock
+[    0.292206] Brought up 2 CPUs
+[    0.292071] KVM setup async PF for cpu 1
+[    0.292106] kvm-stealtime: cpu 1, msr 3c91c040
+[    0.295027] smpboot: Max logical packages: 1
+[    0.296032] smpboot: Total of 2 processors activated (9178.45 BogoMIPS)
+[    0.300135] devtmpfs: initialized
+[    0.301101] x86/mm: Memory block size: 128MB
+[    0.304573] EVM: security.selinux
+[    0.305018] EVM: security.ima
+[    0.306017] EVM: security.capability
+[    0.311353] atomic64 test passed for x86-64 platform with CX8 and with SSE
+[    0.312032] pinctrl core: initialized pinctrl subsystem
+[    0.313397] RTC time:  3:26:29, date: 12/18/26
+[    0.314165] NET: Registered protocol family 16
+[    0.315416] cpuidle: using governor haltpoll
+[    0.317807] ACPI: bus type PCI registered
+[    0.318027] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.319807] PCI: Using configuration type 1 for base access
+[    0.326359] ACPI: Added _OSI(Module Device)
+[    0.330026] ACPI: Added _OSI(Processor Device)
+[    0.334029] ACPI: Added _OSI(3.0 _SCP Extensions)
+[    0.337027] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.342033] ACPI: Added _OSI(Linux-Dell-Video)
+[    0.346386] ACPI: Interpreter enabled
+[    0.347044] ACPI: (supports S0 S3 S4 S5)
+[    0.348021] ACPI: Using IOAPIC for interrupt routing
+[    0.349064] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.350382] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.354705] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.355033] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI]
+[    0.356038] acpi PNP0A03:00: _OSC failed (AE_NOT_FOUND); disabling ASPM
+[    0.357043] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended PCI configuration space under this bridge.
+[    0.358868] acpiphp: Slot [3] registered
+[    0.359299] acpiphp: Slot [4] registered
+[    0.360311] acpiphp: Slot [5] registered
+[    0.361261] acpiphp: Slot [6] registered
+[    0.362267] acpiphp: Slot [7] registered
+[    0.363242] acpiphp: Slot [8] registered
+[    0.364305] acpiphp: Slot [9] registered
+[    0.365262] acpiphp: Slot [10] registered
+[    0.366243] acpiphp: Slot [11] registered
+[    0.367238] acpiphp: Slot [12] registered
+[    0.368290] acpiphp: Slot [13] registered
+[    0.369348] acpiphp: Slot [14] registered
+[    0.370286] acpiphp: Slot [15] registered
+[    0.371290] acpiphp: Slot [16] registered
+[    0.372242] acpiphp: Slot [17] registered
+[    0.373312] acpiphp: Slot [18] registered
+[    0.374260] acpiphp: Slot [19] registered
+[    0.375372] acpiphp: Slot [20] registered
+[    0.376285] acpiphp: Slot [21] registered
+[    0.377277] acpiphp: Slot [22] registered
+[    0.378351] acpiphp: Slot [23] registered
+[    0.379364] acpiphp: Slot [24] registered
+[    0.380287] acpiphp: Slot [25] registered
+[    0.381246] acpiphp: Slot [26] registered
+[    0.382243] acpiphp: Slot [27] registered
+[    0.383431] acpiphp: Slot [28] registered
+[    0.384277] acpiphp: Slot [29] registered
+[    0.385299] acpiphp: Slot [30] registered
+[    0.386241] acpiphp: Slot [31] registered
+[    0.387182] PCI host bridge to bus 0000:00
+[    0.388027] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.389026] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.390029] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.391030] pci_bus 0000:00: root bus resource [mem 0x40000000-0xfebfffff window]
+[    0.392031] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.393026] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.409197] pci 0000:00:01.1: legacy IDE quirk: reg 0x10: [io  0x01f0-0x01f7]
+[    0.410028] pci 0000:00:01.1: legacy IDE quirk: reg 0x14: [io  0x03f6]
+[    0.411030] pci 0000:00:01.1: legacy IDE quirk: reg 0x18: [io  0x0170-0x0177]
+[    0.412032] pci 0000:00:01.1: legacy IDE quirk: reg 0x1c: [io  0x0376]
+[    0.417541] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.418108] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.478679] ACPI: PCI Interrupt Link [LNKA] (IRQs 5 *10 11)
+[    0.481703] ACPI: PCI Interrupt Link [LNKB] (IRQs 5 *10 11)
+[    0.484953] ACPI: PCI Interrupt Link [LNKC] (IRQs 5 10 *11)
+[    0.488580] ACPI: PCI Interrupt Link [LNKD] (IRQs 5 10 *11)
+[    0.491333] ACPI: PCI Interrupt Link [LNKS] (IRQs *9)
+[    0.496232] vgaarb: device added: PCI:0000:00:02.0,decodes=io+mem,owns=io+mem,locks=none
+[    0.497032] vgaarb: loaded
+[    0.498027] vgaarb: bridge control possible 0000:00:02.0
+[    0.500508] SCSI subsystem initialized
+[    0.501183] ACPI: bus type USB registered
+[    0.502160] usbcore: registered new interface driver usbfs
+[    0.503119] usbcore: registered new interface driver hub
+[    0.504304] usbcore: registered new device driver usb
+[    0.506146] EDAC MC: Ver: 3.0.0
+[    0.508937] PCI: Using ACPI for IRQ routing
+[    0.511632] NetLabel: Initializing
+[    0.512033] NetLabel:  domain hash size = 128
+[    0.513025] NetLabel:  protocols = UNLABELED CIPSOv4
+[    0.514194] NetLabel:  unlabeled traffic allowed by default
+[    0.515675] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.517021] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.521096] amd_nb: Cannot enumerate AMD northbridges
+[    0.522385] Switched to clocksource kvm-clock
+[    0.538373] pnp: PnP ACPI init
+[    0.542385] ACPI: bus type PNP registered
+[    0.547964] pnp: PnP ACPI: found 6 devices
+[    0.551460] ACPI: bus type PNP unregistered
+[    0.570784] NET: Registered protocol family 2
+[    0.576733] TCP established hash table entries: 8192 (order: 4, 65536 bytes)
+[    0.584117] TCP bind hash table entries: 8192 (order: 5, 131072 bytes)
+[    0.590829] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.596773] TCP: reno registered
+[    0.599959] UDP hash table entries: 512 (order: 2, 16384 bytes)
+[    0.605715] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes)
+[    0.612150] NET: Registered protocol family 1
+[    0.615952] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.621183] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.626308] pci 0000:00:01.0: Activating ISA DMA hang workarounds
+[    0.632814] Unpacking initramfs...
+[    5.608614] Freeing initrd memory: 53840k freed
+[    5.630505] RAPL PMU: API unit is 2^-32 Joules, 3 fixed counters, 10737418240 ms ovfl timer
+[    5.638246] RAPL PMU: hw unit of domain pp0-core 2^-0 Joules
+[    5.643585] RAPL PMU: hw unit of domain package 2^-0 Joules
+[    5.649792] RAPL PMU: hw unit of domain dram 2^-16 Joules
+[    5.657768] sha1_ssse3: Using AVX2 optimized SHA-1 implementation
+[    5.663928] sha256_ssse3: Using AVX2 optimized SHA-256 implementation
+[    5.670997] futex hash table entries: 512 (order: 3, 32768 bytes)
+[    5.677192] Initialise system trusted keyring
+[    5.681830] audit: initializing netlink socket (disabled)
+[    5.687480] type=2000 audit(1797564393.619:1): initialized
+[    5.723891] HugeTLB registered 2 MB page size, pre-allocated 0 pages
+[    5.733420] zpool: loaded
+[    5.736075] zbud: loaded
+[    5.739595] VFS: Disk quotas dquot_6.5.2
+[    5.743148] Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    5.749095] Key type big_key registered
+[    5.758184] NET: Registered protocol family 38
+[    5.762233] Key type asymmetric registered
+[    5.766077] Asymmetric key parser 'x509' registered
+[    5.770941] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    5.777226] io scheduler noop registered
+[    5.780719] io scheduler deadline registered (default)
+[    5.785498] io scheduler cfq registered
+[    5.788609] io scheduler mq-deadline registered
+[    5.792457] io scheduler kyber registered
+[    5.796230] pci_hotplug: PCI Hot Plug PCI Core version: 0.5
+[    5.800884] pciehp: PCI Express Hot Plug Controller Driver version: 0.4
+[    5.806296] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    5.812624] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    5.818397] ACPI: Power Button [PWRF]
+[    5.821928] GHES: HEST is not enabled!
+[    5.825417] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    5.869270] 00:04: ttyS0 at I/O 0x3f8 (irq = 4) is a 16550A
+[    5.876882] Non-volatile memory driver v1.3
+[    5.881242] Linux agpgart interface v0.103
+[    5.887100] crash memory driver: version 1.1
+[    5.891434] rdac: device handler registered
+[    5.895740] hp_sw: device handler registered
+[    5.900250] emc: device handler registered
+[    5.904889] alua: device handler registered
+[    5.908401] libphy: Fixed MDIO Bus: probed
+[    5.911921] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    5.918093] ehci-pci: EHCI PCI platform driver
+[    5.922280] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    5.928144] ohci-pci: OHCI PCI platform driver
+[    5.931758] uhci_hcd: USB Universal Host Controller Interface driver
+[    5.936911] usbcore: registered new interface driver usbserial_generic
+[    5.942444] usbserial: USB Serial support registered for generic
+[    5.947864] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    5.958091] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    5.962179] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    5.966463] mousedev: PS/2 mouse device common for all mice
+[    5.972049] random: fast init done
+[    5.976330] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    5.976791] rtc_cmos 00:05: RTC can wake from S4
+[    5.978602] rtc_cmos 00:05: rtc core: registered rtc_cmos as rtc0
+[    5.979733] rtc_cmos 00:05: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    5.981218] hidraw: raw HID events driver (C) Jiri Kosina
+[    5.981432] usbcore: registered new interface driver usbhid
+[    5.981432] usbhid: USB HID core driver
+[    5.981518] drop_monitor: Initializing network drop monitor service
+[    5.981731] TCP: cubic registered
+[    5.981737] Initializing XFRM netlink socket
+[    5.981912] NET: Registered protocol family 10
+[    5.982959] NET: Registered protocol family 17
+[    5.983042] mpls_gso: MPLS GSO support
+[    5.983311] mce: Using 10 MCE banks
+[    5.983600] Loading compiled-in X.509 certificates
+[    5.983782] Loaded X.509 cert 'CentOS Linux kpatch signing key: ea0413152cde1d98ebdca3fe6f0230904c9ef717'
+[    5.983795] Loaded X.509 cert 'CentOS Linux Driver update signing key: 7f421ee0ab69461574bb358861dbe77762a4201b'
+[    5.984246] Loaded X.509 cert 'CentOS Linux kernel signing key: e1fdb0e2a7e861a1d1ca80a23dcf0dba3aa4adf5'
+[    5.984298] registered taskstats version 1
+[    5.984370] page_owner is disabled
+[    5.990240] Key type trusted registered
+[    5.993588] Key type encrypted registered
+[    5.993666] IMA: No TPM chip found, activating TPM-bypass! (rc=-19)
+[    5.994373] BERT: Boot Error Record Table support is disabled. Enable it by using bert_enable as kernel parameter.
+[    5.994464]   Magic number: 6:81:412
+[    5.999129] rtc_cmos 00:05: setting system clock to 2026-12-18 03:26:35 UTC (1797564395)
+[    6.019828] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input2
+[    6.021309] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+[    6.134587] Freeing unused kernel memory: 1984k freed
+[    6.139784] Write protecting the kernel read-only data: 12288k
+[    6.145604] Freeing unused kernel memory: 392k freed
+[    6.153161] Freeing unused kernel memory: 536k freed
+[    6.169892] systemd[1]: systemd 219 running in system mode. (+PAM +AUDIT +SELINUX +IMA -APPARMOR +SMACK +SYSVINIT +UTMP +LIBCRYPTSETUP +GCRYPT +GNUTLS +ACL +XZ +LZ4 -SECCOMP +BLKID +ELFUTILS +KMOD +IDN)
+[    6.184340] systemd[1]: Detected virtualization kvm.
+[    6.188364] systemd[1]: Detected architecture x86-64.
+[    6.192358] systemd[1]: Running in initial RAM disk.
+
+Welcome to [0;34mCentOS Linux 7 (Core) dracut-033-572.el7 (Initramfs)[0m!
+
+[    6.204317] systemd[1]: No hostname configured.
+[    6.208514] systemd[1]: Set hostname to <localhost>.
+[    6.213109] systemd[1]: Initializing machine ID from random generator.
+[    6.265167] systemd[1]: Cannot add dependency job for unit blk-availability.service, ignoring: Unit not found.
+[    6.274930] systemd[1]: Created slice Root Slice.
+[[32m  OK  [0m] Created slice Root Slice.
+[    6.286124] systemd[1]: Reached target Local File Systems.
+[[32m  OK  [0m] Reached target Local File Systems.
+[    6.298701] systemd[1]: Reached target Swap.
+[[32m  OK  [0m] Reached target Swap.
+[    6.309802] systemd[1]: Reached target Local Encrypted Volumes.
+[[32m  OK  [0m] Reached target Local Encrypted Volumes.
+[    6.324767] systemd[1]: Listening on udev Kernel Socket.
+[[32m  OK  [0m] Listening on udev Kernel Socket.
+[    6.339345] systemd[1]: Listening on Journal Socket.
+[[32m  OK  [0m] Listening on Journal Socket.
+[    6.353955] systemd[1]: Created slice System Slice.
+[[32m  OK  [0m] Created slice System Slice.
+[    6.366290] systemd[1]: Reached target Slices.
+[[32m  OK  [0m] Reached target Slices.
+[    6.380268] systemd[1]: Starting Create list of required static device nodes for the current kernel...
+         Starting Create list of required st... nodes for the current kernel...
+[    6.403135] systemd[1]: Starting Journal Service...
+         Starting Journal Service...
+[    6.416934] systemd[1]: Starting dracut cmdline hook...
+         Starting dracut cmdline hook...
+[    6.437476] systemd[1]: Starting Apply Kernel Variables...
+         Starting Apply Kernel Variables...
+[    6.458344] systemd[1]: Listening on udev Control Socket.
+[[32m  OK  [0m] Listening on udev Control Socket.
+[    6.478876] systemd[1]: Starting Setup Virtual Console...
+         Starting Setup Virtual Console...
+[    6.493966] systemd[1]: Reached target Timers.
+[[32m  OK  [0m] Reached target Timers.
+[    6.505880] systemd[1]: Started Journal Service.
+[[32m  OK  [0m] Started Journal Service.
+[[32m  OK  [0m] Started Create list of required sta...ce nodes for the current kernel.
+[[32m  OK  [0m] Started Apply Kernel Variables.
+[[32m  OK  [0m] Started Setup Virtual Console.
+         Starting Create Static Device Nodes in /dev...
+[[32m  OK  [0m] Started Create Static Device Nodes in /dev.
+[    6.622708] BIOS EDD facility v0.16 2004-Jun-25, 1 devices found
+[[32m  OK  [0m] Started dracut cmdline hook.
+         Starting dracut pre-udev hook...
+[    7.106095] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    7.155189] Loading iSCSI transport class v2.0-870.
+[    7.175313] iscsi: registered transport (tcp)
+[    7.222538] Floppy drive(s): fd0 is 2.88M AMI BIOS
+[    7.243490] FDC 0 is a S82078B
+[    7.305459] No iBFT detected.
+[    7.363443] async_tx: api initialized (async)
+[    7.369290] xor: automatically using best checksumming function:
+[    7.385048]    avx       : 20952.000 MB/sec
+[    7.417133] raid6: sse2x1   gen()  8667 MB/s
+[    7.438072] raid6: sse2x2   gen() 10089 MB/s
+[    7.459052] raid6: sse2x4   gen()  9773 MB/s
+[    7.482055] raid6: avx2x1   gen() 15636 MB/s
+[    7.503045] raid6: avx2x2   gen() 19695 MB/s
+[    7.523054] raid6: avx2x4   gen() 20792 MB/s
+[    7.527220] raid6: using algorithm avx2x4 gen() (20792 MB/s)
+[    7.533108] raid6: using avx2x2 recovery algorithm
+[    7.660475] device-mapper: uevent: version 1.0.3
+[    7.665437] device-mapper: ioctl: 4.37.1-ioctl (2018-04-03) initialised: dm-devel@redhat.com
+[    7.765836] device-mapper: multipath round-robin: version 1.2.0 loaded
+[    7.949927] RPC: Registered named UNIX socket transport module.
+[    7.957075] RPC: Registered udp transport module.
+[    7.962909] RPC: Registered tcp transport module.
+[    7.968442] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[[32m  OK  [0m] Started dracut pre-udev hook.
+         Starting udev Kernel Device Manager...
+[[32m  OK  [0m] Started udev Kernel Device Manager.
+         Starting dracut pre-trigger hook...
+[[32m  OK  [0m] Started dracut pre-trigger hook.
+         Starting udev Coldplug all Devices...
+         Mounting Configuration File System...
+[[32m  OK  [0m] Started udev Coldplug all Devices.
+         Starting Show Plymouth Boot Screen...
+         Starting Device-Mapper Multipath Device Controller...
+[[32m  OK  [0m] Mounted Configuration File System.
+[[32m  OK  [0m] Reached target System Initialization.
+[[32m  OK  [0m] Listening on Open-iSCSI iscsiuio Socket.
+[[32m  OK  [0m] Reached target Sockets.
+[[32m  OK  [0m] Started Show Plymouth Boot Screen.
+[[32m  OK  [0m] Reached target Paths.
+[[32m  OK  [0m] Started Forward Password Requests to Plymouth Directory Watch.
+[[32m  OK  [0m] Reached target Basic System.
+[    8.496425] cryptd: max_cpu_qlen set to 1000
+[[32m  OK  [0m] Started Device-Mapper Multipath Device Controller.
+         Starting Open-iSCSI...
+[    8.538532] AVX2 version of gcm_enc/dec engaged.
+[    8.542419] AES CTR mode by8 optimization enabled
+%G[    8.596478] ACPI: PCI Interrupt Link [LNKC] enabled at IRQ 11
+[    8.615852] scsi host0: ata_piix
+[    8.630299] scsi host1: ata_piix
+[    8.633299] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc0a0 irq 14
+[    8.638836] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc0a8 irq 15
+[[32m  OK  [0m] Started Open-iSCSI.
+         Starting dracut initqueue hook...
+[    8.667315] alg: No test for __gcm-aes-aesni (__driver-gcm-aes-aesni)
+[    8.673244] alg: No test for __generic-gcm-aes-aesni (__driver-generic-gcm-aes-aesni)
+[    8.733738] ACPI: PCI Interrupt Link [LNKD] enabled at IRQ 10
+[    8.763446] [drm] Found bochs VGA, ID 0xb0c5.
+[    8.767586] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfeb90000.
+[    8.778733] virtio_blk virtio1: [vda] 20971520 512-byte logical blocks (10.7 GB/10.0 GiB)
+[    8.796467] [TTM] Zone  kernel: Available graphics memory: 507264 kiB
+[    8.802650] [TTM] Initializing pool allocator
+[    8.806963] [TTM] Initializing DMA pool allocator
+[    8.814653] ata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    8.821630] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    8.822858] ata1.00: configured for MWDMA2
+[    8.827409] scsi 0:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    8.833932] ata2.00: configured for MWDMA2
+[    8.883866] dracut-initqueue[714]: RTNETLINK answers: File exists
+[    8.894183] [drm] Found EDID data blob.
+[    8.945715] 8021q: 802.1Q VLAN Support v1.8
+[    8.961897] fbcon: bochsdrmfb (fb0) is primary device
+[    8.968136] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    9.061247] Console: switching to colour frame buffer device 160x50
+[    9.079639] bochs-drm 0000:00:02.0: fb0: bochsdrmfb frame buffer device
+%G[    9.086757] [drm] Initialized bochs-drm 1.0.0 20130925 for 0000:00:02.0 on minor 0
+[    9.114903] sr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    9.120321] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    9.139803] sr 1:0:0:0: [sr1] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    9.536282] IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+[    9.541504] 8021q: adding VLAN 0 to HW filter on device eth0
+[    9.903416] IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+[   11.867319] dracut-initqueue[714]: mount: /dev/sr0 is write-protected, mounting read-only
+[   12.082336] loop: module loaded
+[   13.516213] dracut-initqueue[714]: % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+[   13.516870] dracut-initqueue[714]: Dload  Upload   Total   Spent    Left  Speed
+[   13.525905] dracut-initqueue[714]: 0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   776  100   776    0     0  70194      0 --:--:-- --:--:-- --:--:-- 86222
+[[32m  OK  [0m] Started dracut initqueue hook.
+         Starting dracut pre-mount hook...
+[[32m  OK  [0m] Reached target Remote File Systems (Pre).
+[[32m  OK  [0m] Reached target Remote File Systems.
+[   14.530835] random: crng init done
+[[32m  OK  [0m] Started dracut pre-mount hook.
+[[32m  OK  [0m] Reached target Initrd Root File System.
+         Starting Reload Configuration from the Real Root...
+[   14.675566] tsc: Refined TSC clocksource calibration: 2294.520 MHz
+[[32m  OK  [0m] Started Reload Configuration from the Real Root.
+         Starting dracut mount hook...
+[[32m  OK  [0m] Reached target Initrd File Systems.
+[   14.848703] EXT4-fs (dm-0): mounted filesystem with ordered data mode. Opts: (null)
+[[32m  OK  [0m] Started dracut mount hook.
+[[32m  OK  [0m] Reached target Initrd Default Target.
+         Starting dracut pre-pivot and cleanup hook...
+[[32m  OK  [0m] Started dracut pre-pivot and cleanup hook.
+         Starting Cleaning Up and Shutting Down Daemons...
+[[32m  OK  [0m] Stopped dracut pre-pivot and cleanup hook.
+[[32m  OK  [0m] Stopped target Initrd Default Target.
+[[32m  OK  [0m] Stopped dracut mount hook.
+[[32m  OK  [0m] Stopped target Basic System.
+[[32m  OK  [0m] Stopped target Paths.
+[[32m  OK  [0m] Stopped target Slices.
+[[32m  OK  [0m] Stopped target Sockets.
+[[32m  OK  [0m] Closed Open-iSCSI iscsiuio Socket.
+[[32m  OK  [0m] Stopped dracut pre-mount hook.
+[[32m  OK  [0m] Stopped target System Initialization.
+[[32m  OK  [0m] Stopped Apply Kernel Variables.
+[[32m  OK  [0m] Stopped target Swap.
+[[32m  OK  [0m] Stopped target Local File Systems.
+[[32m  OK  [0m] Stopped target Remote File Systems.
+         Starting Plymouth switch root service...
+[[32m  OK  [0m] Stopped target Timers.
+[[32m  OK  [0m] Stopped target Local Encrypted Volumes.
+[[32m  OK  [0m] Stopped target Remote File Systems (Pre).
+[[32m  OK  [0m] Stopped dracut initqueue hook.
+         Stopping Open-iSCSI...
+[[32m  OK  [0m] Started Cleaning Up and Shutting Down Daemons.
+[[32m  OK  [0m] Stopped Open-iSCSI.
+         Stopping Device-Mapper Multipath Device Controller...
+[[32m  OK  [0m] Stopped Device-Mapper Multipath Device Controller.
+[[32m  OK  [0m] Stopped udev Coldplug all Devices.
+[[32m  OK  [0m] Stopped dracut pre-trigger hook.
+         Stopping udev Kernel Device Manager...
+[[32m  OK  [0m] Stopped udev Kernel Device Manager.
+[[32m  OK  [0m] Stopped Create Static Device Nodes in /dev.
+[[32m  OK  [0m] Stopped Create list of required sta...ce nodes for the current kernel.
+[[32m  OK  [0m] Stopped dracut pre-udev hook.
+[[32m  OK  [0m] Stopped dracut cmdline hook.
+[[32m  OK  [0m] Closed udev Kernel Socket.
+[[32m  OK  [0m] Closed udev Control Socket.
+         Starting Cleanup udevd DB...
+[[32m  OK  [0m] Started Cleanup udevd DB.
+[[32m  OK  [0m] Reached target Switch Root.
+[[32m  OK  [0m] Started Plymouth switch root service.
+         Starting Switch Root...
+[   15.544485] systemd-journald[86]: Received SIGTERM from PID 1 (n/a).
+[   16.354427] type=1403 audit(1797564405.858:2): policy loaded auid=4294967295 ses=4294967295
+[   16.382317] systemd[1]: Successfully loaded SELinux policy in 323.374ms.
+[   16.628462] systemd[1]: Relabelled /dev, /run and /sys/fs/cgroup in 34.768ms.
+
+Welcome to [0;31mCentOS Linux 7 (Core)[0m!
+
+[[32m  OK  [0m] Stopped Switch Root.
+[[32m  OK  [0m] Stopped Journal Service.
+         Starting Journal Service...
+         Mounting Huge Pages File System...
+         Starting Remount Root and Kernel File Systems...
+[[32m  OK  [0m] Listening on Delayed Shutdown Socket.
+         Mounting POSIX Message Queue File System...
+[[32m  OK  [0m] Listening on /dev/initctl Compatibility Named Pipe.
+         Starting Availability of block devices...
+         Mounting Debug File System...
+[[32m  OK  [0m] Created slice system-anaconda\x2dtmux.slice.
+[[32m  OK  [0m] Created slice User and Session Slice.
+[[32m  OK  [0m] Reached target Timers.
+[[32m  OK  [0m] Listening on LVM2 poll daemon socket.
+[[32m  OK  [0m] Reached target Swap.
+[[32m  OK  [0m] Listening on udev Kernel Socket.
+         Mounting Temporary Directory...
+[[32m  OK  [0m] Listening on LVM2 metadata daemon socket.
+[[32m  OK  [0m] Stopped target Switch Root.
+[[32m  OK  [0m] Stopped target Initrd File Systems.
+[[32m  OK  [0m] Stopped target Initrd Root File System.
+[[32m  OK  [0m] Created slice system-selinux\x2dpol...grate\x2dlocal\x2dchanges.slice.
+         Starting Apply Kernel Variables...
+[[32m  OK  [0m] Listening on udev Control Socket.
+         Starting Read and set NIS domainname from /etc/sysconfig/network...
+[[32m  OK  [0m] Set up automount Arbitrary Executab...ats File System Automount Point.
+[[32m  OK  [0m] Reached target Paths.
+         Starting Create list of required st... nodes for the current kernel...
+[[32m  OK  [0m] Reached target Slices.
+[[32m  OK  [0m] Mounted Debug File System.
+[[32m  OK  [0m] Mounted Huge Pages File System.
+[[32m  OK  [0m] Mounted POSIX Message Queue File System.
+[[32m  OK  [0m] Mounted Temporary Directory.
+[[32m  OK  [0m] Started Remount Root and Kernel File Systems.
+[[32m  OK  [0m] Started Availability of block devices.
+         Starting Rebuild Hardware Database...
+         Starting Configure read-only root support...
+[[32m  OK  [0m] Started Read and set NIS domainname from /etc/sysconfig/network.
+[[32m  OK  [0m] Started Journal Service.
+         Starting Flush Journal to Persistent Storage...
+[[32m  OK  [0m] Started Apply Kernel Variables.
+[[32m  OK  [0m] Started Create list of required sta...ce nodes for the current kernel.
+         Starting Create Static Device Nodes in /dev...
+[[32m  OK  [0m] Started Create Static Device Nodes in /dev.
+         Starting udev Kernel Device Manager...
+[[32m  OK  [0m] Reached target Local File Systems (Pre).
+[[32m  OK  [0m] Started Configure read-only root support.
+         Starting Load/Save Random Seed...
+[[32m  OK  [0m] Started Flush Journal to Persistent Storage.
+[[32m  OK  [0m] Started Load/Save Random Seed.
+[[32m  OK  [0m] Started udev Kernel Device Manager.
+[[32m  OK  [0m] Started Rebuild Hardware Database.
+         Starting udev Coldplug all Devices...
+[[32m  OK  [0m] Started udev Coldplug all Devices.
+         Starting udev Wait for Complete Device Initialization...
+         Starting Device-Mapper Multipath Device Controller...
+%G%G[[32m  OK  [0m] Started Device-Mapper Multipath Device Controller.
+[[32m  OK  [0m] Started udev Wait for Complete Device Initialization.
+         Starting Activation of DM RAID sets...
+[[32m  OK  [0m] Started Activation of DM RAID sets.
+[[32m  OK  [0m] Reached target Local Encrypted Volumes.
+[[32m  OK  [0m] Reached target Local File Systems.
+         Starting Import network configuration from initramfs...
+         Starting Tell Plymouth To Write Out Runtime Data...
+         Starting Rebuild Journal Catalog...
+         Starting Migrate local SELinux poli...tructure to the new structure...
+[[32m  OK  [0m] Started Tell Plymouth To Write Out Runtime Data.
+[[32m  OK  [0m] Started Rebuild Journal Catalog.
+[[32m  OK  [0m] Started Migrate local SELinux polic... structure to the new structure.
+         Starting Update is Completed...
+[[32m  OK  [0m] Started Update is Completed.
+[[32m  OK  [0m] Started Import network configuration from initramfs.
+         Starting Create Volatile Files and Directories...
+[[32m  OK  [0m] Started Create Volatile Files and Directories.
+         Starting Update UTMP about System Boot/Shutdown...
+[[32m  OK  [0m] Started Update UTMP about System Boot/Shutdown.
+[[32m  OK  [0m] Reached target System Initialization.
+[[32m  OK  [0m] Listening on Open-iSCSI iscsiuio Socket.
+[[32m  OK  [0m] Listening on D-Bus System Message Bus Socket.
+[[32m  OK  [0m] Listening on Open-iSCSI iscsid Socket.
+[[32m  OK  [0m] Reached target Sockets.
+[[32m  OK  [0m] Reached target Basic System.
+         Starting Wait for Plymouth Boot Screen to Quit...
+         Starting Login Service...
+         Starting Service enabling compressing RAM with zRam...
+         Starting Terminate Plymouth Boot Scre[r[H[2J%G
+[r[H[2J[r[H[2J[m(B[H[J[1;1H[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[7m[anaconda] 1:main* 2:shell  3:log  4:storage-log  5:program-log                 [m(B[24;1H[1;24r[H[24;1H[7m[anaconda] 1:main* 2:shell  3:log  4:storage-lo> Switch tab: Alt+Tab | Help: F1 [m(B[1;1H[1;23rStarting installer, one moment...[1;24r[H
+[1;23r[H
+anaconda 21.48.22.159-1 for CentOS 7 started.
+ * installation log files are stored in /tmp during the installation
+ * shell is available on TTY2
+ * when reporting a bug add logs from /tmp as separate text/plain attachments[1;24r[H[5B[1;23r[H[5B03:27:02 Not asking for VNC because of an automated install[1;24r[H[6;60H
+[1;23r[H[6BStarting automated install[1;24r[H[7;27H[1;23r[H[7;27H.[1;24r[H[7;28H[1;23r[H[7;28H.[1;24r[H[7;29H[1;23r[H[7;29H.[1;24r[H[7;30H[1;23r[H[7;30H.[1;24r[H[7;31H[1;23r[H[7BChecking software selection[1;24r[H[8B[1;23r[H[8BGenerating updated storage configuration[1;24r[H[9B[1;23r[H[9BChecking storage configuration...[1;24r[H[10B[1;23r[H[10BYou have not specified a swap partition. Although not strictly required in all cases, it will significantly improve performance for most installations.[1;24r[H[13;1H[1;23r[H[13;1H================================================================================[14;1H================================================================================[14;1H[1;24r[H[15;1H[1;23r[H[15;1HInstallation[1;24r[H[17;1H[1;23r[H[17;1H 1) [x] Language settings                 2) [x] Time settings
+        (English (United States))                (UTC timezone)
+ 3) [x] Installation source               4) [x] Software selection
+        (Local media)                            (Custom software selected)
+ 5) [x] Installation Destination          6) [x] Kdump
+        (Warning checking storage                (Kdump is enabled)
+        configuration)                    8) [ ] User creation
+ 7) [x] Network configuration                    (No user will be created)
+        (Wired (eth0) connected)
+[1;24r[H[23;1H[1;23r[H[23;1H================================================================================[23;1H
+================================================================================[23;1H
+[1;24r[H[23;1H[1;23r[H[23;1HProgress
+[1;24r[H[23;1H[1;23r[H[23;1HSetting up the installation environment
+.[1;24r[H[23;2H[1;23r[H[23;1H
+Creating disklabel on /dev/vda
+[1;24r[H[23;1H[1;23r[H[23;1H.[1;24r[H[23;2H[1;23r[H[23;1H
+Creating xfs on /dev/vda2
+[1;24r[H[23;1H[1;23r[H[23;1H.[1;24r[H[23;2H[1;23r[H[23;1H
+Creating xfs on /dev/vda1
+[1;24r[H[23;1H[1;23r[H[23;1H.[1;24r[H[23;2H[1;23r[H[23;1H
+Running pre-installation scripts
+.[1;24r[H[23;2H[1;23r[H[23;1H
+Starting package installation process
+[1;24r[H[23;1H[1;23r[H[23;1HPreparing transaction from installation source
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libgcc (1/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-common (2/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling centos-release (3/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling setup (4/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling filesystem (5/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling basesystem (6/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-pc-modules (7/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ncurses-base (8/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kbd-legacy (9/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling tzdata (10/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-softokn-freebl (11/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling glibc-common (12/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling glibc (13/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nspr (14/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-util (15/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libstdc++ (16/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ncurses-libs (17/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling bash (18/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libsepol (19/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pcre (20/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libselinux (21/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling zlib (22/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling info (23/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling xz-libs (24/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libcom_err (25/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libuuid (26/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling sed (27/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling bzip2-libs (28/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling popt (29/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling chkconfig (30/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libdb (31/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling readline (32/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grep (33/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gawk (34/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling elfutils-libelf (35/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libattr (36/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libacl (37/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libcap (38/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libcap-ng (39/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling audit-libs (40/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libgpg-error (41/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libffi (42/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libgcrypt (43/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libxml2 (44/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cpio (45/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling lua (46/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling findutils (47/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling which (48/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling diffutils (49/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libnl3 (50/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling expat (51/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling sqlite (52/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling file-libs (53/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling file (54/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libmnl (55/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-softokn (56/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libnl3-cli (57/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling p11-kit (58/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libassuan (59/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling groff-base (60/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling e2fsprogs-libs (61/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling xz (62/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libgomp (63/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libunistring (64/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libidn (65/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libedit (66/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling sysvinit-tools (67/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling jansson (68/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libnfnetlink (69/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling hostname (70/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling tcp_wrappers-libs (71/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling lzo (72/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gdbm (73/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling lz4 (74/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ethtool (75/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling keyutils-libs (76/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pciutils-libs (77/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling slang (78/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling newt (79/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libnetfilter_conntrack (80/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iptables (81/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iproute (82/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling less (83/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libteam (84/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ipset-libs (85/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ipset (86/295)
+[1;24r[H[23;1H[HInstalling libidn (65/295)[K
+Installing libedit (66/295)[K
+Installing sysvinit-tools (67/295)[K
+Installing jansson (68/295)[K
+Installing libnfnetlink (69/295)[K
+Installing hostname (70/295)[K
+Installing tcp_wrappers-libs (71/295)[K
+Installing lzo (72/295)[K
+Installing gdbm (73/295)[K
+Installing lz4 (74/295)[K
+Installing ethtool (75/295)[K
+Installing keyutils-libs (76/295)[K
+Installing pciutils-libs (77/295)[K
+Installing slang (78/295)[K
+Installing newt (79/295)[K
+Installing libnetfilter_conntrack (80/295)[K
+Installing iptables (81/295)[K
+Installing iproute (82/295)[K
+Installing less (83/295)[K
+Installing libteam (84/295)[K
+Installing ipset-libs (85/295)[K
+Installing ipset (86/295)[K
+[K[1;23r[H[23;1HInstalling acl (87/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling vim-minimal (88/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling tar (89/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling bc (90/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libdb-utils (91/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pinentry (92/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libss (93/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kmod-libs (94/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling make (95/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libpng (96/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling freetype (97/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libselinux-utils (98/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling linux-firmware (99/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ncurses (100/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling mozjs17 (101/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gmp (102/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling snappy (103/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kernel-tools-libs (104/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libndp (105/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libverto (106/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ustr (107/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libsemanage (108/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libtasn1 (109/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling p11-kit-trust (110/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ca-certificates (111/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling coreutils (112/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling krb5-libs (113/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling openssl-libs (114/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-libs (115/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python (116/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libblkid (117/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling shadow-utils (118/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gzip (119/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cracklib (120/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libmount (121/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling glib2 (122/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling shared-mime-info (123/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-decorator (124/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libcroco (125/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cracklib-dicts (126/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pam (127/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libpwquality (128/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cyrus-sasl-lib (129/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gettext-libs (130/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gettext (131/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pkgconfig (132/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling yum-metadata-parser (133/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gobject-introspection (134/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-gobject-base (135/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libutempter (136/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grubby (137/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-iniparse (138/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pyliblzma (139/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling newt-python (140/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-schedutils (141/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-perf (142/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-configobj (143/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-linux-procfs (144/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libselinux-python (145/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-slip (146/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pyxattr (147/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling mariadb-libs (148/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling bind-export-libs (149/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling openssl (150/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libssh2 (151/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling fipscheck (152/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling fipscheck-lib (153/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-pem (154/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss (155/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-sysinit (156/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling nss-tools (157/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libcurl (158/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling curl (159/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rpm-libs (160/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rpm (161/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling openldap (162/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libuser (163/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-pycurl (164/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-urlgrabber (165/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling binutils (166/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling centos-logos (167/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling alsa-lib (168/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling logrotate (169/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling hardlink (170/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libfastjson (171/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libdaemon (172/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling qrencode-libs (173/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dmidecode (174/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libpipeline (175/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libestr (176/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling lsscsi (177/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libseccomp (178/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling numactl-libs (179/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling json-c (180/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libsmartcols (181/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling procps-ng (182/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling device-mapper (183/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kpartx (184/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling util-linux (185/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling device-mapper-libs (186/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cryptsetup-libs (187/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dracut (188/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kmod (189/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling elfutils-libs (190/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling systemd-libs (191/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dbus-libs (192/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling systemd (193/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dbus (194/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling elfutils-default-yama-scope (195/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling polkit (196/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling polkit-pkla-compat (197/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iputils (198/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling initscripts (199/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling systemd-sysv (200/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-tools-minimal (201/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling policycoreutils (202/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling wpa_supplicant (203/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling os-prober (204/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-tools (205/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cronie-anacron (206/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling cronie (207/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling crontabs (208/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dhcp-libs (209/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling NetworkManager-libnm (210/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling NetworkManager (211/295)
+[1;24r[H[23;1H[HInstalling elfutils-libs (190/295)[K
+Installing systemd-libs (191/295)[K
+Installing dbus-libs (192/295)[K
+Installing systemd (193/295)[K
+Installing dbus (194/295)[K
+Installing elfutils-default-yama-scope (195/295)[K
+Installing polkit (196/295)[K
+Installing polkit-pkla-compat (197/295)[K
+Installing iputils (198/295)[K
+Installing initscripts (199/295)[K
+Installing systemd-sysv (200/295)[K
+Installing grub2-tools-minimal (201/295)[K
+Installing policycoreutils (202/295)[K
+Installing wpa_supplicant (203/295)[K
+Installing os-prober (204/295)[K
+Installing grub2-tools (205/295)[K
+Installing cronie-anacron (206/295)[K
+Installing cronie (207/295)[K
+Installing crontabs (208/295)[K
+Installing dhcp-libs (209/295)[K
+Installing NetworkManager-libnm (210/295)[K
+Installing NetworkManager (211/295)[K
+[K[1;23r[H[23;1HInstalling openssh (212/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dhcp-common (213/295)[1;24r[H[23;33H[1;23r[H[23;1H
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dhclient (214/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dracut-network (215/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-tools-extra (216/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2-pc (217/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling selinux-policy (218/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ebtables (219/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling fxload (220/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling alsa-firmware (221/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling alsa-tools-firmware (222/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling hwdata (223/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libpciaccess (224/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libdrm (225/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling teamd (226/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dbus-glib (227/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dbus-python (228/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-slip-dbus (229/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-firewall (230/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling plymouth-core-libs (231/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling plymouth-scripts (232/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling plymouth (233/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling python-pyudev (234/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling virt-what (235/295)
+Installing pth (236/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gnupg2 (237/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rpm-build-libs (238/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rpm-python (239/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling gpgme (240/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling pygpgme (241/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling yum-plugin-fastestmirror (242/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling yum (243/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kbd-misc (244/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling firewalld-filesystem (245/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling firewalld (246/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kbd (247/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling tuned (248/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling NetworkManager-team (249/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling selinux-policy-targeted (250/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling grub2 (251/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kexec-tools (252/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling openssh-server (253/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling openssh-clients (254/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling NetworkManager-tui (255/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling NetworkManager-wifi (256/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling authconfig (257/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling audit (258/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling postfix (259/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kernel (260/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling microcode_ctl (261/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling chrony (262/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling aic94xx-firmware (263/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rsyslog (264/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling biosdevname (265/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling irqbalance (266/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling dracut-config-rescue (267/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling parted (268/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iprutils (269/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling man-db (270/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling passwd (271/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling sudo (272/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling e2fsprogs (273/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling btrfs-progs (274/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling xfsprogs (275/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling kernel-tools (276/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling libsysfs (277/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl2030-firmware (278/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl105-firmware (279/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl7260-firmware (280/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling rootfiles (281/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl4965-firmware (282/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl5000-firmware (283/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl135-firmware (284/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl6050-firmware (285/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling ivtv-firmware (286/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl3945-firmware (287/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl6000-firmware (288/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl3160-firmware (289/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl6000g2b-firmware (290/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl100-firmware (291/295)[1;24r[H[23;37H[1;23r[H[23;1H
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl6000g2a-firmware (292/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl5150-firmware (293/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl1000-firmware (294/295)
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling iwl2000-firmware (295/295)
+[1;24r[H[23;1H[1;23r[H[23;1HPerforming post-installation setup tasks
+[1;24r[H[23;1H[1;23r[H[23;1HInstalling boot loader
+[1;24r[H[23;1H[1;23r[H[23;1H.
+Performing post-installation setup tasks
+.
+[1;24r[H[23;1H[1;23r[H[23;1H
+Configuring installed system
+[1;24r[H[23;1H[1;23r[H[23;1H.
+Writing network configuration
+[1;24r[H[23;1H[1;23r[H[23;1H.[1;24r[H[23;2H[1;23r[H[23;1H
+Creating users
+[1;24r[H[23;1H[1;23r[H[23;1H.
+Configuring addons
+[1;24r[H[23;1H[1;23r[H[23;1H.
+Generating initramfs
+[1;24r[H[23;1H[1;23r[H[23;1H.
+Running post-installation scripts
+[1;24r[H[23;1H[1;23r[H[23;1H.
+[1;24r[H[23;1H[1;0r[m(B[H[J[terminated]
+[r[H[2J[[32m  OK  [0m] Started Show Plymouth Power Off Screen.
+[[32m  OK  [0m] Stopped System Logging Service.
+[[32m  OK  [0m] Stopped target Network is Online.
+[[32m  OK  [0m] Stopped target Network.
+[[32m  OK  [0m] Stopped Network Manager Wait Online.
+         Stopping Network Manager...
+[[32m  OK  [0m] Deactivated swap /dev/zram0.
+[[32m  OK  [0m] Deactivated swap /dev/zram1.
+[[32m  OK  [0m] Stopped Availability of block devices.
+[[32m  OK  [0m] Stopped Service enabling compressing RAM with zRam.
+[[32m  OK  [0m] Stopped Network Manager.
+         Stopping D-Bus System Message Bus...
+[[32m  OK  [0m] Stopped D-Bus System Message Bus.
+[[32m  OK  [0m] Stopped target Basic System.
+[[32m  OK  [0m] Stopped Forward Password Requests to Plymouth Directory Watch.
+[[32m  OK  [0m] Stopped target Paths.
+[[32m  OK  [0m] Stopped target Slices.
+[[32m  OK  [0m] Removed slice User and Session Slice.
+[[32m  OK  [0m] Stopped target Sockets.
+[[32m  OK  [0m] Closed Open-iSCSI iscsiuio Socket.
+[[32m  OK  [0m] Closed Open-iSCSI iscsid Socket.
+[[32m  OK  [0m] Closed D-Bus System Message Bus Socket.
+[[32m  OK  [0m] Stopped target System Initialization.
+[[32m  OK  [0m] Stopped Apply Kernel Variables.
+[[32m  OK  [0m] Stopped Read and set NIS domainname from /etc/sysconfig/network.
+[[32m  OK  [0m] Stopped Migrate local SELinux polic... structure to the new structure.
+[[32m  OK  [0m] Removed slice system-selinux\x2dpol...grate\x2dlocal\x2dchanges.slice.
+         Stopping Load/Save Random Seed...
+[[32m  OK  [0m] Stopped Update is Completed.
+[[32m  OK  [0m] Stopped Rebuild Hardware Database.
+[[32m  OK  [0m] Stopped Setup Virtual Console.
+[[32m  OK  [0m] Stopped Rebuild Journal Catalog.
+[[32m  OK  [0m] Stopped target Local Encrypted Volumes.
+[[32m  OK  [0m] Stopped Create Volatile Files and Directories.
+[[32m  OK  [0m] Stopped Import network configuration from initramfs.
+[[32m  OK  [0m] Stopped target Local File Systems.
+         Unmounting Temporary Directory...
+         Unmounting Configuration File System...
+         Unmounting /mnt/sysimage/dev/shm...
+         Unmounting /mnt/sysimage/run...
+         Unmounting /mnt/sysimage/proc...
+         Unmounting /mnt/sysimage/sys/fs/selinux...
+         Unmounting /mnt/sysimage/boot...
+         Unmounting /mnt/sysimage/dev/pts...
+         Unmounting /run/install/repo...
+[[32m  OK  [0m] Stopped Load/Save Random Seed.
+[[32m  OK  [0m] Unmounted Temporary Directory.
+[[32m  OK  [0m] Unmounted Configuration File System.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/dev/shm.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/run.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/proc.
+[[1;31mFAILED[0m] Failed unmounting /run/install/repo.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/dev/pts.
+         Unmounting /mnt/sysimage/dev...
+[[32m  OK  [0m] Stopped target Swap.
+[[32m  OK  [0m] Stopped Configure read-only root support.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/sys/fs/selinux.
+         Unmounting /mnt/sysimage/sys...
+[[32m  OK  [0m] Unmounted /mnt/sysimage/dev.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/sys.
+[[32m  OK  [0m] Unmounted /mnt/sysimage/boot.
+         Unmounting /mnt/sysimage...
+[[32m  OK  [0m] Unmounted /mnt/sysimage.
+[[32m  OK  [0m] Reached target Unmount All Filesystems.
+[[32m  OK  [0m] Stopped target Local File Systems (Pre).
+[[32m  OK  [0m] Stopped Create Static Device Nodes in /dev.
+[[32m  OK  [0m] Stopped Remount Root and Kernel File Systems.
+[[0m[31m*     [0m] A start job is running for Restore /run/initramfs (6s / no limit)[K[[1;31m*[0m[31m*    [0m] A start job is running for Restore /run/initramfs (7s / no limit)[K[[31m*[1;31m*[0m[31m*   [0m] A start job is running for Restore /run/initramfs (7s / no limit)[K[ [31m*[1;31m*[0m[31m*  [0m] A start job is running for Restore /run/initramfs (8s / no limit)[K[[32m  OK  [0m] Started Restore /run/initramfs.
+[[32m  OK  [0m] Reached target Shutdown.
+dracut Warning: Killing all remaining processes
+Powering off.
+[  461.613185] Power down.
