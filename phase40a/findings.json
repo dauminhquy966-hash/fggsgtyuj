@@ -1,0 +1,34 @@
+{
+ "phase": "40a",
+ "title": "Node2Shell isolated lab v2 on Linux x64: version-window upper bound (20.20.2) + streaming payload variants (chunking / truncation / tails / threadpool)",
+ "date": "2026-12-19 03:01-03:08 +08:00",
+ "target_scope": "yjkftzczczc.yjkft.bbroot.com / 206.187.201.175 (bbr line only)",
+ "target_requests": {"count": 0, "reachability_recheck_0301": {"via": "Clash 127.0.0.1:7897 (nodejs.org 200 1.98s)", "http80": {"status": 502, "time_s": 10.59}, "https443": {"status": "000", "time_s": 10.17}}, "note": "single-point recheck only; no payloads sent"},
+ "lab_host": {"provider": "DigitalOcean", "droplet_id": 631484782, "name": "wb-r148", "tag": "wb-temp-r147 (cosmetic label typo)", "region": "sgp1", "size": "s-1vcpu-1gb", "image": "ubuntu-22-04-x64", "ip": "159.89.203.8", "uname": "Linux wb-r148 5.15.0-208-generic x86_64", "glibc": "2.35", "aslr": 2, "nproc": 1, "deleted": {"delete_status": 204, "get_404": true, "same_name_remaining": 0, "verified_at": "2026-12-19 03:06:18"}},
+ "node_builds": {
+  "20.19.5-linux-x64": {"shasums256_match": true, "elf_type": "ET_EXEC", "block_switch": "ABSENT"},
+  "20.20.2-linux-x64": {"shasums256_match": true, "elf_type": "ET_EXEC", "block_switch": "ABSENT"},
+  "22.23.4-linux-x64": {"shasums256_match": true, "elf_type": "ET_EXEC", "block_switch": -17}
+ },
+ "client_library": {"name": "node-fetch", "version": "2.6.7", "lib_index_js_sha256": "5010821fbd9a88136517267b28c6346aa66994cded5fc66b17d7357304c05d68"},
+ "cases_total": 47,
+ "results_summary": {
+  "valid_fake_controls": "20.19.5/20.20.2/22.23.4: 200/2816B and Decompression failed (identical)",
+  "trigger8_trigger13": "all builds Z_BUF_ERROR -5 (no differential)",
+  "drain23m": {"20.19.5": "200/66B sha256 e2144b54...", "20.20.2": "200/66B sha256 e2144b54...", "22.23.4": "-17 Decompression failed"},
+  "drain_chunk_k1024_16384_262144": {"20.19.5": "3/3 200/66B", "20.20.2": "3/3 200/66B"},
+  "drain_trunc_25_50_75_99_lenminus1": {"20.19.5": "5/5 Z_BUF_ERROR unexpected end of file", "20.20.2": "5/5 same"},
+  "drain_extra_64_zero": {"20.19.5": "200/66B", "20.20.2": "200/66B"},
+  "trigger_tails_n1_4_16": {"20.19.5": "6/6 Decompression failed", "20.20.2": "6/6 same", "note": "22.23.4 not tested for tails"},
+  "uv_threadpool_size_1_and_8_on_20_19_5": "both 200/66B",
+  "crashes": 0, "timeouts": 0, "spins": 0, "all_exit_code_zero": true
+ },
+ "verdicts": {
+  "memory_corruption_version_and_path": "CONFIRMED at version+library+streaming-API level on win-x64 and linux-x64, for both window bounds 20.19.5 and 20.20.2; differential insensitive to chunking (1KB/16KB/256KB) and UV_THREADPOOL_SIZE (1/8). No crash/OOB observed.",
+  "code_execution": "UNVERIFIED - no memory-corruption primitive derived from public payload shapes; offsets/ROP not built.",
+  "reliable_execution": "NOT ESTABLISHED - unchanged.",
+  "target_runtime_facts": "ALL UNKNOWN - target unreachable (03:01 recheck 502/000)."
+ },
+ "limitations": ["Ubuntu 22.04/glibc 2.35/root lab host vs target inferred Debian 11/glibc 2.31/unknown identity", "arm64 not tested", "trigger tails not compared on 22.23.4", "drain23m is exploit-adjacent; must not be sent to production"],
+ "artifacts": ["phase40a/REPORT.md", "phase40a/findings.json", "phase40a/evidence/droplet_out/lab_results2.json", "phase40a/evidence/droplet_out/environment2.json", "phase40a/evidence/droplet_out/run_stdout.txt", "phase40a/evidence/droplet_out/cloud-init.log", "phase40a/evidence/teardown.json", "phase40a/droplet.json", "phase40a/do_create.py", "phase40a/do_poll.py", "phase40a/do_teardown.py", "phase40a/lab_linux2.sh", "phase40a/lab/nf_attacker2.js", "phase40a/lab/nf_victim.js", "phase40a/lab/run_lab2_linux.py"]
+}

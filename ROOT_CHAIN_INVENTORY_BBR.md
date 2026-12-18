@@ -237,3 +237,11 @@
 - **判定映射**：node∈20.19.5–20.20.2 且 `block_switch=ABSENT` 且 `ET_EXEC` → 版本+路径+构建坐实；`-17` 或已修版本 → 链关闭；`Uid=0` 非容器 → RCE=宿主 root；非 root 非容器 → 内核分支按 A 段（Dirty Wrap 条件候选 / SCTPhantom 视包版本）；容器内 → 看 privileged/docker.sock；`Restart`/restart policy → 能否重试。
 - **可达性**：02:54 Clash `127.0.0.1:7897` 端口在监听（pid 4632）但上游超时（经代理访问 nodejs.org 6s 000）→ 未走直连、未对目标发请求；最近成功复核仍为 02:19（HTTP 502 / HTTPS 000）。
 - **下一步**：把采集包转授权方执行回传 → 按映射出判定；Clash 恢复后每轮一次单点复核；内存破坏原语/偏移研究需操作者明确批准，本轮未做。
+
+### 6.19 phase40a：Node2Shell 隔离验证 v2——窗口上界 20.20.2 + 流式负载变体（Linux x64，2026-12-19 03:01–03:08，目标 0 请求）
+
+- **环境**：一次性 DO droplet `wb-r148`（id 631484782，sgp1，ubuntu-22-04-x64，1 vCPU，root；已删除，DELETE 204 → GET 404、同名计数 0）。仅回环。
+- **窗口闭合**：官方 **20.20.2 linux-x64**（tarball sha256 对官方 SHASUMS256 一致；`ET_EXEC`；brotli 1.1.0；`BLOCK_SWITCH` ABSENT）与 20.19.5 行为一致——`drain23m` **200/66B（sha256 `e2144b54…`）**；22.23.4 仍 **-17**。
+- **变体（20.19.5 与 20.20.2）**：`drain23m` 按 1KB/16KB/256KB 分块 → 3/3 200/66B；截断 25/50/75/99%/len-1 → 5/5 `Z_BUF_ERROR -5`；追加 64×0x00 → 200/66B；`trigger8/13` 追加 1/4/16×0x00 → `Decompression failed`；`UV_THREADPOOL_SIZE=1/8` → 200/66B。**47 例全部 exit 0，无 crash/SIGSEGV/超时/自旋** → 未从公开负载形状衍生出内存破坏原语。
+- **可达性**：03:01 Clash 恢复（nodejs.org 200）后单点复核：HTTP 502（10.59s）/ HTTPS 000（10.17s）；目标仍不可达，0 完成请求。
+- **产物**：`phase40a/`（REPORT.md、findings.json、evidence/droplet_out/×5、evidence/teardown.json、droplet.json、do_*.py、lab_linux2.sh、lab/×3）。
